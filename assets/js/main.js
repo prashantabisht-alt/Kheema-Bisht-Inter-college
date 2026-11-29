@@ -647,6 +647,7 @@
 
     const navMap = {
       "index.html": dict.home,
+      "": dict.home,
       "about.html": dict.about,
       "academics.html": dict.academics,
       "admissions.html": dict.admissions,
@@ -910,7 +911,7 @@
     const label = labels[fileName] || fileName.charAt(0).toUpperCase() + fileName.slice(1);
 
     const inPages = path.includes("/pages/");
-    const homeHref = inPages ? "../index.html" : "index.html";
+    const homeHref = inPages ? "../" : "./";
     const baseUrl = "https://kheemabishtintercollege.in";
 
     const nav = document.createElement("nav");
