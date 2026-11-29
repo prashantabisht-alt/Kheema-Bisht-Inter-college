@@ -662,8 +662,9 @@
     };
 
     document.querySelectorAll(".site-nav a").forEach((link) => {
-      const href = (link.getAttribute("href") || "").split("/").pop();
-      if (navMap[href]) link.textContent = navMap[href];
+      const href = (link.getAttribute("href") || "").split("/").pop().split(/[?#]/)[0];
+      const key = navMap[href] ? href : `${href}.html`;
+      if (navMap[key]) link.textContent = navMap[key];
     });
 
     const menuBtn = document.querySelector(".menu-toggle");
