@@ -1,4 +1,14 @@
 (function () {
+  // Show clean addresses: /pages/about instead of /pages/about.html, / instead of /index.html.
+  try {
+    const p = window.location.pathname;
+    if (/\.html$/.test(p) && window.history && window.history.replaceState && !/admin-news|campus-3d/.test(p)) {
+      const clean = p.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+      window.history.replaceState(window.history.state, "", clean + window.location.search + window.location.hash);
+    }
+  } catch (e) {}
+})();
+(function () {
   const cfg = window.SITE_CONFIG || {};
   const t = {
     en: {
