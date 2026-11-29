@@ -75,7 +75,7 @@
       facilitiesSportsDesc: "Physical training and team sports programs.",
       aboutStoryPara1: "Kheema Bisht Inter College was established in the year 2000 in Gaujariya, Khatima, Udham Singh Nagar, Uttarakhand. For over 25 years, the college has been committed to providing quality education to students from Nursery through Class XII in the Terai region of Uttarakhand.",
       aboutStoryPara2: "Affiliated to the Uttarakhand Board of School Education (UBSE), the college follows an NCERT-based curriculum and offers instruction in both English and Hindi medium. Over the years it has grown from a small institution into a trusted name in education, known for its dedicated faculty, disciplined environment, and focus on overall student development.",
-      aboutStoryPara3: "Named after Shri Kheema Bisht, the college carries forward a legacy of service to education and community upliftment in the Khatima region.",
+      aboutStoryPara3: "Named after Smt. Kheema Bisht, mother of our Manager, Mr. Raghubar Singh, the college carries forward a legacy of service to education and community upliftment in the Khatima region.",
       aboutMissionHeading: "Our Mission",
       aboutMissionPara: "To provide accessible, quality education that builds strong academic foundations, develops moral character, and prepares students to contribute meaningfully to society. We aim to create a learning environment where every student, regardless of background, can discover and develop their potential.",
       aboutVisionHeading: "Our Vision",
@@ -190,9 +190,8 @@
       testimonial3Author: "Parent of Class X Student",
       stickyAdmTitle: "Admissions 2026-27",
       stickyAdmSub: "Limited seats available",
-      announce1: "Admissions open for session 2026-27",
-      announce2: "Walk in any working day, 9 AM – 1 PM — no appointment needed",
-      announce3: "Scholarship guidance desk now active",
+      announce1: "Admissions open for 2026–27, Nursery to Class XII",
+      announce2: "Visit us any working day, 9 AM to 1 PM. No appointment needed.",
       latestNotices: "Latest Notices",
       viewAllNotices: "View All",
       footerAffiliation: "Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.",
@@ -249,8 +248,19 @@
       resultsPageTitle: "Board Results & Merit List",
       resultsPageSubtitle: "Our students' achievements in the Uttarakhand Board examinations.",
       resultsHeroEyebrow: "Board Results",
-      feesPageTitle: "Fee Structure",
-      feesPageSubtitle: "Session 2026-27 fee details for all classes.",
+      feesPageTitle: "How to Pay Fees",
+      feesPageSubtitle: "Two simple ways to pay school fees.",
+      feeWaysHeading: "Ways to pay",
+      feeOfficeTitle: "At the school office",
+      feeOfficeText: "Pay in cash or by cheque at the school office on any working day.",
+      feeOnlineTitle: "Online by UPI or bank transfer",
+      feeOnlineText: "Call or WhatsApp the school office first. We will share the payment details with you.",
+      feeWhatsappBtn: "WhatsApp the school office",
+      feeClassInfo: "Fee details for each class are available from the school office.",
+      feeRememberHeading: "Please remember",
+      feeTip1: "Keep the receipt or payment screenshot for your records.",
+      feeTip2: "Use the correct student name and class when paying.",
+      feeTip3: "For any payment question, contact the school office.",
       feeSchedule: "Fee Schedule",
       onlinePayment: "Online Payment Coming Soon",
       scholarshipGuidance: "Scholarship Guidance",
@@ -364,7 +374,7 @@
       aboutStoryHeading: "हमारी कहानी",
       aboutStoryPara1: "खीमा बिष्ट इंटर कॉलेज की स्थापना वर्ष 2000 में गौजरिया, खटीमा, उधम सिंह नगर, उत्तराखंड में की गई थी। 25 वर्षों से अधिक समय से, यह कॉलेज नर्सरी से कक्षा XII तक उत्तराखंड के तराई क्षेत्र में छात्रों को गुणवत्तापूर्ण शिक्षा प्रदान करने के लिए प्रतिबद्ध है।",
       aboutStoryPara2: "उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE) से संबद्ध, यह कॉलेज NCERT आधारित पाठ्यक्रम का पालन करता है और अंग्रेज़ी तथा हिंदी दोनों माध्यम में शिक्षा प्रदान करता है। वर्षों में यह एक छोटी संस्था से विकसित होकर शिक्षा के क्षेत्र में एक विश्वसनीय नाम बन गया है, जो अपने समर्पित संकाय, अनुशासित वातावरण और समग्र छात्र विकास पर ध्यान के लिए जाना जाता है।",
-      aboutStoryPara3: "श्री खीमा बिष्ट के नाम पर, यह कॉलेज खटीमा क्षेत्र में शिक्षा और सामुदायिक उत्थान की सेवा की विरासत को आगे बढ़ाता है।",
+      aboutStoryPara3: "हमारे प्रबंधक श्री रघुबर सिंह जी की माताजी, श्रीमती खीमा बिष्ट के नाम पर बना यह कॉलेज खटीमा क्षेत्र में शिक्षा और सामुदायिक उत्थान की सेवा की विरासत को आगे बढ़ाता है।",
       aboutMissionHeading: "हमारा उद्देश्य",
       aboutMissionPara: "सुलभ, गुणवत्तापूर्ण शिक्षा प्रदान करना जो मजबूत शैक्षणिक नींव बनाए, नैतिक चरित्र विकसित करे, और छात्रों को समाज में सार्थक योगदान देने के लिए तैयार करे। हमारा लक्ष्य एक सीखने का ऐसा वातावरण बनाना है जहाँ हर छात्र, भले ही उसकी पृष्ठभूमि कुछ भी हो, अपनी क्षमता को खोज और विकसित कर सके।",
       aboutVisionHeading: "हमारा दृष्टिकोण",
@@ -479,9 +489,8 @@
       testimonial3Author: "कक्षा X के छात्र के अभिभावक",
       stickyAdmTitle: "प्रवेश 2026-27",
       stickyAdmSub: "सीमित सीटें उपलब्ध",
-      announce1: "सत्र 2026-27 के लिए प्रवेश खुला",
-      announce2: "किसी भी कार्यदिवस में आएं, सुबह 9 – दोपहर 1 — अपॉइंटमेंट की ज़रूरत नहीं",
-      announce3: "छात्रवृत्ति मार्गदर्शन डेस्क अब सक्रिय",
+      announce1: "सत्र 2026–27 के लिए प्रवेश शुरू, नर्सरी से कक्षा 12 तक",
+      announce2: "किसी भी कार्य दिवस पर सुबह 9 से दोपहर 1 बजे तक आएँ, पहले से समय लेने की ज़रूरत नहीं",
       latestNotices: "नवीनतम सूचनाएं",
       viewAllNotices: "सभी देखें",
       footerAffiliation: "उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE) से संबद्ध। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम, नर्सरी से कक्षा XII तक।",
@@ -538,8 +547,19 @@
       resultsPageTitle: "बोर्ड परिणाम और मेरिट लिस्ट",
       resultsPageSubtitle: "उत्तराखंड बोर्ड परीक्षाओं में हमारे छात्रों की उपलब्धियां।",
       resultsHeroEyebrow: "बोर्ड परिणाम",
-      feesPageTitle: "शुल्क संरचना",
-      feesPageSubtitle: "सत्र 2026-27 के लिए सभी कक्षाओं का शुल्क विवरण।",
+      feesPageTitle: "शुल्क कैसे जमा करें",
+      feesPageSubtitle: "स्कूल शुल्क जमा करने के दो आसान तरीके।",
+      feeWaysHeading: "भुगतान के तरीके",
+      feeOfficeTitle: "स्कूल कार्यालय में",
+      feeOfficeText: "किसी भी कार्य दिवस पर स्कूल कार्यालय में नकद या चेक से शुल्क जमा करें।",
+      feeOnlineTitle: "UPI या बैंक ट्रांसफ़र से ऑनलाइन",
+      feeOnlineText: "पहले स्कूल कार्यालय को फ़ोन या व्हाट्सऐप करें। हम आपको भुगतान का विवरण भेज देंगे।",
+      feeWhatsappBtn: "स्कूल कार्यालय को व्हाट्सऐप करें",
+      feeClassInfo: "हर कक्षा के शुल्क की जानकारी स्कूल कार्यालय से मिल जाएगी।",
+      feeRememberHeading: "कृपया ध्यान दें",
+      feeTip1: "रसीद या भुगतान का स्क्रीनशॉट अपने पास रखें।",
+      feeTip2: "भुगतान करते समय छात्र का सही नाम और कक्षा लिखें।",
+      feeTip3: "भुगतान से जुड़े किसी भी प्रश्न के लिए स्कूल कार्यालय से संपर्क करें।",
       feeSchedule: "शुल्क अनुसूची",
       onlinePayment: "ऑनलाइन भुगतान जल्द आ रहा है",
       scholarshipGuidance: "छात्रवृत्ति मार्गदर्शन",
@@ -761,6 +781,26 @@
     if (primaryPhone) setHref(".js-phone-link", `tel:${primaryPhone}`);
   }
   if (cfg.address) setText(".js-address", cfg.address);
+  // Several emails or phone numbers: give each one its own link on its own line.
+  const splitContacts = (selector, value, toHref) => {
+    const list = String(value || "").split(",").map((x) => x.trim()).filter(Boolean);
+    if (list.length < 2) return;
+    document.querySelectorAll(selector).forEach((a) => {
+      if (a.tagName !== "A" || a.dataset.kbSplit) return;
+      const frag = document.createDocumentFragment();
+      list.forEach((item, i) => {
+        const link = a.cloneNode(false);
+        link.dataset.kbSplit = "1";
+        link.textContent = item;
+        link.setAttribute("href", toHref(item));
+        if (i) frag.appendChild(document.createElement("br"));
+        frag.appendChild(link);
+      });
+      a.replaceWith(frag);
+    });
+  };
+  splitContacts(".js-email-link", cfg.email, (e) => `mailto:${e}`);
+  splitContacts(".js-phone-link", cfg.phone, (n) => `tel:+91${n.replace(/\D/g, "").slice(-10)}`);
 
   // Update copyright year automatically
   setText(".js-year", String(new Date().getFullYear()));
@@ -1019,7 +1059,7 @@
       event.preventDefault();
       const status = feeForm.querySelector(".form-status");
       if (status) {
-        status.textContent = "Fee payment gateway coming soon. Please pay fees at the school office.";
+        status.textContent = "Please pay fees at the school office, or contact the office to pay online.";
       }
     });
   }
@@ -1077,8 +1117,15 @@
 
   const tickerTrack = document.querySelector(".announcement-track");
   if (tickerTrack && Array.isArray(cfg.announcements) && cfg.announcements.length) {
+    const tickerDict = t[currentLang] || t.en;
+    const n = cfg.announcements.length;
     const combined = [...cfg.announcements, ...cfg.announcements];
-    tickerTrack.innerHTML = combined.map((item) => `<span>${item}</span>`).join("");
+    tickerTrack.innerHTML = combined
+      .map((item, i) => {
+        const key = `announce${(i % n) + 1}`;
+        return `<span data-i18n="${key}">${tickerDict[key] || item}</span>`;
+      })
+      .join("");
   }
 
   // ---- Gallery (tabs + grid + lightbox) ----

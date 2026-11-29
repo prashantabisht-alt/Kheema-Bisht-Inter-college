@@ -2,11 +2,11 @@ window.SITE_CONFIG = {
   defaultLanguage: "en",
   schoolName: "Kheema Bisht Inter College",
   tagline: "Education for All. Excellence for Each.",
-  email: "deepabisht6962@gmail.com",
-  phone: "9761621360",
+  email: "deepabisht6962@gmail.com, kheemabisht8@gmail.com",
+  phone: "9761621360, 9837712057",
   address: "Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India",
   siteUrl: "https://kheemabishtintercollege.in",
-  whatsappNumber: "9761621360",
+  whatsappNumber: "9837712057",
   whatsappMessage: "Hello, I want to know more about admissions.",
   facebookUrl: "https://www.facebook.com/kheema.bisht.1401/",
   instagramUrl: "https://www.instagram.com/kheema_bisht_s_m_i_c/",
@@ -14,9 +14,8 @@ window.SITE_CONFIG = {
   admissionFormEndpoint: "https://formspree.io/f/mbdpbaqo",
   contactFormEndpoint: "https://formspree.io/f/mbdpbaqo",
   announcements: [
-    "Admissions open for session 2026-27",
-    "Walk in any working day, 9 AM – 1 PM — no appointment needed",
-    "Scholarship guidance desk now active"
+    "Admissions open for 2026–27, Nursery to Class XII",
+    "Visit us any working day, 9 AM to 1 PM. No appointment needed."
   ],
   counters: {
     students: 1800,

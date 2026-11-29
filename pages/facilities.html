@@ -12,7 +12,16 @@
   <meta property="og:url" content="https://kheemabishtintercollege.in/pages/facilities.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/pages/facilities.html" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="../assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-g2.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261129" />
+  <script src="../assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="expect" href="#kb-hero" blocking="render" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -26,25 +35,26 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
+  <meta name="theme-color" content="#262B52" />
+  <script>document.documentElement.classList.add('c-js');</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c inner pg-facilities">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="../index.html" class="brand">
-        <img src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="lazy" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="../assets/images/brand/logo-192.png" /><img class="brand-mark" src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="../index.html">Home</a>
         <a href="about.html">About</a>
         <a href="academics.html">Academics</a>
         <a href="admissions.html">Admissions</a>
-        <a class="active" href="facilities.html">Facilities</a>
+        <a class="active" aria-current="page" href="facilities.html">Facilities</a>
         <a href="staff.html">Staff</a>
         <a href="results.html">Results</a>
         <a href="gallery.html">Gallery</a>
@@ -55,51 +65,59 @@
     </div>
   </header>
 
-  <main>
-    <section class="page-title" data-reveal>
+  <main id="main-content">
+    <section id="main" class="page-band has-photo fac-band" data-reveal>
+      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><img src="../assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" /></div>
       <div class="container">
-        <h1 data-i18n="facilitiesPageTitle">A Campus Built for Safety, Learning &amp; Joy</h1>
+        <h1 data-i18n="facilitiesPageTitle" data-fx-vt="title">A Campus Built for Safety, Learning &amp; Joy</h1>
         <p data-i18n="facilitiesPageSubtitle">Every classroom, corner and corridor of KBIC has been equipped so your child learns, plays and grows in the safest, brightest environment we could build &mdash; and the numbers below are not marketing, they are the campus you can walk through any working day.</p>
       </div>
     </section>
 
-    <!-- 3D CAMPUS TOUR -->
-    <section class="section" data-reveal>
-      <div class="container" style="text-align:center">
-        <h2>Walk Through Our Campus in 3D</h2>
-        <p>See the school buildings, the courtyard, the nursery class and the play areas from any side. You can also walk around as a student.</p>
-        <p><a class="btn btn-primary" href="campus-3d.html">Open the 3D Campus Tour</a></p>
+    <!-- 3D campus tour -->
+    <section class="section fac-tour" data-reveal>
+      <div class="container">
+        <div class="split fac-tour-split">
+          <figure class="fac-tour-media frame frame--3x2 frame--mat" data-kb-shutter data-fx="tilt" data-fx-max="4" data-fx-scale="1" data-fx-glare="0" data-fx-touch="0">
+            <img src="../assets/images/gallery/campus/campus-view-1.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          </figure>
+          <div class="fac-tour-text">
+            <h2>Walk Through Our Campus in 3D</h2>
+            <p>See the school buildings, the courtyard, the nursery class and the play areas from any side. You can also walk around as a student.</p>
+            <p class="button-row"><a class="btn btn-primary" href="campus-3d.html" data-fx="magnetic" data-fx-pull="6" data-fx-reach="70" data-fx-sweep="rgba(255,255,255,.22)">Open the 3D Campus Tour</a></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- IMPACT STATS STRIP -->
-    <section class="section">
+    <!-- Impact numbers -->
+    <section class="section section-tight fac-stats-band">
       <div class="container">
-        <div class="grid-4">
+        <div class="stats-grid cols-4 fac-stats">
           <article class="stat-card" data-reveal>
-            <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div class="stat-icon" aria-hidden="true" data-kb-ink>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             </div>
-            <p class="stat-value">100</p>
+            <p class="stat-value" data-kb-odo data-fx-duration="1500">100</p>
             <p class="stat-label" data-i18n="facilitiesCCTVStat">CCTV Cameras (Audio + Video)</p>
           </article>
           <article class="stat-card" data-reveal>
-            <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <div class="stat-icon" aria-hidden="true" data-kb-ink>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
             </div>
             <p class="stat-value no-plus">24<span class="stat-suffix">/7</span></p>
             <p class="stat-label" data-i18n="facilitiesSolarStat">Solar-Powered Electricity</p>
           </article>
           <article class="stat-card" data-reveal>
-            <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+            <div class="stat-icon" aria-hidden="true" data-kb-ink>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
             </div>
-            <p class="stat-value">11</p>
+            <p class="stat-value" data-kb-odo data-fx-duration="1660">11</p>
             <p class="stat-label" data-i18n="facilitiesBusesStat">Buses &amp; Vans in Transport Fleet</p>
           </article>
           <article class="stat-card" data-reveal>
-            <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727"/></svg>
+            <div class="stat-icon" aria-hidden="true" data-kb-ink>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
             </div>
             <p class="stat-value no-plus">100<span class="stat-suffix">%</span></p>
             <p class="stat-label" data-i18n="facilitiesFemCondStat">Female Bus Conductors</p>
@@ -108,254 +126,285 @@
       </div>
     </section>
 
-    <!-- MAIN FACILITY CARD GRID -->
-    <section class="section section-alt">
+    <!-- Inside the campus -->
+    <section class="section section-alt fac-inside" aria-labelledby="fac-inside-h">
       <div class="container">
-        <div class="section-header-center" data-reveal>
+        <div class="sec-head sec-head--split" data-reveal>
           <p class="section-eyebrow" data-i18n="facilitiesInsideEyebrow">Inside the Campus</p>
-          <h2 data-i18n="facilitiesInsideHeading">Everything a Modern School Should Have &mdash; and Then Some</h2>
+          <h2 id="fac-inside-h" data-i18n="facilitiesInsideHeading">Everything a Modern School Should Have &mdash; and Then Some</h2>
           <p>From hi-tech smart classrooms to a working science lab, from a trampoline for the little ones to a full sports room for the older students &mdash; here is what your child gets access to, every single day.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+        <div class="fac-bento" data-kb-rim=".fac-card">
+          <article class="fac-card fac-card--wide" data-reveal>
+            <figure class="fac-card-media" data-kb-shutter><img src="../assets/images/gallery/academic/smart-class-teaching.jpg" alt="" width="1152" height="1536" loading="lazy" decoding="async" /></figure>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesSmartClassTitle">Hi-Tech Smart Classrooms</h3>
               </div>
-              <h3 data-i18n="facilitiesSmartClassTitle">Hi-Tech Smart Classrooms</h3>
+              <p class="fac-card-lead" data-i18n="facilitiesSmartClassDesc">Every classroom is equipped with modern projectors and TV screens so lessons come alive, not just from a textbook.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>Big-screen TVs in Nursery &amp; KG for joyful learning and activity time</li>
+                <li>Spacious, well-ventilated classrooms with decorative learning walls</li>
+                <li>Always-on fans and lights &mdash; zero disruption during summer</li>
+              </ul>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesSmartClassDesc">Every classroom is equipped with modern projectors and TV screens so lessons come alive, not just from a textbook.</p>
-            <ul class="facility-card-list">
-              <li>Big-screen TVs in Nursery &amp; KG for joyful learning and activity time</li>
-              <li>Spacious, well-ventilated classrooms with decorative learning walls</li>
-              <li>Always-on fans and lights &mdash; zero disruption during summer</li>
-            </ul>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-              </div>
-              <h3 data-i18n="facilitiesSolarTitle">100% Solar Powered</h3>
+          <article class="fac-card fac-card--solar on-dusk" data-reveal>
+            <div class="fac-card-plate" aria-hidden="true">
+              <span class="fac-sun"></span>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesSolarDesc">The entire school runs on solar energy &mdash; classrooms, labs, fans, lights, WiFi. Power cuts simply don't interrupt learning at KBIC.</p>
-            <ul class="facility-card-list">
-              <li>Panels installed across every building on campus</li>
-              <li>24/7 electricity in every classroom and lab</li>
-              <li>No summer discomfort, no interrupted exams, no paused classes</li>
-            </ul>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesSolarTitle">100% Solar Powered</h3>
+              </div>
+              <p class="fac-card-lead" data-i18n="facilitiesSolarDesc">The entire school runs on solar energy &mdash; classrooms, labs, fans, lights, WiFi. Power cuts simply don't interrupt learning at KBIC.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>Panels installed across every building on campus</li>
+                <li>24/7 electricity in every classroom and lab</li>
+                <li>No summer discomfort, no interrupted exams, no paused classes</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
-              </div>
-              <h3 data-i18n="facilitiesLabTitle">Full Science Labs</h3>
+          <article class="fac-card fac-card--lab" data-reveal>
+            <div class="fac-card-plate fac-card-plate--icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesLabDesc">Not a showcase &mdash; a real, working science lab where students actually do experiments with proper apparatus and chemicals.</p>
-            <ul class="facility-card-list">
-              <li>All working apparatus present and in use</li>
-              <li>Full chemical stock for practical classes</li>
-              <li>Hands-on learning from junior grades upward</li>
-            </ul>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesLabTitle">Full Science Labs</h3>
+              </div>
+              <p class="fac-card-lead" data-i18n="facilitiesLabDesc">Not a showcase &mdash; a real, working science lab where students actually do experiments with proper apparatus and chemicals.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>All working apparatus present and in use</li>
+                <li>Full chemical stock for practical classes</li>
+                <li>Hands-on learning from junior grades upward</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" ry="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <article class="fac-card" data-reveal>
+            <figure class="fac-card-media" data-kb-shutter><img src="../assets/images/gallery/academic/computer-lab.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></figure>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" ry="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesComputerLabTitle">Computer Lab + 24/7 WiFi</h3>
               </div>
-              <h3 data-i18n="facilitiesComputerLabTitle">Computer Lab + 24/7 WiFi</h3>
+              <p class="fac-card-lead" data-i18n="facilitiesComputerLabDesc">A fully-equipped computer lab gives students direct exposure to technology skills they'll need for the world ahead.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>Dedicated computer lab with student workstations</li>
+                <li>24/7 campus WiFi for research and digital learning</li>
+                <li>Basic-to-advanced computer curriculum</li>
+              </ul>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesComputerLabDesc">A fully-equipped computer lab gives students direct exposure to technology skills they'll need for the world ahead.</p>
-            <ul class="facility-card-list">
-              <li>Dedicated computer lab with student workstations</li>
-              <li>24/7 campus WiFi for research and digital learning</li>
-              <li>Basic-to-advanced computer curriculum</li>
-            </ul>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93 19.07 19.07"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+          <article class="fac-card" data-reveal>
+            <figure class="fac-card-media" data-kb-shutter><img src="../assets/images/gallery/sports/basketball.jpg" alt="" width="1280" height="699" loading="lazy" decoding="async" /></figure>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93 19.07 19.07"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesSportsTitle">Big Sports Ground</h3>
               </div>
-              <h3 data-i18n="facilitiesSportsTitle">Big Sports Ground</h3>
+              <p class="fac-card-lead" data-i18n="facilitiesSportsDesc">A spacious, properly-maintained playground supports every major sport your child wants to play.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>Cricket, volleyball, basketball, kho-kho, kabaddi, badminton</li>
+                <li>Sports room fully stocked with equipment for every game</li>
+                <li>Physical fitness as a daily, not occasional, part of school</li>
+              </ul>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesSportsDesc">A spacious, properly-maintained playground supports every major sport your child wants to play.</p>
-            <ul class="facility-card-list">
-              <li>Cricket, volleyball, basketball, kho-kho, kabaddi, badminton</li>
-              <li>Sports room fully stocked with equipment for every game</li>
-              <li>Physical fitness as a daily, not occasional, part of school</li>
-            </ul>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          <article class="fac-card fac-card--wide fac-card--early" data-reveal>
+            <figure class="fac-card-media" data-kb-shutter><img src="../assets/images/nursery/play-area-1.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesPlayZoneTitle">Play Zone for Little Ones</h3>
+                <span class="facility-card-badge pill pill--bus">Unique</span>
               </div>
-              <h3 data-i18n="facilitiesPlayZoneTitle">Play Zone for Little Ones</h3>
-              <span class="facility-card-badge">Unique</span>
+              <p class="fac-card-lead" data-i18n="facilitiesPlayZoneDesc">For our nursery, KG and junior students, a dedicated, supervised play area full of joyful equipment &mdash; led by <strong>specialised female teachers</strong>.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li>Swings, see-saws and slides for everyday play</li>
+                <li>Indoor trampoline for safe, supervised activity</li>
+                <li>Professional dance classes for those who love to move</li>
+              </ul>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesPlayZoneDesc">For our nursery, KG and junior students, a dedicated, supervised play area full of joyful equipment &mdash; led by <strong>specialised female teachers</strong>.</p>
-            <ul class="facility-card-list">
-              <li>Swings, see-saws and slides for everyday play</li>
-              <li>Indoor trampoline for safe, supervised activity</li>
-              <li>Professional dance classes for those who love to move</li>
-            </ul>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-              </div>
-              <h3 data-i18n="facilitiesCareStaffTitle">Dedicated Care Staff</h3>
-              <span class="facility-card-badge">For Little Ones</span>
+          <article class="fac-card fac-card--care fac-card--early" data-reveal>
+            <div class="fac-card-plate fac-card-plate--icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
             </div>
-            <p class="facility-card-lead" data-i18n="facilitiesCareStaffDesc">We know parents of nursery and KG children worry about the small things &mdash; toilet help, a spilled lunch, a tied shoelace. We've staffed the campus to handle every one of them.</p>
-            <ul class="facility-card-list">
-              <li><strong>A special female care assistant</strong> dedicated to helping small children with toilet and personal care</li>
-              <li>More than <strong>7 cleaning staff</strong> keeping classrooms, toilets and common areas spotless through the day</li>
-              <li>Fresh, hygienic environment your child comes home from happy every day</li>
-            </ul>
+            <div class="fac-card-body">
+              <div class="fac-card-head">
+                <span class="fac-card-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                </span>
+                <h3 data-i18n="facilitiesCareStaffTitle">Dedicated Care Staff</h3>
+                <span class="facility-card-badge pill pill--maroon">For Little Ones</span>
+              </div>
+              <p class="fac-card-lead" data-i18n="facilitiesCareStaffDesc">We know parents of nursery and KG children worry about the small things &mdash; toilet help, a spilled lunch, a tied shoelace. We've staffed the campus to handle every one of them.</p>
+              <ul class="list-brass fac-card-list" data-kb-stagger="40">
+                <li><strong>A special female care assistant</strong> dedicated to helping small children with toilet and personal care</li>
+                <li>More than <strong>7 cleaning staff</strong> keeping classrooms, toilets and common areas spotless through the day</li>
+                <li>Fresh, hygienic environment your child comes home from happy every day</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SAFETY SPOTLIGHT (dark strip) -->
-    <section class="section">
+    <!-- The safety ledger -->
+    <section class="section section-night ridge-out to-mist fac-safety" aria-labelledby="fac-safety-h" data-fx="starfield" data-fx-band="0,0.3" data-fx-density="0.35" data-fx-speed="0.35" data-fx-twinkle="0.6" data-fx-intensity="0.5" data-fx-links="false" data-fx-z="-1" data-kb-star-base="0.35">
       <div class="container">
-        <div class="safety-spotlight" data-reveal>
-          <div class="safety-spotlight-head">
-            <h2 data-i18n="facilitiesSafetyHeading">Safety Isn't a Feature. It's the Foundation.</h2>
+        <div class="safety-spotlight">
+          <div class="safety-spotlight-head" data-reveal>
+            <span class="safety-lamp" aria-hidden="true" data-kb-switch></span>
+            <h2 id="fac-safety-h" data-i18n="facilitiesSafetyHeading">Safety Isn't a Feature. It's the Foundation.</h2>
             <p>Parents trust us with the most important person in their lives. We take that seriously &mdash; every corner of the campus is monitored, every building is powered, every child is looked after.</p>
           </div>
-          <div class="safety-grid">
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
+          <ul class="safety-grid" role="list">
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
               <div>
                 <strong>100+ CCTV Cameras</strong>
                 <span>Video &amp; audio, every classroom &amp; corner. Remotely accessible 24/7.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/></svg>
+              </span>
               <div>
                 <strong>3-Monitor Command Desk</strong>
                 <span>Principal's cabin shows live feeds from the entire campus at once.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
               <div>
                 <strong>Secure Boundary Wall</strong>
                 <span>Closed campus in a calm, green, friendly neighbourhood.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+              </span>
               <div>
                 <strong>Fire Safety &amp; First Aid</strong>
                 <span>Extinguishers placed across buildings. First aid always on hand.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5s-3 3.5-3 5.5a7 7 0 0 0 7 7z"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5s-3 3.5-3 5.5a7 7 0 0 0 7 7z"/></svg>
+              </span>
               <div>
                 <strong>RO + Coolers Everywhere</strong>
                 <span>Fresh, clean drinking water at every building on campus.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              </span>
               <div>
                 <strong>24/7 Solar Power</strong>
                 <span>Full solar coverage. No power cuts, ever.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="7" r="4"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+              </span>
               <div>
                 <strong>Female Staff in Child Zones</strong>
                 <span>Specialised female teachers supervise nursery, KG and play areas.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="8" rx="1"/><path d="M10 8V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/><path d="M3 14h18"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="12" x="3" y="8" rx="1"/><path d="M10 8V6a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/><path d="M3 14h18"/></svg>
+              </span>
               <div>
                 <strong>Ample Parking</strong>
                 <span>Plenty of space for parents, staff and students to park safely.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9.3 8 10 4.5-.7 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9.3 8 10 4.5-.7 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
               <div>
                 <strong>Toilet Care Assistant</strong>
                 <span>A dedicated female staff member helps small children with toilet and personal care.</span>
               </div>
-            </div>
-            <div class="safety-item">
-              <div class="safety-item-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c.7-3.8 4-6.5 7.8-6.9"/><path d="M21 12c-.7 3.8-4 6.5-7.8 6.9"/><path d="M12 5v3"/><path d="M12 16v3"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
+            </li>
+            <li class="safety-item" data-reveal>
+              <span class="safety-item-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c.7-3.8 4-6.5 7.8-6.9"/><path d="M21 12c-.7 3.8-4 6.5-7.8 6.9"/><path d="M12 5v3"/><path d="M12 16v3"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
               <div>
                 <strong>7+ Cleaning Staff</strong>
                 <span>Classrooms, toilets and common areas kept spotless throughout the school day.</span>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- TRANSPORT BLOCK -->
-    <section class="section section-alt">
+    <!-- Transport -->
+    <section class="section section-alt fac-transport" aria-labelledby="fac-transport-h">
       <div class="container">
-        <div class="section-header-center" data-reveal>
+        <div class="sec-head" data-reveal>
           <p class="section-eyebrow">Getting to School</p>
-          <h2>A Transport Fleet Built Around Student Safety</h2>
+          <h2 id="fac-transport-h">A Transport Fleet Built Around Student Safety</h2>
         </div>
         <div class="transport-block" data-reveal>
+          <figure class="transport-media frame frame--mat" data-kb-shutter>
+            <img src="../assets/images/gallery/campus/campus-view-2.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          </figure>
           <div class="transport-body">
             <h3>11 Vehicles. Trained Staff. Cameras Onboard.</h3>
             <p>Every single KBIC bus and van is driven by a professional, experienced driver and paired with a <strong>female conductor</strong> who looks after the children from pickup to drop-off. Every vehicle has onboard cameras, and routes cover neighbourhoods across the town and nearby areas.</p>
             <p>We know the drive to and from school is something parents think about every day. That's why we designed the transport system the way we did: so you don't have to worry about any of it.</p>
           </div>
-          <div class="transport-chips">
+          <div class="transport-chips on-dusk">
             <div class="transport-chip">
-              <strong>9</strong>
+              <strong data-kb-odo data-fx-duration="1820">9</strong>
               <span>Big School Buses</span>
             </div>
             <div class="transport-chip">
-              <strong>2</strong>
+              <strong data-kb-odo data-fx-duration="1820">2</strong>
               <span>Vans for Smaller Routes</span>
             </div>
             <div class="transport-chip">
-              <strong>100%</strong>
+              <strong data-kb-odo data-fx-duration="1500">100%</strong>
               <span>Female Conductors Onboard</span>
             </div>
             <div class="transport-chip">
@@ -367,47 +416,41 @@
       </div>
     </section>
 
-    <!-- ACADEMIC ENRICHMENT -->
-    <section class="section">
+    <!-- Beyond the classroom -->
+    <section class="section fac-enrich" aria-labelledby="fac-enrich-h">
       <div class="container">
-        <div class="section-header-center" data-reveal>
+        <div class="sec-head sec-head--split" data-reveal>
           <p class="section-eyebrow">Beyond the Classroom</p>
-          <h2>Enrichment That Makes the Difference</h2>
+          <h2 id="fac-enrich-h">Enrichment That Makes the Difference</h2>
           <p>Good schools finish the syllabus. Great schools go further. At KBIC, every child gets more than just the textbook.</p>
         </div>
-        <div class="grid-3">
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-              </div>
-              <h3>Spoken English Program</h3>
-            </div>
-            <p class="facility-card-lead">Dedicated spoken English classes that give students the confidence to speak, present and compete &mdash; not just read and write.</p>
+        <div class="grid-3 is-numbered teach-grid" data-kb-rim=".teach-card" data-kb-stagger="60">
+          <article class="card card--flat teach-card" data-reveal>
+            <span class="teach-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            </span>
+            <h3>Spoken English Program</h3>
+            <p>Dedicated spoken English classes that give students the confidence to speak, present and compete &mdash; not just read and write.</p>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              </div>
-              <h3>Class 10 &amp; 12 Extra Classes</h3>
-            </div>
-            <p class="facility-card-lead">After-school coaching by our most experienced teachers &mdash; board exam preparation the way it should be done, without parents paying for outside tuition.</p>
+          <article class="card card--flat teach-card" data-reveal>
+            <span class="teach-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <h3>Class 10 &amp; 12 Extra Classes</h3>
+            <p>After-school coaching by our most experienced teachers &mdash; board exam preparation the way it should be done, without parents paying for outside tuition.</p>
           </article>
 
-          <article class="facility-card" data-reveal>
-            <div class="facility-card-head">
-              <div class="facility-card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3L18 20l-6-3-6 3 1.5-6.8L3 8.9 9 8z"/></svg>
-              </div>
-              <h3>Daily Co-Curricular Activities</h3>
-            </div>
-            <p class="facility-card-lead">Students take part in activities and competitions round the year &mdash; building confidence, teamwork and a love for learning that goes beyond marks.</p>
+          <article class="card card--flat teach-card" data-reveal>
+            <span class="teach-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3L18 20l-6-3-6 3 1.5-6.8L3 8.9 9 8z"/></svg>
+            </span>
+            <h3>Daily Co-Curricular Activities</h3>
+            <p>Students take part in activities and competitions round the year &mdash; building confidence, teamwork and a love for learning that goes beyond marks.</p>
           </article>
         </div>
 
-        <div class="button-row" style="justify-content:center; margin-top:36px;" data-reveal>
+        <div class="button-row teach-actions" data-reveal>
           <a class="btn btn-primary" href="admissions.html">Start the Admission Process</a>
           <a class="btn btn-outline" href="contact.html">Visit the Campus</a>
         </div>
@@ -416,8 +459,12 @@
   </main>
 
   <footer class="site-footer">
+    <svg class="footer-ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+    </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
+        <img class="footer-logo" src="../assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
         <h3 class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
@@ -426,15 +473,15 @@
       <section class="footer-contact">
         <h3>Contact</h3>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
           <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <a class="js-phone js-phone-link" href="#">9761621360</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</span>
         </p>
       </section>
@@ -450,6 +497,7 @@
         <p><a href="gallery.html">Gallery</a></p>
         <p><a href="news.html">News &amp; Notices</a></p>
         <p><a href="contact.html">Contact</a></p>
+        <p><a href="careers.html" data-kb-hi="करियर">Careers</a></p>
       </section>
 
       <section class="footer-social">
@@ -457,13 +505,13 @@
         <p data-i18n="followUsSub">Stay connected and see what's happening on campus every week.</p>
         <div class="footer-social-links">
           <a href="https://www.facebook.com/kheema.bisht.1401/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/kheema_bisht_s_m_i_c/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@kheemabishtintercollegegau5477" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </section>
@@ -475,7 +523,12 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/site-config.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="../assets/js/main.js?v=20261129" defer></script>
+  <script src="../assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/g2.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/galaxy.js?v=20261129" defer></script>
 </body>
 </html>

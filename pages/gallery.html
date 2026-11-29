@@ -12,8 +12,16 @@
   <meta property="og:url" content="https://kheemabishtintercollege.in/pages/gallery.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/pages/gallery.html" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
-  <link rel="preload" as="image" href="/assets/images/gallery/campus/campus-view-1-thumb.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="../assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-g2.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261129" />
+  <script src="../assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="expect" href="#kb-hero" blocking="render" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -27,19 +35,20 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
+  <meta name="theme-color" content="#262B52" />
+  <script>document.documentElement.classList.add('c-js');</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c inner pg-gallery">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="../index.html" class="brand">
-        <img src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="lazy" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="../assets/images/brand/logo-192.png" /><img class="brand-mark" src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="../index.html">Home</a>
         <a href="about.html">About</a>
@@ -48,7 +57,7 @@
         <a href="facilities.html">Facilities</a>
         <a href="staff.html">Staff</a>
         <a href="results.html">Results</a>
-        <a class="active" href="gallery.html">Gallery</a>
+        <a class="active" aria-current="page" href="gallery.html">Gallery</a>
         <a href="news.html">News</a>
         <a href="contact.html">Contact</a>
         <a href="faq.html">FAQ</a>
@@ -56,36 +65,38 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-title" data-reveal>
+  <main id="main-content">
+    <section id="main" class="page-band has-photo gal-band" data-reveal>
+      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><img src="../assets/images/gallery/campus/campus-view-3.jpg" alt="" width="1536" height="589" fetchpriority="high" decoding="async" /></div>
       <div class="container">
-        <h1 data-i18n="galleryPageTitle">Gallery</h1>
+        <h1 data-i18n="galleryPageTitle" data-fx-vt="title">Gallery</h1>
         <p data-i18n="galleryPageSubtitle">Glimpses of campus life, sports, culture, academics, and events at Kheema Bisht Inter College.</p>
       </div>
     </section>
 
-    <!-- ── Top-level Photos / Videos toggle ── -->
-    <section class="section" style="padding-top:0; padding-bottom:0;">
+    <!-- Photos / Videos switch -->
+    <section class="section gal-switch-band">
       <div class="container">
-        <div class="gallery-mode-tabs" id="gallery-mode-tabs">
-          <button class="gallery-mode-tab active" data-mode="photos" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <div class="gallery-mode-tabs" id="gallery-mode-tabs" data-kb-tabs role="tablist" aria-label="Photos and videos">
+          <button class="gallery-mode-tab active" data-mode="photos" type="button" role="tab" aria-selected="true" aria-controls="panel-photos" id="tab-photos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             <span data-i18n="photosTab">Photos</span>
           </button>
-          <button class="gallery-mode-tab" data-mode="videos" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <button class="gallery-mode-tab" data-mode="videos" type="button" role="tab" aria-selected="false" aria-controls="panel-videos" id="tab-videos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span data-i18n="videosTab">Videos</span> <span class="gallery-mode-count">8</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ── PHOTOS PANEL ── -->
-    <section class="section gallery-panel" id="panel-photos">
+    <!-- Photos -->
+    <section class="section gallery-panel gal-photos" id="panel-photos" role="tabpanel" aria-labelledby="tab-photos">
       <div class="container">
         <div
           id="gallery-root"
           class="gallery-root"
+          data-fx="grow" data-fx-thumb=".gallery-photo-btn" data-fx-lightbox="#lightbox" data-fx-image=".lightbox-img" data-fx-close=".lightbox-close" data-fx-prev=".lightbox-prev" data-fx-next=".lightbox-next" data-fx-open-class="open"
           data-manifest="/assets/images/gallery/manifest.json"
           data-base="/assets/images/gallery"
         >
@@ -100,13 +111,15 @@
       </div>
     </section>
 
-    <!-- ── VIDEOS PANEL ── -->
-    <section class="gallery-panel" id="panel-videos" style="display:none;">
-      <div class="video-section" style="padding-top:40px;">
+    <!-- Videos: the screening room -->
+    <section class="gallery-panel gal-videos section-night" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" style="display:none;">
+      <div class="video-section">
         <div class="container">
-          <span class="eyebrow" data-i18n="videoHighlightsEyebrow">Video Highlights</span>
-          <h2 style="margin:0 0 10px;" data-i18n="videoHighlightsHeading">Watch Campus Life in Motion</h2>
-          <p class="lede">A real look inside our classrooms, festivals, and sports days &mdash; shot on campus, not from stock libraries. Tap any video to play.</p>
+          <div class="gal-videos-head">
+            <p class="kicker eyebrow" data-i18n="videoHighlightsEyebrow">Video Highlights</p>
+            <h2 data-i18n="videoHighlightsHeading">Watch Campus Life in Motion</h2>
+            <p class="lede">A real look inside our classrooms, festivals, and sports days &mdash; shot on campus, not from stock libraries. Tap any video to play.</p>
+          </div>
 
           <h3 class="video-group-title" data-i18n="campusTourGroup">Campus Tour</h3>
           <div class="video-gallery-grid" data-reveal>
@@ -120,7 +133,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Campus &middot; Pre-Primary</span>
-                <h3>Nursery Classroom Walkthrough</h3>
+                <h4>Nursery Classroom Walkthrough</h4>
                 <p>A 47-second walk through a working nursery classroom &mdash; wall learning, seating, and how the space is set up for small children.</p>
               </div>
             </article>
@@ -128,7 +141,7 @@
 
           <h3 class="video-group-title" data-i18n="eventsFestivalsGroup">Events &amp; Festivals</h3>
           <div class="video-gallery-grid" data-reveal>
-            <article class="video-card">
+            <article class="video-card video-card--wide">
               <div class="video-thumb-wrap landscape">
                 <video controls playsinline preload="none"
                   poster="../assets/images/posters/26-jan-celebration-2026.jpg"
@@ -138,7 +151,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Event &middot; 26 Jan 2026</span>
-                <h3>Republic Day 2026 Celebration</h3>
+                <h4>Republic Day 2026 Celebration</h4>
                 <p>Flag hoisting and cultural programme from 26<sup>th</sup> January 2026 &mdash; students, staff, and the community marking the day together.</p>
               </div>
             </article>
@@ -153,7 +166,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Festival &middot; Holi</span>
-                <h3>Holi Celebration</h3>
+                <h4>Holi Celebration</h4>
                 <p>Colours, music and laughter on campus as students and teachers celebrate Holi together. One of our most joyful days of the year.</p>
               </div>
             </article>
@@ -168,7 +181,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Event &middot; Cultural Day</span>
-                <h3>Annual Cultural Programme</h3>
+                <h4>Annual Cultural Programme</h4>
                 <p>Song, dance and stage performances by students across grades &mdash; a showcase of the creative side of school life at KBIC.</p>
               </div>
             </article>
@@ -183,7 +196,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Event &middot; Farewell 2025</span>
-                <h3>Class XII Farewell 2025</h3>
+                <h4>Class XII Farewell 2025</h4>
                 <p>A heartfelt send-off for our outgoing Class XII students &mdash; memories, messages, and the warmth of a school community saying goodbye.</p>
               </div>
             </article>
@@ -191,7 +204,7 @@
 
           <h3 class="video-group-title" data-i18n="sportsDayGroup">Sports Day</h3>
           <div class="video-gallery-grid" data-reveal>
-            <article class="video-card">
+            <article class="video-card video-card--wide">
               <div class="video-thumb-wrap landscape">
                 <video controls playsinline preload="none"
                   poster="../assets/images/posters/sports-day.jpg"
@@ -201,7 +214,7 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Sports &middot; Senior</span>
-                <h3>Annual Sports Day</h3>
+                <h4>Annual Sports Day</h4>
                 <p>Track events, team competitions and the full energy of a KBIC sports day &mdash; where students build teamwork, discipline and confidence.</p>
               </div>
             </article>
@@ -216,12 +229,11 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Sports &middot; Juniors</span>
-                <h3>Kids Sports Day</h3>
+                <h4>Kids Sports Day</h4>
                 <p>Our youngest learners get their own day on the field &mdash; fun races, cheering teachers, and first medals for little champions.</p>
               </div>
             </article>
           </div>
-        </div>
 
           <h3 class="video-group-title">Summer Activity 2026</h3>
           <div class="video-gallery-grid" data-reveal>
@@ -235,11 +247,12 @@
               </div>
               <div class="video-card-body">
                 <span class="tag">Summer &middot; Activity 2026</span>
-                <h3>Summer Activity 2026 Highlights</h3>
+                <h4>Summer Activity 2026 Highlights</h4>
                 <p>Three days of creative fun &mdash; crafts, cooking without fire, best-out-of-waste fashion show, team activities, and joyful learning at KBIC Summer Activity 2026.</p>
               </div>
             </article>
           </div>
+        </div>
       </div>
     </section>
   </main>
@@ -264,8 +277,12 @@
   </div>
 
   <footer class="site-footer">
+    <svg class="footer-ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+    </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
+        <img class="footer-logo" src="../assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
         <h3 class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
@@ -274,15 +291,15 @@
       <section class="footer-contact">
         <h3>Contact</h3>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
           <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <a class="js-phone js-phone-link" href="#">9761621360</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</span>
         </p>
       </section>
@@ -298,6 +315,7 @@
         <p><a href="gallery.html">Gallery</a></p>
         <p><a href="news.html">News &amp; Notices</a></p>
         <p><a href="contact.html">Contact</a></p>
+        <p><a href="careers.html" data-kb-hi="करियर">Careers</a></p>
       </section>
 
       <section class="footer-social">
@@ -305,13 +323,13 @@
         <p data-i18n="followUsSub">Stay connected and see what's happening on campus every week.</p>
         <div class="footer-social-links">
           <a href="https://www.facebook.com/kheema.bisht.1401/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/kheema_bisht_s_m_i_c/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@kheemabishtintercollegegau5477" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </section>
@@ -323,8 +341,13 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/site-config.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="../assets/js/main.js?v=20261129" defer></script>
+  <script src="../assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/g2.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/viewer.js?v=20261129" defer></script>
   <script>
     /* Gallery Photos / Videos toggle */
     document.addEventListener('DOMContentLoaded', function () {
@@ -333,8 +356,9 @@
       tabs.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var mode = btn.getAttribute('data-mode');
-          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
           btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
           Object.keys(panels).forEach(function (k) {
             panels[k].style.display = k === mode ? '' : 'none';
           });
@@ -350,7 +374,57 @@
         var vBtn = document.querySelector('[data-mode="videos"]');
         if (vBtn) vBtn.click();
       }
+
+      /* Photo quality: main.js shows the small thumbnails; where a tile is
+         drawn larger than the thumbnail can fill (the lead tile, sharp screens),
+         the browser takes the original photo instead */
+      var root = document.getElementById('gallery-root');
+      if (!root || !('MutationObserver' in window)) return;
+
+      /* Viewer: focus goes back to the photo that opened it, and the phone's
+         Back button closes the viewer instead of leaving the page */
+      var lb = document.getElementById('lightbox');
+      var lastBtn = null, pushed = false;
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.gallery-photo-btn') : null;
+        if (b) lastBtn = b;
+      }, true);
+      if (lb) {
+        new MutationObserver(function () {
+          var open = lb.classList.contains('open');
+          if (open && !pushed) {
+            try { history.pushState({ kbicViewer: 1 }, ''); pushed = true; } catch (err) {}
+          } else if (!open) {
+            if (pushed) {
+              pushed = false;
+              if (history.state && history.state.kbicViewer) history.back();
+            }
+            if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
+          }
+        }).observe(lb, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('popstate', function () {
+          if (lb.classList.contains('open')) {
+            pushed = false;
+            var c = lb.querySelector('.lightbox-close');
+            if (c) c.click();
+          }
+        });
+      }
+      var sharpen = function () {
+        var imgs = root.querySelectorAll('.gallery-photo-btn img:not([srcset])');
+        for (var i = 0; i < imgs.length; i++) {
+          var img = imgs[i];
+          var src = img.getAttribute('src') || '';
+          if (!/-thumb\.jpg$/.test(src)) continue;
+          var w = Math.ceil(img.parentNode.getBoundingClientRect().width) || 300;
+          img.sizes = w + 'px';
+          img.srcset = src + ' 600w, ' + src.replace(/-thumb\.jpg$/, '.jpg') + ' 1600w';
+        }
+      };
+      new MutationObserver(sharpen).observe(root, { childList: true, subtree: true });
+      sharpen();
     });
   </script>
+  <script src="../assets/js/fx/galaxy.js?v=20261129" defer></script>
 </body>
 </html>

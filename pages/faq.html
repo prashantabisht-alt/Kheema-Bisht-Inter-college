@@ -18,8 +18,15 @@
   <meta name="author" content="Kheema Bisht Inter College" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/pages/faq.html" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
-  <link rel="icon" href="../assets/images/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="../assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-g1.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261129" />
+  <script src="../assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
@@ -95,7 +102,7 @@
           "name": "How can I pay fees?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fees can currently be paid in cash or by cheque at the school office during working hours. An online fee payment option is being set up — see the Fees page for the latest update."
+            "text": "Fees can be paid in cash or by cheque at the school office during working hours, or online by UPI or bank transfer. To pay online, contact the school office first for the payment details. See the Fees page."
           }
         },
         {
@@ -122,19 +129,20 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
+  <meta name="theme-color" content="#262B52" />
+  <script>document.documentElement.classList.add('c-js');</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c inner page-faq">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="../index.html" class="brand">
-        <img src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="lazy" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="../assets/images/brand/logo-192.png" /><img class="brand-mark" src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="../index.html">Home</a>
         <a href="about.html">About</a>
@@ -151,100 +159,113 @@
   </header>
 
   <main id="main-content">
-    <section class="page-title" data-reveal>
+    <section id="main" class="page-title" data-reveal>
       <div class="container">
-        <h1 data-i18n="faqPageTitle">Frequently Asked Questions</h1>
+        <h1 data-i18n="faqPageTitle" data-fx-vt="title">Frequently Asked Questions</h1>
         <p data-i18n="faqPageSubtitle">Quick answers to the most common questions parents ask before joining Kheema Bisht Inter College.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What classes does Kheema Bisht Inter College offer?</summary>
-            <div class="faq-body">Kheema Bisht Inter College offers complete schooling from Nursery through Class XII. At the senior secondary level (Class XI–XII), both Science and Arts streams are available under the Uttarakhand Board of School Education (UBSE).</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Which board is Kheema Bisht Inter College affiliated to?</summary>
-            <div class="faq-body">The college is affiliated to the Uttarakhand Board of School Education (UBSE), Government of Uttarakhand. The curriculum is NCERT-based and instruction is offered in both English and Hindi medium.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>When do admissions for the next session open?</summary>
-            <div class="faq-body">Admissions for the 2026-27 session are currently open. Parents can walk in to the school office any working day between 9:00 AM and 1:00 PM &mdash; no appointment needed &mdash; or submit an enquiry through the <a href="admissions.html">Admissions</a> page.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What documents are required for admission?</summary>
-            <div class="faq-body">For new admissions, please bring: the student's <strong>birth certificate</strong>, the student's <strong>Aadhar card</strong>, Aadhar card of <strong>both parents</strong> (father and mother), 2 recent passport-size photographs of the student, and the previous school's report card if the child is transferring from another school.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Is there an entrance test for admission?</summary>
-            <div class="faq-body">For Nursery to Class I, admission is based on a short interaction with the child and parents. For Class II onwards, a basic written assessment in core subjects is conducted to understand the student's current level and place them appropriately.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What are the school timings?</summary>
-            <div class="faq-body">Regular school hours are 9:00 AM to 2:30 PM, Monday through Saturday. Pre-primary classes finish slightly earlier. Timings may vary in winter and during examinations — please check the latest notice on the <a href="news.html">News</a> page.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Does the school provide transport facility?</summary>
-            <div class="faq-body">Limited transport support is currently available for nearby villages around Gaujhariya and Khatima. Routes and availability change each session — please contact the school office at <a href="tel:+919761621360">9761621360</a> for the latest route map and seat availability.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How can I pay fees?</summary>
-            <div class="faq-body">Fees can currently be paid in cash or by cheque at the school office during working hours. An online fee payment option is being set up — see the <a href="fees.html">Fees</a> page for the latest update.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What is the school uniform?</summary>
-            <div class="faq-body">The school uniform consists of a navy blue and white combination, with the school badge on the shirt pocket. Sports uniform and winter wear details are shared at the time of admission. Uniforms are available from designated local vendors.</div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How can I contact the school?</summary>
-            <div class="faq-body">You can call us at <a href="tel:+919761621360">9761621360</a>, send a WhatsApp message, email <a href="mailto:deepabisht6962@gmail.com">deepabisht6962@gmail.com</a>, or visit us at Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308. The <a href="contact.html">Contact</a> page has a map and a message form.</div>
-          </details>
+    <section class="section faq-sheet">
+      <div class="container faq-layout">
+        <div class="faq-aside" aria-hidden="true">
+          <figure class="frame frame--arch faq-arch" data-kb-arch>
+            <img src="../assets/images/gallery/campus/campus-view-1.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+          </figure>
         </div>
+        <div class="faq-list">
+              <details class="faq-item" id="faq-1">
+                <summary>What classes does Kheema Bisht Inter College offer?</summary>
+                <div class="faq-body">Kheema Bisht Inter College offers complete schooling from Nursery through Class XII. At the senior secondary level (Class XI–XII), both Science and Arts streams are available under the Uttarakhand Board of School Education (UBSE).</div>
+              </details>
 
-        <p style="margin-top:28px;text-align:center;">
-          <a class="btn btn-primary" href="contact.html" data-i18n="faqStillQuestions">Still have questions? Contact us</a>
+              <details class="faq-item" id="faq-2">
+                <summary>Which board is Kheema Bisht Inter College affiliated to?</summary>
+                <div class="faq-body">The college is affiliated to the Uttarakhand Board of School Education (UBSE), Government of Uttarakhand. The curriculum is NCERT-based and instruction is offered in both English and Hindi medium.</div>
+              </details>
+
+              <details class="faq-item" id="faq-3">
+                <summary>When do admissions for the next session open?</summary>
+                <div class="faq-body">Admissions for the 2026-27 session are currently open. Parents can walk in to the school office any working day between 9:00 AM and 1:00 PM &mdash; no appointment needed &mdash; or submit an enquiry through the <a href="admissions.html">Admissions</a> page.</div>
+              </details>
+
+              <details class="faq-item" id="faq-4">
+                <summary>What documents are required for admission?</summary>
+                <div class="faq-body">For new admissions, please bring: the student's <strong>birth certificate</strong>, the student's <strong>Aadhar card</strong>, Aadhar card of <strong>both parents</strong> (father and mother), 2 recent passport-size photographs of the student, and the previous school's report card if the child is transferring from another school.</div>
+              </details>
+
+              <details class="faq-item" id="faq-5">
+                <summary>Is there an entrance test for admission?</summary>
+                <div class="faq-body">For Nursery to Class I, admission is based on a short interaction with the child and parents. For Class II onwards, a basic written assessment in core subjects is conducted to understand the student's current level and place them appropriately.</div>
+              </details>
+
+              <details class="faq-item" id="faq-6">
+                <summary>What are the school timings?</summary>
+                <div class="faq-body">Regular school hours are 9:00 AM to 2:30 PM, Monday through Saturday. Pre-primary classes finish slightly earlier. Timings may vary in winter and during examinations — please check the latest notice on the <a href="news.html">News</a> page.</div>
+              </details>
+
+              <details class="faq-item" id="faq-7">
+                <summary>Does the school provide transport facility?</summary>
+                <div class="faq-body">Limited transport support is currently available for nearby villages around Gaujhariya and Khatima. Routes and availability change each session — please contact the school office at <a href="tel:+919761621360">9761621360</a> for the latest route map and seat availability.</div>
+              </details>
+
+              <details class="faq-item" id="faq-8">
+                <summary>How can I pay fees?</summary>
+                <div class="faq-body">Fees can be paid in cash or by cheque at the school office during working hours, or online by UPI or bank transfer. To pay online, contact the school office first for the payment details. See the <a href="fees.html">Fees</a> page.</div>
+              </details>
+
+              <details class="faq-item" id="faq-9">
+                <summary>What is the school uniform?</summary>
+                <div class="faq-body">The school uniform consists of a navy blue and white combination, with the school badge on the shirt pocket. Sports uniform and winter wear details are shared at the time of admission. Uniforms are available from designated local vendors.</div>
+              </details>
+
+              <details class="faq-item" id="faq-10">
+                <summary>How can I contact the school?</summary>
+                <div class="faq-body">You can call us at <a href="tel:+919761621360">9761621360</a>, send a WhatsApp message, email <a href="mailto:deepabisht6962@gmail.com">deepabisht6962@gmail.com</a>, or visit us at Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308. The <a href="contact.html">Contact</a> page has a map and a message form.</div>
+              </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band faq-cta">
+      <div class="container faq-cta-inner">
+        <p>
+          <a class="btn btn-primary" href="contact.html" data-i18n="faqStillQuestions" data-fx="magnetic" data-fx-pull="6" data-fx-reach="70" data-fx-sweep="rgba(255,255,255,.22)">Still have questions? Contact us</a>
         </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <svg class="footer-ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+    </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
-        <h3 class="js-school-name">Kheema Bisht Inter College</h3>
+        <img class="footer-logo" src="../assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
+        <h3 aria-level="2" class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
       </section>
 
       <section class="footer-contact">
-        <h3>Contact</h3>
+        <h3 aria-level="2">Contact</h3>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
           <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <a class="js-phone js-phone-link" href="#">9761621360</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</span>
         </p>
       </section>
 
       <section class="footer-links">
-        <h3 data-i18n="explore">Explore</h3>
+        <h3 aria-level="2" data-i18n="explore">Explore</h3>
         <p><a href="about.html">About Us</a></p>
         <p><a href="academics.html">Academics</a></p>
         <p><a href="admissions.html">Admissions</a></p>
@@ -254,20 +275,21 @@
         <p><a href="gallery.html">Gallery</a></p>
         <p><a href="news.html">News &amp; Notices</a></p>
         <p><a href="contact.html">Contact</a></p>
+        <p><a href="careers.html" data-kb-hi="करियर">Careers</a></p>
       </section>
 
       <section class="footer-social">
-        <h3 data-i18n="followUs">Follow Us</h3>
+        <h3 aria-level="2" data-i18n="followUs">Follow Us</h3>
         <p data-i18n="followUsSub">Stay connected and see what's happening on campus every week.</p>
         <div class="footer-social-links">
           <a href="https://www.facebook.com/kheema.bisht.1401/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg aria-hidden="true" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/kheema_bisht_s_m_i_c/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <svg aria-hidden="true" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@kheemabishtintercollegegau5477" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg aria-hidden="true" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </section>
@@ -279,7 +301,25 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/site-config.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="../assets/js/main.js?v=20261129" defer></script>
+  <script src="../assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/g1.js?v=20261129" defer></script>
+  <script>
+    /* open the question named in the address (#faq-3), on load and when the hash changes */
+    (function () {
+      function openFromHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (el && el.tagName === 'DETAILS') el.open = true;
+      }
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+    })();
+  </script>
+  <script src="../assets/js/fx/galaxy.js?v=20261129" defer></script>
 </body>
 </html>

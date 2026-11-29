@@ -21,11 +21,18 @@
   <meta name="author" content="Kheema Bisht Inter College" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="assets/css/theme-c-fx.css?v=20261129" />
+  <link rel="stylesheet" href="assets/css/theme-c-home-fx.css?v=20261129" />
+  <script src="assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="expect" href="#kb-hero" blocking="render" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
-  <link rel="preload" as="image" href="assets/images/hero/campus-hero.jpg" media="(min-width: 721px)" />
-  <link rel="preload" as="image" href="assets/images/hero/campus-hero-mobile.jpg" media="(max-width: 720px)" />
+  <link rel="preload" as="image" href="assets/images/hero/campus-hero.jpg" fetchpriority="high" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -91,21 +98,22 @@
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
+  <meta name="theme-color" content="#262B52" />
+  <script>(function (d) { d.classList.add('c-wait', 'c-js'); setTimeout(function () { d.classList.remove('c-wait'); if (!d.classList.contains('c-live')) d.classList.remove('c-js'); }, 6000); })(document.documentElement);</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c home">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <img src="assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="eager" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="assets/images/brand/logo-192.png" /><img class="brand-mark" src="assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
-        <a class="active" href="index.html">Home</a>
+        <a class="active" href="index.html" aria-current="page">Home</a>
         <a href="pages/about.html">About</a>
         <a href="pages/academics.html">Academics</a>
         <a href="pages/admissions.html">Admissions</a>
@@ -120,394 +128,475 @@
     </div>
   </header>
 
-  <div class="announcement-bar" aria-label="School announcements">
+  <div class="announcement-bar" role="region" aria-label="School announcements">
     <div class="announcement-track">
-      <span data-i18n="announce1">Admissions open for session 2026-27</span>
-      <span data-i18n="announce2">Walk in any working day, 9 AM &ndash; 1 PM &mdash; no appointment needed</span>
-      <span data-i18n="announce3">Scholarship guidance desk now active</span>
+      <span data-i18n="announce1">Admissions open for 2026–27, Nursery to Class XII</span>
+      <span data-i18n="announce2">Visit us any working day, 9 AM to 1 PM. No appointment needed.</span>
     </div>
   </div>
 
-
-  <main>
-    <section class="hero hero-with-bg">
-      <div class="container hero-grid">
-        <article class="hero-card" data-reveal>
-          <span class="badge" data-i18n="heroAdmBadge">Admissions Open 2026-27</span>
-          <h1>Build Future-Ready Learners at <span class="js-school-name">Kheema Bisht Inter College</span></h1>
-          <p class="js-tagline">Education for All. Excellence for Each.</p>
-          <p data-i18n="heroPara">Modern academics, caring faculty, safe campus, and balanced development in sports, arts, and values — for every child from Nursery through Class XII.</p>
-          <div class="button-row">
-            <a class="btn btn-primary" href="pages/admissions.html">
-              Apply / Enquire
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn-outline" href="pages/contact.html" data-i18n="heroVisitBtn">Visit Campus</a>
-            <a class="btn btn-outline" href="pages/campus-3d.html" style="border-color:#e8b84a;color:#fff;background:rgba(232,184,74,0.18)"><span aria-hidden="true">&#9654;&nbsp;</span><span data-i18n="campus3dBtn">Walk Through Our Campus in 3D</span></a>
-          </div>
-        </article>
-
-        <aside class="hero-card" data-reveal>
-          <h3 data-i18n="quickInfo">Quick Information</h3>
-          <ul class="list-clean">
-            <li>
-              <span class="info-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
-              <span><strong class="info-label" data-i18n="infoClasses">Classes:</strong> Nursery to XII</span>
-            </li>
-            <li>
-              <span class="info-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-              <span><strong class="info-label" data-i18n="infoBoard">Board:</strong> Uttarakhand Board (UBSE), NCERT-based &mdash; English &amp; Hindi medium</span>
-            </li>
-            <li>
-              <span class="info-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg></span>
-              <span><strong class="info-label" data-i18n="infoEmail">Email:</strong> <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a></span>
-            </li>
-            <li>
-              <span class="info-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span><strong class="info-label" data-i18n="infoPhone">Phone:</strong> <a class="js-phone js-phone-link" href="#">9761621360</a></span>
-            </li>
-            <li>
-              <span class="info-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <span><strong class="info-label js-whatsapp-label">WhatsApp:</strong> <a class="js-whatsapp-link js-chat-admissions" href="#" target="_blank" rel="noopener noreferrer">Chat with Admissions</a></span>
-            </li>
-          </ul>
-        </aside>
+  <main id="main-content">
+    <!-- Hero: dusk over the campus. The brass line follows the real Shivalik ridge in the photo, then the tower window lights up -->
+    <section id="main" class="hero hero-with-bg" aria-labelledby="hero-title">
+      <div class="hero-media" id="kb-hero" data-fx-vt="hero" aria-hidden="true">
+        <div class="hero-frame">
+          <picture class="hero-photo">
+            <img src="assets/images/hero/campus-hero.jpg" alt="" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
+          </picture>
+          <span class="hero-dim"></span>
+          <span class="hero-grade"></span>
+          <svg class="hero-trace" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <radialGradient id="lamp-halo-fill">
+                <stop offset="0" stop-color="#ffd257" stop-opacity="0.75" />
+                <stop offset="0.35" stop-color="#ffc72c" stop-opacity="0.32" />
+                <stop offset="1" stop-color="#ffc72c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path class="ridge-glow" pathLength="1" d="M475,402 L515,400 L547,397.5 L570,399 L590,397.5 L615,400 L640,401.5 L657,400.5 L677,402 L705,393.5 L715,391.5 L727,395 L752,392.5 L772,396.5 L790,401.5 L822,409 L850,408 L864,405 L880,408.5 L900,410.5 L920,412 L935,410.5 L955,410 L977,413 L1000,415.5 L1017,414 L1037,416 L1045,414 L1065,416.5 L1090,415.5 L1105,419 L1128,422" />
+            <path class="ridge-line" pathLength="1" d="M475,402 L515,400 L547,397.5 L570,399 L590,397.5 L615,400 L640,401.5 L657,400.5 L677,402 L705,393.5 L715,391.5 L727,395 L752,392.5 L772,396.5 L790,401.5 L822,409 L850,408 L864,405 L880,408.5 L900,410.5 L920,412 L935,410.5 L955,410 L977,413 L1000,415.5 L1017,414 L1037,416 L1045,414 L1065,416.5 L1090,415.5 L1105,419 L1128,422" />
+            <circle class="lamp-halo" cx="1183" cy="439" r="86" fill="url(#lamp-halo-fill)" />
+            <path class="lamp-window" d="M1170,466 L1170,425 A13,13 0 0 1 1196,425 L1196,466 Z" />
+          </svg>
+        </div>
+        <i class="hero-sky kb-deco" aria-hidden="true" data-fx="starfield" data-fx-links="false" data-fx-band="0,0.94" data-fx-density="0.9" data-fx-speed="0.35" data-fx-twinkle="0.6" data-fx-radius="260" data-fx-swirl="0.6" data-fx-z="0" data-kb-star-base="0.6" data-kb-star-delay="3600"></i>
+        <i class="hero-sky kb-deco" aria-hidden="true" data-fx="constellation" data-fx-band="0,1" data-fx-avoid="#hero-title, .hero .badge, .hero-tagline, .hero-actions .btn"></i>
+        <svg class="ridge-edge edge-hero" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="edge-back" d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+          <path class="edge-front" d="M0,60 L0,46 L50.7,43.8 L83.8,41.3 L138.9,42 L183,40.2 L200.7,41.7 L244.8,40.2 L282.3,41.3 L333,39.5 L381.5,37.3 L425.6,37.7 L458.7,38.8 L502.8,37.7 L546.9,36.3 L582.2,33.7 L613,35.9 L674.8,36.6 L745.4,31.2 L785.1,27.6 L829.2,24.7 L884.3,26.5 L910.8,24 L932.8,25.4 L994.5,31.6 L1038.7,30.5 L1076.1,31.2 L1131.3,30.1 L1186.4,28.3 L1230.5,29.4 L1281.2,28.3 L1351.8,30.1 L1440,31.6 L1440,60 Z" />
+        </svg>
       </div>
-    </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="stats-grid">
-          <article class="stat-card" data-reveal>
-            <span class="stat-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <p class="stat-value" data-counter data-counter-key="students">0</p>
-            <p class="stat-label" data-i18n="statStudents">Students</p>
-          </article>
-          <article class="stat-card" data-reveal>
-            <span class="stat-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-            <p class="stat-value" data-counter data-counter-key="faculty">0</p>
-            <p class="stat-label" data-i18n="statFaculty">Faculty Members</p>
-          </article>
-          <article class="stat-card" data-reveal>
-            <span class="stat-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg></span>
-            <p class="stat-value" data-counter data-counter-key="years">0</p>
-            <p class="stat-label" data-i18n="statYears">Years of Excellence</p>
-          </article>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge" data-i18n="heroAdmBadge">Admissions Open 2026-27</span>
+          <h1 id="hero-title" data-fx-vt="title"><span class="h1-lead">Build Future-Ready Learners at</span> <span class="js-school-name h1-name">Kheema Bisht Inter College</span></h1>
+          <div class="hero-row">
+            <p class="js-tagline hero-tagline">Education for All. Excellence for Each.</p>
+            <div class="button-row hero-actions">
+              <a class="btn btn-primary" href="pages/admissions.html">
+                Apply / Enquire
+              </a>
+              <a class="btn btn-ghost" href="pages/contact.html" data-i18n="heroVisitBtn">Visit Campus</a>
+              <a class="btn btn-tour" href="pages/campus-3d.html"><span class="tour-play" aria-hidden="true">&#9654;&nbsp;</span><span data-i18n="campus3dBtn">Walk Through Our Campus in 3D</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Nursery Slideshow ── -->
+    <!-- Numbers and quick facts, on the indigo below the ridge -->
+    <section class="dusk-band" aria-label="Quick Information">
+      <div class="container">
+        <p class="hero-para dusk-intro" data-i18n="heroPara" data-reveal>Modern academics, caring faculty, safe campus, and balanced development in sports, arts, and values — for every child from Nursery through Class XII.</p>
+      </div>
+      <div class="container dusk-grid">
+        <div class="stats-grid" data-reveal>
+          <article class="stat-card">
+            <p class="stat-value" data-fx="odometer" data-fx-duration="1800" data-fx-stagger="1" data-kb-odo data-counter data-counter-key="students">0</p>
+            <p class="stat-label" data-i18n="statStudents">Students</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value" data-fx="odometer" data-fx-duration="1800" data-fx-stagger="1" data-kb-odo data-counter data-counter-key="faculty">0</p>
+            <p class="stat-label" data-i18n="statFaculty">Faculty Members</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value" data-fx="odometer" data-fx-duration="1800" data-fx-stagger="1" data-kb-odo data-counter data-counter-key="years">0</p>
+            <p class="stat-label" data-i18n="statYears">Years of Excellence</p>
+          </article>
+        </div>
+
+        <div class="quick-info" data-reveal>
+          <h2 data-i18n="quickInfo">Quick Information</h2>
+          <ul class="list-clean" data-kb-stagger="60">
+            <li>
+              <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+              <span><strong class="info-label" data-i18n="infoClasses">Classes:</strong> Nursery to XII</span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span><strong class="info-label" data-i18n="infoBoard">Board:</strong> Uttarakhand Board (UBSE), NCERT-based &mdash; English &amp; Hindi medium</span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="2" y="4" width="20" height="16" rx="2"/><path pathLength="1" d="m22 7-10 5L2 7"/></svg></span>
+              <span><strong class="info-label" data-i18n="infoEmail">Email:</strong> <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a></span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><strong class="info-label" data-i18n="infoPhone">Phone:</strong> <a class="js-phone js-phone-link" href="#">9761621360</a></span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <span><strong class="info-label js-whatsapp-label">WhatsApp:</strong> <a class="js-whatsapp-link js-chat-admissions" href="#" target="_blank" rel="noopener noreferrer">Chat with Admissions</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nursery -->
     <section class="section nursery-showcase">
       <div class="container">
         <div class="nursery-layout">
           <div class="nursery-slider" data-reveal>
             <div class="nursery-slides" id="nursery-slides">
               <div class="nursery-slide active">
-                <img src="assets/images/nursery/classroom-1.jpg" alt="Nursery classroom — colourful walls, small tables, teachers with young learners" loading="lazy" />
+                <img src="assets/images/nursery/classroom-1.jpg" alt="Nursery classroom — colourful walls, small tables, teachers with young learners" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/classroom-2.jpg" alt="Nursery classroom from a different angle — kids working at tables" loading="lazy" />
+                <img src="assets/images/nursery/classroom-2.jpg" alt="Nursery classroom from a different angle — kids working at tables" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-1.jpg" alt="Nursery play area — slides, tunnels, and children at play" loading="lazy" />
+                <img src="assets/images/nursery/play-area-1.jpg" alt="Nursery play area — slides, tunnels, and children at play" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-2.jpg" alt="Wide view of 'Learn With Fun' play zone with slides and swings" loading="lazy" />
+                <img src="assets/images/nursery/play-area-2.jpg" alt="Wide view of 'Learn With Fun' play zone with slides and swings" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-3.jpg" alt="Children on slides and see-saws in the nursery play zone" loading="lazy" />
+                <img src="assets/images/nursery/play-area-3.jpg" alt="Children on slides and see-saws in the nursery play zone" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-4.jpg" alt="Full play zone — trampoline, slides, and colourful murals" loading="lazy" />
+                <img src="assets/images/nursery/play-area-4.jpg" alt="Full play zone — trampoline, slides, and colourful murals" width="1200" height="800" loading="lazy" fetchpriority="low" />
               </div>
             </div>
             <button class="nursery-arrow nursery-prev" aria-label="Previous slide" type="button">&#8249;</button>
             <button class="nursery-arrow nursery-next" aria-label="Next slide" type="button">&#8250;</button>
             <div class="nursery-dots" id="nursery-dots"></div>
           </div>
-          <div class="nursery-text" data-reveal>
-            <p class="section-eyebrow" style="color:var(--gold);" data-i18n="nurseryEyebrow">Early Years at KBIC</p>
+          <div class="nursery-text" data-kb-stagger>
+            <p class="section-eyebrow kicker" data-i18n="nurseryEyebrow">Early Years at KBIC</p>
             <h2 data-i18n="nurseryHeading">Where Learning Begins with Play</h2>
-            <p data-i18n="nurseryPara">Our nursery wing is built around how young children actually learn — through colour, movement, and discovery. Dedicated classrooms with wall-mounted learning aids, a "Learn With Fun" outdoor play zone with slides, trampolines, tunnels, and see-saws, and teachers trained in early childhood education.</p>
-            <p style="color:var(--muted); margin-top:12px; font-size:0.95rem;" data-i18n="nurserySafe">Safe, joyful, and designed for the very first years of school life.</p>
-            <a class="btn btn-outline" href="pages/gallery.html" style="margin-top:20px;" data-i18n="nurseryGalleryBtn">See More in Gallery &rarr;</a>
+            <p class="lede" data-i18n="nurseryPara" data-reveal>Our nursery wing is built around how young children actually learn — through colour, movement, and discovery. Dedicated classrooms with wall-mounted learning aids, a "Learn With Fun" outdoor play zone with slides, trampolines, tunnels, and see-saws, and teachers trained in early childhood education.</p>
+            <p class="nursery-safe" data-i18n="nurserySafe" data-reveal data-kb-rule="y">Safe, joyful, and designed for the very first years of school life.</p>
+            <a class="btn btn-line" href="pages/gallery.html" data-i18n="nurseryGalleryBtn" data-reveal>See More in Gallery &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Why choose us: opens on the golden-hour view of the campus and the Himalaya -->
+    <section class="section why">
+      <div class="why-panorama">
+        <img src="assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+        <div class="container why-head">
+          <div class="why-title">
+            <p class="section-eyebrow kicker" data-i18n="whySetsApartEyebrow">What Sets Us Apart</p>
+            <h2 data-i18n="whyChooseUs">Why Choose Us</h2>
+          </div>
+          <p class="why-sub" data-i18n="whyChooseSub">Focused academics, strong co-curriculars, and a supportive learning environment.</p>
+        </div>
+        <svg class="ridge-edge edge-paper" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="edge-back" d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+          <path class="edge-front" d="M0,60 L0,46 L50.7,43.8 L83.8,41.3 L138.9,42 L183,40.2 L200.7,41.7 L244.8,40.2 L282.3,41.3 L333,39.5 L381.5,37.3 L425.6,37.7 L458.7,38.8 L502.8,37.7 L546.9,36.3 L582.2,33.7 L613,35.9 L674.8,36.6 L745.4,31.2 L785.1,27.6 L829.2,24.7 L884.3,26.5 L910.8,24 L932.8,25.4 L994.5,31.6 L1038.7,30.5 L1076.1,31.2 L1131.3,30.1 L1186.4,28.3 L1230.5,29.4 L1281.2,28.3 L1351.8,30.1 L1440,31.6 L1440,60 Z" />
+        </svg>
+      </div>
       <div class="container">
-        <div class="section-header-center" data-reveal>
-          <p class="section-eyebrow" data-i18n="whySetsApartEyebrow">What Sets Us Apart</p>
-          <h2 data-i18n="whyChooseUs">Why Choose Us</h2>
-          <p data-i18n="whyChooseSub">Focused academics, strong co-curriculars, and a supportive learning environment.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card" data-reveal>
-            <span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></span>
-            <h3 data-i18n="smartClassTitle">Hi-Tech Smart Classrooms</h3>
-            <p data-i18n="smartClassPara">Every classroom equipped with projectors, TV screens, proper ventilation and 24/7 lights and fans &mdash; thanks to full solar power, learning never stops for a power cut.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="m5.64 5.64 2.12 2.12"/><path d="m16.24 16.24 2.12 2.12"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.64 18.36 2.12-2.12"/><path d="m16.24 7.76 2.12-2.12"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <h3 data-i18n="nurseryToXIITitle">Nursery to Class 12 &mdash; All Streams</h3>
-            <p>A complete path from nursery to senior secondary, with <strong>Science (PCM &amp; PCB)</strong> and <strong>Arts</strong> streams in Class 11 &amp; 12, plus free after-school coaching for Class 10 and 12 board students.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3 data-i18n="safetyFirstTitle">Safety First, Always</h3>
-            <p data-i18n="safetyFirstPara">100+ CCTV cameras with audio on campus, 11 vehicles with female conductors and onboard cameras, secure boundary wall, RO drinking water, and fire safety across every building.</p>
-          </article>
-        </div>
-        <div class="button-row" style="justify-content:center; margin-top:28px;" data-reveal>
-          <a class="btn btn-primary" href="pages/campus-3d.html" data-i18n="campus3dBtn">Walk Through Our Campus in 3D</a>
-          <a class="btn btn-outline" href="pages/facilities.html" data-i18n="campusTourBtn">See the Full Campus Tour &rarr;</a>
+        <div class="why-grid" data-kb-rim=".feature-photo">
+          <div class="why-main">
+            <article class="feature feature-lead" data-kb-stagger>
+              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/academic/smart-classroom.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></figure>
+              <h3 data-i18n="smartClassTitle" data-reveal>Hi-Tech Smart Classrooms</h3>
+              <p data-i18n="smartClassPara" data-reveal>Every classroom equipped with projectors, TV screens, proper ventilation and 24/7 lights and fans &mdash; thanks to full solar power, learning never stops for a power cut.</p>
+            </article>
+            <div class="button-row why-actions" data-reveal>
+              <a class="btn btn-primary" href="pages/campus-3d.html" data-i18n="campus3dBtn">Walk Through Our Campus in 3D</a>
+              <a class="btn btn-line" href="pages/facilities.html" data-i18n="campusTourBtn">See the Full Campus Tour &rarr;</a>
+            </div>
+          </div>
+          <div class="why-side">
+            <article class="feature" data-kb-stagger>
+              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/academic/science-exhibition-3.jpg" alt="" width="1280" height="853" loading="lazy" decoding="async" /></figure>
+              <h3 data-i18n="nurseryToXIITitle" data-reveal>Nursery to Class 12 &mdash; All Streams</h3>
+              <p data-reveal>A complete path from nursery to senior secondary, with <strong>Science (PCM &amp; PCB)</strong> and <strong>Arts</strong> streams in Class 11 &amp; 12, plus free after-school coaching for Class 10 and 12 board students.</p>
+            </article>
+            <article class="feature" data-kb-stagger>
+              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/campus/campus-aerial-drone.jpg" alt="" width="999" height="858" loading="lazy" decoding="async" /></figure>
+              <h3 data-i18n="safetyFirstTitle" data-reveal>Safety First, Always</h3>
+              <p data-i18n="safetyFirstPara" data-reveal>100+ CCTV cameras with audio on campus, 11 vehicles with female conductors and onboard cameras, secure boundary wall, RO drinking water, and fire safety across every building.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- BOARD RESULTS / MERIT LIST ACHIEVEMENT STRIP -->
-    <section class="section section-alt">
+    <!-- Hall of fame: board merit list -->
+    <section class="section fame">
       <div class="container">
-        <div class="safety-spotlight" data-reveal>
-          <div class="safety-spotlight-head">
-            <p class="section-eyebrow" style="color:var(--accent); margin:0 0 10px;" data-i18n="acadExcEyebrow">Academic Excellence</p>
+        <div class="safety-spotlight fame-inner">
+          <div class="safety-spotlight-head fame-head">
+            <p class="section-eyebrow kicker" data-i18n="acadExcEyebrow">Academic Excellence</p>
             <h2 data-i18n="acadExcHeading">Among the Top 25 in the Uttarakhand Board &mdash; Year After Year.</h2>
-            <p>Our students have consistently placed in the <strong style="color:#fff;">state top 25 merit list of the Uttarakhand Board</strong> every single year. The school has been honoured with the prestigious <strong style="color:var(--accent);">Pandit Deen Dayal Upadhyay Shaikshik Utkrishtata Puraskar</strong> (Academic Excellence Award) multiple times &mdash; a state-level recognition awarded by the Uttarakhand Government to schools that demonstrate outstanding board exam performance.</p>
+            <p data-reveal>Our students have consistently placed in the <strong class="hl-mist">state top 25 merit list of the Uttarakhand Board</strong> every single year. The school has been honoured with the prestigious <strong class="hl-brass">Pandit Deen Dayal Upadhyay Shaikshik Utkrishtata Puraskar</strong> (Academic Excellence Award) multiple times &mdash; a state-level recognition awarded by the Uttarakhand Government to schools that demonstrate outstanding board exam performance.</p>
           </div>
-          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1; margin-top:8px;">
-            <div class="transport-chip" style="background:rgba(255,255,255,0.08); border-color:rgba(201,160,71,0.35); backdrop-filter:blur(4px); min-width:180px; text-align:center;">
-              <strong style="color:var(--accent);">100%</strong>
-              <span style="color:rgba(244,246,251,0.8);">Pass Result &mdash; Class 10 &amp; 12, 2026</span>
+          <div class="fame-facts" data-kb-stagger>
+            <div class="transport-chip fact" data-reveal>
+              <strong data-kb-roll>100%</strong>
+              <span>Pass Result &mdash; Class 10 &amp; 12, 2026</span>
             </div>
-            <div class="transport-chip" style="background:rgba(255,255,255,0.08); border-color:rgba(201,160,71,0.35); backdrop-filter:blur(4px); min-width:180px; text-align:center;">
-              <strong style="color:var(--accent);">20 Placements</strong>
-              <span style="color:rgba(244,246,251,0.8);">In State Top 25, Last 4 Years</span>
+            <div class="transport-chip fact" data-reveal>
+              <strong data-kb-roll data-fx-duration="1660">20 Placements</strong>
+              <span>In State Top 25, Last 4 Years</span>
             </div>
-            <div class="transport-chip" style="background:rgba(255,255,255,0.08); border-color:rgba(201,160,71,0.35); backdrop-filter:blur(4px); min-width:180px; text-align:center;">
-              <strong style="color:var(--accent);">Every Year</strong>
-              <span style="color:rgba(244,246,251,0.8);">Without Exception, HS &amp; Inter Both</span>
+            <div class="transport-chip fact" data-reveal>
+              <strong>Every Year</strong>
+              <span>Without Exception, HS &amp; Inter Both</span>
             </div>
-            <div class="transport-chip" style="background:rgba(255,255,255,0.08); border-color:rgba(201,160,71,0.35); backdrop-filter:blur(4px); min-width:220px; text-align:center;">
-              <strong style="color:var(--accent);">Pt. Deen Dayal Upadhyay Award</strong>
-              <span style="color:rgba(244,246,251,0.8);">State Academic Excellence &mdash; Multiple Times</span>
+            <div class="transport-chip fact fact-award" data-reveal>
+              <strong>Pt. Deen Dayal Upadhyay Award</strong>
+              <span>State Academic Excellence &mdash; Multiple Times</span>
             </div>
           </div>
+
+          <div class="fame-boards">
           <!-- High School (Class X) Merit List -->
-          <div style="position:relative; z-index:1; margin-top:32px;">
-            <p class="merit-section-label" data-i18n="highSchoolX">High School (Class X) <span class="label-badge">UK Board Merit</span></p>
+          <div class="merit-block merit-x">
+            <h3 class="merit-section-label"><span data-i18n="highSchoolX">High School (Class X)</span> <span class="label-badge">UK Board Merit</span></h3>
+            <div class="merit-rail" data-fx="tilt" data-fx-items=".topper-card" data-fx-max="5" data-fx-glare="0.3" data-fx-glare-color="#f3c56b" data-fx-touch="0">
 
-            <h4 class="merit-year-title">Session 2025–26 <span style="background:linear-gradient(135deg,#c9a047,#e8c96a);color:#fff;font-size:0.6rem;font-weight:700;padding:3px 10px;border-radius:10px;margin-left:8px;vertical-align:middle;letter-spacing:0.08em;">NEW</span></h4>
-            <div class="merit-grid">
-              <div class="topper-card">
-                <img src="assets/images/toppers/jay-bashera.jpg" alt="Jay Bashera" loading="lazy" />
-                <div class="topper-name">Jay Bashera</div>
-                <div class="topper-score">93.2%</div>
-                <div class="topper-rank">22nd in State</div>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2025–26 <span class="new-tag">NEW</span></h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/jay-bashera.jpg" alt="Jay Bashera" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Jay Bashera</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</div>
+                  <div class="topper-rank">22nd in State</div>
+                </div>
               </div>
             </div>
 
-            <h4 class="merit-year-title">Session 2024–25</h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/himani-bhandari.jpg" alt="Himani Bhandari" loading="lazy" />
-                <div class="topper-name">Himani Bhandari</div>
-                <div class="topper-score">97.6%</div>
-                <div class="topper-rank">8th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/harshit-singh-dhami.jpg" alt="Harshit Singh Dhami" loading="lazy" />
-                <div class="topper-name">Harshit Singh Dhami</div>
-                <div class="topper-score">96.8%</div>
-                <div class="topper-rank">12th in State</div>
-              </div>
-            </div>
-
-            <h4 class="merit-year-title">Session 2023–24</h4>
-            <div class="merit-grid">
-              <div class="topper-card">
-                <img src="assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" loading="lazy" />
-                <div class="topper-name">Chandani Kholiya</div>
-                <div class="topper-score">96.2%</div>
-                <div class="topper-rank">17th in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/khushi-rana.jpg" alt="Khushi Rana" loading="lazy" />
-                <div class="topper-name">Khushi Rana</div>
-                <div class="topper-score">94.6%</div>
-                <div class="topper-rank">25th in State</div>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2024–25</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/himani-bhandari.jpg" alt="Himani Bhandari" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Himani Bhandari</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">97.6%</div>
+                  <div class="topper-rank">8th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/harshit-singh-dhami.jpg" alt="Harshit Singh Dhami" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Harshit Singh Dhami</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.8%</div>
+                  <div class="topper-rank">12th in State</div>
+                </div>
               </div>
             </div>
 
-            <h4 class="merit-year-title">Session 2022–23</h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" loading="lazy" />
-                <div class="topper-name">Manpreet Kaur</div>
-                <div class="topper-score">96.8%</div>
-                <div class="topper-rank">11th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2023–24</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Chandani Kholiya</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.2%</div>
+                  <div class="topper-rank">17th in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/khushi-rana.jpg" alt="Khushi Rana" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Khushi Rana</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.6%</div>
+                  <div class="topper-rank">25th in State</div>
+                </div>
               </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" loading="lazy" />
-                <div class="topper-name">Mohit Chandra</div>
-                <div class="topper-score">94.6%</div>
-                <div class="topper-rank">22nd in State</div>
+            </div>
+
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2022–23</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Manpreet Kaur</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.8%</div>
+                  <div class="topper-rank">11th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Mohit Chandra</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.6%</div>
+                  <div class="topper-rank">22nd in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Aarti Chand</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.2%</div>
+                  <div class="topper-rank">24th in State</div>
+                </div>
               </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" loading="lazy" />
-                <div class="topper-name">Aarti Chand</div>
-                <div class="topper-score">94.2%</div>
-                <div class="topper-rank">24th in State</div>
-              </div>
+            </div>
             </div>
           </div>
 
           <!-- Intermediate (Class XII) Merit List -->
-          <div style="position:relative; z-index:1; margin-top:36px;">
-            <p class="merit-section-label">Intermediate (Class XII) <span class="label-badge">UK Board Merit</span></p>
+          <div class="merit-block merit-xii">
+            <h3 class="merit-section-label">Intermediate (Class XII) <span class="label-badge">UK Board Merit</span></h3>
+            <div class="merit-rail" data-fx="tilt" data-fx-items=".topper-card" data-fx-max="5" data-fx-glare="0.3" data-fx-glare-color="#f3c56b" data-fx-touch="0">
 
-            <h4 class="merit-year-title">Session 2025–26 <span style="background:linear-gradient(135deg,#c9a047,#e8c96a);color:#fff;font-size:0.6rem;font-weight:700;padding:3px 10px;border-radius:10px;margin-left:8px;vertical-align:middle;letter-spacing:0.08em;">NEW</span></h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/daksh-kumar-arya.jpg" alt="Daksh Kumar Arya" loading="lazy" />
-                <div class="topper-name">Daksh Kumar Arya</div>
-                <div class="topper-score">93.6%</div>
-                <div class="topper-rank">19th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" loading="lazy" />
-                <div class="topper-name">Chandani Kholiya</div>
-                <div class="topper-score">92.8%</div>
-                <div class="topper-rank">23rd in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/abhay-singh-rana.jpg" alt="Abhay Singh Rana" loading="lazy" />
-                <div class="topper-name">Abhay Singh Rana</div>
-                <div class="topper-score">92.4%</div>
-                <div class="topper-rank">25th in State</div>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2025–26 <span class="new-tag">NEW</span></h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/daksh-kumar-arya.jpg" alt="Daksh Kumar Arya" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Daksh Kumar Arya</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.6%</div>
+                  <div class="topper-rank">19th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Chandani Kholiya</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.8%</div>
+                  <div class="topper-rank">23rd in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/abhay-singh-rana.jpg" alt="Abhay Singh Rana" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Abhay Singh Rana</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.4%</div>
+                  <div class="topper-rank">25th in State</div>
+                </div>
               </div>
             </div>
 
-            <h4 class="merit-year-title">Session 2024–25</h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" loading="lazy" />
-                <div class="topper-name">Manpreet Kaur</div>
-                <div class="topper-score">95.8%</div>
-                <div class="topper-rank">7th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/pratibha-rana.jpg" alt="Pratibha Rana" loading="lazy" />
-                <div class="topper-name">Pratibha Rana</div>
-                <div class="topper-score">94.2%</div>
-                <div class="topper-rank">14th in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/tanisha-rana.jpg" alt="Tanisha Rana" loading="lazy" />
-                <div class="topper-name">Tanisha Rana</div>
-                <div class="topper-score">93.2%</div>
-                <div class="topper-rank">19th in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" loading="lazy" />
-                <div class="topper-name">Mohit Chandra</div>
-                <div class="topper-score">93.2%</div>
-                <div class="topper-rank">19th in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" loading="lazy" />
-                <div class="topper-name">Aarti Chand</div>
-                <div class="topper-score">93%</div>
-                <div class="topper-rank">20th in State</div>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/neha-thakurathi.jpg" alt="Neha Thakurathi" loading="lazy" />
-                <div class="topper-name">Neha Thakurathi</div>
-                <div class="topper-score">92.4%</div>
-                <div class="topper-rank">23rd in State</div>
-              </div>
-            </div>
-
-            <h4 class="merit-year-title">Session 2023–24</h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/akanksha-bisht.jpg" alt="Akanksha Bisht" loading="lazy" />
-                <div class="topper-name">Akanksha Bisht</div>
-                <div class="topper-score">93.8%</div>
-                <div class="topper-rank">14th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
-              </div>
-              <div class="topper-card">
-                <img src="assets/images/toppers/ayush-chand.jpg" alt="Ayush Chand" loading="lazy" />
-                <div class="topper-name">Ayush Chand</div>
-                <div class="topper-score">92%</div>
-                <div class="topper-rank">23rd in State</div>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2024–25</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Manpreet Kaur</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">95.8%</div>
+                  <div class="topper-rank">7th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/pratibha-rana.jpg" alt="Pratibha Rana" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Pratibha Rana</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.2%</div>
+                  <div class="topper-rank">14th in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/tanisha-rana.jpg" alt="Tanisha Rana" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Tanisha Rana</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</div>
+                  <div class="topper-rank">19th in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Mohit Chandra</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</div>
+                  <div class="topper-rank">19th in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Aarti Chand</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93%</div>
+                  <div class="topper-rank">20th in State</div>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/neha-thakurathi.jpg" alt="Neha Thakurathi" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Neha Thakurathi</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.4%</div>
+                  <div class="topper-rank">23rd in State</div>
+                </div>
               </div>
             </div>
 
-            <h4 class="merit-year-title">Session 2022–23</h4>
-            <div class="merit-grid">
-              <div class="topper-card is-block-topper">
-                <img src="assets/images/toppers/prince-rana.jpg" alt="Prince" loading="lazy" />
-                <div class="topper-name">Prince</div>
-                <div class="topper-score">93.8%</div>
-                <div class="topper-rank">17th in State</div>
-                <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2023–24</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/akanksha-bisht.jpg" alt="Akanksha Bisht" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Akanksha Bisht</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.8%</div>
+                  <div class="topper-rank">14th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+                <div class="topper-card" data-kb-lit>
+                  <img src="assets/images/toppers/ayush-chand.jpg" alt="Ayush Chand" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Ayush Chand</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92%</div>
+                  <div class="topper-rank">23rd in State</div>
+                </div>
               </div>
+            </div>
+
+            <div class="merit-session">
+              <h4 class="merit-year-title">Session 2022–23</h4>
+              <div class="merit-grid" data-kb-stagger>
+                <div class="topper-card is-block-topper" data-kb-lit>
+                  <img src="assets/images/toppers/prince-rana.jpg" alt="Prince" width="400" height="400" loading="lazy" />
+                  <div class="topper-name">Prince</div>
+                  <div class="topper-score" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.8%</div>
+                  <div class="topper-rank">17th in State</div>
+                  <span class="bt-tag" data-i18n="blockTopper">Block Topper</span>
+                </div>
+              </div>
+            </div>
             </div>
           </div>
 
-          <div style="text-align:center; margin-top:32px; position:relative; z-index:1;">
-            <a class="btn btn-primary" href="pages/results.html" style="background:var(--accent); color:var(--brand-deep); border-color:var(--accent);" data-i18n="seeFullResults">See Full Results &amp; Merit List &rarr;</a>
+          </div>
+
+          <div class="fame-cta" data-reveal>
+            <a class="btn btn-primary" href="pages/results.html" data-i18n="seeFullResults">See Full Results &amp; Merit List &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- Principal and helpdesk -->
+    <section class="section principal">
       <div class="container principal-grid">
-        <article class="card" data-reveal>
-          <h2 data-i18n="principalMessage">Principal's Message</h2>
-          <img src="assets/images/principal.jpg" alt="Mrs. Deepa Bisht, Principal" loading="lazy" style="width:120px;height:140px;object-fit:cover;border-radius:12px;float:right;margin:0 0 12px 16px;" onerror="this.style.display='none'" />
-          <p><span data-i18n="principalWelcome">Welcome to</span> <span class="js-school-name">Kheema Bisht Inter College</span>.</p>
-          <p data-i18n="principalPara1">We focus on building strong academic foundations, ethical values, and leadership habits so every learner is prepared for real-world challenges.</p>
-          <p data-i18n="principalPara2">Our faculty and school community work closely with parents to create a safe and inspiring environment where students can thrive.</p>
-          <p><strong data-i18n="principal">Principal</strong><br />Mrs. Deepa Bisht</p>
+        <article class="principal-letter">
+          <picture class="principal-portrait" data-kb-shutter>
+            <source srcset="assets/images/portraits/principal.jpg" width="800" height="800" />
+            <img src="assets/images/principal.jpg" alt="Mrs. Deepa Bisht, Principal" width="800" height="800" loading="lazy" onerror="this.style.display='none'" />
+          </picture>
+          <div class="letter-body">
+            <h2 data-i18n="principalMessage">Principal's Message</h2>
+            <p class="letter-open"><span data-i18n="principalWelcome">Welcome to</span> <span class="js-school-name">Kheema Bisht Inter College</span>.</p>
+            <p data-i18n="principalPara1" data-kb-read>We focus on building strong academic foundations, ethical values, and leadership habits so every learner is prepared for real-world challenges.</p>
+            <p data-i18n="principalPara2" data-kb-read>Our faculty and school community work closely with parents to create a safe and inspiring environment where students can thrive.</p>
+            <p class="signature" data-kb-rule><strong data-i18n="principal">Principal</strong><br />Mrs. Deepa Bisht</p>
+          </div>
         </article>
-        <article class="card spotlight-card" data-reveal>
-          <h3 data-i18n="admissionsHelpdesk">Admissions Helpdesk</h3>
+      </div>
+    </section>
+
+    <!-- Admissions helpdesk band -->
+    <section class="helpdesk-band" aria-labelledby="helpdesk-title">
+      <div class="container">
+        <article class="spotlight-card helpdesk" data-reveal>
+          <h3 id="helpdesk-title" data-i18n="admissionsHelpdesk">Admissions Helpdesk</h3>
           <p data-i18n="helpdeskPara">Have questions about age criteria, required documents, transport routes, or fees? Connect with our team instantly.</p>
           <div class="button-row">
             <a class="btn btn-primary" href="pages/admissions.html" data-i18n="startAdmissionInquiry">Start Admission Inquiry</a>
-            <a class="btn btn-outline js-whatsapp-link js-whatsapp-team" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Team</a>
+            <a class="btn btn-ghost js-whatsapp-link js-whatsapp-team" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Team</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header-center" data-reveal>
-          <p class="section-eyebrow" data-i18n="testimonialEyebrow">In Their Own Words</p>
+    <!-- Testimonials over the morning assembly -->
+    <section class="section voices">
+      <img class="voices-bg" src="assets/images/gallery/cultural/morning-prayer.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async" />
+      <div class="container voices-grid">
+        <div class="section-header-center voices-head">
+          <p class="section-eyebrow kicker" data-i18n="testimonialEyebrow">In Their Own Words</p>
           <h2 data-i18n="parentTestimonials">Parent Testimonials</h2>
-          <p data-i18n="testimonialSub">What families associated with our school say about their experience.</p>
+          <p data-i18n="testimonialSub" data-reveal>What families associated with our school say about their experience.</p>
         </div>
         <div class="testimonial-grid">
-          <article class="card" data-reveal>
+          <article class="card">
             <p><span data-i18n="testimonial1">The teachers are attentive and communication is very clear. My child has grown in confidence and discipline.</span></p>
             <p><strong data-i18n="testimonial1Author">Parent of Class VI Student</strong></p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card">
             <p><span data-i18n="testimonial2">Balanced focus on academics and activities. The school environment is safe and welcoming.</span></p>
             <p><strong data-i18n="testimonial2Author">Parent of Class III Student</strong></p>
           </article>
-          <article class="card" data-reveal>
+          <article class="card">
             <p><span data-i18n="testimonial3">Excellent support during board preparation. Regular updates helped us stay aligned with progress.</span></p>
             <p><strong data-i18n="testimonial3Author">Parent of Class X Student</strong></p>
           </article>
@@ -522,8 +611,12 @@
   </aside>
 
   <footer class="site-footer">
+    <svg class="footer-ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+    </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
+        <img class="footer-logo" src="assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
         <h3 class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
@@ -532,15 +625,15 @@
       <section class="footer-contact">
         <h3>Contact</h3>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
           <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <a class="js-phone js-phone-link" href="#">9761621360</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</span>
         </p>
       </section>
@@ -556,6 +649,7 @@
         <p><a href="pages/gallery.html">Gallery</a></p>
         <p><a href="pages/news.html">News &amp; Notices</a></p>
         <p><a href="pages/contact.html">Contact</a></p>
+        <p><a href="pages/careers.html" data-kb-hi="करियर">Careers</a></p>
       </section>
 
       <section class="footer-social">
@@ -563,13 +657,13 @@
         <p data-i18n="followUsSub">Stay connected and see what's happening on campus every week.</p>
         <div class="footer-social-links">
           <a href="https://www.facebook.com/kheema.bisht.1401/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/kheema_bisht_s_m_i_c/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@kheemabishtintercollegegau5477" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </section>
@@ -581,8 +675,12 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-config.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/site-config.js?v=20261129" defer></script>
+  <script src="assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="assets/js/main.js?v=20261129" defer></script>
+  <script src="assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="assets/js/dusk/home.js?v=20261129" defer></script>
   <script>
     /* Nursery Slideshow */
     document.addEventListener('DOMContentLoaded', function () {
@@ -590,6 +688,7 @@
       if (!slides.length) return;
       var dotsWrap = document.getElementById('nursery-dots');
       var cur = 0, timer;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* Build dots */
       slides.forEach(function (_, i) {
@@ -601,22 +700,38 @@
       });
       var dots = dotsWrap.querySelectorAll('.nursery-dot');
 
+      /* only the shown slide is rendered; the one leaving stays under it while the new one fades in */
+      var leaving = null, leaveTimer;
+      function warm(i) { var img = slides[i % slides.length].querySelector('img'); if (img && !img.dataset.warm) { img.dataset.warm = '1'; var pre = new Image(); pre.src = img.currentSrc || img.src; } }
       function go(n) {
-        slides[cur].classList.remove('active');
+        var next = (n + slides.length) % slides.length;
+        if (next === cur) return;
+        clearTimeout(leaveTimer);
+        if (leaving) leaving.classList.remove('leaving');
+        leaving = slides[cur];
+        leaving.classList.add('leaving');
+        leaving.classList.remove('active');
         dots[cur].classList.remove('active');
-        cur = (n + slides.length) % slides.length;
+        cur = next;
         slides[cur].classList.add('active');
         dots[cur].classList.add('active');
+        leaveTimer = setTimeout(function () { if (leaving) { leaving.classList.remove('leaving'); leaving = null; } }, still ? 0 : 700);
+        warm(cur + 1);
         resetTimer();
       }
-      function resetTimer() { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 4000); }
+      var seen = !('IntersectionObserver' in window);
+      function resetTimer() { clearInterval(timer); if (still || !seen) return; timer = setInterval(function () { go(cur + 1); }, 4000); }
+      if (!seen) {
+        new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) warm(cur + 1); resetTimer(); }, { threshold: 0.35 }).observe(document.querySelector('.nursery-slider'));
+      } else { warm(1); }
 
+      var slider = document.querySelector('.nursery-slider');
+      ['mouseenter', 'focusin'].forEach(function (ev) { slider.addEventListener(ev, function () { clearInterval(timer); }); });
+      ['mouseleave', 'focusout'].forEach(function (ev) { slider.addEventListener(ev, resetTimer); });
       document.querySelector('.nursery-prev').addEventListener('click', function () { go(cur - 1); });
       document.querySelector('.nursery-next').addEventListener('click', function () { go(cur + 1); });
       resetTimer();
     });
-  </script>
-  <script>
   </script>
 
   <!-- ── Result Popup Modal ── -->
@@ -647,8 +762,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </div>
       <div class="rp-slides" id="rpSlides">
-        <img src="assets/images/posters/result-2026-class12.jpg" alt="Class 12 Result 2026 — KBSMIC" />
-        <img src="assets/images/posters/result-2026-class10.jpg" alt="Class 10 Result 2026 — KBSMIC" />
+        <img loading="lazy" src="assets/images/posters/result-2026-class12.jpg" alt="Class 12 Result 2026 — KBSMIC" width="900" height="1272" />
+        <img loading="lazy" src="assets/images/posters/result-2026-class10.jpg" alt="Class 10 Result 2026 — KBSMIC" width="900" height="1272" />
       </div>
       <a href="pages/results-2026.html" class="rp-link">View Full Results &rarr;</a>
     </div>
@@ -664,5 +779,7 @@
     overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
   })();
   </script>
+<script src="assets/js/fx/galaxy.js?v=20261129" defer></script>
+<script src="assets/js/fx/constellation.js?v=20261129" defer></script>
 </body>
 </html>

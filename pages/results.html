@@ -14,7 +14,15 @@
   <meta property="og:url" content="https://kheemabishtintercollege.in/pages/results.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/pages/results.html" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="../assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-g4.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261129" />
+  <script src="../assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -28,541 +36,20 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
-
-  <style>
-    /* ── Results Page Hero ── */
-    .results-hero {
-      position: relative;
-      background: linear-gradient(160deg, #061a32 0%, #0b2a4a 40%, #061a32 100%);
-      overflow: hidden;
-      padding: 100px 0 70px;
-      text-align: center;
-    }
-    .results-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 600px 400px at 20% 50%, rgba(201,160,71,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 500px 500px at 80% 30%, rgba(201,160,71,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .results-hero::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 80px;
-      background: linear-gradient(to top, var(--bg), transparent);
-      pointer-events: none;
-    }
-    .results-hero .hero-eyebrow {
-      display: inline-block;
-      font-family: var(--font-head);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(201,160,71,0.1);
-      border: 1px solid rgba(201,160,71,0.25);
-      padding: 6px 20px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-    .results-hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      margin: 0 auto 18px;
-      max-width: 750px;
-    }
-    .results-hero h1 .gold { color: var(--accent); }
-    .results-hero .hero-sub {
-      font-size: 1.1rem;
-      color: rgba(244,246,251,0.75);
-      max-width: 600px;
-      margin: 0 auto 32px;
-      line-height: 1.6;
-    }
-
-    /* ── Animated Counter Strip ── */
-    .counter-strip {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 10px;
-    }
-    .counter-box {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(201,160,71,0.2);
-      border-radius: 16px;
-      padding: 22px 28px 18px;
-      min-width: 160px;
-      text-align: center;
-      backdrop-filter: blur(6px);
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .counter-box:hover {
-      transform: translateY(-4px);
-      border-color: rgba(201,160,71,0.5);
-    }
-    .counter-box .num {
-      font-family: var(--font-head);
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      display: block;
-    }
-    .counter-box .label {
-      font-size: 0.82rem;
-      color: rgba(244,246,251,0.7);
-      margin-top: 6px;
-      line-height: 1.3;
-    }
-
-    /* ── Award Banner ── */
-    .award-banner {
-      background: linear-gradient(135deg, rgba(201,160,71,0.08) 0%, rgba(201,160,71,0.02) 100%);
-      border: 1px solid rgba(201,160,71,0.2);
-      border-radius: 16px;
-      padding: 28px 32px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      max-width: 800px;
-      margin: 48px auto;
-    }
-    .award-banner .award-icon {
-      flex-shrink: 0;
-      width: 60px; height: 60px;
-      background: rgba(201,160,71,0.12);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-    }
-    .award-banner h3 {
-      font-family: var(--font-head);
-      font-size: 1.1rem;
-      color: var(--brand-deep);
-      margin: 0 0 4px;
-    }
-    .award-banner p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    /* ── Session Block ── */
-    .session-block {
-      margin-bottom: 56px;
-    }
-    .session-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
-    }
-    .session-year {
-      font-family: var(--font-head);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--brand-deep);
-    }
-    .session-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      border-radius: 20px;
-      line-height: 1;
-    }
-    .session-badge.hs {
-      background: rgba(201,160,71,0.12);
-      color: #9a7a2e;
-      border: 1px solid rgba(201,160,71,0.3);
-    }
-    .session-badge.inter {
-      background: rgba(6,26,50,0.08);
-      color: var(--brand-deep);
-      border: 1px solid rgba(6,26,50,0.15);
-    }
-
-    /* ── Topper Row Card (full-width, detailed) ── */
-    .topper-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 14px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .topper-row::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 4px;
-      background: var(--accent);
-      border-radius: 4px 0 0 4px;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .topper-row:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(6,26,50,0.08);
-    }
-    .topper-row:hover::before { opacity: 1; }
-    .topper-row .rank-badge {
-      flex-shrink: 0;
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: 0.85rem;
-      line-height: 1;
-      color: var(--brand-deep);
-      background: rgba(201,160,71,0.1);
-      border: 2px solid rgba(201,160,71,0.25);
-    }
-    .topper-row.rank-top10 .rank-badge {
-      background: linear-gradient(135deg, #c9a047, #e8c96a);
-      color: #fff;
-      border-color: #c9a047;
-      box-shadow: 0 2px 12px rgba(201,160,71,0.3);
-    }
-    .topper-row .topper-photo {
-      flex-shrink: 0;
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    }
-    .topper-row .topper-placeholder-lg {
-      flex-shrink: 0;
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(201,160,71,0.08), rgba(201,160,71,0.15));
-      border: 3px solid rgba(201,160,71,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: rgba(201,160,71,0.45);
-    }
-    .topper-row .topper-info { flex: 1; min-width: 0; }
-    .topper-row .topper-info h4 {
-      font-family: var(--font-head);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--brand-deep);
-      margin: 0 0 3px;
-    }
-    .topper-row .topper-info .exam-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .topper-row .score-col {
-      flex-shrink: 0;
-      text-align: right;
-    }
-    .topper-row .score-col .pct {
-      font-family: var(--font-head);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .topper-row .score-col .state-rank {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    @media (max-width: 600px) {
-      .topper-row { flex-wrap: wrap; gap: 12px; padding: 16px; }
-      .topper-row .rank-badge { width: 36px; height: 36px; font-size: 0.75rem; }
-      .topper-row .topper-photo,
-      .topper-row .topper-placeholder-lg { width: 56px; height: 56px; }
-      .topper-row .score-col .pct { font-size: 1.3rem; }
-      .counter-box { min-width: 130px; padding: 16px 18px 14px; }
-      .counter-box .num { font-size: 1.9rem; }
-      .award-banner { flex-direction: column; text-align: center; padding: 22px 18px; }
-    }
-
-    /* ── Highlight for students who placed in BOTH HS and Inter ── */
-    /* ── Badge row (top-right corner of topper-row) ── */
-    .topper-badges {
-      position: absolute;
-      top: 8px; right: 12px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .badge-pill {
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 10px;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .badge-pill.double {
-      background: linear-gradient(135deg, #c9a047, #e8c96a);
-      color: #fff;
-    }
-    .badge-pill.block-topper {
-      background: linear-gradient(135deg, #1a6b3c, #28a05c);
-      color: #fff;
-    }
-
-    /* ── Legacy / History Banner ── */
-    .legacy-banner {
-      background: linear-gradient(135deg, #061a32 0%, #0b2a4a 100%);
-      border-radius: 20px;
-      padding: 44px 36px;
-      margin: 12px 0 48px;
-      position: relative;
-      overflow: hidden;
-    }
-    .legacy-banner::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 400px 300px at 10% 80%, rgba(201,160,71,0.07), transparent),
-        radial-gradient(ellipse 300px 250px at 90% 20%, rgba(201,160,71,0.05), transparent);
-      pointer-events: none;
-    }
-    .legacy-banner .legacy-inner {
-      position: relative; z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-    .legacy-banner .legacy-icon {
-      flex-shrink: 0;
-      width: 80px; height: 80px;
-      border-radius: 50%;
-      background: rgba(201,160,71,0.1);
-      border: 2px solid rgba(201,160,71,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-    }
-    .legacy-banner h3 {
-      font-family: var(--font-head);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 8px;
-    }
-    .legacy-banner p {
-      color: rgba(244,246,251,0.7);
-      margin: 0;
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-    .legacy-banner .legacy-stats {
-      display: flex;
-      gap: 24px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-    .legacy-banner .legacy-stat {
-      text-align: center;
-    }
-    .legacy-banner .legacy-stat .ls-num {
-      font-family: var(--font-head);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--accent);
-      display: block;
-      line-height: 1;
-    }
-    .legacy-banner .legacy-stat .ls-label {
-      font-size: 0.72rem;
-      color: rgba(244,246,251,0.55);
-      margin-top: 3px;
-      display: block;
-    }
-    @media (max-width: 600px) {
-      .legacy-banner .legacy-inner { flex-direction: column; text-align: center; }
-      .legacy-banner .legacy-stats { justify-content: center; }
-      .topper-badges { position: static; margin-bottom: 6px; justify-content: flex-start; }
-    }
-
-    /* ── Summary Table ── */
-    .summary-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.92rem;
-    }
-    .summary-table th {
-      background: var(--brand-deep);
-      color: #fff;
-      font-weight: 600;
-      padding: 12px 16px;
-      text-align: left;
-    }
-    .summary-table th:first-child { border-radius: 10px 0 0 0; }
-    .summary-table th:last-child { border-radius: 0 10px 0 0; }
-    .summary-table td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-    .summary-table tr:last-child td { border-bottom: none; }
-    .summary-table tr:nth-child(even) td { background: rgba(201,160,71,0.03); }
-    .summary-table .highlight-score {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* ── CTA Banner ── */
-    .results-cta {
-      background: linear-gradient(160deg, #061a32 0%, #0b2a4a 100%);
-      border-radius: 20px;
-      padding: 48px 36px;
-      text-align: center;
-      margin: 48px 0 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .results-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 500px 300px at 50% 100%, rgba(201,160,71,0.1), transparent);
-      pointer-events: none;
-    }
-    .results-cta h2 {
-      font-family: var(--font-head);
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 10px;
-      position: relative; z-index: 1;
-    }
-    .results-cta p {
-      color: rgba(244,246,251,0.7);
-      max-width: 500px;
-      margin: 0 auto 24px;
-      position: relative; z-index: 1;
-    }
-    .results-cta .btn { position: relative; z-index: 1; }
-
-    /* ── In the Press ── */
-    .press-section { margin: 56px 0 0; }
-    .press-section .section-tag {
-      display: inline-block;
-      font-family: var(--font-head);
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 10px;
-    }
-    .press-section h2 {
-      font-family: var(--font-head);
-      font-size: 1.6rem; font-weight: 700;
-      color: var(--brand-deep, #061a32); margin: 0 0 8px;
-    }
-    .press-section .press-sub {
-      font-size: 0.95rem; color: var(--muted, #6b7280);
-      margin: 0 0 28px; line-height: 1.6;
-    }
-    .press-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .press-card {
-      background: #fff; border: 1px solid var(--border, #e8e8e8);
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .press-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
-    .press-card img { width: 100%; height: auto; display: block; }
-    .press-card .pc-body { padding: 20px 22px; }
-    .press-card .pc-source {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 8px;
-    }
-    .press-card .pc-source svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .press-card .pc-title {
-      font-family: var(--font-head);
-      font-size: 1.05rem; font-weight: 600;
-      color: var(--brand-deep, #061a32); line-height: 1.4; margin: 0 0 8px;
-    }
-    .press-card .pc-excerpt {
-      font-size: 0.85rem; color: var(--muted, #6b7280);
-      line-height: 1.55; margin: 0 0 14px;
-    }
-    .press-card .pc-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.82rem; font-weight: 600;
-      color: var(--accent); text-decoration: none; transition: gap 0.2s;
-    }
-    .press-card .pc-link:hover { gap: 10px; }
-    .press-card .pc-link svg { width: 14px; height: 14px; }
-    .press-card--feature {
-      background: linear-gradient(160deg, #061a32 0%, #0d3259 100%);
-      border: none; position: relative; overflow: hidden;
-    }
-    .press-card--feature::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 400px 300px at 80% 20%, rgba(201,160,71,0.12), transparent);
-      pointer-events: none;
-    }
-    .press-card--feature .pc-body { position: relative; z-index: 1; padding: 28px 26px; }
-    .press-card--feature .pc-title { color: #fff; font-size: 1.15rem; }
-    .press-card--feature .pc-excerpt { color: rgba(244,246,251,0.7); }
-    .press-card--feature .pc-link { color: var(--accent); }
-    .press-card--feature .pc-hindi {
-      font-size: 0.95rem; color: rgba(244,246,251,0.82);
-      line-height: 1.65; margin: 0 0 16px; font-style: italic;
-    }
-  </style>
+  <meta name="theme-color" content="#262B52" />
+  <script>document.documentElement.classList.add('c-js');</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c inner page-results">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="../index.html" class="brand">
-        <img src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="lazy" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="../assets/images/brand/logo-192.png" /><img class="brand-mark" src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="../index.html">Home</a>
         <a href="about.html">About</a>
@@ -570,7 +57,7 @@
         <a href="admissions.html">Admissions</a>
         <a href="facilities.html">Facilities</a>
         <a href="staff.html">Staff</a>
-        <a class="active" href="results.html">Results</a>
+        <a class="active" aria-current="page" href="results.html">Results</a>
         <a href="gallery.html">Gallery</a>
         <a href="news.html">News</a>
         <a href="contact.html">Contact</a>
@@ -579,486 +66,452 @@
     </div>
   </header>
 
-  <main>
-    <!-- ═══════ HERO ═══════ -->
-    <section class="results-hero">
-      <div class="container">
-        <span class="hero-eyebrow" data-i18n="resultsHeroEyebrow">Uttarakhand Board &middot; State Merit List</span>
-        <h1 data-i18n="resultsPageTitle">Our Students Don't Just Pass.<br>They Rank in the <span class="gold">Top 25 of the Entire State.</span></h1>
-        <p class="hero-sub" data-i18n="resultsPageSubtitle">20 state merit placements across 4 consecutive sessions. Not coaching-centre kids — students from Gaujhariya, Khatima who studied right here.</p>
+  <main id="main-content">
+    <!-- Title band: the "20" stands lit like the bus lamps at dusk -->
+    <section id="main" class="page-band rs-hero">
+      <div class="container rs-hero-grid">
+        <div class="rs-hero-copy">
+          <p class="kicker" data-i18n="resultsHeroEyebrow">Uttarakhand Board &middot; State Merit List</p>
+          <h1 data-i18n="resultsPageTitle" data-fx-vt="title">Our Students Don't Just Pass.<br>They Rank in the <span class="gold">Top 25 of the Entire State.</span></h1>
+          <p data-i18n="resultsPageSubtitle">20 state merit placements across 4 consecutive sessions. Not coaching-centre kids — students from Gaujhariya, Khatima who studied right here.</p>
+        </div>
 
-        <div class="counter-strip">
-          <div class="counter-box">
-            <span class="num" data-count="20">20</span>
-            <span class="label">State Top-25<br>Placements</span>
+        <div class="rs-figures">
+          <div class="rs-figure rs-figure--lead">
+            <span class="rs-fig-num" data-count="20">20</span>
+            <span class="rs-fig-label">State Top-25<br>Placements</span>
           </div>
-          <div class="counter-box">
-            <span class="num">100%</span>
-            <span class="label">Pass Result<br>Class 10 &amp; 12, 2026</span>
+          <div class="rs-figure">
+            <span class="rs-fig-num">100%</span>
+            <span class="rs-fig-label">Pass Result<br>Class 10 &amp; 12, 2026</span>
           </div>
-          <div class="counter-box">
-            <span class="num" data-count="4">4</span>
-            <span class="label">Consecutive<br>Sessions</span>
+          <div class="rs-figure">
+            <span class="rs-fig-num" data-count="4">4</span>
+            <span class="rs-fig-label">Consecutive<br>Sessions</span>
           </div>
-          <div class="counter-box">
-            <span class="num" data-count="5">5</span>
-            <span class="label">Block Toppers<br>in 4 Sessions</span>
+          <div class="rs-figure">
+            <span class="rs-fig-num" data-count="5">5</span>
+            <span class="rs-fig-label">Block Toppers<br>in 4 Sessions</span>
+          </div>
+          <div class="rs-windows kb-deco" aria-hidden="true"><i data-kb-switch="settle" style="--i:0"></i><i data-kb-switch="settle" style="--i:1"></i><i data-kb-switch="settle" style="--i:2"></i><i data-kb-switch="settle" style="--i:3"></i><i data-kb-switch="settle" style="--i:4"></i><i data-kb-switch="settle" style="--i:5"></i><i data-kb-switch="settle" style="--i:6"></i><i data-kb-switch="settle" style="--i:7"></i><i data-kb-switch="settle" style="--i:8"></i><i data-kb-switch="settle" style="--i:9"></i><i data-kb-switch="settle" style="--i:10"></i><i data-kb-switch="settle" style="--i:11"></i><i data-kb-switch="settle" style="--i:12"></i><i data-kb-switch="settle" style="--i:13"></i><i data-kb-switch="settle" style="--i:14"></i><i data-kb-switch="settle" style="--i:15"></i><i data-kb-switch="settle" style="--i:16"></i><i data-kb-switch="settle" style="--i:17"></i><i data-kb-switch="settle" style="--i:18"></i><i data-kb-switch="settle" style="--i:19"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The state award, as a brass plaque -->
+    <section class="section rs-award-sec">
+      <div class="container">
+        <div class="rs-award" data-reveal data-kb-rule="before after center">
+          <span class="rs-award-icon" aria-hidden="true" data-kb-seal>&#127942;</span>
+          <div class="rs-award-text">
+            <h2 class="rs-award-title">Pt. Deen Dayal Upadhyay Shaikshik Utkrishtata Puraskar</h2>
+            <p>Kheema Bisht Inter College has been honoured with this prestigious <strong>state-level Academic Excellence Award</strong> multiple times by the Government of Uttarakhand &mdash; recognising consistently outstanding board exam performance.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════ AWARD BANNER ═══════ -->
-    <section class="section">
+    <!-- Hall of fame: four sessions, the year standing still beside its toppers -->
+    <section class="section section-night ridge-out rs-hall">
+      <i class="rs-sky kb-deco" aria-hidden="true" data-fx="starfield" data-fx-band="0,0.9" data-fx-density="0.45" data-fx-speed="0.35" data-fx-twinkle="0.6" data-fx-intensity="0.5" data-fx-links="false" data-fx-z="0" data-kb-star-base="0.4"></i>
       <div class="container">
-        <div class="award-banner" data-reveal>
-          <div class="award-icon">&#127942;</div>
-          <div>
-            <h3>Pt. Deen Dayal Upadhyay Shaikshik Utkrishtata Puraskar</h3>
-            <p>Kheema Bisht Inter College has been honoured with this prestigious <strong>state-level Academic Excellence Award</strong> multiple times by the Government of Uttarakhand &mdash; recognising consistently outstanding board exam performance.</p>
+
+        <!-- SESSION 2025–26 (NEW) -->
+        <div class="rs-session rs-session--lead" id="session-2025-26">
+          <header class="rs-session-head">
+            <h2 class="rs-year"><span class="rs-year-word">Session</span> <span class="rs-year-num">2025–26</span></h2>
+            <div class="rs-session-tags" data-reveal>
+              <span class="rs-chip rs-chip--x">High School</span>
+              <span class="rs-chip rs-chip--xii">Intermediate</span>
+              <span class="new-tag">NEW</span>
+            </div>
+          </header>
+          <div class="rs-grid" data-kb-stagger data-kb-rim=".rs-portrait">
+            <!-- Intermediate 2025-26 -->
+            <article class="rs-card rank-top10 is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/daksh-kumar-arya.jpg" alt="Daksh Kumar Arya" width="500" height="500" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>19th</p>
+              <h3 class="rs-name">Daksh Kumar Arya</h3>
+              <p class="rs-exam">Intermediate (Class XII) &mdash; Science (PCM)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.6%</p>
+              <p class="rs-rank">19th in Uttarakhand &middot; 468/500</p>
+              <div class="rs-badges"><div class="topper-badges"><span class="rs-pill rs-pill--bt">Block Topper</span></div></div>
+            </article>
+
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>23rd</p>
+              <h3 class="rs-name">Chandani Kholiya</h3>
+              <p class="rs-exam">Intermediate (Class XII) &mdash; Science (PCM) &middot; 100/100 Chemistry</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.8%</p>
+              <p class="rs-rank">23rd in Uttarakhand &middot; 464/500</p>
+            </article>
+
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/abhay-singh-rana.jpg" alt="Abhay Singh Rana" width="500" height="500" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>25th</p>
+              <h3 class="rs-name">Abhay Singh Rana</h3>
+              <p class="rs-exam">Intermediate (Class XII) &mdash; Science (PCM)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.4%</p>
+              <p class="rs-rank">25th in Uttarakhand &middot; 462/500</p>
+            </article>
+
+            <!-- High School 2025-26 -->
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/jay-bashera.jpg" alt="Jay Bashera" width="500" height="500" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>22nd</p>
+              <h3 class="rs-name">Jay Bashera</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</p>
+              <p class="rs-rank">22nd in Uttarakhand &middot; 466/500</p>
+            </article>
           </div>
         </div>
 
-        <!-- ═══════ SESSION 2025–26 (NEW) ═══════ -->
-        <div class="session-block" data-reveal>
-          <div class="session-header">
-            <span class="session-year">Session 2025–26</span>
-            <span class="session-badge hs">High School</span>
-            <span class="session-badge inter">Intermediate</span>
-            <span class="badge-pill" style="background:linear-gradient(135deg,#c9a047,#e8c96a);color:#fff;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-left:auto;">NEW</span>
-          </div>
+        <!-- SESSION 2024–25 -->
+        <div class="rs-session rs-session--rows" id="session-2024-25">
+          <header class="rs-session-head">
+            <h2 class="rs-year"><span class="rs-year-word">Session</span> <span class="rs-year-num">2024–25</span></h2>
+            <div class="rs-session-tags" data-reveal>
+              <span class="rs-chip rs-chip--x">High School</span>
+              <span class="rs-chip rs-chip--xii">Intermediate</span>
+            </div>
+          </header>
+          <div class="rs-grid" data-kb-stagger data-kb-rim=".rs-portrait">
+            <!-- High School 2024-25 -->
+            <article class="rs-card rank-top10 is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/himani-bhandari.jpg" alt="Himani Bhandari" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>8th</p>
+              <h3 class="rs-name">Himani Bhandari</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">97.6%</p>
+              <p class="rs-rank">8th in Uttarakhand</p>
+              <!-- The original row carries seven badge groups drawn on top of one another;
+                   they stay stacked in one place, so the reader sees one clean pair -->
+              <div class="rs-badges is-stacked">
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></div>
+                <div class="topper-badges"><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+                <div class="topper-badges" aria-hidden="true"><span class="rs-pill rs-pill--double">HS + Inter</span></div>
+              </div>
+            </article>
 
-          <!-- Intermediate 2025-26 -->
-          <div class="topper-row rank-top10">
-            <div class="topper-badges"><span class="badge-pill block-topper">Block Topper</span></div>
-            <div class="rank-badge">19th</div>
-            <img class="topper-photo" src="../assets/images/toppers/daksh-kumar-arya.jpg" alt="Daksh Kumar Arya" loading="lazy" />
-            <div class="topper-info">
-              <h4>Daksh Kumar Arya</h4>
-              <span class="exam-label">Intermediate (Class XII) &mdash; Science (PCM)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.6%</div>
-              <div class="state-rank">19th in Uttarakhand &middot; 468/500</div>
-            </div>
-          </div>
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/harshit-singh-dhami.jpg" alt="Harshit Singh Dhami" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>12th</p>
+              <h3 class="rs-name">Harshit Singh Dhami</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.8%</p>
+              <p class="rs-rank">12th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">23rd</div>
-            <img class="topper-photo" src="../assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" loading="lazy" />
-            <div class="topper-info">
-              <h4>Chandani Kholiya</h4>
-              <span class="exam-label">Intermediate (Class XII) &mdash; Science (PCM) &middot; 100/100 Chemistry</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">92.8%</div>
-              <div class="state-rank">23rd in Uttarakhand &middot; 464/500</div>
-            </div>
-          </div>
+            <!-- Intermediate 2024-25 -->
+            <article class="rs-card rank-top10 is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>7th</p>
+              <h3 class="rs-name">Manpreet Kaur</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">95.8%</p>
+              <p class="rs-rank">7th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">25th</div>
-            <img class="topper-photo" src="../assets/images/toppers/abhay-singh-rana.jpg" alt="Abhay Singh Rana" loading="lazy" />
-            <div class="topper-info">
-              <h4>Abhay Singh Rana</h4>
-              <span class="exam-label">Intermediate (Class XII) &mdash; Science (PCM)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">92.4%</div>
-              <div class="state-rank">25th in Uttarakhand &middot; 462/500</div>
-            </div>
-          </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/pratibha-rana.jpg" alt="Pratibha Rana" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>14th</p>
+              <h3 class="rs-name">Pratibha Rana</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.2%</p>
+              <p class="rs-rank">14th in Uttarakhand</p>
+            </article>
 
-          <!-- High School 2025-26 -->
-          <div class="topper-row">
-            <div class="rank-badge">22nd</div>
-            <img class="topper-photo" src="../assets/images/toppers/jay-bashera.jpg" alt="Jay Bashera" loading="lazy" />
-            <div class="topper-info">
-              <h4>Jay Bashera</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.2%</div>
-              <div class="state-rank">22nd in Uttarakhand &middot; 466/500</div>
-            </div>
-          </div>
-        </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/tanisha-rana.jpg" alt="Tanisha Rana" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>19th</p>
+              <h3 class="rs-name">Tanisha Rana</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</p>
+              <p class="rs-rank">19th in Uttarakhand</p>
+            </article>
 
-        <!-- ═══════ SESSION 2024–25 ═══════ -->
-        <div class="session-block" data-reveal>
-          <div class="session-header">
-            <span class="session-year">Session 2024–25</span>
-            <span class="session-badge hs">High School</span>
-            <span class="session-badge inter">Intermediate</span>
-          </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>19th</p>
+              <h3 class="rs-name">Mohit Chandra</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.2%</p>
+              <p class="rs-rank">19th in Uttarakhand</p>
+            </article>
 
-          <!-- High School 2024-25 -->
-          <div class="topper-row rank-top10">
-            <div class="topper-badges"><span class="badge-pill block-topper" data-i18n="blockTopper">Block Topper</span></div>
-            <div class="topper-badges"><span class="badge-pill block-topper" data-i18n="blockTopper">Block Topper</span><span class="badge-pill double">HS + Inter</span></div>
-            <div class="topper-badges"><span class="badge-pill double">HS + Inter</span></div>
-            <div class="topper-badges"><span class="badge-pill double">HS + Inter</span></div>
-            <div class="topper-badges"><span class="badge-pill block-topper" data-i18n="blockTopper">Block Topper</span><span class="badge-pill double">HS + Inter</span></div>
-            <div class="topper-badges"><span class="badge-pill double">HS + Inter</span></div>
-            <div class="topper-badges"><span class="badge-pill double">HS + Inter</span></div>
-            <div class="rank-badge">8th</div>
-            <img class="topper-photo" src="../assets/images/toppers/himani-bhandari.jpg" alt="Himani Bhandari" loading="lazy" />
-            <div class="topper-info">
-              <h4>Himani Bhandari</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">97.6%</div>
-              <div class="state-rank">8th in Uttarakhand</div>
-            </div>
-          </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>20th</p>
+              <h3 class="rs-name">Aarti Chand</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93%</p>
+              <p class="rs-rank">20th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">12th</div>
-            <img class="topper-photo" src="../assets/images/toppers/harshit-singh-dhami.jpg" alt="Harshit Singh Dhami" loading="lazy" />
-            <div class="topper-info">
-              <h4>Harshit Singh Dhami</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">96.8%</div>
-              <div class="state-rank">12th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <!-- Intermediate 2024-25 -->
-          <div class="topper-row rank-top10">
-            <div class="rank-badge">7th</div>
-            <img class="topper-photo" src="../assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" loading="lazy" />
-            <div class="topper-info">
-              <h4>Manpreet Kaur</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">95.8%</div>
-              <div class="state-rank">7th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">14th</div>
-            <img class="topper-photo" src="../assets/images/toppers/pratibha-rana.jpg" alt="Pratibha Rana" loading="lazy" />
-            <div class="topper-info">
-              <h4>Pratibha Rana</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">94.2%</div>
-              <div class="state-rank">14th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">19th</div>
-            <img class="topper-photo" src="../assets/images/toppers/tanisha-rana.jpg" alt="Tanisha Rana" loading="lazy" />
-            <div class="topper-info">
-              <h4>Tanisha Rana</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.2%</div>
-              <div class="state-rank">19th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">19th</div>
-            <img class="topper-photo" src="../assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" loading="lazy" />
-            <div class="topper-info">
-              <h4>Mohit Chandra</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.2%</div>
-              <div class="state-rank">19th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">20th</div>
-            <img class="topper-photo" src="../assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" loading="lazy" />
-            <div class="topper-info">
-              <h4>Aarti Chand</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93%</div>
-              <div class="state-rank">20th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">23rd</div>
-            <img class="topper-photo" src="../assets/images/toppers/neha-thakurathi.jpg" alt="Neha Thakurathi" loading="lazy" />
-            <div class="topper-info">
-              <h4>Neha Thakurathi</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">92.4%</div>
-              <div class="state-rank">23rd in Uttarakhand</div>
-            </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/neha-thakurathi.jpg" alt="Neha Thakurathi" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>23rd</p>
+              <h3 class="rs-name">Neha Thakurathi</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92.4%</p>
+              <p class="rs-rank">23rd in Uttarakhand</p>
+            </article>
           </div>
         </div>
 
-        <!-- ═══════ SESSION 2023–24 ═══════ -->
-        <div class="session-block" data-reveal>
-          <div class="session-header">
-            <span class="session-year">Session 2023–24</span>
-            <span class="session-badge hs">High School</span>
-            <span class="session-badge inter">Intermediate</span>
-          </div>
+        <!-- SESSION 2023–24 -->
+        <div class="rs-session rs-session--rows" id="session-2023-24">
+          <header class="rs-session-head">
+            <h2 class="rs-year"><span class="rs-year-word">Session</span> <span class="rs-year-num">2023–24</span></h2>
+            <div class="rs-session-tags" data-reveal>
+              <span class="rs-chip rs-chip--x">High School</span>
+              <span class="rs-chip rs-chip--xii">Intermediate</span>
+            </div>
+          </header>
+          <div class="rs-grid" data-kb-stagger data-kb-rim=".rs-portrait">
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>17th</p>
+              <h3 class="rs-name">Chandani Kholiya</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.2%</p>
+              <p class="rs-rank">17th in Uttarakhand</p>
+              <div class="rs-badges"><div class="topper-badges"><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></div></div>
+            </article>
 
-          <div class="topper-row">
-            <div class="topper-badges"><span class="badge-pill block-topper" data-i18n="blockTopper">Block Topper</span></div>
-            <div class="rank-badge">17th</div>
-            <img class="topper-photo" src="../assets/images/toppers/chandani-kholiya.jpg" alt="Chandani Kholiya" loading="lazy" />
-            <div class="topper-info">
-              <h4>Chandani Kholiya</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">96.2%</div>
-              <div class="state-rank">17th in Uttarakhand</div>
-            </div>
-          </div>
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/khushi-rana.jpg" alt="Khushi Rana" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>25th</p>
+              <h3 class="rs-name">Khushi Rana</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.6%</p>
+              <p class="rs-rank">25th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">25th</div>
-            <img class="topper-photo" src="../assets/images/toppers/khushi-rana.jpg" alt="Khushi Rana" loading="lazy" />
-            <div class="topper-info">
-              <h4>Khushi Rana</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">94.6%</div>
-              <div class="state-rank">25th in Uttarakhand</div>
-            </div>
-          </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/akanksha-bisht.jpg" alt="Akanksha Bisht" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>14th</p>
+              <h3 class="rs-name">Akanksha Bisht</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.8%</p>
+              <p class="rs-rank">14th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">14th</div>
-            <img class="topper-photo" src="../assets/images/toppers/akanksha-bisht.jpg" alt="Akanksha Bisht" loading="lazy" />
-            <div class="topper-info">
-              <h4>Akanksha Bisht</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.8%</div>
-              <div class="state-rank">14th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">23rd</div>
-            <img class="topper-photo" src="../assets/images/toppers/ayush-chand.jpg" alt="Ayush Chand" loading="lazy" />
-            <div class="topper-info">
-              <h4>Ayush Chand</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">92%</div>
-              <div class="state-rank">23rd in Uttarakhand</div>
-            </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/ayush-chand.jpg" alt="Ayush Chand" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>23rd</p>
+              <h3 class="rs-name">Ayush Chand</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">92%</p>
+              <p class="rs-rank">23rd in Uttarakhand</p>
+            </article>
           </div>
         </div>
 
-        <!-- ═══════ SESSION 2022–23 ═══════ -->
-        <div class="session-block" data-reveal>
-          <div class="session-header">
-            <span class="session-year">Session 2022–23</span>
-            <span class="session-badge hs">High School</span>
-            <span class="session-badge inter">Intermediate</span>
-          </div>
+        <!-- SESSION 2022–23 -->
+        <div class="rs-session rs-session--rows" id="session-2022-23">
+          <header class="rs-session-head">
+            <h2 class="rs-year"><span class="rs-year-word">Session</span> <span class="rs-year-num">2022–23</span></h2>
+            <div class="rs-session-tags" data-reveal>
+              <span class="rs-chip rs-chip--x">High School</span>
+              <span class="rs-chip rs-chip--xii">Intermediate</span>
+            </div>
+          </header>
+          <div class="rs-grid" data-kb-stagger data-kb-rim=".rs-portrait">
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>11th</p>
+              <h3 class="rs-name">Manpreet Kaur</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">96.8%</p>
+              <p class="rs-rank">11th in Uttarakhand</p>
+              <div class="rs-badges"><div class="topper-badges"><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></div></div>
+            </article>
 
-          <div class="topper-row">
-            <div class="topper-badges"><span class="badge-pill block-topper" data-i18n="blockTopper">Block Topper</span></div>
-            <div class="rank-badge">11th</div>
-            <img class="topper-photo" src="../assets/images/toppers/manpreet-kaur.jpg" alt="Manpreet Kaur" loading="lazy" />
-            <div class="topper-info">
-              <h4>Manpreet Kaur</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">96.8%</div>
-              <div class="state-rank">11th in Uttarakhand</div>
-            </div>
-          </div>
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>22nd</p>
+              <h3 class="rs-name">Mohit Chandra</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.6%</p>
+              <p class="rs-rank">22nd in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">22nd</div>
-            <img class="topper-photo" src="../assets/images/toppers/mohit-chandra.jpg" alt="Mohit Chandra" loading="lazy" />
-            <div class="topper-info">
-              <h4>Mohit Chandra</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">94.6%</div>
-              <div class="state-rank">22nd in Uttarakhand</div>
-            </div>
-          </div>
+            <article class="rs-card is-x">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>24th</p>
+              <h3 class="rs-name">Aarti Chand</h3>
+              <p class="rs-exam">High School (Class X)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">94.2%</p>
+              <p class="rs-rank">24th in Uttarakhand</p>
+            </article>
 
-          <div class="topper-row">
-            <div class="rank-badge">24th</div>
-            <img class="topper-photo" src="../assets/images/toppers/aarti-chand.jpg" alt="Aarti Chand" loading="lazy" />
-            <div class="topper-info">
-              <h4>Aarti Chand</h4>
-              <span class="exam-label">High School (Class X)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">94.2%</div>
-              <div class="state-rank">24th in Uttarakhand</div>
-            </div>
-          </div>
-
-          <div class="topper-row">
-            <div class="rank-badge">17th</div>
-            <img class="topper-photo" src="../assets/images/toppers/prince-rana.jpg" alt="Prince" loading="lazy" />
-            <div class="topper-info">
-              <h4>Prince</h4>
-              <span class="exam-label">Intermediate (Class XII)</span>
-            </div>
-            <div class="score-col">
-              <div class="pct">93.8%</div>
-              <div class="state-rank">17th in Uttarakhand</div>
-            </div>
+            <article class="rs-card is-xii">
+              <div class="rs-portrait" data-kb-arch><img src="../assets/images/toppers/prince-rana.jpg" alt="Prince" width="400" height="400" loading="lazy" decoding="async" /></div>
+              <p class="rs-medal" data-kb-seal>17th</p>
+              <h3 class="rs-name">Prince</h3>
+              <p class="rs-exam">Intermediate (Class XII)</p>
+              <p class="rs-pct" data-kb-roll data-fx-duration="900" data-fx-stagger="110" data-fx-turns="1">93.8%</p>
+              <p class="rs-rank">17th in Uttarakhand</p>
+            </article>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- ═══════ SUMMARY TABLE ═══════ -->
-        <div data-reveal>
-          <h2 style="font-family:var(--font-head); margin:48px 0 8px; color:var(--brand-deep);">At a Glance</h2>
-          <p style="color:var(--muted); margin:0 0 20px;">&#9733; = placed in both HS &amp; Intermediate &nbsp;&middot;&nbsp; <span style="color:#28a05c; font-weight:600;">&#9679;</span> = Block Topper</p>
-          <div style="overflow-x:auto;">
-            <table class="summary-table">
-              <thead>
-                <tr>
-                  <th>Student</th>
-                  <th>Exam</th>
-                  <th>Session</th>
-                  <th>Score</th>
-                  <th>State Rank</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Daksh Kumar Arya</strong></td><td>Class XII</td><td>2025–26</td><td class="highlight-score">93.6%</td><td>19th</td><td><span style="color:#28a05c; font-weight:700;">Block Topper</span></td></tr>
-                <tr><td><strong>Jay Bashera</strong></td><td>Class X</td><td>2025–26</td><td class="highlight-score">93.2%</td><td>22nd</td><td></td></tr>
-                <tr><td><strong>Chandani Kholiya</strong> &#9733;</td><td>Class XII</td><td>2025–26</td><td class="highlight-score">92.8%</td><td>23rd</td><td>100/100 Chemistry</td></tr>
-                <tr><td><strong>Abhay Singh Rana</strong></td><td>Class XII</td><td>2025–26</td><td class="highlight-score">92.4%</td><td>25th</td><td></td></tr>
-                <tr><td><strong>Himani Bhandari</strong></td><td>Class X</td><td>2024–25</td><td class="highlight-score">97.6%</td><td>8th</td><td><span style="color:#28a05c; font-weight:700;" data-i18n="blockTopper">Block Topper</span></td></tr>
-                <tr><td><strong>Harshit Singh Dhami</strong></td><td>Class X</td><td>2024–25</td><td class="highlight-score">96.8%</td><td>12th</td><td></td></tr>
-                <tr><td><strong>Manpreet Kaur</strong> &#9733;</td><td>Class X</td><td>2022–23</td><td class="highlight-score">96.8%</td><td>11th</td><td><span style="color:#28a05c; font-weight:700;" data-i18n="blockTopper">Block Topper</span></td></tr>
-                <tr><td><strong>Chandani Kholiya</strong></td><td>Class X</td><td>2023–24</td><td class="highlight-score">96.2%</td><td>17th</td><td></td></tr>
-                <tr><td><strong>Manpreet Kaur</strong> &#9733;</td><td>Class XII</td><td>2024–25</td><td class="highlight-score">95.8%</td><td>7th</td><td><span style="color:#28a05c; font-weight:700;" data-i18n="blockTopper">Block Topper</span></td></tr>
-                <tr><td><strong>Khushi Rana</strong></td><td>Class X</td><td>2023–24</td><td>94.6%</td><td>25th</td><td></td></tr>
-                <tr><td><strong>Mohit Chandra</strong> &#9733;</td><td>Class X</td><td>2022–23</td><td>94.6%</td><td>22nd</td><td></td></tr>
-                <tr><td><strong>Aarti Chand</strong> &#9733;</td><td>Class X</td><td>2022–23</td><td>94.2%</td><td>24th</td><td></td></tr>
-                <tr><td><strong>Pratibha Rana</strong></td><td>Class XII</td><td>2024–25</td><td>94.2%</td><td>14th</td><td></td></tr>
-                <tr><td><strong>Akanksha Bisht</strong></td><td>Class XII</td><td>2023–24</td><td>93.8%</td><td>14th</td><td><span style="color:#28a05c; font-weight:700;" data-i18n="blockTopper">Block Topper</span></td></tr>
-                <tr><td><strong>Prince</strong></td><td>Class XII</td><td>2022–23</td><td>93.8%</td><td>17th</td><td><span style="color:#28a05c; font-weight:700;" data-i18n="blockTopper">Block Topper</span></td></tr>
-                <tr><td><strong>Tanisha Rana</strong></td><td>Class XII</td><td>2024–25</td><td>93.2%</td><td>19th</td><td></td></tr>
-                <tr><td><strong>Mohit Chandra</strong> &#9733;</td><td>Class XII</td><td>2024–25</td><td>93.2%</td><td>19th</td><td></td></tr>
-                <tr><td><strong>Aarti Chand</strong> &#9733;</td><td>Class XII</td><td>2024–25</td><td>93%</td><td>20th</td><td></td></tr>
-                <tr><td><strong>Ayush Chand</strong></td><td>Class XII</td><td>2023–24</td><td>92%</td><td>23rd</td><td></td></tr>
-                <tr><td><strong>Neha Thakurathi</strong></td><td>Class XII</td><td>2024–25</td><td>92.4%</td><td>23rd</td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
+    <!-- At a glance: every placement in one ledger -->
+    <section class="section rs-glance" id="at-a-glance">
+      <div class="container" data-reveal>
+        <div class="sec-head rs-glance-head">
+          <h2>At a Glance</h2>
+          <p class="rs-legend"><span class="rs-star">&#9733;</span> = placed in both HS &amp; Intermediate &nbsp;&middot;&nbsp; <span class="rs-dot">&#9679;</span> = Block Topper</p>
         </div>
+        <div class="rs-ledger" data-kb-marks>
+        <div class="table-wrap rs-table-wrap">
+          <table class="table rs-table">
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Exam</th>
+                <th scope="col">Session</th>
+                <th scope="col" class="num">Score</th>
+                <th scope="col">State Rank</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="rs-now"><th scope="row"><strong>Daksh Kumar Arya</strong></th><td>Class XII</td><td>2025–26</td><td class="num highlight-score">93.6%</td><td>19th</td><td><span class="rs-pill rs-pill--bt">Block Topper</span></td></tr>
+              <tr class="rs-now"><th scope="row"><strong>Jay Bashera</strong></th><td>Class X</td><td>2025–26</td><td class="num highlight-score">93.2%</td><td>22nd</td><td></td></tr>
+              <tr class="rs-now"><th scope="row"><strong>Chandani Kholiya</strong> <span class="rs-star">&#9733;</span></th><td>Class XII</td><td>2025–26</td><td class="num highlight-score">92.8%</td><td>23rd</td><td>100/100 Chemistry</td></tr>
+              <tr class="rs-now"><th scope="row"><strong>Abhay Singh Rana</strong></th><td>Class XII</td><td>2025–26</td><td class="num highlight-score">92.4%</td><td>25th</td><td></td></tr>
+              <tr><th scope="row"><strong>Himani Bhandari</strong></th><td>Class X</td><td>2024–25</td><td class="num highlight-score">97.6%</td><td>8th</td><td><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></td></tr>
+              <tr><th scope="row"><strong>Harshit Singh Dhami</strong></th><td>Class X</td><td>2024–25</td><td class="num highlight-score">96.8%</td><td>12th</td><td></td></tr>
+              <tr><th scope="row"><strong>Manpreet Kaur</strong> <span class="rs-star">&#9733;</span></th><td>Class X</td><td>2022–23</td><td class="num highlight-score">96.8%</td><td>11th</td><td><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></td></tr>
+              <tr><th scope="row"><strong>Chandani Kholiya</strong></th><td>Class X</td><td>2023–24</td><td class="num highlight-score">96.2%</td><td>17th</td><td></td></tr>
+              <tr><th scope="row"><strong>Manpreet Kaur</strong> <span class="rs-star">&#9733;</span></th><td>Class XII</td><td>2024–25</td><td class="num highlight-score">95.8%</td><td>7th</td><td><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></td></tr>
+              <tr><th scope="row"><strong>Khushi Rana</strong></th><td>Class X</td><td>2023–24</td><td class="num">94.6%</td><td>25th</td><td></td></tr>
+              <tr><th scope="row"><strong>Mohit Chandra</strong> <span class="rs-star">&#9733;</span></th><td>Class X</td><td>2022–23</td><td class="num">94.6%</td><td>22nd</td><td></td></tr>
+              <tr><th scope="row"><strong>Aarti Chand</strong> <span class="rs-star">&#9733;</span></th><td>Class X</td><td>2022–23</td><td class="num">94.2%</td><td>24th</td><td></td></tr>
+              <tr><th scope="row"><strong>Pratibha Rana</strong></th><td>Class XII</td><td>2024–25</td><td class="num">94.2%</td><td>14th</td><td></td></tr>
+              <tr><th scope="row"><strong>Akanksha Bisht</strong></th><td>Class XII</td><td>2023–24</td><td class="num">93.8%</td><td>14th</td><td><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></td></tr>
+              <tr><th scope="row"><strong>Prince</strong></th><td>Class XII</td><td>2022–23</td><td class="num">93.8%</td><td>17th</td><td><span class="rs-pill rs-pill--bt" data-i18n="blockTopper">Block Topper</span></td></tr>
+              <tr><th scope="row"><strong>Tanisha Rana</strong></th><td>Class XII</td><td>2024–25</td><td class="num">93.2%</td><td>19th</td><td></td></tr>
+              <tr><th scope="row"><strong>Mohit Chandra</strong> <span class="rs-star">&#9733;</span></th><td>Class XII</td><td>2024–25</td><td class="num">93.2%</td><td>19th</td><td></td></tr>
+              <tr><th scope="row"><strong>Aarti Chand</strong> <span class="rs-star">&#9733;</span></th><td>Class XII</td><td>2024–25</td><td class="num">93%</td><td>20th</td><td></td></tr>
+              <tr><th scope="row"><strong>Ayush Chand</strong></th><td>Class XII</td><td>2023–24</td><td class="num">92%</td><td>23rd</td><td></td></tr>
+              <tr><th scope="row"><strong>Neha Thakurathi</strong></th><td>Class XII</td><td>2024–25</td><td class="num">92.4%</td><td>23rd</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- ═══════ LEGACY BANNER ═══════ -->
-        <div class="legacy-banner" data-reveal>
-          <div class="legacy-inner">
-            <div class="legacy-icon">&#128218;</div>
-            <div>
-              <h3>This Isn't New. This Is Who We Are.</h3>
-              <p>What you see above is just the last four sessions. KBIC has been producing state merit rankers <strong style="color:var(--accent);">consistently for over a decade</strong> — long before this page existed. The Uttarakhand Government doesn't hand out the Deen Dayal Upadhyay Award to schools that get lucky once. They give it to schools that show up, year after year, with results that speak for themselves.</p>
-              <div class="legacy-stats">
-                <div class="legacy-stat">
-                  <span class="ls-num">10+</span>
-                  <span class="ls-label">Years of State<br>Merit Placements</span>
-                </div>
-                <div class="legacy-stat">
-                  <span class="ls-num">Multiple</span>
-                  <span class="ls-label">Deen Dayal Upadhyay<br>Excellence Awards</span>
-                </div>
-                <div class="legacy-stat">
-                  <span class="ls-num">5</span>
-                  <span class="ls-label">Block Toppers<br>in 4 Years Alone</span>
-                </div>
+    <!-- Legacy -->
+    <section class="section section-dusk ridge-out to-mist rs-legacy">
+      <div class="container">
+        <div class="rs-legacy-inner" data-reveal>
+          <div class="rs-legacy-head">
+            <span class="rs-legacy-icon" aria-hidden="true">&#128218;</span>
+            <h2 data-kb-lens>This Isn't New. This Is Who We Are.</h2>
+          </div>
+          <div class="rs-legacy-body">
+            <p>What you see above is just the last four sessions. KBIC has been producing state merit rankers <strong class="rs-lit">consistently for over a decade</strong> — long before this page existed. The Uttarakhand Government doesn't hand out the Deen Dayal Upadhyay Award to schools that get lucky once. They give it to schools that show up, year after year, with results that speak for themselves.</p>
+            <div class="rs-legacy-stats">
+              <div class="rs-ls">
+                <span class="rs-ls-num" data-kb-roll>10+</span>
+                <span class="rs-ls-label">Years of State<br>Merit Placements</span>
+              </div>
+              <div class="rs-ls rs-ls--word">
+                <span class="rs-ls-num">Multiple</span>
+                <span class="rs-ls-label">Deen Dayal Upadhyay<br>Excellence Awards</span>
+              </div>
+              <div class="rs-ls">
+                <span class="rs-ls-num" data-kb-roll data-fx-duration="1660">5</span>
+                <span class="rs-ls-label">Block Toppers<br>in 4 Years Alone</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- ═══════ IN THE PRESS ═══════ -->
-        <div class="press-section">
-          <span class="section-tag">In the Press</span>
+    <!-- In the press -->
+    <section class="section section-alt rs-press">
+      <div class="container">
+        <div class="sec-head sec-head--split">
+          <p class="section-eyebrow kicker">In the Press</p>
           <h2>Media Coverage</h2>
-          <p class="press-sub">Our students' achievements made the news — featured in Live Hindustan and regional press.</p>
-          <div class="press-grid">
-            <div class="press-card press-card--feature">
-              <div class="pc-body">
-                <div class="pc-source">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
-                  Live Hindustan
-                </div>
-                <p class="pc-title">खीमा बिष्ट इंटर कॉलेज का शानदार प्रदर्शन — दक्ष आर्य बने ब्लॉक टॉपर</p>
-                <p class="pc-hindi">"विद्यालय का परीक्षाफल शत-प्रतिशत रहा — 95% विद्यार्थी प्रथम श्रेणी में उत्तीर्ण हुए।"</p>
-                <p class="pc-excerpt">Four students of K.B.S.M. Inter College Gaujharia secured places in the Uttarakhand State Top 25 Merit List, with Daksh Kumar Arya emerging as the Khatima Block Topper.</p>
-                <a class="pc-link" href="https://www.livehindustan.com/uttarakhand/rudrapur/story-uttarakhand-board-exam-success-khima-bisht-students-shine-with-top-rankings-201777121879423.html" target="_blank" rel="noopener noreferrer">
-                  Read Full Article
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
-              </div>
-            </div>
-            <div class="press-card">
-              <img src="../assets/images/press/press-clip-1.jpg" alt="Newspaper clipping — Daksh Kumar Arya, Khatima Block Topper, with Principal" loading="lazy" />
-              <div class="pc-body">
-                <div class="pc-source">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
-                  Regional Press
-                </div>
-                <p class="pc-title">खीमा बिष्ट के दक्ष आर्य बने इंटर में ब्लॉक टॉपर</p>
-                <p class="pc-excerpt">Principal with the Block Topper Daksh Kumar Arya and other state merit-list achievers at the felicitation.</p>
-              </div>
-            </div>
-            <div class="press-card">
-              <img src="../assets/images/press/press-clip-2.jpg" alt="Newspaper clipping — All four KBSMIC state merit list achievers 2026" loading="lazy" />
-              <div class="pc-body">
-                <div class="pc-source">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
-                  Regional Press
-                </div>
-                <p class="pc-title">खीमा बिष्ट इंटर कॉलेज का शानदार प्रदर्शन</p>
-                <p class="pc-excerpt">Photos of all four state merit-list achievers — Daksh, Chandani, Abhay, and Jay — featured alongside their ranks and scores.</p>
-              </div>
-            </div>
-          </div>
+          <p>Our students' achievements made the news — featured in Live Hindustan and regional press.</p>
         </div>
+        <div class="rs-press-grid" data-kb-rim=".rs-press-feature, .rs-clip">
+          <article class="card card--dusk rs-press-feature">
+            <p class="rs-source">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
+              Live Hindustan
+            </p>
+            <p class="rs-press-title" lang="hi">खीमा बिष्ट इंटर कॉलेज का शानदार प्रदर्शन — दक्ष आर्य बने ब्लॉक टॉपर</p>
+            <p class="rs-press-quote" lang="hi">"विद्यालय का परीक्षाफल शत-प्रतिशत रहा — 95% विद्यार्थी प्रथम श्रेणी में उत्तीर्ण हुए।"</p>
+            <p class="rs-press-excerpt">Four students of K.B.S.M. Inter College Gaujharia secured places in the Uttarakhand State Top 25 Merit List, with Daksh Kumar Arya emerging as the Khatima Block Topper.</p>
+            <a class="btn btn-primary rs-press-link" href="https://www.livehindustan.com/uttarakhand/rudrapur/story-uttarakhand-board-exam-success-khima-bisht-students-shine-with-top-rankings-201777121879423.html" target="_blank" rel="noopener noreferrer">
+              Read Full Article
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
 
-        <!-- ═══════ CTA ═══════ -->
-        <div class="results-cta" data-reveal>
-          <h2>Your Child Could Be Next.</h2>
-          <p>Results like these don't happen by accident. They happen in classrooms where every student is seen, supported, and pushed to do their best.</p>
-          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="admissions.html" style="background:var(--accent); color:var(--brand-deep); border-color:var(--accent);">Start Admission Inquiry</a>
-            <a class="btn btn-outline" href="contact.html" style="border:2px solid rgba(255,255,255,0.6); color:#fff; background:rgba(255,255,255,0.08);">Talk to Us</a>
-          </div>
+          <article class="rs-clip">
+            <div class="rs-clip-mat" data-kb-shutter><img src="../assets/images/press/press-clip-1.jpg" alt="Newspaper clipping — Daksh Kumar Arya, Khatima Block Topper, with Principal" width="800" height="832" loading="lazy" decoding="async" /></div>
+            <div class="rs-clip-body">
+              <p class="rs-source">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
+                Regional Press
+              </p>
+              <p class="rs-press-title" lang="hi">खीमा बिष्ट के दक्ष आर्य बने इंटर में ब्लॉक टॉपर</p>
+              <p class="rs-press-excerpt">Principal with the Block Topper Daksh Kumar Arya and other state merit-list achievers at the felicitation.</p>
+            </div>
+          </article>
+
+          <article class="rs-clip">
+            <div class="rs-clip-mat" data-kb-shutter><img src="../assets/images/press/press-clip-2.jpg" alt="Newspaper clipping — All four KBSMIC state merit list achievers 2026" width="1000" height="750" loading="lazy" decoding="async" /></div>
+            <div class="rs-clip-body">
+              <p class="rs-source">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
+                Regional Press
+              </p>
+              <p class="rs-press-title" lang="hi">खीमा बिष्ट इंटर कॉलेज का शानदार प्रदर्शन</p>
+              <p class="rs-press-excerpt">Photos of all four state merit-list achievers — Daksh, Chandani, Abhay, and Jay — featured alongside their ranks and scores.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band rs-cta">
+      <div class="container cta" data-reveal>
+        <h2>Your Child Could Be Next.</h2>
+        <p>Results like these don't happen by accident. They happen in classrooms where every student is seen, supported, and pushed to do their best.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="admissions.html">Start Admission Inquiry</a>
+          <a class="btn btn-ghost" href="contact.html">Talk to Us</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <svg class="footer-ridge" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,60 L0,14.3 L88.2,12.4 L158.8,9.9 L209.5,11.4 L253.6,9.9 L308.7,12.4 L363.9,13.8 L401.3,12.9 L445.5,14.3 L507.2,6 L529.2,4 L555.7,7.4 L610.8,5 L654.9,8.9 L694.6,13.8 L765.2,21.2 L827,20.2 L857.8,17.3 L893.1,20.7 L937.2,22.7 L981.3,24.2 L1014.4,22.7 L1058.5,22.2 L1107,25.1 L1157.7,27.6 L1195.2,26.1 L1239.3,28.1 L1257,26.1 L1301.1,28.6 L1356.2,27.6 L1389.3,31 L1440,34 L1440,60 Z" />
+    </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
+        <img class="footer-logo" src="../assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
         <h3 class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
@@ -1067,15 +520,15 @@
       <section class="footer-contact">
         <h3>Contact</h3>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
           <a class="js-email js-email-link" href="#">deepabisht6962@gmail.com</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <a class="js-phone js-phone-link" href="#">9761621360</a>
         </p>
         <p>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</span>
         </p>
       </section>
@@ -1091,6 +544,7 @@
         <p><a href="gallery.html">Gallery</a></p>
         <p><a href="news.html">News &amp; Notices</a></p>
         <p><a href="contact.html">Contact</a></p>
+        <p><a href="careers.html" data-kb-hi="करियर">Careers</a></p>
       </section>
 
       <section class="footer-social">
@@ -1098,13 +552,13 @@
         <p data-i18n="followUsSub">Stay connected and see what's happening on campus every week.</p>
         <div class="footer-social-links">
           <a href="https://www.facebook.com/kheema.bisht.1401/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.830c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/kheema_bisht_s_m_i_c/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.920-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@kheemabishtintercollegegau5477" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </section>
@@ -1116,7 +570,12 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/site-config.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="../assets/js/main.js?v=20261129" defer></script>
+  <script src="../assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/fame.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/galaxy.js?v=20261129" defer></script>
 </body>
 </html>

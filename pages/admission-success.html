@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="--eve: 0.1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/pages/admission-success.html" />
   <meta name="robots" content="noindex, follow" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="../assets/css/theme-c.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-g1.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261129" />
+  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261129" />
+  <script src="../assets/js/fx/transitions.js?v=20261129"></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -27,24 +35,25 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
   <meta name="apple-mobile-web-app-title" content="KBIC" />
   <meta name="application-name" content="Kheema Bisht Inter College" />
-  <meta name="theme-color" content="#061a32" />
+  <meta name="theme-color" content="#262B52" />
+  <script>document.documentElement.classList.add('c-js');</script>
 </head>
-<body>
-  <header class="site-header">
+<body class="dir-c inner page-admission-success" data-eve-start="0.1" data-eve-end="0.6">
+  <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="../index.html" class="brand">
-        <img src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" loading="lazy" style="height:44px;width:44px;object-fit:contain;margin-right:10px;" onerror="this.style.display='none'" />
-        <span>
+        <picture class="brand-pic"><source srcset="../assets/images/brand/logo-192.png" /><img class="brand-mark" src="../assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
         </span>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <nav class="site-nav">
         <a href="../index.html">Home</a>
         <a href="about.html">About</a>
         <a href="academics.html">Academics</a>
-        <a href="admissions.html" class="active">Admissions</a>
+        <a href="admissions.html" class="active" aria-current="true">Admissions</a>
         <a href="facilities.html">Facilities</a>
         <a href="staff.html">Staff</a>
         <a href="results.html">Results</a>
@@ -56,60 +65,61 @@
     </div>
   </header>
 
-  <main>
-    <section class="section">
-      <div class="container card" data-reveal style="max-width:720px;">
-        <div class="success-hero">
-          <div class="success-check" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <h1 data-i18n="successTitle" style="margin:6px 0 8px;">Inquiry Received &mdash; Welcome to the KBIC Family</h1>
-          <p data-i18n="successPara" style="max-width:520px;margin:0 auto;color:var(--muted);">
-            Thank you for reaching out. Our admissions office has your details and will personally contact you within 24 hours on school days.
-          </p>
+  <main id="main-content">
+    <section id="main" class="page-band page-band--center success-band">
+      <div class="container narrow success-hero" data-fx="tilt" data-fx-max="4" data-fx-glare="0.25" data-fx-glare-color="#f3c56b" data-fx-scale="1" data-fx-touch="0">
+        <div class="success-check" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle class="success-ring" cx="12" cy="12" r="22" pathLength="1"/><polyline points="20 6 9 17 4 12" pathLength="1"/></svg>
+        </div>
+        <h1 data-i18n="successTitle" data-fx-vt="title" tabindex="-1">Inquiry Received &mdash; Welcome to the KBIC Family</h1>
+        <p data-i18n="successPara">
+          Thank you for reaching out. Our admissions office has your details and will personally contact you within 24 hours on school days.
+        </p>
+      </div>
+    </section>
+
+    <section class="section success-next">
+      <div class="container narrow">
+        <div class="steps steps--rail success-timeline" data-kb-stagger="90" data-fx="busroute" data-fx-path="side" data-fx-side="left" data-fx-size="52" data-fx-anchor="0.5" data-fx-road="rgba(150,112,46,.62)" data-fx-lit="#d2a24c">
+          <article class="step success-timeline-step" data-reveal data-fx-stop>
+            <div class="step-num success-timeline-num">1</div>
+            <h2 class="success-step-title">We call or WhatsApp you</h2>
+            <p>Within 24 hours on school days, our admissions team will reach out on the number you shared to answer your questions and suggest the best time to visit.</p>
+          </article>
+          <article class="step success-timeline-step" data-reveal data-fx-stop>
+            <div class="step-num success-timeline-num">2</div>
+            <h2 class="success-step-title">Visit the campus</h2>
+            <p>Walk in any working day between 9 AM and 1 PM. Meet the teachers, see the classrooms, and get every question answered in person &mdash; no appointment needed.</p>
+          </article>
+          <article class="step success-timeline-step" data-reveal data-fx-stop>
+            <div class="step-num success-timeline-num">3</div>
+            <h2 class="success-step-title">Bring a few documents</h2>
+            <p><strong class="doc">Student's birth certificate</strong> and <strong class="doc">Aadhar card,</strong> <strong class="doc">Aadhar card of both parents,</strong> and <strong class="doc">2 passport-size photos</strong> of the student. If transferring from another school, bring the <strong class="doc">previous report card</strong> too.</p>
+          </article>
+          <article class="step success-timeline-step" data-reveal data-fx-stop>
+            <div class="step-num success-timeline-num">4</div>
+            <h2 class="success-step-title">Collect the welcome kit</h2>
+            <p>Once the seat is confirmed, your child officially joins the KBIC family. Our office team will walk you through timings, transport, and everything else in person.</p>
+          </article>
         </div>
 
-        <div class="success-timeline">
-          <div class="success-timeline-step">
-            <div class="success-timeline-num">1</div>
-            <div class="success-timeline-body">
-              <h4>We call or WhatsApp you</h4>
-              <p>Within 24 hours on school days, our admissions team will reach out on the number you shared to answer your questions and suggest the best time to visit.</p>
-            </div>
-          </div>
-          <div class="success-timeline-step">
-            <div class="success-timeline-num">2</div>
-            <div class="success-timeline-body">
-              <h4>Visit the campus</h4>
-              <p>Walk in any working day between 9 AM and 1 PM. Meet the teachers, see the classrooms, and get every question answered in person &mdash; no appointment needed.</p>
-            </div>
-          </div>
-          <div class="success-timeline-step">
-            <div class="success-timeline-num">3</div>
-            <div class="success-timeline-body">
-              <h4>Bring a few documents</h4>
-              <p>Student's birth certificate and Aadhar card, Aadhar card of both parents, and 2 passport-size photos of the student. If transferring from another school, bring the previous report card too.</p>
-            </div>
-          </div>
-          <div class="success-timeline-step">
-            <div class="success-timeline-num">4</div>
-            <div class="success-timeline-body">
-              <h4>Collect the welcome kit</h4>
-              <p>Once the seat is confirmed, your child officially joins the KBIC family. Our office team will walk you through timings, transport, and everything else in person.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="success-contact-row">
-          <a class="btn btn-primary js-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <div class="button-row success-contact-row">
+          <a class="btn btn-wa js-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" data-kb-rim="" data-fx="magnetic" data-fx-pull="6" data-fx-reach="70" data-fx-sweep="rgba(255,255,255,.18)">Chat on WhatsApp</a>
           <a class="btn btn-outline" href="contact.html#map">Get Directions</a>
-          <a class="btn btn-outline" href="../index.html" data-i18n="backHome">Back to Home</a>
+          <a class="btn btn-line" href="../index.html" data-i18n="backHome">Back to Home</a>
         </div>
       </div>
     </section>
+
+    <div class="success-horizon" aria-hidden="true" data-fx="ridge" data-fx-preset="dusk" data-fx-height="100%" data-fx-layers="3" data-fx-intensity="0.6" data-fx-seed="5" data-fx-haze="none" data-fx-colors="#33415f,#232d49,#171e35,#10152a"></div>
   </main>
 
-  <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/site-config.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/magnetic.js?v=20261129" defer></script>
+  <script src="../assets/js/main.js?v=20261129" defer></script>
+  <script src="../assets/js/theme-c.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/core.js?v=20261129" defer></script>
+  <script src="../assets/js/dusk/g1.js?v=20261129" defer></script>
+  <script src="../assets/js/fx/galaxy.js?v=20261129" defer></script>
 </body>
 </html>
