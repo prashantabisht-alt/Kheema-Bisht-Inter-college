@@ -24,14 +24,14 @@
   pointer-events: none;
 }
 @supports (width: 1cqw) {
-  /* The highest roof (the left wing, at the left edge) stands 34.4% down the 3:2 photo frame,
-     the ridge 39.1%. The layer ends a little above that roof at every width.
+  /* The highest roof (the left wing, at the left edge) stands 27% down the photo frame
+     (1456 x 1080), the hills 32.4%. The layer ends a little above that roof at every width.
      Phone and tablet layout: the frame covers the media box and is centred in it. */
-  .hero-sky { height: calc(50cqh - 0.175 * max(66.667cqw, 100cqh)); }
+  .hero-sky { height: calc(50cqh - 0.245 * max(74.18cqw, 100cqh)); }
   @media (min-width: 960px) {
-    /* wide layout: the ridge sits --sky below the top of the hero (or 26.04cqw, if that is less),
-       the roof 3.1cqw above the ridge */
-    .hero-sky { height: calc(min(var(--sky), 26.04cqw) - 4.2cqw); }
+    /* wide layout: the hills sit --sky below the top of the hero (or 24.04cqw, if that is less),
+       the highest roof 4cqw above them */
+    .hero-sky { height: calc(min(var(--sky), 24.04cqw) - 4.8cqw); }
   }
 }
 
@@ -90,6 +90,16 @@
    filtered, and it exists only on a card the engine has armed. */
 .fame .topper-card { position: relative; }
 .fame .topper-card[data-kb-lit] { box-shadow: none; }
+/* the tilt glare (a layer tilt.js adds over the whole card) is cut to the arch: it
+   lights the portrait only, never a box around the arch and the name below it */
+.fame .topper-card > .kbfx-layer {
+  inset: 0 0 auto !important;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--radius) var(--radius) !important;
+  contain: layout paint !important;
+  -webkit-clip-path: inset(0 round 999px 999px var(--radius) var(--radius));
+  clip-path: inset(0 round 999px 999px var(--radius) var(--radius));
+}
 .fame .topper-card::after {
   content: "";
   position: absolute;

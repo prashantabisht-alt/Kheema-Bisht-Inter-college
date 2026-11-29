@@ -409,6 +409,35 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
   transition: color 0.2s;
 }
 .top-social-link:hover { color: var(--brass-light); }
+/* each network in its own colour: a small round badge, white glyph */
+.top-social-link svg, .footer-social-links a svg {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform 0.2s var(--ease), filter 0.2s, box-shadow 0.2s;
+}
+.top-social-link[data-net="fb"] svg, .footer-social-links a[href*="facebook.com"] svg {
+  padding: 0;
+  color: #1877f2;
+  background: radial-gradient(circle closest-side, #fff 84%, transparent 86%);
+}
+.top-social-link[data-net="ig"] svg, .footer-social-links a[href*="instagram.com"] svg {
+  background: radial-gradient(circle at 28% 108%, #feda75 0 10%, #fa7e1e 30%, #d62976 54%, #962fbf 78%, #4f5bd5 100%);
+}
+.top-social-link[data-net="yt"] svg, .footer-social-links a[href*="youtube.com"] svg {
+  /* the glyph itself is hidden in the red; the white play triangle is drawn here */
+  color: transparent;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.7 7.6v8.8l7.6-4.4z' fill='%23fff' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat, #ff0000;
+}
+.top-social-link[data-net="wa"] svg, .footer-social-links a[href*="wa.me"] svg { background: #25d366; }
+.top-social-link:is(:hover, :focus-visible) svg, .footer-social-links a:is(:hover, :focus-visible) svg {
+  transform: translateY(-2px) scale(1.06);
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
 /* the bar is only as tall as its links, so their focus ring is drawn inside them */
 .top-utility-item:focus-visible, .top-social-link:focus-visible { outline-offset: -3px; color: var(--paper); }
 /* touch layouts make these links taller than the bar, where a ring would be cut at the top and
@@ -772,7 +801,7 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
   background: var(--dusk-2);
   container-type: size;
 }
-/* photo and drawing share one 3:2 frame, so the line stays on the hills at every width */
+/* photo and drawing share one frame with the shape of the photo (1456 x 1080), so the line stays on the hills at every width */
 .hero-frame { position: absolute; inset: 0; }
 .hero-photo, .hero-photo img, .hero-dim, .hero-grade, .hero-trace {
   position: absolute;
@@ -791,8 +820,8 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
     inset: auto;
     left: 50%;
     top: 50%;
-    width: max(100cqw, 150cqh);
-    aspect-ratio: 3 / 2;
+    width: max(100cqw, 134.82cqh);
+    aspect-ratio: 1456 / 1080;
     translate: -50% -50%;
   }
 }
@@ -804,10 +833,9 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
 /* dusk falls from the top of the sky; the courtyard and the buses keep their light */
 .hero-grade {
   background:
-    radial-gradient(ellipse 16% 14% at 77% 43%, rgba(255, 186, 73, 0.16), rgba(255, 186, 73, 0) 70%),
-    linear-gradient(180deg, rgba(27, 31, 64, 0.9) 0%, rgba(27, 31, 64, 0.85) 18%, rgba(27, 31, 64, 0.72) 30%, rgba(27, 31, 64, 0.4) 37%, rgba(27, 31, 64, 0.1) 44%, rgba(27, 31, 64, 0) 50%),
-    linear-gradient(90deg, rgba(27, 31, 64, 0.4) 0%, rgba(27, 31, 64, 0) 38%),
-    linear-gradient(0deg, rgba(38, 43, 82, 0.45) 0%, rgba(38, 43, 82, 0) 12%);
+    radial-gradient(ellipse 14% 12% at 76.9% 37.5%, rgba(255, 186, 73, 0.16), rgba(255, 186, 73, 0) 70%),
+    /* navy in the sky only, for the title: it has faded out where the roofs begin (27% down) */
+    linear-gradient(180deg, rgba(27, 31, 64, 0.86) 0%, rgba(27, 31, 64, 0.8) 12%, rgba(27, 31, 64, 0.7) 19%, rgba(27, 31, 64, 0.46) 24%, rgba(27, 31, 64, 0.18) 28%, rgba(27, 31, 64, 0) 32%);
 }
 .hero-trace { overflow: visible; }
 .ridge-line, .ridge-glow {
@@ -923,15 +951,33 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
 .hero-actions { gap: 12px; }
 .hero-actions .btn-ghost { background: rgba(27, 31, 64, 0.35); }
 
+/* Wide screens: the photo runs edge to edge. Its height is the least that keeps the whole
+   school in the frame: the title block stands in the photo's sky, the left wing's roof (28.7%
+   down the photo under the tagline) starts right under it, and the frame ends just below the
+   front bumpers of the buses (85.5% down) plus the thin ridge band at the foot.
+   --txt is the height of the title block, --sky the distance from the top to the hills
+   (32.4% down the photo), --foot how far down the photo the frame ends (lower it to crop
+   the foreground further). The frame is 74.18vw tall (1456 x 1080). */
 @media (min-width: 960px) {
   @supports (width: 1cqw) {
-    /* the ridge (39% down the photo) sits exactly --sky below the top of the hero */
-    .hero-frame { left: 0; top: min(0px, calc(var(--sky) - 26.04cqw)); width: 100cqw; translate: none; }
+    .hero {
+      --name: clamp(2.8rem, 5.6vw, 5.6rem);
+      --txt: calc(138px + var(--name));
+      --sky: calc(var(--txt) + 2.74vw);
+      --foot: 0.895;
+      min-height: calc(var(--sky) + (var(--foot) - 0.324) * 74.18vw);
+    }
+    .hero-frame { left: 0; top: min(0px, calc(var(--sky) - 24.04cqw)); width: 100cqw; translate: none; }
+    .hero-grid { padding-top: 20px; }
+    .h1-name { font-size: var(--name); }
+    .h1-lead { margin-bottom: 0.25em; }
+    .hero-row { margin-top: 16px; }
+    .hero .edge-hero { height: 30px; }
   }
 }
 @media (min-width: 960px) and (max-width: 1179px) {
-  .hero { --sky: calc(222px + 5.9vw); }
-  .hero-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero { --txt: calc(200px + var(--name)); }
+  .hero-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 
 /* phone and tablet: the whole campus in the frame, the name in its sky, the rest on dusk below */
@@ -950,7 +996,7 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
   .hero h1 {
     position: absolute;
     z-index: 3;
-    top: clamp(10px, 2.6vw, 24px);
+    top: clamp(6px, 2.6vw, 24px);
     left: 0;
     right: 0;
     width: 100%;
@@ -959,7 +1005,8 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
     padding-inline: var(--gutter);
   }
   .h1-lead { font-size: clamp(1.05rem, 4.3vw, 1.35rem); margin-bottom: 0.25em; }
-  .h1-name { white-space: normal; font-size: clamp(2.2rem, 10.6vw, 3.3rem); line-height: 1; }
+  /* two lines of the name end above the roof of the left wing */
+  .h1-name { white-space: normal; font-size: clamp(2.1rem, 9.6vw, 3.3rem); line-height: 1; }
   .hero-row { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 14px; }
   .hero-tagline { font-style: italic; font-size: 1.18rem; color: var(--brass-light); }
   .hero-actions .btn-ghost { background: transparent; }
@@ -1688,7 +1735,9 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
   color: var(--on-dark);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.footer-social-links a:hover { background: var(--brass); border-color: var(--brass); color: var(--night); text-decoration: none; }
+.footer-social-links a { border: 0; }
+.footer-social-links a svg { width: 40px; height: 40px; padding: 9.5px; }
+.footer-social-links a:hover { text-decoration: none; }
 .footer-copyright {
   border-top: 1px solid rgba(142, 151, 190, 0.18);
   padding: 22px 0 28px;
@@ -1962,6 +2011,7 @@ body:has(.pwa-install-banner.is-visible) .sticky-admission {
    ========================================================================== */
 @media (pointer: coarse) {
   .top-social-link { width: 44px; height: 44px; }
+  .top-social-link svg { width: 26px; height: 26px; padding: 5.5px; }
   .top-utility-item { min-height: 44px; }
   .lang-toggle button { min-height: 44px; min-width: 44px; }
   .footer-links a { min-height: 44px; }
