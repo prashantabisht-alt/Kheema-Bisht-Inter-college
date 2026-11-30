@@ -227,3 +227,7 @@
   [data-kb-roll][data-kb-odo].is-rolled { animation: home-glow-in 400ms ease backwards; }
 }
 @keyframes home-glow-in { from { text-shadow: 0 0 0 transparent; } }
+
+/* Owner request (30 Nov): the constellations reach down over the whole school photo,
+   not only the sky. The star dust layer above stays sky-only. */
+.hero-sky.hero-con { height: auto !important; bottom: 0; }
