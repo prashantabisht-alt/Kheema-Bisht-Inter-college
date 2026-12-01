@@ -568,3 +568,9 @@ input, textarea { caret-color: var(--brass-deep); accent-color: var(--brass-deep
   thead { display: table-header-group; }
   tr, .card, figure { break-inside: avoid; }
 }
+
+/* Owner request (1 Dec): the star sky (stars, constellations, shooting stars) in the dark
+   bands of every page. Decorative layers sit behind the content and never take clicks. */
+.kb-sky-host { position: relative; isolation: isolate; }
+.kb-sky-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
+.kb-sky-host > .container { position: relative; z-index: 1; }
