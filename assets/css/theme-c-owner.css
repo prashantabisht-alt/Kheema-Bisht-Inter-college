@@ -29,3 +29,7 @@
 /* Owner request (1 Dec): aerial bus fleet photo on Facilities, shown whole (all buses visible). */
 .pg-facilities .transport-media { aspect-ratio: 1354 / 1162; }
 .pg-facilities .transport-media img { object-position: 50% 50%; }
+
+/* Owner request (1 Dec): home "Safety First" uses the aerial bus fleet photo, shown whole. */
+.feature-photo:has(img[src*="school-buses-aerial"]) { aspect-ratio: 1354 / 1162; }
+.feature-photo img[src*="school-buses-aerial"] { object-fit: cover; object-position: 50% 50%; }
