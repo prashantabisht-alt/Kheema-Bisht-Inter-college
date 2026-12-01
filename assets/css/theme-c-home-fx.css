@@ -231,3 +231,9 @@
 /* Owner request (30 Nov): the constellations reach down over the whole school photo,
    not only the sky. The star dust layer above stays sky-only. */
 .hero-sky.hero-con { height: auto !important; bottom: 0; }
+
+/* Owner request (30 Nov): the same sky (stars, constellations, shooting stars) in the dark
+   sections below the hero. Decorative layers sit behind the content and never take clicks. */
+.dusk-band, .fame, .helpdesk-band { position: relative; isolation: isolate; }
+.kb-sky-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
+.dusk-band > .container, .fame > .container, .helpdesk-band > .container { position: relative; z-index: 1; }
