@@ -574,3 +574,37 @@ input, textarea { caret-color: var(--brass-deep); accent-color: var(--brass-deep
 .kb-sky-host { position: relative; isolation: isolate; }
 .kb-sky-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
 .kb-sky-host > .container { position: relative; z-index: 1; }
+
+/* Owner request (1 Dec): Apple "liquid glass" look on top of the star sky.
+   Frosted, see-through panels with a bright edge and a soft top highlight. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: linear-gradient(180deg, rgba(34, 41, 84, 0.86), rgba(24, 30, 66, 0.8)) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 30px rgba(6, 9, 28, 0.35);
+  }
+  .dusk-band .quick-info,
+  .dusk-band .stat-card,
+  .helpdesk-band .spotlight-card,
+  .kb-sky-host .fact, .kb-sky-host .stat, .kb-sky-host .stat-card,
+  .hero .badge,
+  .lang-toggle {
+    position: relative;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.03)) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(175%);
+    backdrop-filter: blur(16px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 14px 40px rgba(5, 8, 25, 0.38);
+  }
+  .dusk-band .quick-info, .helpdesk-band .spotlight-card { border-radius: 26px; padding: clamp(22px, 2.6vw, 34px) !important; }
+  .dusk-band .stat-card { border-radius: 22px; padding: 18px 24px !important; margin-bottom: 14px; }
+  .kb-sky-host .fact, .kb-sky-host .stat { border-radius: 18px; padding: 14px 18px !important; }
+  /* the soft top-left shine of glass */
+  .dusk-band .quick-info::after, .dusk-band .stat-card::after, .helpdesk-band .spotlight-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 60% at 12% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%);
+    mix-blend-mode: screen;
+  }
+}
