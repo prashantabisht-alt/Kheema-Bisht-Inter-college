@@ -3437,3 +3437,10 @@ body:has(.pwa-install-banner.is-visible) .kb-ts { bottom: 150px; }
 }
 @media (pointer: coarse), (max-width: 720px) { .top-social-link::before { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .top-social-link::before, .footer-social-links a::before { transition: none; } }
+
+/* Owner fix (1 Dec): the lit tower window blends into the real window (frame bars stay visible)
+   instead of sitting on top of it like a flat yellow sticker. */
+.hero-trace .lamp-window { mix-blend-mode: screen; fill: #ffc94a; }
+.hero-trace .lamp-halo { mix-blend-mode: screen; }
+
+.hero-trace image.lamp-window { mix-blend-mode: normal; }
