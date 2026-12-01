@@ -1,6 +1,10 @@
 {
   "campus": [
     {
+      "slug": "school-buses-aerial",
+      "alt": "Aerial view of the KBIC school bus fleet parked in rows"
+    },
+    {
       "slug": "campus-view-1",
       "alt": "Golden sunrise over the U-shaped school building and central courtyard"
     },
@@ -160,7 +164,7 @@
   "academic": [
     {
       "slug": "toppers-2026",
-      "alt": "UBSE 2026 State Merit List achievers \u2014 Daksh Kumar Arya (Block Topper), Abhay Singh Rana, Jay Bashera, and Chandani Kholiya \u2014 felicitated with garlands by the Principal and faculty"
+      "alt": "UBSE 2026 State Merit List achievers — Daksh Kumar Arya (Block Topper), Abhay Singh Rana, Jay Bashera, and Chandani Kholiya — felicitated with garlands by the Principal and faculty"
     },
     {
       "slug": "smart-class-teaching",
@@ -322,11 +326,11 @@
   "summer-camp-2026": [
     {
       "slug": "camp-poster",
-      "alt": "Summer Camp 2026 poster \u2014 Kids Class: Fun, Learn, Play, Grow"
+      "alt": "Summer Camp 2026 poster — Kids Class: Fun, Learn, Play, Grow"
     },
     {
       "slug": "camp-collage",
-      "alt": "Collage of summer camp activities \u2014 pool play, group photos, colourful decorations"
+      "alt": "Collage of summer camp activities — pool play, group photos, colourful decorations"
     },
     {
       "slug": "craft-activity",
@@ -350,7 +354,7 @@
     },
     {
       "slug": "summer-photo-booth",
-      "alt": "Children posing with handmade summer-themed decorations \u2014 sunshine, clouds, umbrellas"
+      "alt": "Children posing with handmade summer-themed decorations — sunshine, clouds, umbrellas"
     },
     {
       "slug": "dining-hall-snacks",
@@ -380,19 +384,19 @@
   "summer-activity-2026": [
     {
       "slug": "activity-day1-poster",
-      "alt": "Summer Activity Day 1 poster \u2014 Happy Summer Activity Start Day at KBIC"
+      "alt": "Summer Activity Day 1 poster — Happy Summer Activity Start Day at KBIC"
     },
     {
       "slug": "activity-day2-crafts",
-      "alt": "Day 2 \u2014 Creative expression, team work, learning by doing with hands-on craft activities"
+      "alt": "Day 2 — Creative expression, team work, learning by doing with hands-on craft activities"
     },
     {
       "slug": "activity-day3-collage",
-      "alt": "Day 3 \u2014 Cooking without fire, best-out-of-waste fashion show, and yummy healthy treats"
+      "alt": "Day 3 — Cooking without fire, best-out-of-waste fashion show, and yummy healthy treats"
     },
     {
       "slug": "activity-day3-kids",
-      "alt": "Day 3 \u2014 Kids learning, playing, and creating together on a fun-filled summer day"
+      "alt": "Day 3 — Kids learning, playing, and creating together on a fun-filled summer day"
     }
   ]
 }

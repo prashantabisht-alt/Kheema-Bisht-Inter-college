@@ -25,3 +25,7 @@
   .pg-academics .acad-trust > img { object-position: 62% 0%; height: 360px; bottom: auto; }
   .pg-academics .acad-trust::before { background: linear-gradient(0deg, var(--night) 0%, var(--night) calc(100% - 340px), rgba(27, 31, 64, 0.5) calc(100% - 220px), rgba(27, 31, 64, 0) 100%); }
 }
+
+/* Owner request (1 Dec): aerial bus fleet photo on Facilities, shown whole (all buses visible). */
+.pg-facilities .transport-media { aspect-ratio: 1354 / 1162; }
+.pg-facilities .transport-media img { object-position: 50% 50%; }
