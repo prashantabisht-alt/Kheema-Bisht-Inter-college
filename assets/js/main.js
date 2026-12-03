@@ -27,6 +27,10 @@
       usefulLinks: "Useful Links",
       contactHeading: "Contact",
       whatsapp: "WhatsApp",
+      waChatWithUs: "Chat with us",
+      waPopTitle: "KBIC Admissions",
+      waPopSub: "Usually replies within 1 hour",
+      waPopGreeting: "<strong>Namaste!</strong> How can we help you today? Tap any option below to start a WhatsApp chat with our admissions team.",
       chatAdmissions: "Chat with Admissions",
       whatsappTeam: "WhatsApp Team",
       whatsappAdmissions: "WhatsApp Admissions",
@@ -38,13 +42,13 @@
       contactPageSubtitle: "Reach out to us with your questions and feedback",
       sendMessage: "Send Message",
       aboutPageTitle: "About",
-      aboutPageSubtitle: "25+ years of quality education in Gaujariya, Khatima — Nursery to Class XII under the Uttarakhand Board.",
+      aboutPageSubtitle: "25+ years of quality education in Gaujhariya, Khatima — Nursery to Class XII under the Uttarakhand Board.",
       mottoEyebrow: "Our Motto",
       mottoCaption: "The guiding principle behind everything we do — open doors for every student, and raise the bar for each one.",
       academicsPageTitle: "Academics",
       academicsPageSubtitle: "Nursery to Class XII under the Uttarakhand Board (UBSE). NCERT-based curriculum taught in both English and Hindi medium, with Arts and Science streams in the Senior Wing.",
       facilitiesPageTitle: "Facilities",
-      facilitiesPageSubtitle: "Well-equipped classrooms, science and computer labs, library, sports ground, and assembly hall on our Gaujariya campus.",
+      facilitiesPageSubtitle: "Well-equipped classrooms, science and computer labs, library, sports ground, and assembly hall on our Gaujhariya campus.",
       galleryPageTitle: "Gallery",
       galleryPageSubtitle:
         "A glimpse of campus life — classrooms, events, sports, and cultural programs at Kheema Bisht Inter College.",
@@ -83,7 +87,8 @@
       facilitiesLibraryDesc: "Rich reading resources and digital references.",
       facilitiesSportsTitle: "Sports Ground",
       facilitiesSportsDesc: "Physical training and team sports programs.",
-      aboutStoryPara1: "Kheema Bisht Inter College was established in the year 2000 in Gaujariya, Khatima, Udham Singh Nagar, Uttarakhand. For over 25 years, the college has been committed to providing quality education to students from Nursery through Class XII in the Terai region of Uttarakhand.",
+      aboutStoryHeading: "Our Story",
+      aboutStoryPara1: "Kheema Bisht Inter College was established in the year 2000 in Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand. For over 25 years, the college has been committed to providing quality education to students from Nursery through Class XII in the Terai region of Uttarakhand.",
       aboutStoryPara2: "Affiliated to the Uttarakhand Board of School Education (UBSE), the college follows an NCERT-based curriculum and offers instruction in both English and Hindi medium. Over the years it has grown from a small institution into a trusted name in education, known for its dedicated faculty, disciplined environment, and focus on overall student development.",
       aboutStoryPara3: "Named after Smt. Kheema Bisht, mother of our Manager, Mr. Raghubar Singh, the college carries forward a legacy of service to education and community upliftment in the Khatima region.",
       aboutMissionHeading: "Our Mission",
@@ -98,7 +103,7 @@
       aboutPrincipalPara3: "\"I invite parents and students to visit our campus, meet our faculty, and experience the learning environment we have built over the past 25 years.\"",
       aboutKeyFactsHeading: "Key Facts",
       aboutEstablishedTitle: "Established",
-      aboutEstablishedPara: "Year 2000 — serving students and families in Gaujariya, Khatima for over 25 years.",
+      aboutEstablishedPara: "Year 2000 — serving students and families in Gaujhariya, Khatima for over 25 years.",
       aboutAffiliationTitle: "Affiliation",
       aboutAffiliationPara: "Uttarakhand Board of School Education (UBSE), Government of Uttarakhand. NCERT-based curriculum offered in both English and Hindi medium.",
       aboutClassesTitle: "Classes",
@@ -325,6 +330,10 @@
       usefulLinks: "उपयोगी लिंक",
       contactHeading: "संपर्क",
       whatsapp: "व्हाट्सऐप",
+      waChatWithUs: "हमसे बात करें",
+      waPopTitle: "KBIC प्रवेश सहायता",
+      waPopSub: "आमतौर पर 1 घंटे में जवाब",
+      waPopGreeting: "<strong>नमस्ते!</strong> हम आपकी क्या मदद करें? नीचे कोई भी विकल्प चुनें, हमारी प्रवेश टीम से व्हाट्सऐप पर बात शुरू हो जाएगी।",
       chatAdmissions: "प्रवेश सहायता चैट",
       whatsappTeam: "व्हाट्सऐप टीम",
       whatsappAdmissions: "व्हाट्सऐप प्रवेश सहायता",
@@ -335,30 +344,30 @@
       contactPageTitle: "संपर्क करें",
       contactPageSubtitle: "अपने प्रश्नों और सुझावों के लिए हमसे संपर्क करें",
       sendMessage: "संदेश भेजें",
-      aboutPageTitle: "हमारे बारे में",
-      aboutPageSubtitle: "गौजरिया, खटीमा में 25+ वर्षों से गुणवत्तापूर्ण शिक्षा — नर्सरी से कक्षा XII तक, उत्तराखंड बोर्ड से संबद्ध।",
+      aboutPageTitle: "परिचय:",
+      aboutPageSubtitle: "गौझरिया, खटीमा में 25+ वर्षों से गुणवत्तापूर्ण शिक्षा — नर्सरी से कक्षा 12 तक, उत्तराखंड बोर्ड से संबद्ध।",
       mottoEyebrow: "हमारा ध्येय",
       mottoCaption: "यही वह मार्गदर्शक सिद्धांत है जिस पर हम चलते हैं — हर छात्र के लिए द्वार खुले रखना, और हर एक से उत्कृष्टता की अपेक्षा रखना।",
       academicsPageTitle: "शैक्षणिक",
-      academicsPageSubtitle: "उत्तराखंड बोर्ड (UBSE) से संबद्ध — नर्सरी से कक्षा XII तक। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम, सीनियर विंग में कला और विज्ञान स्ट्रीम।",
+      academicsPageSubtitle: "उत्तराखंड बोर्ड (UBSE) से संबद्ध — नर्सरी से कक्षा 12 तक। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम, सीनियर विंग में कला और विज्ञान स्ट्रीम।",
       facilitiesPageTitle: "सुविधाएं",
-      facilitiesPageSubtitle: "गौजरिया परिसर में आधुनिक कक्षाएं, विज्ञान एवं कंप्यूटर लैब, पुस्तकालय, खेल मैदान और सभा भवन।",
+      facilitiesPageSubtitle: "हमारे गौझरिया कैंपस में सुविधाओं से युक्त कक्षाएं, विज्ञान और कंप्यूटर लैब, पुस्तकालय, खेल मैदान और सभा भवन।",
       galleryPageTitle: "गैलरी",
       galleryPageSubtitle:
-        "कैंपस जीवन की झलक — कक्षाएं, कार्यक्रम, खेल और सांस्कृतिक गतिविधियां खीमा बिष्ट इंटर कॉलेज में।",
+        "खीमा बिष्ट इंटर कॉलेज के कैंपस जीवन की झलक — कक्षाएं, कार्यक्रम, खेल और सांस्कृतिक गतिविधियां।",
       newsPageTitle: "समाचार और सूचनाएं",
       newsPageSubtitle: "खीमा बिष्ट इंटर कॉलेज की नवीनतम घोषणाएं, कार्यक्रम और सूचनाएं।",
       loadingNotices: "नवीनतम सूचनाएं लोड हो रही हैं...",
       openNewsManager: "न्यूज़ मैनेजर खोलें",
       whyChooseUs: "हमें क्यों चुनें",
       whyChooseSub:
-        "केंद्रित अकादमिक, मजबूत सह-पाठ्यक्रम गतिविधियां और सहयोगी सीखने का वातावरण।",
+        "पढ़ाई पर पूरा ध्यान, मज़बूत सह-पाठ्यक्रम गतिविधियां और सीखने में साथ देने वाला माहौल।",
       principalMessage: "प्रधानाचार्य का संदेश",
       admissionsHelpdesk: "प्रवेश सहायता डेस्क",
       startAdmissionInquiry: "प्रवेश पूछताछ शुरू करें",
-      parentTestimonials: "अभिभावक प्रशंसापत्र",
+      parentTestimonials: "अभिभावकों की राय",
       applyNow: "अभी आवेदन करें",
-      successTitle: "प्रवेश पूछताछ सफलतापूर्वक भेजी गई",
+      successTitle: "प्रवेश पूछताछ भेज दी गई",
       successSubtitle:
         "रुचि दिखाने के लिए धन्यवाद। हमारी प्रवेश टीम जल्द आपसे संपर्क करेगी।",
       backHome: "होम पर जाएं",
@@ -375,16 +384,16 @@
       academicsMiddlePara: "कौशल निर्माण और अन्वेषणात्मक शिक्षा।",
       academicsSecondaryTitle: "सीनियर विंग",
       academicsSecondaryPara: "बोर्ड की तैयारी और कैरियर मार्गदर्शन कार्यक्रम।",
-      facilitiesLabTitle: "विज्ञान प्रयोगशाला",
+      facilitiesLabTitle: "विज्ञान लैब",
       facilitiesLabDesc: "भौतिकी, रसायन विज्ञान और जीव विज्ञान की प्रयोगशाला।",
       facilitiesLibraryTitle: "पुस्तकालय",
       facilitiesLibraryDesc: "समृद्ध पठन संसाधन और डिजिटल संदर्भ।",
       facilitiesSportsTitle: "खेल मैदान",
       facilitiesSportsDesc: "शारीरिक प्रशिक्षण और टीम खेल कार्यक्रम।",
       aboutStoryHeading: "हमारी कहानी",
-      aboutStoryPara1: "खीमा बिष्ट इंटर कॉलेज की स्थापना वर्ष 2000 में गौजरिया, खटीमा, उधम सिंह नगर, उत्तराखंड में की गई थी। 25 वर्षों से अधिक समय से, यह कॉलेज नर्सरी से कक्षा XII तक उत्तराखंड के तराई क्षेत्र में छात्रों को गुणवत्तापूर्ण शिक्षा प्रदान करने के लिए प्रतिबद्ध है।",
-      aboutStoryPara2: "उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE) से संबद्ध, यह कॉलेज NCERT आधारित पाठ्यक्रम का पालन करता है और अंग्रेज़ी तथा हिंदी दोनों माध्यम में शिक्षा प्रदान करता है। वर्षों में यह एक छोटी संस्था से विकसित होकर शिक्षा के क्षेत्र में एक विश्वसनीय नाम बन गया है, जो अपने समर्पित संकाय, अनुशासित वातावरण और समग्र छात्र विकास पर ध्यान के लिए जाना जाता है।",
-      aboutStoryPara3: "हमारे प्रबंधक श्री रघुबर सिंह जी की माताजी, श्रीमती खीमा बिष्ट के नाम पर बना यह कॉलेज खटीमा क्षेत्र में शिक्षा और सामुदायिक उत्थान की सेवा की विरासत को आगे बढ़ाता है।",
+      aboutStoryPara1: "खीमा बिष्ट इंटर कॉलेज की स्थापना वर्ष 2000 में गौझरिया, खटीमा, ऊधम सिंह नगर, उत्तराखंड में हुई थी। 25 से अधिक वर्षों से यह कॉलेज उत्तराखंड के तराई क्षेत्र में नर्सरी से कक्षा 12 तक के छात्रों को गुणवत्तापूर्ण शिक्षा देने के लिए प्रतिबद्ध है।",
+      aboutStoryPara2: "उत्तराखंड विद्यालयी शिक्षा परिषद (UBSE) से संबद्ध यह कॉलेज NCERT आधारित पाठ्यक्रम पर चलता है और अंग्रेज़ी तथा हिंदी दोनों माध्यम में पढ़ाई कराता है। बीते वर्षों में यह एक छोटी संस्था से बढ़कर शिक्षा के क्षेत्र में एक भरोसेमंद नाम बन गया है, जो अपने समर्पित शिक्षकों, अनुशासित माहौल और छात्रों के समग्र विकास पर ध्यान के लिए जाना जाता है।",
+      aboutStoryPara3: "हमारे प्रबंधक श्री रघुबर सिंह जी की माताजी, श्रीमती खीमा बिष्ट के नाम पर बना यह कॉलेज खटीमा क्षेत्र में शिक्षा और समाज के उत्थान की सेवा की विरासत को आगे बढ़ा रहा है।",
       aboutMissionHeading: "हमारा उद्देश्य",
       aboutMissionPara: "सुलभ, गुणवत्तापूर्ण शिक्षा प्रदान करना जो मजबूत शैक्षणिक नींव बनाए, नैतिक चरित्र विकसित करे, और छात्रों को समाज में सार्थक योगदान देने के लिए तैयार करे। हमारा लक्ष्य एक सीखने का ऐसा वातावरण बनाना है जहाँ हर छात्र, भले ही उसकी पृष्ठभूमि कुछ भी हो, अपनी क्षमता को खोज और विकसित कर सके।",
       aboutVisionHeading: "हमारा दृष्टिकोण",
@@ -392,26 +401,26 @@
       aboutValuesHeading: "हमारे मूल्य",
       aboutValuesPara: "<strong>अनुशासन</strong> — आत्म-नियंत्रण और जिम्मेदारी का निर्माण।<br /><strong>ईमानदारी</strong> — विचार और कार्य में सच्चाई।<br /><strong>सम्मान</strong> — शिक्षकों, साथियों और समुदाय के लिए।<br /><strong>कठोर परिश्रम</strong> — उत्कृष्टता की ओर निरंतर प्रयास।<br /><strong>करुणा</strong> — साथी छात्रों और समाज की देखभाल।",
       aboutPrincipalMessageHeading: "प्रधानाचार्य का संदेश",
-      aboutPrincipalPara1: "\"खीमा बिष्ट इंटर कॉलेज में, हम मानते हैं कि शिक्षा केवल पाठ्यपुस्तकों और परीक्षाओं के बारे में नहीं है — यह चरित्र को आकार देना, आत्मविश्वास बनाना और युवा मस्तिष्क को आने वाली चुनौतियों और अवसरों के लिए तैयार करना है।\"",
-      aboutPrincipalPara2: "\"हमारे शिक्षक सुनिश्चित करने के लिए समर्पण के साथ काम करते हैं कि हर छात्र को व्यक्तिगत ध्यान और मार्गदर्शन मिले। हम अपने छात्रों को उच्च लक्ष्य रखने, कठोर परिश्रम करने और हमेशा ईमानदारी और सम्मान के मूल्यों को बनाए रखने के लिए प्रोत्साहित करते हैं।\"",
-      aboutPrincipalPara3: "\"मैं माता-पिता और छात्रों को आमंत्रित करता हूँ कि वे हमारे परिसर का दौरा करें, हमारे संकाय से मिलें, और पिछले 25 वर्षों में जो सीखने का वातावरण हमने बनाया है, उसका अनुभव करें।\"",
-      aboutKeyFactsHeading: "महत्वपूर्ण तथ्य",
+      aboutPrincipalPara1: "\"खीमा बिष्ट इंटर कॉलेज में हम मानते हैं कि शिक्षा सिर्फ़ किताबों और परीक्षाओं तक सीमित नहीं है — शिक्षा का काम चरित्र गढ़ना, आत्मविश्वास जगाना और बच्चों को आने वाली चुनौतियों और अवसरों के लिए तैयार करना है।\"",
+      aboutPrincipalPara2: "\"हमारे शिक्षक पूरी लगन से काम करते हैं, ताकि हर छात्र को व्यक्तिगत ध्यान और मार्गदर्शन मिले। हम अपने छात्रों को ऊँचा लक्ष्य रखने, कड़ी मेहनत करने और ईमानदारी व सम्मान के मूल्यों को हमेशा बनाए रखने के लिए प्रेरित करते हैं।\"",
+      aboutPrincipalPara3: "\"मैं अभिभावकों और छात्रों को आमंत्रित करती हूँ कि वे हमारे कैंपस में आएं, हमारे शिक्षकों से मिलें, और पिछले 25 वर्षों में हमने सीखने का जो माहौल बनाया है, उसे खुद महसूस करें।\"",
+      aboutKeyFactsHeading: "मुख्य तथ्य",
       aboutEstablishedTitle: "स्थापना",
-      aboutEstablishedPara: "वर्ष 2000 — गौजरिया, खटीमा में 25 वर्षों से अधिक समय से छात्रों और परिवारों की सेवा कर रहा है।",
+      aboutEstablishedPara: "वर्ष 2000 — 25 से अधिक वर्षों से गौझरिया, खटीमा के छात्रों और परिवारों की सेवा में।",
       aboutAffiliationTitle: "संबद्धता",
-      aboutAffiliationPara: "उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE), उत्तराखंड सरकार। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम।",
-      aboutClassesTitle: "कक्षाएँ",
-      aboutClassesPara: "नर्सरी से कक्षा XII तक — एक ही छत के नीचे प्रारंभिक बचपन से माध्यमिक स्तर तक संपूर्ण शिक्षा।",
+      aboutAffiliationPara: "उत्तराखंड विद्यालयी शिक्षा परिषद (UBSE), उत्तराखंड सरकार। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम।",
+      aboutClassesTitle: "कक्षाएं",
+      aboutClassesPara: "नर्सरी से कक्षा 12 तक — शुरुआती बचपन से वरिष्ठ माध्यमिक तक की पूरी स्कूली पढ़ाई एक ही छत के नीचे।",
       academicsOverviewHeading: "शैक्षणिक अवलोकन",
       academicsOverviewPara: "खीमा बिष्ट इंटर कॉलेज उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE) के पाठ्यक्रम का अनुसरण करता है। हम नर्सरी से कक्षा XII तक संपूर्ण शिक्षा प्रदान करते हैं, माध्यमिक स्तर पर विज्ञान और कला संकाय उपलब्ध हैं। हमारी शिक्षण विधि संकल्पनात्मक स्पष्टता, नियमित मूल्यांकन और व्यक्तिगत ध्यान पर ध्यान केंद्रित करती है।",
       academicsPrePrimaryTitle: "पूर्व-प्राथमिक (नर्सरी – केजी)",
-      academicsPrePrimaryPara: "खेल-आधारित शिक्षा जो प्रारंभिक साक्षरता, संख्या कौशल और सामाजिक कौशल विकसित करती है। गतिविधियों में कहानी कहना, ड्राइंग, तुकबंदी और बुनियादी मोटर कौशल विकास शामिल हैं।",
-      academicsPrimaryTitle: "प्राथमिक (कक्षा I – V)",
-      academicsPrimaryPara: "हिंदी, अंग्रेजी, गणित, पर्यावरण अध्ययन (EVS) और सामान्य ज्ञान को कवर करने वाले आधार वर्ष। पढ़ने की प्रवाहिता, लेखन कौशल और व्यावहारिक शिक्षा के माध्यम से जिज्ञासा बढ़ाने पर ध्यान।",
-      academicsMiddleTitle: "माध्यमिक (कक्षा VI – VIII)",
-      academicsMiddlePara: "हिंदी, अंग्रेजी, गणित, विज्ञान, सामाजिक विज्ञान, संस्कृत और कंप्यूटर जागरूकता के साथ विस्तारित पाठ्यक्रम। विश्लेषणात्मक सोच, परियोजना कार्य कौशल विकास और सह-पाठ्यक्रम गतिविधियों में भागीदारी।",
-      academicsSecondaryTitle: "माध्यमिक (कक्षा IX – X)",
-      academicsSecondaryPara: "UBSE पाठ्यक्रम के अनुसार हिंदी, अंग्रेजी, गणित, विज्ञान और सामाजिक विज्ञान में केंद्रित अध्ययन से बोर्ड की तैयारी शुरू होती है। नियमित परीक्षाएं, संशोधन सत्र और अभ्यास पत्र छात्रों को कक्षा X बोर्ड परीक्षा के लिए तैयार करते हैं।",
+      academicsPrePrimaryPara: "खेल-खेल में पढ़ाई, जिससे शुरुआती पढ़ना-लिखना, गिनती और मेल-जोल के कौशल बनते हैं। सुरक्षित और स्नेह भरे माहौल में कहानी सुनाना, ड्राइंग, बाल कविताएं और हाथ-पैरों के तालमेल की गतिविधियां होती हैं।",
+      academicsPrimaryTitle: "प्राथमिक (कक्षा 1 – 5)",
+      academicsPrimaryPara: "नींव के वर्ष, जिनमें हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन (EVS) और सामान्य ज्ञान पढ़ाए जाते हैं। ज़ोर धाराप्रवाह पढ़ने, लिखने के कौशल और खुद करके सीखने से जिज्ञासा जगाने पर है।",
+      academicsMiddleTitle: "मिडिल स्कूल (कक्षा 6 – 8)",
+      academicsMiddlePara: "बढ़ा हुआ पाठ्यक्रम: हिंदी, अंग्रेज़ी, गणित, विज्ञान, सामाजिक विज्ञान, संस्कृत और कंप्यूटर की जानकारी। छात्रों में विश्लेषण करके सोचने और प्रोजेक्ट कार्य के कौशल विकसित होते हैं, और वे सह-पाठ्यक्रम गतिविधियों में भाग लेते हैं।",
+      academicsSecondaryTitle: "माध्यमिक (कक्षा 9 – 10)",
+      academicsSecondaryPara: "UBSE पाठ्यक्रम के अनुसार हिंदी, अंग्रेज़ी, गणित, विज्ञान और सामाजिक विज्ञान की केंद्रित पढ़ाई के साथ बोर्ड की तैयारी शुरू होती है। नियमित टेस्ट, रिवीज़न और अभ्यास पत्र छात्रों को कक्षा 10 की बोर्ड परीक्षा के लिए तैयार करते हैं।",
       academicsScienceStreamTitle: "वरिष्ठ माध्यमिक — विज्ञान संकाय (XI – XII)",
       academicsScienceStreamPara: "भौतिकी, रसायन विज्ञान, जीव विज्ञान और गणित के साथ विज्ञान संकाय। छात्र UBSE बोर्ड परीक्षाओं के साथ-साथ इंजीनियरिंग, चिकित्सा और अन्य व्यावसायिक पाठ्यक्रमों के प्रतिस्पर्धी प्रवेश परीक्षाओं के लिए तैयार होते हैं।",
       academicsArtsStreamTitle: "वरिष्ठ माध्यमिक — कला संकाय (XI – XII)",
@@ -420,56 +429,56 @@
       academicsBeyondPara: "कक्षा शिक्षण के अलावा, हम छात्रों को खेल प्रतियोगिताओं, सांस्कृतिक कार्यक्रमों, बहसों, निबंध लेखन और सामुदायिक गतिविधियों में भाग लेने के लिए प्रोत्साहित करते हैं। वार्षिक कार्यक्रम, खेल दिवस और अंतर-स्कूल प्रतियोगिताएं हमारे शैक्षणिक कैलेंडर की नियमित विशेषताएं हैं।",
       facilitiesClassroomsTitle: "विशाल कक्षाएँ",
       facilitiesClassroomsDesc: "अच्छी तरह हवादार, प्राकृतिक प्रकाश वाली कक्षाएं जिनमें उचित बैठक, ब्लैकबोर्ड और नर्सरी से कक्षा XII तक सभी आयु समूहों के लिए आरामदायक सीखने का माहौल है।",
-      facilitiesLabTitle: "विज्ञान प्रयोगशाला",
-      facilitiesLabDesc: "भौतिकी, रसायन विज्ञान और जीव विज्ञान की प्रयोगशाला से सुसज्जित। छात्र UBSE पाठ्यक्रम के भाग के रूप में व्यावहारिक प्रयोग करते हैं, वैज्ञानिक अवधारणाओं की व्यावहारिक समझ बनाते हैं।",
+      facilitiesLabTitle: "विज्ञान लैब",
+      facilitiesLabDesc: "भौतिकी, रसायन विज्ञान और जीव विज्ञान के प्रैक्टिकल के लिए उपकरणों से सुसज्जित लैब। UBSE पाठ्यक्रम के तहत छात्र खुद प्रयोग करते हैं, जिससे वैज्ञानिक सिद्धांतों की व्यावहारिक समझ बनती है।",
       facilitiesComputerLabTitle: "कंप्यूटर लैब",
-      facilitiesComputerLabDesc: "डेस्कटॉप के साथ समर्पित कंप्यूटर कक्ष जहाँ छात्र बुनियादी कंप्यूटिंग, टाइपिंग और डिजिटल साक्षरता सीखते हैं। शैक्षणिक उद्देश्यों के लिए इंटरनेट पहुंच उपलब्ध है।",
+      facilitiesComputerLabDesc: "छात्रों के लिए डेस्कटॉप कंप्यूटरों वाला अलग कंप्यूटर कक्ष, जहाँ वे बुनियादी कंप्यूटिंग, टाइपिंग और डिजिटल साक्षरता सीखते हैं। पढ़ाई के कामों के लिए इंटरनेट उपलब्ध है।",
       facilitiesLibraryTitle: "पुस्तकालय",
       facilitiesLibraryDesc: "पाठ्यपुस्तकों, संदर्भ पुस्तकों, हिंदी और अंग्रेजी साहित्य, पत्रिकाओं और समाचारपत्रों का बढ़ता संग्रह। स्कूल के समय में छात्रों और संकाय के लिए खुला।",
       facilitiesSportsTitle: "खेल मैदान",
-      facilitiesSportsDesc: "क्रिकेट, फुटबॉल, खो-खो, कबड्डी और एथलेटिक्स के लिए खुला खेल का मैदान। नियमित शारीरिक प्रशिक्षण सत्र और वार्षिक खेल दिवस स्वास्थ्य और टीम भावना को प्रोत्साहित करते हैं।",
+      facilitiesSportsDesc: "क्रिकेट, फ़ुटबॉल, खो-खो, कबड्डी और एथलेटिक्स के लिए खुला खेल मैदान। नियमित शारीरिक प्रशिक्षण और वार्षिक खेल दिवस से फिटनेस और टीम भावना को बढ़ावा मिलता है।",
       facilitiesAssemblyTitle: "सभागार",
       facilitiesAssemblyDesc: "बहु-उद्देश्यीय हॉल जिसका उपयोग प्रातः सभा, सांस्कृतिक कार्यक्रम, वार्षिकोत्सव, अभिभावक-शिक्षक बैठकें और अतिथि व्याख्यानों के लिए किया जाता है। ध्वनि प्रणाली और बैठने की व्यवस्था से सुसज्जित।",
       faq: "सामान्य प्रश्न",
       faqPageTitle: "अक्सर पूछे जाने वाले प्रश्न",
-      faqPageSubtitle: "खीमा बिष्ट इंटर कॉलेज में प्रवेश से पहले अभिभावकों द्वारा पूछे जाने वाले सबसे आम प्रश्नों के संक्षिप्त उत्तर।",
+      faqPageSubtitle: "खीमा बिष्ट इंटर कॉलेज में प्रवेश से पहले अभिभावक जो प्रश्न सबसे ज़्यादा पूछते हैं, उनके संक्षिप्त उत्तर।",
       breadcrumbHome: "होम",
       skipToContent: "मुख्य सामग्री पर जाएं",
       results: "परिणाम",
       fees: "शुल्क",
-      explore: "एक्सप्लोर करें",
+      explore: "और जानें",
       followUs: "हमें फ़ॉलो करें",
-      followUsSub: "हर हफ़्ते कैंपस में क्या हो रहा है, जुड़े रहें।",
+      followUsSub: "जुड़े रहें और देखें कि हर हफ़्ते कैंपस में क्या हो रहा है।",
       allRightsReserved: "सर्वाधिकार सुरक्षित।",
-      heroAdmBadge: "प्रवेश खुला 2026-27",
+      heroAdmBadge: "प्रवेश शुरू 2026-27",
       heroHeading: "भविष्य के लिए तैयार शिक्षार्थी बनाएं",
-      heroPara: "आधुनिक शिक्षा, समर्पित शिक्षक, सुरक्षित कैंपस, और खेल, कला व संस्कारों में संतुलित विकास — नर्सरी से कक्षा XII तक हर बच्चे के लिए।",
+      heroPara: "आधुनिक शिक्षा, समर्पित शिक्षक, सुरक्षित कैंपस, और खेल, कला व संस्कारों में संतुलित विकास — नर्सरी से कक्षा 12 तक हर बच्चे के लिए।",
       heroApplyBtn: "आवेदन / पूछताछ",
-      heroVisitBtn: "कैंपस देखें",
-      quickInfo: "त्वरित जानकारी",
-      infoClasses: "कक्षाएँ:",
+      heroVisitBtn: "कैंपस देखने आएं",
+      quickInfo: "संक्षिप्त जानकारी",
+      infoClasses: "कक्षाएं:",
       infoBoard: "बोर्ड:",
       infoEmail: "ईमेल:",
       infoPhone: "फ़ोन:",
       statStudents: "छात्र",
       statFaculty: "शिक्षक",
       statYears: "उत्कृष्टता के वर्ष",
-      nurseryEyebrow: "KBIC में प्रारंभिक वर्ष",
+      nurseryEyebrow: "KBIC में शुरुआती साल",
       nurseryHeading: "जहाँ सीखना खेल से शुरू होता है",
-      nurseryPara: "हमारा नर्सरी विंग छोटे बच्चों की वास्तविक सीखने की प्रक्रिया पर आधारित है — रंग, गतिविधि और खोज के माध्यम से। दीवारों पर लगे शिक्षण सामग्री वाली कक्षाएं, स्लाइड, ट्रैम्पोलिन, सुरंग और झूलों वाला \"Learn With Fun\" आउटडोर प्ले ज़ोन, और बाल शिक्षा में प्रशिक्षित शिक्षक।",
-      nurserySafe: "सुरक्षित, आनंदमय, और स्कूली जीवन के पहले वर्षों के लिए विशेष रूप से डिज़ाइन किया गया।",
+      nurseryPara: "हमारा नर्सरी विंग इस समझ पर बना है कि छोटे बच्चे असल में कैसे सीखते हैं — रंगों, हलचल और खोज से। दीवारों पर लगी शिक्षण सामग्री वाली अलग कक्षाएं, स्लाइड, ट्रैम्पोलिन, सुरंग और सी-सॉ वाला \"Learn With Fun\" आउटडोर प्ले ज़ोन, और बाल शिक्षा में प्रशिक्षित शिक्षक।",
+      nurserySafe: "सुरक्षित, आनंद भरा, और स्कूली जीवन के सबसे पहले वर्षों के लिए ही बनाया गया।",
       nurseryGalleryBtn: "गैलरी में और देखें",
       whySetsApartEyebrow: "हमें अलग क्या बनाता है",
-      smartClassTitle: "हाई-टेक स्मार्ट कक्षाएं",
-      smartClassPara: "हर कक्षा प्रोजेक्टर, टीवी स्क्रीन, उचित वेंटिलेशन और 24/7 लाइट-पंखों से सुसज्जित — पूर्ण सोलर पावर के कारण बिजली कटने पर भी पढ़ाई नहीं रुकती।",
-      nurseryToXIITitle: "नर्सरी से कक्षा 12 — सभी स्ट्रीम",
+      smartClassTitle: "हाई-टेक स्मार्ट क्लास",
+      smartClassPara: "हर कक्षा में प्रोजेक्टर, टीवी स्क्रीन, अच्छा वेंटिलेशन और 24/7 लाइट-पंखे — पूरे सोलर पावर की वजह से बिजली जाने पर भी पढ़ाई नहीं रुकती।",
+      nurseryToXIITitle: "नर्सरी से कक्षा 12 तक — सभी स्ट्रीम",
       nurseryToXIIPara: "नर्सरी से सीनियर सेकेंडरी तक संपूर्ण शिक्षा, कक्षा 11-12 में विज्ञान (PCM और PCB) तथा कला स्ट्रीम, साथ ही कक्षा 10 और 12 के बोर्ड छात्रों के लिए मुफ्त कोचिंग।",
       safetyFirstTitle: "सुरक्षा सबसे पहले, हमेशा",
-      safetyFirstPara: "कैंपस में ऑडियो सहित 100+ CCTV कैमरे, महिला कंडक्टर और ऑनबोर्ड कैमरे वाले 11 वाहन, सुरक्षित बाउंड्री वॉल, RO पेयजल, और हर भवन में अग्नि सुरक्षा।",
+      safetyFirstPara: "कैंपस में ऑडियो वाले 100+ CCTV कैमरे, महिला कंडक्टर और कैमरों वाले 11 वाहन, सुरक्षित बाउंड्री वॉल, RO का पीने का पानी, और हर इमारत में अग्नि सुरक्षा।",
       campusTourBtn: "पूरा कैंपस टूर देखें",
-      campus3dBtn: "हमारे कैंपस को 3D में घूमें",
+      campus3dBtn: "हमारे कैंपस की 3D सैर करें",
       acadExcEyebrow: "शैक्षणिक उत्कृष्टता",
-      acadExcHeading: "उत्तराखंड बोर्ड में टॉप 25 में — हर साल।",
+      acadExcHeading: "उत्तराखंड बोर्ड के टॉप 25 में — साल-दर-साल।",
       acadExcPara: "हमारे छात्रों ने हर साल उत्तराखंड बोर्ड की राज्य टॉप 25 मेरिट लिस्ट में स्थान बनाया है।",
       highestScore: "सर्वोच्च अंक",
       placements: "स्थान",
@@ -478,49 +487,49 @@
       withoutException: "बिना किसी अपवाद, HS और इंटर दोनों",
       ddupAward: "पं. दीन दयाल उपाध्याय पुरस्कार",
       ddupAwardSub: "राज्य शैक्षणिक उत्कृष्टता — कई बार",
-      highSchoolX: "हाई स्कूल (कक्षा X)",
+      highSchoolX: "हाई स्कूल (कक्षा 10)",
       ukBoardMerit: "UK बोर्ड मेरिट",
       intermediateXII: "इंटरमीडिएट (कक्षा XII)",
       inState: "राज्य में",
       blockTopper: "ब्लॉक टॉपर",
-      seeFullResults: "पूरे परिणाम और मेरिट लिस्ट देखें",
-      principalWelcome: "स्वागत है",
-      principalPara1: "हम मजबूत शैक्षणिक नींव, नैतिक मूल्य और नेतृत्व की आदतें बनाने पर ध्यान देते हैं ताकि हर छात्र वास्तविक दुनिया की चुनौतियों के लिए तैयार हो।",
-      principalPara2: "हमारे शिक्षक और स्कूल समुदाय माता-पिता के साथ मिलकर एक सुरक्षित और प्रेरणादायक वातावरण बनाते हैं जहाँ छात्र फल-फूल सकें।",
+      seeFullResults: "पूरे परिणाम और मेरिट सूची देखें",
+      principalWelcome: "आपका स्वागत है —",
+      principalPara1: "हम मज़बूत शैक्षणिक नींव, नैतिक मूल्यों और नेतृत्व की आदतों पर ध्यान देते हैं, ताकि हर छात्र असल दुनिया की चुनौतियों के लिए तैयार हो।",
+      principalPara2: "हमारे शिक्षक और स्कूल परिवार अभिभावकों के साथ मिलकर ऐसा सुरक्षित और प्रेरक माहौल बनाते हैं, जहाँ छात्र खिल सकें।",
       principal: "प्रधानाचार्य",
-      helpdeskPara: "उम्र मानदंड, आवश्यक दस्तावेज़, परिवहन मार्ग या शुल्क के बारे में प्रश्न? हमारी टीम से तुरंत जुड़ें।",
+      helpdeskPara: "उम्र की शर्त, ज़रूरी दस्तावेज़, परिवहन रूट या शुल्क के बारे में कोई प्रश्न है? हमारी टीम से तुरंत जुड़ें।",
       testimonialEyebrow: "उनकी अपनी ज़ुबानी",
       testimonialSub: "हमारे स्कूल से जुड़े परिवार अपने अनुभव के बारे में क्या कहते हैं।",
-      testimonial1: "शिक्षक ध्यान देने वाले हैं और संवाद बहुत स्पष्ट है। मेरे बच्चे में आत्मविश्वास और अनुशासन बढ़ा है।",
-      testimonial1Author: "कक्षा VI के छात्र के अभिभावक",
-      testimonial2: "पढ़ाई और गतिविधियों पर संतुलित ध्यान। स्कूल का माहौल सुरक्षित और स्वागतपूर्ण है।",
-      testimonial2Author: "कक्षा III के छात्र के अभिभावक",
-      testimonial3: "बोर्ड की तैयारी के दौरान उत्कृष्ट सहायता। नियमित अपडेट ने हमें प्रगति से जुड़े रहने में मदद की।",
-      testimonial3Author: "कक्षा X के छात्र के अभिभावक",
+      testimonial1: "शिक्षक हर बच्चे पर ध्यान देते हैं और बातचीत बहुत साफ़ रहती है। मेरे बच्चे में आत्मविश्वास और अनुशासन बढ़ा है।",
+      testimonial1Author: "कक्षा 6 के छात्र के अभिभावक",
+      testimonial2: "पढ़ाई और गतिविधियों पर बराबर ध्यान। स्कूल का माहौल सुरक्षित और अपनापन भरा है।",
+      testimonial2Author: "कक्षा 3 के छात्र के अभिभावक",
+      testimonial3: "बोर्ड की तैयारी के दौरान बहुत अच्छा सहयोग मिला। नियमित जानकारी मिलते रहने से हमें बच्चे की प्रगति का पता चलता रहा।",
+      testimonial3Author: "कक्षा 10 के छात्र के अभिभावक",
       stickyAdmTitle: "प्रवेश 2026-27",
       stickyAdmSub: "सीमित सीटें उपलब्ध",
       announce1: "सत्र 2026–27 के लिए प्रवेश शुरू, नर्सरी से कक्षा 12 तक",
-      announce2: "किसी भी कार्य दिवस पर सुबह 9 से दोपहर 3 बजे तक आएँ, पहले से समय लेने की ज़रूरत नहीं",
+      announce2: "किसी भी कार्य दिवस पर सुबह 9 से दोपहर 3 बजे तक आएं, पहले से समय लेने की ज़रूरत नहीं",
       latestNotices: "नवीनतम सूचनाएं",
       viewAllNotices: "सभी देखें",
-      footerAffiliation: "उत्तराखंड स्कूल शिक्षा बोर्ड (UBSE) से संबद्ध। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम, नर्सरी से कक्षा XII तक।",
-      admProcessEyebrow: "यह कैसे काम करता है",
+      footerAffiliation: "उत्तराखंड विद्यालयी शिक्षा परिषद (UBSE) से संबद्ध। अंग्रेज़ी और हिंदी दोनों माध्यम में NCERT आधारित पाठ्यक्रम, नर्सरी से कक्षा 12 तक।",
+      admProcessEyebrow: "ऐसे होता है प्रवेश",
       admProcessHeading: "प्रवेश प्रक्रिया",
       admStep1Title: "पूछताछ करें",
-      admStep1Desc: "नीचे फ़ॉर्म भरें या WhatsApp पर संदेश करें।",
-      admStep2Title: "कैंपस देखें",
-      admStep2Desc: "किसी भी कार्यदिवस में आएं, सुबह 9 – दोपहर 3।",
+      admStep1Desc: "नीचे फ़ॉर्म भरें या व्हाट्सऐप पर संदेश भेजें।",
+      admStep2Title: "कैंपस देखने आएं",
+      admStep2Desc: "किसी भी कार्य दिवस पर आएं, सुबह 9 से दोपहर 3 बजे तक।",
       admStep3Title: "दस्तावेज़ जमा करें",
       admStep3Desc: "आवश्यक दस्तावेज़ लाएं और पंजीकरण पूरा करें।",
-      admStep4Title: "सीट कन्फ़र्म करें",
-      admStep4Desc: "प्रवेश शुल्क का भुगतान करें और आपकी सीट सुरक्षित।",
+      admStep4Title: "सीट पक्की करें",
+      admStep4Desc: "प्रवेश शुल्क जमा करें, आपकी सीट पक्की हो जाएगी।",
       admFormStudentName: "छात्र का नाम",
       admFormParentName: "अभिभावक का नाम",
       admFormPhone: "फ़ोन नंबर",
       admFormEmail: "ईमेल पता",
       admFormClass: "कक्षा चुनें",
       admFormMessage: "संदेश",
-      admFormResponse: "हमारी प्रवेश टीम स्कूली दिनों में 24 घंटे के भीतर जवाब देगी।",
+      admFormResponse: "हमारी प्रवेश टीम स्कूल के कार्य दिवसों में 24 घंटे के भीतर जवाब देगी।",
       admWhyHeading: "KBIC क्यों",
       contactAddress: "पता",
       contactEmail: "ईमेल",
@@ -534,27 +543,27 @@
       photosTab: "फ़ोटो",
       videosTab: "वीडियो",
       loadingPhotos: "फ़ोटो लोड हो रही हैं…",
-      videoHighlightsEyebrow: "वीडियो हाइलाइट्स",
-      videoHighlightsHeading: "कैंपस जीवन को गति में देखें",
+      videoHighlightsEyebrow: "वीडियो झलकियां",
+      videoHighlightsHeading: "वीडियो में देखें हमारा कैंपस जीवन",
       campusTourGroup: "कैंपस टूर",
       eventsFestivalsGroup: "कार्यक्रम और उत्सव",
       sportsDayGroup: "खेल दिवस",
       facilitiesInsideEyebrow: "कैंपस के अंदर",
       facilitiesInsideHeading: "एक आधुनिक स्कूल में जो कुछ होना चाहिए — और उससे भी ज़्यादा।",
-      facilitiesSafetyHeading: "सुरक्षा कोई सुविधा नहीं। यह नींव है।",
+      facilitiesSafetyHeading: "सुरक्षा कोई सुविधा नहीं। यही नींव है।",
       facilitiesCCTVStat: "CCTV कैमरे",
       facilitiesSolarStat: "सोलर पावर",
       facilitiesBusesStat: "बसें और वैन",
       facilitiesFemCondStat: "महिला कंडक्टर",
-      facilitiesSmartClassTitle: "स्मार्ट कक्षाएं",
-      facilitiesSmartClassDesc: "प्रोजेक्टर, टीवी स्क्रीन, उचित वेंटिलेशन और पूर्ण सोलर इंस्टॉलेशन के माध्यम से 24/7 पावर बैकअप वाली कक्षाएं।",
-      facilitiesSolarTitle: "100% सोलर संचालित",
-      facilitiesSolarDesc: "पूर्ण सोलर पावर इंस्टॉलेशन बिजली कटने के दौरान भी कक्षाओं, पंखों, लाइटों और प्रोजेक्टरों का निर्बाध संचालन सुनिश्चित करता है।",
+      facilitiesSmartClassTitle: "स्मार्ट क्लास",
+      facilitiesSmartClassDesc: "प्रोजेक्टर और टीवी स्क्रीन वाली हवादार कक्षाएं, जिनमें पूरे सोलर सिस्टम से 24/7 पावर बैकअप रहता है।",
+      facilitiesSolarTitle: "100% सोलर से संचालित",
+      facilitiesSolarDesc: "पूरे सोलर पावर सिस्टम की वजह से बिजली जाने पर भी कक्षाएं, पंखे, लाइटें और प्रोजेक्टर बिना रुके चलते रहते हैं।",
       facilitiesPlayZoneTitle: "प्ले ज़ोन (नर्सरी)",
-      facilitiesPlayZoneDesc: "सबसे छोटे शिक्षार्थियों के लिए स्लाइड, ट्रैम्पोलिन, सुरंग और झूलों वाला समर्पित आउटडोर प्ले एरिया।",
+      facilitiesPlayZoneDesc: "सबसे छोटे बच्चों के लिए स्लाइड, ट्रैम्पोलिन, सुरंग और सी-सॉ वाला अलग आउटडोर खेल क्षेत्र।",
       facilitiesCareStaffTitle: "देखभाल और सफ़ाई कर्मचारी",
-      facilitiesCareStaffDesc: "नर्सरी बच्चों के लिए समर्पित आया, दैनिक सफ़ाई के लिए सफ़ाईकर्मी, और स्वच्छ कैंपस रखरखाव के लिए मेंटेनेंस स्टाफ।",
-      resultsPageTitle: "बोर्ड परिणाम और मेरिट लिस्ट",
+      facilitiesCareStaffDesc: "नर्सरी के बच्चों की देखभाल के लिए आयाएं, रोज़ की सफ़ाई के लिए सफ़ाई कर्मचारी, और कैंपस को साफ़-सुथरा रखने के लिए रखरखाव स्टाफ।",
+      resultsPageTitle: "बोर्ड परिणाम और मेरिट सूची",
       resultsPageSubtitle: "उत्तराखंड बोर्ड परीक्षाओं में हमारे छात्रों की उपलब्धियां।",
       resultsHeroEyebrow: "बोर्ड परिणाम",
       feesPageTitle: "शुल्क कैसे जमा करें",
@@ -575,9 +584,9 @@
       scholarshipGuidance: "छात्रवृत्ति मार्गदर्शन",
       staffPageTitle: "हमारे शिक्षक और कर्मचारी",
       staffPageSubtitle: "हर छात्र की सफलता के पीछे समर्पित टीम।",
-      teachingFaculty: "शिक्षण संकाय",
+      teachingFaculty: "शिक्षकगण",
       ourCommitment: "हमारी प्रतिबद्धता",
-      faqStillQuestions: "अभी भी प्रश्न हैं? हमसे संपर्क करें",
+      faqStillQuestions: "और कोई प्रश्न है? हमसे संपर्क करें",
       acadJourneyEyebrow: "शैक्षणिक यात्रा",
       acadJourneyHeading: "हर चरण। हर साल। हर बच्चे की देखभाल।",
       acadSeniorSecEyebrow: "वरिष्ठ माध्यमिक - कक्षा 11 और 12",
@@ -588,25 +597,25 @@
       acadArtsTitle: "कला / मानविकी",
       acadHowWeTeachEyebrow: "हम कैसे पढ़ाते हैं",
       acadBilingualTitle: "द्विभाषी माध्यम",
-      acadBilingualPara: "अवधारणाओं की स्पष्टता सुनिश्चित करने के लिए NCERT पाठ्यक्रम अंग्रेज़ी और हिंदी दोनों माध्यम में पढ़ाया जाता है।",
+      acadBilingualPara: "NCERT पाठ्यक्रम अंग्रेज़ी और हिंदी दोनों माध्यम में पढ़ाया जाता है, ताकि हर विषय की समझ साफ़ रहे।",
       acadExpTeachersTitle: "अनुभवी शिक्षक",
-      acadExpTeachersPara: "UBSE बोर्ड की तैयारी और छात्र मार्गदर्शन में वर्षों के अनुभव वाले समर्पित शिक्षक।",
-      acadBoardCoachTitle: "बोर्ड परीक्षा अतिरिक्त कक्षाएं",
-      acadBoardCoachPara: "कक्षा 10 और 12 के बोर्ड छात्रों के लिए अभ्यास पत्र और रिवीज़न सहित मुफ्त स्कूल के बाद कोचिंग।",
-      acadJourneyPara: "खेल भरी नर्सरी की शुरुआत से बोर्ड-तैयार सीनियर्स तक — हर स्तर पर एक संरचित, देखभाल भरा मार्ग।",
-      acadHowWeTeachHeading: "व्यावहारिक, व्यक्तिगत और प्रमाणित।",
-      acadHowWeTeachPara: "हमारा शिक्षण दृष्टिकोण पारंपरिक अनुशासन को आधुनिक तरीकों से जोड़ता है ताकि हर छात्र आत्मविश्वासी और तैयार हो।",
-      acadPCMPara: "भौतिकी, रसायन, गणित — इंजीनियरिंग, प्रौद्योगिकी और प्रतियोगी परीक्षाओं के लिए।",
-      acadPCBPara: "भौतिकी, रसायन, जीव विज्ञान — चिकित्सा, पैरामेडिकल और जीवन विज्ञान करियर के लिए।",
+      acadExpTeachersPara: "UBSE बोर्ड की तैयारी और छात्रों के मार्गदर्शन में वर्षों के अनुभव वाले समर्पित शिक्षक।",
+      acadBoardCoachTitle: "बोर्ड परीक्षा की अतिरिक्त कक्षाएं",
+      acadBoardCoachPara: "कक्षा 10 और 12 के बोर्ड छात्रों के लिए स्कूल के बाद मुफ्त कोचिंग, अभ्यास पत्र और रिवीज़न के साथ।",
+      acadJourneyPara: "नर्सरी की खेल भरी शुरुआत से लेकर बोर्ड परीक्षा के लिए तैयार सीनियर छात्रों तक — हर स्तर पर सुव्यवस्थित और देखभाल भरा सफ़र।",
+      acadHowWeTeachHeading: "व्यावहारिक, व्यक्तिगत और परखा हुआ।",
+      acadHowWeTeachPara: "हमारे पढ़ाने के तरीके में पारंपरिक अनुशासन और आधुनिक विधियां साथ चलती हैं, ताकि हर छात्र आत्मविश्वास से भरा और तैयार रहे।",
+      acadPCMPara: "भौतिकी, रसायन विज्ञान, गणित — इंजीनियरिंग, टेक्नोलॉजी और प्रतियोगी परीक्षाओं के लिए।",
+      acadPCBPara: "भौतिकी, रसायन विज्ञान, जीव विज्ञान — चिकित्सा, पैरामेडिकल और जीवन विज्ञान के करियर के लिए।",
       acadArtsPara: "हिंदी, अंग्रेज़ी, इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र — मानविकी, कानून, सिविल सेवा के लिए।",
       proceedPayment: "भुगतान करें",
       acadApplyBtn: "प्रवेश के लिए आवेदन करें",
-      acadExploreBtn: "कैंपस एक्सप्लोर करें",
+      acadExploreBtn: "कैंपस देखें",
       acadTrustEyebrow: "ये कक्षाएं देती हैं परिणाम",
-      acadTrustHeading: "20 राज्य टॉप-25 स्थान। 5 ब्लॉक टॉपर। 100% पास रिजल्ट 2026।",
-      acadTrustSub: "उत्तराखंड बोर्ड मेरिट लिस्ट में लगातार 4 साल — हाई स्कूल और इंटर दोनों।",
-      acadTrustBtn: "पूरे परिणाम और मेरिट लिस्ट देखें",
-      successPara: "आपकी प्रवेश पूछताछ प्राप्त हो गई है। हमारी टीम इसकी समीक्षा करेगी और स्कूल के कार्यदिवसों में 24 घंटे के भीतर आपसे संपर्क करेगी।",
+      acadTrustHeading: "राज्य टॉप-25 में 20 स्थान। 5 ब्लॉक टॉपर। 100% पास परिणाम 2026।",
+      acadTrustSub: "उत्तराखंड बोर्ड की मेरिट सूची में लगातार 4 वर्ष — हाई स्कूल और इंटरमीडिएट दोनों में।",
+      acadTrustBtn: "पूरे परिणाम और मेरिट सूची देखें",
+      successPara: "आपकी प्रवेश पूछताछ हमें मिल गई है। हमारी टीम इसे देखकर स्कूल के कार्य दिवसों में 24 घंटे के भीतर आपसे संपर्क करेगी।",
       transportHeading: "सुरक्षित और पर्यवेक्षित परिवहन",
       transportSub: "हर मार्ग पर GPS ट्रैकिंग, ऑनबोर्ड कैमरे और महिला कंडक्टर के साथ 11 वाहन।"
     }
@@ -651,7 +660,35 @@
     return getLocalSuccessPath();
   };
 
+  // ---- Analytics: count real contacts (owner request, 3 Dec) ----
+  // WhatsApp taps, phone taps, email taps and form sends go to Google Analytics as events.
+  // gtag only sends on the real website (see the page head), so local previews are not counted.
+  (function trackContacts() {
+    const send = (name, params) => { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} };
+    const where = (a) => a.closest(".top-utility-bar, .site-header") ? "header" : a.closest(".site-footer") ? "footer"
+      : a.closest(".whatsapp-float, .whatsapp-popup") ? "whatsapp_button" : "page";
+    document.addEventListener("click", (e) => {
+      const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      if (a.matches(".whatsapp-float") && document.querySelector(".whatsapp-popup")) return; // the float only opens the popup; the chat starts from a quick reply
+      const h = a.getAttribute("href") || "";
+      const p = { link_location: where(a), page_path: location.pathname };
+      if (/^tel:/i.test(h)) send("phone_click", p);
+      else if (/wa\.me|api\.whatsapp\.com/i.test(h)) send("whatsapp_click", p);
+      else if (/^mailto:/i.test(h)) send("email_click", p);
+    }, true);
+    document.addEventListener("submit", (e) => {
+      const f = e.target;
+      if (!f || f.tagName !== "FORM") return;
+      if (f.noValidate && typeof f.checkValidity === "function" && !f.checkValidity()) return;
+      send("generate_lead", { form_id: f.id || "form", page_path: location.pathname });
+    }, true);
+  })();
+
   const applyLanguage = (lang) => {
+    // Extra page dictionaries (assets/js/i18n/*.js) add their keys once (owner request, 3 Dec).
+    const X = window.KB_I18N_EXTRA;
+    if (X && !X.__merged) { Object.assign(t.en, X.en || {}); Object.assign(t.hi, X.hi || {}); X.__merged = true; }
     const dict = t[lang] || t.en;
     document.documentElement.lang = lang;
 
@@ -713,9 +750,26 @@
     const tagNow = lang === "hi" ? "सबके लिए शिक्षा, हर एक के लिए उत्कृष्टता।" : (cfg.tagline || "Education for All. Excellence for Each.");
     document.querySelectorAll(".js-school-name").forEach((el) => { el.textContent = nameNow; });
     document.querySelectorAll(".js-tagline").forEach((el) => { el.textContent = tagNow; });
+    // Shared footer text in both languages (owner request, 3 Dec).
+    const footHi = { about: "हमारे बारे में", academics: "शैक्षणिक", admissions: "प्रवेश", facilities: "सुविधाएं", staff: "शिक्षकगण",
+      results: "परिणाम", gallery: "गैलरी", news: "समाचार और सूचनाएं", contact: "संपर्क", careers: "करियर", fees: "शुल्क", faq: "सामान्य प्रश्न" };
+    document.querySelectorAll(".footer-links a").forEach((a) => {
+      if (a.hasAttribute("data-kb-hi")) return; // core.js owns these (Careers); touching them first made it keep the Hindi word in EN
+      const k = (a.getAttribute("href") || "").split(/[?#]/)[0].split("/").pop().replace(/\.html$/, "");
+      if (!a.dataset.en) a.dataset.en = a.textContent;
+      a.textContent = lang === "hi" && footHi[k] ? footHi[k] : a.dataset.en;
+    });
+    document.querySelectorAll(".js-address").forEach((el) => {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = lang === "hi" ? "गौझरिया, खटीमा, ऊधम सिंह नगर, उत्तराखंड 262308, भारत" : el.dataset.en;
+    });
+    document.querySelectorAll(".footer-copyright p").forEach((p) => {
+      const yr = (p.querySelector(".js-year") || {}).textContent || String(new Date().getFullYear());
+      p.innerHTML = "&copy; <span class=\"js-year\">" + yr + "</span> " + (lang === "hi" ? "खीमा बिष्ट इंटर कॉलेज। सर्वाधिकार सुरक्षित।" : "Kheema Bisht Inter College. All rights reserved.");
+    });
     document.querySelectorAll(".h1-lead").forEach((el) => {
       if (!el.dataset.en) el.dataset.en = el.textContent;
-      el.textContent = lang === "hi" ? "भविष्य के लिए तैयार विद्यार्थियों का घर" : el.dataset.en;
+      el.textContent = lang === "hi" ? "भविष्य के लिए तैयार छात्रों का घर" : el.dataset.en;
     });
 
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
@@ -930,6 +984,11 @@
       404: "Not Found"
     };
     const label = labels[fileName] || fileName.charAt(0).toUpperCase() + fileName.slice(1);
+    const labelsHi = { about: "हमारे बारे में", academics: "शैक्षणिक", admissions: "प्रवेश", facilities: "सुविधाएं", staff: "शिक्षकगण",
+      gallery: "गैलरी", news: "समाचार", contact: "संपर्क", fees: "शुल्क", faq: "सामान्य प्रश्न", results: "परिणाम",
+      "results-2026": "परिणाम 2026", careers: "करियर", "campus-3d": "3D कैंपस", "admission-success": "भेज दी गई", 404: "पेज नहीं मिला" };
+    t.en["bc_" + fileName] = label;
+    if (labelsHi[fileName]) t.hi["bc_" + fileName] = labelsHi[fileName];
 
     const inPages = path.includes("/pages/");
     const homeHref = inPages ? "../" : "./";
@@ -941,7 +1000,7 @@
     nav.innerHTML =
       '<div class="container"><ol>' +
       `<li><a href="${homeHref}" data-i18n="breadcrumbHome">Home</a></li>` +
-      `<li aria-current="page">${label}</li>` +
+      `<li aria-current="page" data-i18n="bc_${fileName}">${label}</li>` +
       "</ol></div>";
 
     main.insertBefore(nav, main.firstChild);
@@ -1122,7 +1181,7 @@
       floatBtn.rel = "noopener noreferrer";
       floatBtn.className = "whatsapp-float";
       floatBtn.setAttribute("aria-label", "Chat on WhatsApp");
-      floatBtn.innerHTML = `<span>${(t[currentLang] || t.en).whatsapp}</span>`;
+      floatBtn.innerHTML = `<span data-i18n="whatsapp">${(t[currentLang] || t.en).whatsapp}</span>`;
       document.body.appendChild(floatBtn);
     }
   }
@@ -1191,8 +1250,8 @@
       currentIdx = (idx + visible.length) % visible.length;
       const item = visible[currentIdx];
       lbImg.src = item.full;
-      lbImg.alt = item.alt || "";
-      if (lbCap) lbCap.textContent = item.alt || "";
+      lbImg.alt = cap(item);
+      if (lbCap) lbCap.textContent = cap(item);
       if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${visible.length}`;
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
@@ -1226,6 +1285,12 @@
       });
     }
 
+    // Hindi captions and tab names (assets/images/gallery/captions-hi.json; owner request, 3 Dec).
+    let HI = { tabs: {}, captions: {} };
+    const isHi = () => document.documentElement.lang === "hi";
+    const cap = (item) => (isHi() && HI.captions[item.slug]) || item.alt || "";
+    const hiReady = fetch(`${basePath}/captions-hi.json`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) HI = { tabs: j.tabs || {}, captions: j.captions || {} }; }).catch(() => {});
+
     const buildGrid = (items) => {
       visible = items;
       const grid = document.createElement("div");
@@ -1234,10 +1299,10 @@
         const fig = document.createElement("figure");
         fig.className = "gallery-photo";
         fig.innerHTML =
-          `<button type="button" class="gallery-photo-btn" aria-label="Open photo: ${item.alt || ""}">` +
-          `<img src="${item.thumb}" alt="${item.alt || ""}" loading="lazy" decoding="async" />` +
+          `<button type="button" class="gallery-photo-btn" aria-label="${isHi() ? "फ़ोटो खोलें" : "Open photo"}: ${cap(item)}">` +
+          `<img src="${item.thumb}" alt="${cap(item)}" loading="lazy" decoding="async" />` +
           "</button>" +
-          `<figcaption>${item.alt || ""}</figcaption>`;
+          `<figcaption>${cap(item)}</figcaption>`;
         fig.querySelector("button").addEventListener("click", () => openLightbox(idx));
         // If a thumbnail fails to load, mark the card but keep layout stable.
         fig.querySelector("img").addEventListener("error", () => {
@@ -1248,7 +1313,7 @@
       return grid;
     };
 
-    fetch(manifestUrl)
+    hiReady.then(() => fetch(manifestUrl))
       .then((res) => {
         if (!res.ok) throw new Error("manifest load failed: " + res.status);
         return res.json();
@@ -1290,7 +1355,8 @@
           btn.setAttribute("role", "tab");
           btn.dataset.category = key;
           const count = key === "all" ? allItems.length : manifest[key].length;
-          btn.innerHTML = `${CATEGORY_LABELS[key] || key} <span class="gallery-tab-count">${count}</span>`;
+          btn.dataset.count = count;
+          btn.innerHTML = `${(isHi() && HI.tabs[key]) || CATEGORY_LABELS[key] || key} <span class="gallery-tab-count">${count}</span>`;
           tabs.appendChild(btn);
           tabButtons[key] = btn;
         });
@@ -1317,9 +1383,19 @@
 
         // Default view: "all"
         showCategory("all");
+
+        // Language switch: relabel the tabs and redraw the current photos.
+        new MutationObserver(() => {
+          tabKeys.forEach((key) => {
+            const b = tabButtons[key];
+            b.innerHTML = `${(isHi() && HI.tabs[key]) || CATEGORY_LABELS[key] || key} <span class="gallery-tab-count">${b.dataset.count}</span>`;
+          });
+          const active = tabKeys.find((k) => tabButtons[k].classList.contains("active")) || "all";
+          showCategory(active);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       })
       .catch((err) => {
-        root.innerHTML = `<p class="gallery-error">Could not load photos (${err.message}). Please try refreshing.</p>`;
+        root.innerHTML = `<p class="gallery-error">${document.documentElement.lang === "hi" ? "फ़ोटो लोड नहीं हो सकीं। कृपया पेज रीफ़्रेश करें।" : `Could not load photos (${err.message}). Please try refreshing.`}</p>`;
       });
   })();
 
@@ -1388,6 +1464,17 @@
     }
   }
 
+  // Hindi month names for notice dates (news page, owner Hindi request 3 Dec)
+  function hiDate(s) {
+    const M = { Jan: "जनवरी", Feb: "फ़रवरी", Mar: "मार्च", Apr: "अप्रैल", May: "मई", Jun: "जून", Jul: "जुलाई",
+      Aug: "अगस्त", Sep: "सितंबर", Oct: "अक्टूबर", Nov: "नवंबर", Dec: "दिसंबर" };
+    return String(s).replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?/g, (m, k) => M[k]);
+  }
+  // Text that core.js switches on every language change: data-kb-en / data-kb-hi, current language shown now
+  function kbPair(el, en, hi) {
+    el.setAttribute("data-kb-en", en); el.setAttribute("data-kb-hi", hi);
+    el.textContent = document.documentElement.lang === "hi" ? hi : en;
+  }
   const newsList = document.querySelector("#news-list");
   const newsStatus = document.querySelector("#news-status");
   if (newsList) {
@@ -1399,15 +1486,18 @@
       })
       .then((items) => {
         if (!Array.isArray(items)) throw new Error("Invalid news format.");
-        newsList.innerHTML = items
-          .map((item) => `<li><strong>${item.date}:</strong> ${item.title}</li>`)
-          .join("");
+        newsList.innerHTML = items.map(() => "<li><strong></strong> <span></span></li>").join("");
+        newsList.querySelectorAll("li").forEach((li, i) => {
+          const item = items[i];
+          kbPair(li.querySelector("strong"), `${item.date}:`, `${hiDate(item.date)}:`);
+          kbPair(li.querySelector("span"), item.title, item.title_hi || item.title);
+        });
         if (newsStatus) newsStatus.textContent = "";
       })
       .catch(() => {
         if (newsStatus) {
-          newsStatus.textContent =
-            "Could not load latest notices. Please check assets/data/news.json.";
+          kbPair(newsStatus, "Could not load latest notices. Please check assets/data/news.json.",
+            "नवीनतम सूचनाएं लोड नहीं हो सकीं। कृपया थोड़ी देर बाद फिर देखें।");
         }
       });
   }
@@ -1570,7 +1660,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
       </svg>
-      <span class="whatsapp-float-label">Chat with us</span>
+      <span class="whatsapp-float-label" data-i18n="waChatWithUs">${(t[document.documentElement.lang === "hi" ? "hi" : "en"] || t.en).waChatWithUs}</span>
     `;
     document.body.appendChild(a);
 
@@ -1604,7 +1694,7 @@
           year: "numeric"
         });
         if (lastUpdatedEl) {
-          lastUpdatedEl.textContent = `Last updated: ${formatted}`;
+          kbPair(lastUpdatedEl, `Last updated: ${formatted}`, `अंतिम अपडेट: ${hiDate(formatted)}`);
         }
       })
       .catch(() => {});
@@ -1826,11 +1916,16 @@
     const waUrl = (text) => `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
 
     const QUICK_REPLIES = [
-      { label: "Admission info for my child",  msg: "Hello, I want admission information for my child." },
-      { label: "Schedule a campus visit",       msg: "Hello, I would like to visit the campus. When is a good time?" },
-      { label: "Fee details & payment options", msg: "Hello, can you share the fee details and payment options?" },
-      { label: "Transport / school bus routes", msg: "Hello, does your school bus serve my area? Please share route details." },
-      { label: "Something else",                msg: "Hello, I have a question about Kheema Bisht Inter College." }
+      { label: "Admission info for my child",  msg: "Hello, I want admission information for my child.",
+        hi: "बच्चे के प्रवेश की जानकारी", hiMsg: "नमस्ते, मुझे अपने बच्चे के प्रवेश की जानकारी चाहिए।" },
+      { label: "Schedule a campus visit",       msg: "Hello, I would like to visit the campus. When is a good time?",
+        hi: "स्कूल देखने आने का समय", hiMsg: "नमस्ते, हम स्कूल देखने आना चाहते हैं। कब आना ठीक रहेगा?" },
+      { label: "Fee details & payment options", msg: "Hello, can you share the fee details and payment options?",
+        hi: "शुल्क और भुगतान की जानकारी", hiMsg: "नमस्ते, कृपया शुल्क और भुगतान के तरीकों की जानकारी भेजें।" },
+      { label: "Transport / school bus routes", msg: "Hello, does your school bus serve my area? Please share route details.",
+        hi: "स्कूल बस और रूट की जानकारी", hiMsg: "नमस्ते, क्या स्कूल बस हमारे इलाके में आती है? कृपया रूट की जानकारी भेजें।" },
+      { label: "Something else",                msg: "Hello, I have a question about Kheema Bisht Inter College.",
+        hi: "कुछ और पूछना है", hiMsg: "नमस्ते, मुझे खीमा बिष्ट इंटर कॉलेज के बारे में कुछ पूछना है।" }
     ];
 
     const popup = document.createElement("div");
@@ -1845,13 +1940,13 @@
           </svg>
         </div>
         <div class="whatsapp-popup-header-text">
-          <p class="whatsapp-popup-header-title">KBIC Admissions</p>
-          <p class="whatsapp-popup-header-sub">Usually replies within 1 hour</p>
+          <p class="whatsapp-popup-header-title" data-i18n="waPopTitle">KBIC Admissions</p>
+          <p class="whatsapp-popup-header-sub" data-i18n="waPopSub">Usually replies within 1 hour</p>
         </div>
         <button type="button" class="whatsapp-popup-close" aria-label="Close">&times;</button>
       </div>
       <div class="whatsapp-popup-body">
-        <div class="whatsapp-popup-greeting">
+        <div class="whatsapp-popup-greeting" data-i18n-html="waPopGreeting">
           <strong>Namaste!</strong> How can we help you today? Tap any option below to start a WhatsApp chat with our admissions team.
         </div>
         <div class="whatsapp-popup-actions"></div>
@@ -1871,6 +1966,19 @@
       actionsWrap.appendChild(a);
     });
     document.body.appendChild(popup);
+    // Popup text and pre-filled messages follow the page language (owner Hindi request, 3 Dec)
+    const paintPopup = () => {
+      const hi = document.documentElement.lang === "hi", D = t[hi ? "hi" : "en"] || t.en;
+      popup.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (D[k]) el.textContent = D[k]; });
+      popup.querySelectorAll("[data-i18n-html]").forEach((el) => { const k = el.getAttribute("data-i18n-html"); if (D[k]) el.innerHTML = D[k]; });
+      actionsWrap.querySelectorAll(".whatsapp-quick-reply").forEach((a, i) => {
+        const r = QUICK_REPLIES[i]; if (!r) return;
+        a.textContent = hi ? r.hi : r.label;
+        a.href = waUrl(hi ? r.hiMsg : r.msg);
+      });
+    };
+    paintPopup();
+    new MutationObserver(paintPopup).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
     // Intercept the float click → toggle popup instead of going straight to WA
     // (Keep the existing href as a fallback for no-JS / screen reader users)

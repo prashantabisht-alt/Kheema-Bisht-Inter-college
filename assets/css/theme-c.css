@@ -3444,3 +3444,18 @@ body:has(.pwa-install-banner.is-visible) .kb-ts { bottom: 150px; }
 .hero-trace .lamp-halo { mix-blend-mode: screen; }
 
 .hero-trace image.lamp-window { mix-blend-mode: normal; }
+/* Hindi: the top bar's "Follow us" label (owner request, 3 Dec) */
+html[lang="hi"] .top-utility-social::before { content: "हमें फ़ॉलो करें"; }
+/* Hindi: keep the results award plaque title at its designed size (owner polish, 3 Dec) */
+:lang(hi) .rs-award-title:not(.is-latin) { font-size: clamp(1.55rem, 2.6vw, 2.3rem); }
+/* Hindi review (3 Dec): the top bar's "Follow us" label shows only on wide screens in English;
+   the Hindi label was showing on phones too, where it wrapped and was cut off. */
+@media (max-width: 959.98px) { html[lang="hi"] .top-utility-social::before { content: none; } }
+html[lang="hi"] .top-utility-social::before { white-space: nowrap; }
+
+/* Hindi notice dates: upright Devanagari (owner Hindi request, 3 Dec) */
+:lang(hi) #news-list > li > strong:first-child { font-style: normal; font-family: inherit; }
+/* Hindi review (3 Dec): the mission, vision and staff-pledge sentences use the Hindi heading face,
+   so their dashes and digits are not the hairline Latin ones (they looked faint beside Devanagari). */
+:lang(hi) .mvv-statement p, :lang(hi) .staff-pledge { font-family: var(--f-display); }
+:lang(hi) .mvv-statement p { line-height: 1.6; }

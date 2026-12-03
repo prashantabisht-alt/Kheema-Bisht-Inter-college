@@ -2,6 +2,7 @@
   {
     "date": "24 May 2026",
     "title": "Teacher-Parent Meeting (PTM) — 24 May 2026",
+    "title_hi": "शिक्षक-अभिभावक मीटिंग (PTM) — 24 मई 2026",
     "details": [
       "शिक्षक-अभिभावक मीटिंग — Sunday, 24 May 2026",
       "Time: 7:30 AM to 11:00 AM",
@@ -12,6 +13,7 @@
   {
     "date": "30 Apr 2026",
     "title": "Bhaskar Kholia — 1st Rank (District) in Hindustan Olympiad",
+    "title_hi": "Bhaskar Kholia — हिंदुस्तान ओलंपियाड में जनपद स्तर पर प्रथम स्थान",
     "details": [
       "भास्कर खोलिया — हिंदुस्तान ओलंपियाड (जनपद स्तर) में प्रथम स्थान",
       "District Topper, Rank 1 — Hindustan Olympiad 2025",
@@ -22,6 +24,7 @@
   {
     "date": "30 Apr 2026",
     "title": "Buddha Purnima Holiday (1 May) & Monthly Exams from 5 May",
+    "title_hi": "बुद्ध पूर्णिमा का अवकाश (1 मई) और 5 मई से मासिक परीक्षाएं",
     "details": [
       "विद्यालय में अवकाश रहेगा — Friday, 1 May 2026 (Buddha Purnima)",
       "School reopens as usual on Saturday, 2 May 2026",
@@ -32,6 +35,7 @@
   {
     "date": "25 Apr 2026",
     "title": "UBSE Result 2026 — 4 Students in State Top 25 Merit List!",
+    "title_hi": "UBSE परिणाम 2026 — राज्य की टॉप 25 मेरिट सूची में 4 छात्र!",
     "pinned": true,
     "details": [
       "Daksh Kumar Arya — State Rank 19 (Block Topper, 468/500)",
@@ -45,6 +49,7 @@
   {
     "date": "08 Apr 2026",
     "title": "New School Timings from 9 April (Summer Schedule)",
+    "title_hi": "9 अप्रैल से स्कूल का नया समय (गर्मियों की समय-सारणी)",
     "details": [
       "School starts at 7:30 AM",
       "Nursery to UKG: dismissal 1:05 PM",
@@ -55,6 +60,7 @@
   {
     "date": "13 Apr 2026",
     "title": "Holiday on 14 April — Vaisakhi & Dr. B.R. Ambedkar Jayanti",
+    "title_hi": "14 अप्रैल को अवकाश — बैसाखी और डॉ. बी.आर. अंबेडकर जयंती",
     "details": [
       "विद्यालय में अवकाश रहेगा (Tuesday, 14 April 2026)",
       "School reopens as usual on Wednesday, 15 April 2026"
@@ -63,6 +69,7 @@
   {
     "date": "30 Mar 2026",
     "title": "The Excellence Award & Felicitation Ceremony",
+    "title_hi": "उत्कृष्टता पुरस्कार एवं सम्मान समारोह",
     "details": [
       "Performances, Awards & Celebrations",
       "Monday, 30 March 2026 at 8:30 AM"
@@ -70,18 +77,22 @@
   },
   {
     "date": "12 Feb 2026",
-    "title": "Farewell Ceremony — Class XII Batch 2025-26"
+    "title": "Farewell Ceremony — Class XII Batch 2025-26",
+    "title_hi": "विदाई समारोह — कक्षा 12, बैच 2025-26"
   },
   {
     "date": "03 Mar 2026",
-    "title": "Admissions Open for 2026-27 Academic Year"
+    "title": "Admissions Open for 2026-27 Academic Year",
+    "title_hi": "शैक्षणिक सत्र 2026-27 के लिए प्रवेश शुरू"
   },
   {
     "date": "15 Mar 2026",
-    "title": "Board Exam Preparation Workshop - Classes X & XII"
+    "title": "Board Exam Preparation Workshop - Classes X & XII",
+    "title_hi": "बोर्ड परीक्षा तैयारी कार्यशाला — कक्षा 10 और 12"
   },
   {
     "date": "26 Jan 2026",
-    "title": "Republic Day Celebration & Flag Hoisting Ceremony"
+    "title": "Republic Day Celebration & Flag Hoisting Ceremony",
+    "title_hi": "गणतंत्र दिवस समारोह और ध्वजारोहण"
   }
 ]

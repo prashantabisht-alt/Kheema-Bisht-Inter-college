@@ -379,7 +379,7 @@
 .success-timeline .step { border-top-color: var(--hair); }
 .success-timeline .step:last-child { border-bottom: 1px solid var(--hair); }
 .success-step-title { font-size: 1.4rem; line-height: 1.3; color: var(--fg-strong); margin-bottom: 8px; }
-:lang(hi) .success-step-title:not(.is-latin) { font-weight: 400; }
+:lang(hi) .success-step-title:not(.is-latin) { font-weight: 400; font-size: 1.4rem; }
 .success-timeline p { line-height: 1.7; }
 .success-timeline strong.doc {
   color: var(--fg-strong);
