@@ -237,3 +237,9 @@
 .dusk-band, .fame, .helpdesk-band { position: relative; isolation: isolate; }
 .kb-sky-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
 .dusk-band > .container, .fame > .container, .helpdesk-band > .container { position: relative; z-index: 1; }
+
+/* Fix (3 Dec): on phones the scroll-linked push-in could leave the home photo unpainted
+   before the first scroll. Phones keep a still photo; the push-in stays on wide screens. */
+@media (max-width: 959px) {
+  html.kb-on .hero-frame { animation: none !important; }
+}

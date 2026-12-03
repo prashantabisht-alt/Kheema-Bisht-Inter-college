@@ -409,6 +409,37 @@
       evs = still ? [] : [[w, 'pointermove', onMove], [w, 'pointerdown', onDown], [w, 'blur', onOut], [d.documentElement, 'pointerleave', onOut],
         [w, 'touchstart', onTouch], [w, 'touchmove', onTouch], [w, 'touchend', onTouch], [w, 'touchcancel', onTouch], [d, 'visibilitychange', play]];
     evs.forEach(function (v) { v[0].addEventListener(v[1], v[2], PASSIVE); });
+
+    /* Phones (owner request, 3 Dec): no mouse, so the sky answers the finger and the scroll.
+       The pull lingers after the finger lifts, follows the finger's spot while the page scrolls,
+       and when nobody touches for a while a slow "ghost" light drifts through the sky. */
+    (function phoneSky() {
+      if (!(w.matchMedia && w.matchMedia('(pointer: coarse)').matches)) return;
+      if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var lastTouch = 0, down = false, lx = -1, ly = -1, offT = 0, scT = 0, t0 = Date.now();
+      function off(ms) { clearTimeout(offT); offT = setTimeout(function () { if (!down) ptr.on = false; }, ms); }
+      w.addEventListener('touchstart', function (e) { down = true; lastTouch = Date.now(); var p = e.touches[0]; if (p) { lx = p.clientX; ly = p.clientY; } }, PASSIVE);
+      w.addEventListener('touchmove', function (e) { lastTouch = Date.now(); var p = e.touches[0]; if (p) { lx = p.clientX; ly = p.clientY; } }, PASSIVE);
+      w.addEventListener('touchend', function () { down = false; lastTouch = Date.now(); if (lx >= 0) { ptr.cx = lx; ptr.cy = ly; ptr.on = true; off(1500); } }, PASSIVE);
+      w.addEventListener('scroll', function () {
+        if (down) return; lastTouch = Date.now();
+        ptr.cx = lx >= 0 ? lx : w.innerWidth * 0.55; ptr.cy = ly >= 0 ? ly : w.innerHeight * 0.4; ptr.on = true;
+        clearTimeout(scT); scT = setTimeout(function () { off(500); }, 250);
+      }, PASSIVE);
+      (function wander() {
+        var now = Date.now();
+        if (!down && now - lastTouch > 3500 && !d.hidden) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < w.innerHeight && r.width > 0) {
+            var t = (now - t0) / 1000;
+            ptr.cx = r.left + r.width * (0.5 + 0.38 * Math.sin(t * 0.33));
+            ptr.cy = r.top + r.height * (0.42 + 0.28 * Math.sin(t * 0.47 + 1.3));
+            ptr.on = true;
+          }
+        }
+        w.requestAnimationFrame(wander);
+      })();
+    })();
     if (mq.addEventListener) mq.addEventListener('change', onMq);
     ro.observe(cv); io.observe(cv);
     // the still constellation is placed once: place it again when the fonts and the page have settled
