@@ -243,3 +243,9 @@
 @media (max-width: 959px) {
   html.kb-on .hero-frame { animation: none !important; }
 }
+
+/* Owner request (3 Dec): on phones, one constellation lives in the free sky at the top right,
+   beside the school name (the extra sky set is boxed into that corner). */
+@media (max-width: 699px) {
+  .hero-sky.hero-con-sky { left: 64% !important; right: 0 !important; top: 0 !important; height: 26% !important; bottom: auto !important; }
+}

@@ -129,7 +129,7 @@
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     el.insertBefore(cv, el.firstChild);
 
-    function maxCount() { var n = parseInt(opt.count, 10); return n > 0 ? n : W < 700 ? 1 : 2; }
+    function maxCount() { var n = parseInt(opt.count, 10); n = n > 0 ? n : W < 700 ? 1 : 2; return W < 700 ? Math.min(n, 1) : n; }  /* phones: one at a time (owner, 3 Dec) */
     // light left at height y: 1 in the sky, 0 at the bottom edge of the band (and at a top edge below 0)
     function fy(y) { var f = 0.24 * (y1 - y0); return clamp(Math.min((y1 - y) / f, b0 > 0 ? (y - y0) / (f * 0.5) : 1)); }
 
@@ -416,6 +416,7 @@
     (function phoneSky() {
       if (!(w.matchMedia && w.matchMedia('(pointer: coarse)').matches)) return;
       if (w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      return;  /* constellations on phones: no drifting ghost (too busy); finger and taps only */
       var lastTouch = 0, down = false, lx = -1, ly = -1, offT = 0, scT = 0, t0 = Date.now();
       function off(ms) { clearTimeout(offT); offT = setTimeout(function () { if (!down) ptr.on = false; }, ms); }
       w.addEventListener('touchstart', function (e) { down = true; lastTouch = Date.now(); var p = e.touches[0]; if (p) { lx = p.clientX; ly = p.clientY; } }, PASSIVE);
@@ -465,6 +466,14 @@
     instances: live,
     shapes: SHAPES
   };
-  function auto() { [].forEach.call(d.querySelectorAll('[data-fx~="constellation"]'), function (el) { if (!el.__kbCon) init(el); }); }
+  function auto() {
+    var phone = w.matchMedia && w.matchMedia('(max-width: 699px)').matches, seen = 0;
+    [].forEach.call(d.querySelectorAll('[data-fx~="constellation"]'), function (el) {
+      if (el.__kbCon) return;
+      /* phones (owner, 3 Dec): skip the extra sky set, and keep only every other section's constellations */
+      if (phone && el.classList.contains('kb-sky-layer') && (seen++ % 2)) return;
+      init(el);
+    });
+  }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', auto); else auto();
 })(window, document);

@@ -110,10 +110,11 @@
     if (el.__kbGalaxy) el.__kbGalaxy.destroy();
     o = o || {};
     var opt = read(el, o), cv = d.createElement('canvas'), ctx = cv.getContext('2d'),
+      phoneHdr = (w.innerWidth < 600) && el.classList && el.classList.contains('site-header') && !(o && o.noPhoneBoost),
       mq = w.matchMedia('(prefers-reduced-motion: reduce)'), still = mq.matches,
       cols = list(opt.colors).map(rgb), spr = cols.map(sprite), glow = list(opt.glow).map(rgb),
       blue = glow[0] || [95, 134, 220], pale = glow[1] || [230, 236, 210], paleSpr = sprite(pale),
-      sh = OFF.test(opt.shoot) ? null : opt.shoot.split(',').map(Number),
+      sh = OFF.test(opt.shoot) ? null : (phoneHdr ? '2.5,5.5' : opt.shoot).split(',').map(Number),
       W = 0, H = 0, Wb = 0, Hb = 0, Ht = 0, dpr = 1, mob = 1, back = null, far = null, mid = null, gal = null,
       stars = [], shots = [], calm = [], mask = null, sig = '', t = 0, last = 0, raf = 0, seen = true, nextShot = 2.5 + rnd() * 2.5, lastShot = -9, look = 0,
       ptr = { cx: 0, cy: 0, on: false, x: 0, y: 0, e: 0 }, touch = null,
@@ -285,7 +286,7 @@
       if (!w2 || !h2) return;
       var i, n;
       if (W) for (i = 0; i < stars.length; i++) stars[i].x *= w2 / W;
-      W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, 2); mob = W < 600 ? 0.6 : 1;
+      W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, 2); mob = W < 600 ? (phoneHdr ? 1.5 : 0.6) : 1; if (phoneHdr) { opt.calmLevel = Math.max(opt.calmLevel, 0.65); opt.quietLevel = Math.max(opt.quietLevel, 0.8); }  /* phones (owner, 3 Dec): a richer header sky */
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       // a new width, or a taller band, needs a new sky; a shorter band only crops the one we have
       if (!back || Math.abs(W - Wb) > 0.5 || H > Ht || Math.abs(H - Hb) > 14) build(); else measure();
