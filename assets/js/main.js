@@ -708,6 +708,16 @@
       if (key && dict[key]) el.textContent = dict[key];
     });
 
+    // School name, tagline and the hero lead line follow the language too (owner, 3 Dec).
+    const nameNow = lang === "hi" ? "खीमा बिष्ट इंटर कॉलेज" : (cfg.schoolName || "Kheema Bisht Inter College");
+    const tagNow = lang === "hi" ? "सबके लिए शिक्षा, हर एक के लिए उत्कृष्टता।" : (cfg.tagline || "Education for All. Excellence for Each.");
+    document.querySelectorAll(".js-school-name").forEach((el) => { el.textContent = nameNow; });
+    document.querySelectorAll(".js-tagline").forEach((el) => { el.textContent = tagNow; });
+    document.querySelectorAll(".h1-lead").forEach((el) => {
+      if (!el.dataset.en) el.dataset.en = el.textContent;
+      el.textContent = lang === "hi" ? "भविष्य के लिए तैयार विद्यार्थियों का घर" : el.dataset.en;
+    });
+
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       const key = el.getAttribute("data-i18n-html");
       if (key && dict[key]) el.innerHTML = dict[key];
