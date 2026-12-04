@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
   ],
   counters: {
     students: 1800,
-    faculty: 95,
+    faculty: 85,
     years: 25
   },
   images: {
