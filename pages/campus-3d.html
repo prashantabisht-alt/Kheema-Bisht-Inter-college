@@ -4632,7 +4632,7 @@
         lb: [STP.x1 - (STP.n - 1) * STP.tread - 0.9, (STP.z1 + STP.z2) / 2], lt: [STP.x1 + 0.5, (STP.z1 + STP.z2) / 2, STP.y], ls: [STP.x1 + 0.42, STP.z2 - 0.8, STP.y], lse: [STP.x2 - 0.42, STP.z2 - 0.8, STP.y],
         lte: [STP.x2 - 0.5, (STP.z1 + STP.z2) / 2, STP.y], lbe: [STP.x2 + (STP.n - 1) * STP.tread + 0.9, (STP.z1 + STP.z2) / 2],
         gt: [-3.3, 6.8], w1: [-0.6, 8.6], w2: [0.4, 13.0], wcs: [WC.x + 4.1, WC.z1 - 3.2], gin: [3.0, 11.2], g1: [9.0, 12.2], g2: [14.6, 13.6], pts: [PTc.x - 4.4, PTc.z - 2.4],
-        g25: [26.0, 12.4], cmid: [Math.max(STAIR_X, BD.x1 + 4.5), 16], skp: [SKc.x + 1.6, SKc.z + 3.0], c56: [(STAIR_X + CT.x0) / 2 + 4, 16], bdw: [BD.x1 + 1.8, BD.net + 1.2],
+        g25: [28.0, 12.4], cmid: [Math.max(STAIR_X, BD.x1 + 4.5), 16], skp: [SKc.x + 1.6, SKc.z + 3.0], c56: [(STAIR_X + CT.x0) / 2 + 4, 16], bdw: [BD.x1 + 1.8, BD.net + 1.2],
         s40: [Math.max(STAIR_X, BD.x1 + 4.5), ZS], s60: [CT.x0 - 4, ZS], bbs: [(CT.x0 + CT.x1) / 2 + 1, CT.z1 + 2.5], bbn: [(CT.x0 + CT.x1) / 2 - 1.8, CT.z0 - 2.1],
         ev1: [HM.FX - 2.6, HM.Z0 - 4.6], e88: [CT.x1 + 2.2, CT.z0 + 2], dcs: [HM.FX - 1.4, HM.Z0 + 5.5], ev2: [VB.x1 + 3.6, HM.Z0 - 4.6], ev3: [VB.x1 + 3.6, -4], vbs: [VB.x1 + 2.6, VB.net + 1.4],
         p1: [-0.45, -1.0], p2: [-0.45, -14.7], p3: [0.6, -14.8], nur: [2.8, -14.85]
@@ -6388,8 +6388,9 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         // if the scene is switched off while you play (night, Students off), the lv2 tick stops calling the step: give it back at once
         const rDrop = () => { if (R.on) { RA.step = R.orig; R.on = false; const J = RF[2]; J.x = RC.x; J.z = RC.z; } if (ACT === 'rope') { ACT = null; resetPose(); } R.ph = 'off'; chipNow = true; };
 
-        // ---------------- the school bell (a hand-rung bell on a little frame at the west end of the stage) ----------------
-        const BL = { x: SX1 - 1.25, z: SZ2 - 0.9 }, BELL = { t: 9, cd: 0, look: 0 };
+        // ---------------- the school bell (a hand-rung bell on a little frame on the paving just past the end corner of the low hedge) ----------------
+        const HEDGE_END = { x: 24.3, z: 6.95 };   // the east end of hedge(1.9, 6.95, 24.3, 6.95): the same two literals as in the garden block
+        const BL = { x: HEDGE_END.x + 1.0, z: HEDGE_END.z + 0.1 }, BELL = { t: 9, cd: 0, look: 0 };
         const bellG = new THREE.Group(); bellG.position.set(BL.x, 0, BL.z); scene.add(bellG);
         const bellPiv = new THREE.Group(); bellPiv.position.y = 2.05; bellG.add(bellPiv);
         // 3 draw calls (+1 shadow): the frame, the brass bell with its clapper, the yoke with the pull rope; each merged into one mesh with vertex colours
