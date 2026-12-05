@@ -2933,6 +2933,188 @@
           if (list) list.forEach(([n, t]) => e.FX[n] && e.FX[n](t)); else e.tick(0, sec, mode);
           return oc.startRendering().then(b => ({ b, log: e.E.log, notes: e.E.notes })); } };
     }
+    {
+      // Living campus: more students walking (instanced), children on the trampoline, the flag on the courtyard pole,
+      // trees and palms moving in the wind, Diwali-night bulbs that twinkle, fireworks far away, clouds drifting.
+      const lvRM = matchMedia('(prefers-reduced-motion: reduce)').matches, lvT = { value: 0 }, lvWind = new THREE.Vector2(0.6, 0.8);
+      const lvRnd = (a, b) => a + Math.random() * (b - a);
+      const lvHooks = [];
+      // ---------- students: one InstancedMesh each for bodies, legs and arms (3 draw calls + 3 shadow calls for all) ----------
+      {
+        const SENT = [1, 0, 1], col = new THREE.Color();
+        const merge = parts => { const Pp = [], Nn = [], Cc = [];
+          for (const [g0, hex] of parts) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal; let c = SENT; if (hex !== null) { col.set(hex).convertSRGBToLinear(); c = [col.r, col.g, col.b]; }
+            for (let i = 0; i < p.count; i++) { Pp.push(p.getX(i), p.getY(i), p.getZ(i)); Nn.push(n.getX(i), n.getY(i), n.getZ(i)); Cc.push(c[0], c[1], c[2]); } }
+          const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); return out; };
+        const box = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
+        const ball = (r, x, y, z, half) => { const g = half ? new THREE.SphereGeometry(r, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.SphereGeometry(r, 12, 9); g.translate(x, y, z); return g; };
+        const SKIN = 0xb9805a, HAIR = 0x18120e, SHOE = 0x111111;
+        // null = the uniform colour, taken per student from instanceColor
+        const gBody = merge([[box(0.36, 0.52, 0.2, 0, 0.98, 0), null], [ball(0.11, 0, 1.38, 0), SKIN], [ball(0.115, 0, 1.39, 0, true), HAIR]]);
+        const gLeg = merge([[box(0.11, 0.72, 0.13, 0, -0.36, 0), null], [box(0.12, 0.06, 0.2, 0, -0.69, 0.03), SHOE]]);
+        const gArm = merge([[box(0.09, 0.42, 0.1, 0, -0.21, 0), null], [box(0.08, 0.09, 0.09, 0, -0.46, 0), SKIN]]);
+        const pm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: 0.22 });
+        pm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>',
+          '#if defined( USE_COLOR ) && defined( USE_INSTANCING_COLOR )\n\tvColor = ( color.r > 0.99 && color.g < 0.01 && color.b > 0.99 ) ? instanceColor.rgb : color.rgb;\n#else\n#include <color_vertex>\n#endif'); };
+        pm.customProgramCacheKey = () => 'lv-people';
+        const OUT = [[0xf4f4f4, 0x46505d], [0x8e1b1b, 0x8e1b1b], [0x1f2f6b, 0x1f2f6b], [0x1f6f3a, 0x1f6f3a], [0xf4f4f4, 0x1f2f6b]];
+        // free rectangles (checked against every wall, pot, pole and step); far from the badminton court and the volleyball ground
+        const ZONES = [
+          [[48.0, 66.3, 4.2, 17.4], 0.03, 5, 0], [[41.9, 46.6, 9.4, 17.4], 0, 2, 0],          // courtyard
+          [[3.8, 23.2, 10.1, 14.6], 0.02, 3, 1], [[15.0, 23.2, 10.1, 20.2], 0.02, 2, 1],      // children running on the grass
+          [[7, 33.5, -2.3, -1.25], PL + 0.02, 2, 0], [[7, 33.5, -2.3, -1.25], F2, 2, 0],        // old building corridors
+          [[4.2, 61.5, 22.7, 24.1], window.__nb.lift + PL * window.__nb.sy, 3, 0]];              // new building corridor
+        const TRAMP = [[5.15, -16.95, 0.6], [6.1, -17.5, -2.5]];                                 // two children jumping on the trampoline
+        const AG = [], mine = new Set(), moving = [];
+        const mkAgent = (x, y, z, s, kind, rot) => { const g = new THREE.Object3D(); g.rotation.order = 'YXZ'; g.position.set(x, y, z); g.rotation.y = rot; g.scale.setScalar(s);
+          const legs = [-1, 1].map(sd => { const o = new THREE.Object3D(); o.position.set(sd * 0.08, 0.72, 0); g.add(o); return o; });
+          const arms = [-1, 1].map(sd => { const o = new THREE.Object3D(); o.position.set(sd * 0.23, 1.2, 0); g.add(o); return o; });
+          const a = { g, legs, arms, kind, y0: y, out: OUT[Math.floor(Math.random() * OUT.length)] }; AG.push(a); return a; };
+        for (const [r, y, n, kid] of ZONES) for (let i = 0; i < n; i++) {
+          const a = mkAgent(lvRnd(r[0], r[1]), y, lvRnd(r[2], r[3]), kid ? lvRnd(0.7, 0.8) : lvRnd(0.86, 1.04), kid ? 'run' : 'walk', lvRnd(0, 6.28));
+          Object.assign(a, { r, tx: a.g.position.x, tz: a.g.position.z, wait: lvRnd(0, 3), sp: kid ? lvRnd(2.3, 3.0) : lvRnd(0.9, 1.35), ph: lvRnd(0, 6), sw: 0, lt: NaN, lz: NaN, st: 0 });
+          moving.push(a); }
+        for (const [x, z, rot] of TRAMP) Object.assign(mkAgent(x, 0.655, z, 0.72, 'jump', rot), { jt: lvRnd(0, 1) });
+        const N = AG.length, imB = new THREE.InstancedMesh(gBody, pm, N), imL = new THREE.InstancedMesh(gLeg, pm, N * 2), imA = new THREE.InstancedMesh(gArm, pm, N * 2);
+        AG.forEach((a, i) => { col.set(a.out[0]).convertSRGBToLinear(); imB.setColorAt(i, col); imA.setColorAt(2 * i, col); imA.setColorAt(2 * i + 1, col); col.set(a.out[1]).convertSRGBToLinear(); imL.setColorAt(2 * i, col); imL.setColorAt(2 * i + 1, col); });
+        for (const im of [imB, imL, imA]) { im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; im.castShadow = true; im.userData.keep = true; im.userData.noHit = true; studentsG.add(im); }
+        // where the standing students are, so the new walkers step around them
+        const others = new Set(wanderers.map(w => w.g)), stat = [];
+        for (const o of studentsG.children) if (o.isGroup && !others.has(o)) stat.push(o.position.x, o.position.y, o.position.z);
+        const R = 0.55, R2 = R * R, free = (x, y, z) => { for (let k = 0; k < stat.length; k += 3) { if (Math.abs(stat[k + 1] - y) > 0.8) continue; const dx = x - stat[k], dz = z - stat[k + 2]; if (dx * dx + dz * dz < (R + 0.15) * (R + 0.15)) return false; } return true; };
+        for (const a of moving) { let k = 0; while (!free(a.g.position.x, a.y0, a.g.position.z) && k++ < 12) { a.g.position.x = lvRnd(a.r[0], a.r[1]); a.g.position.z = lvRnd(a.r[2], a.r[3]); } a.tx = a.g.position.x; a.tz = a.g.position.z; }
+        // the existing wanderer system moves them (same pace, same "stop and look at you" when you walk past)
+        if (!lvRM) for (const a of moving) wanderers.push(a);
+        const push = (p, x, z) => { const dx = p.x - x, dz = p.z - z, d2 = dx * dx + dz * dz; if (d2 < R2 && d2 > 1e-6) { const d = Math.sqrt(d2); p.x = x + dx / d * R; p.z = z + dz / d * R; } };
+        let dirty = true;
+        const write = () => { for (let i = 0; i < N; i++) { const a = AG[i], g = a.g; g.updateMatrixWorld(true); imB.setMatrixAt(i, g.matrixWorld);
+            for (let s = 0; s < 2; s++) { imL.setMatrixAt(2 * i + s, a.legs[s].matrixWorld); imA.setMatrixAt(2 * i + s, a.arms[s].matrixWorld); } }
+          imB.instanceMatrix.needsUpdate = imL.instanceMatrix.needsUpdate = imA.instanceMatrix.needsUpdate = true; };
+        write();
+        lvHooks.push(dt => {
+          if (!studentsG.visible) return;
+          if (lvRM) { if (dirty) { write(); dirty = false; } return; }
+          for (const a of moving) { const p = a.g.position;
+            // a fresh target picked by the wanderer system: keep it off the standing students
+            if (a.tx !== a.lt || a.tz !== a.lz) { let k = 0; while (!free(a.tx, a.y0, a.tz) && k++ < 8) { a.tx = lvRnd(a.r[0], a.r[1]); a.tz = lvRnd(a.r[2], a.r[3]); } a.lt = a.tx; a.lz = a.tz; a.st = 0; }
+            if ((a.st += dt) > (a.kind === 'run' ? 9 : 22)) { a.tx = lvRnd(a.r[0], a.r[1]); a.tz = lvRnd(a.r[2], a.r[3]); }
+            // blocked by someone standing in a narrow corridor: stop for a moment, then head somewhere else
+            //   (the wanderer system advances the leg phase by the step it wanted to take; compare that with the real distance)
+            if ((a.pt = (a.pt || 0) + dt) > 0.6) { const want = (a.ph - (a.ph0 ?? a.ph)) / 3.6, moved = Math.hypot(p.x - (a.px0 ?? p.x), p.z - (a.pz0 ?? p.z));
+              if (want > 0.3 && moved < 0.35 * want) { a.wait = lvRnd(1.2, 3); a.sw = 0; a.tx = lvRnd(a.r[0], a.r[1]); a.tz = lvRnd(a.r[2], a.r[3]); a.blocked = (a.blocked || 0) + 1; }
+              a.pt = 0; a.px0 = p.x; a.pz0 = p.z; a.ph0 = a.ph; }
+            for (let k = 0; k < stat.length; k += 3) if (Math.abs(stat[k + 1] - a.y0) < 0.8) push(p, stat[k], stat[k + 2]);
+            for (const w of wanderers) if (w !== a && Math.abs(w.g.position.y - a.y0) < 0.8) push(p, w.g.position.x, w.g.position.z);
+            p.x = THREE.MathUtils.clamp(p.x, a.r[0], a.r[1]); p.z = THREE.MathUtils.clamp(p.z, a.r[2], a.r[3]);
+            if (a.kind === 'run') { const s = a.sw * 1.55; a.legs[0].rotation.x = s; a.legs[1].rotation.x = -s; a.arms[0].rotation.x = -s * 0.9; a.arms[1].rotation.x = s * 0.9;
+              const go = Math.min(1, Math.abs(a.sw) * 4); a.g.rotation.x = 0.14 * go; p.y = a.y0 + Math.abs(Math.sin(a.ph)) * 0.07 * go; } }
+          for (const a of AG) if (a.kind === 'jump') { a.jt += dt / 0.95; const u = Math.abs(Math.sin(a.jt * Math.PI)), h = u * u * (3 - 2 * u);
+            a.g.position.y = a.y0 + 0.55 * h; a.legs[0].rotation.x = a.legs[1].rotation.x = -0.28 * (1 - h); a.legs[0].rotation.z = 0.08; a.legs[1].rotation.z = -0.08;
+            a.arms[0].rotation.x = a.arms[1].rotation.x = -0.3 - 2.3 * h; a.arms[0].rotation.z = -0.25 * h; a.arms[1].rotation.z = 0.25 * h; }
+          write();
+        });
+        window.__lvPeople = { AG, moving, imB };
+      }
+      // ---------- the flag on the courtyard flag pole (pole at 40.4, 8.0, top at 7.25 m) ----------
+      {
+        const W = 1.35, H = 0.9, fc = canvas(384, 256, (g, w, h) => { const b = h / 3;
+          g.fillStyle = '#ff9933'; g.fillRect(0, 0, w, b); g.fillStyle = '#ffffff'; g.fillRect(0, b, w, b); g.fillStyle = '#138808'; g.fillRect(0, 2 * b, w, h - 2 * b);
+          const cx = w / 2, cy = h / 2, r = b * 0.46; g.strokeStyle = '#000080'; g.fillStyle = '#000080'; g.lineWidth = r * 0.09;
+          g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(cx, cy, r * 0.17, 0, Math.PI * 2); g.fill();
+          g.lineWidth = r * 0.045; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.stroke();
+            const a2 = a + Math.PI / 24; g.beginPath(); g.arc(cx + Math.cos(a2) * r * 0.93, cy + Math.sin(a2) * r * 0.93, r * 0.045, 0, Math.PI * 2); g.fill(); } });
+        const fm = new THREE.MeshStandardMaterial({ map: tex(fc), side: THREE.DoubleSide, roughness: 0.9, metalness: 0, envMapIntensity: 0.22 });
+        fm.onBeforeCompile = sh => { sh.uniforms.uLvT = lvT;
+          sh.vertexShader = 'uniform float uLvT;\n' + sh.vertexShader
+            .replace('#include <beginnormal_vertex>', `float lvU = clamp( position.x / ${W.toFixed(2)}, 0.0, 1.0 ), lvA = position.x * 5.2 - uLvT * 5.6, lvB = position.x * 11.0 - uLvT * 8.3 + position.y * 3.0;
+  float lvZ = 0.15 * lvU * sin( lvA ) + 0.035 * lvU * sin( lvB );
+  float lvDx = ( 0.15 / ${W.toFixed(2)} ) * sin( lvA ) + 0.15 * lvU * 5.2 * cos( lvA ) + 0.035 * lvU * 11.0 * cos( lvB ), lvDy = 0.035 * lvU * 3.0 * cos( lvB );
+  vec3 objectNormal = normalize( vec3( - lvDx, - lvDy, 1.0 ) );
+#ifdef USE_TANGENT
+  vec3 objectTangent = vec3( tangent.xyz );
+#endif`)
+            .replace('#include <begin_vertex>', 'vec3 transformed = vec3( position ); transformed.z += lvZ; transformed.x -= 0.05 * lvU * lvU; transformed.y -= 0.05 * lvU * lvU;'); };
+        fm.customProgramCacheKey = () => 'lv-flag';
+        const fg = new THREE.PlaneGeometry(W, H, 18, 8); fg.translate(W / 2, 0, 0);
+        const flag = new THREE.Mesh(fg, fm); flag.position.set(40.4 + 0.045 * lvWind.x, 7.2 - H / 2, 8.0 + 0.045 * lvWind.y); flag.rotation.y = -Math.atan2(lvWind.y, lvWind.x);
+        flag.userData.keep = true; flag.userData.noHit = true; flag.castShadow = false; flag.frustumCulled = false; scene.add(flag);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), mat(0xd9b23a, { metalness: 0.6, roughness: 0.35 })); knob.position.set(40.4, 7.3, 8.0); knob.userData.keep = true; knob.userData.noHit = true; scene.add(knob);
+      }
+      // ---------- trees and palms move a little in the wind (vertex shader only: no extra draw calls) ----------
+      {
+        const TREES = new Set([0x3f6e2c, 0x5a8a34, 0x76a544, 0x4f8236, 0x5d9440, 0x2f5f27, 0x3f7d33, 0x2f6b2a, 0x3f7d2a]), PALM = 0x4f8a35;
+        const palms = [[-2.5, 1, 0.0], [-5.9, 10.6, 1.7], [-0.3, 19.3, 3.1], [24, 21, 4.4]].map(([x, z, p]) => new THREE.Vector3(x, z, p));
+        const TREE = `{ vec4 lvW = modelMatrix * vec4( transformed, 1.0 ); float lvK = clamp( ( lvW.y - 1.3 ) / 5.0, 0.0, 1.0 ); lvK *= lvK;
+  float lvP = dot( lvW.xz, vec2( 0.37, 0.23 ) ), lvG = 0.8 + 0.2 * sin( uLvT * 0.33 + lvP * 0.05 );
+  transformed.x += ( sin( uLvT * 1.45 + lvP ) * 0.06 + 0.03 ) * lvK * lvG; transformed.z += ( sin( uLvT * 1.1 + lvP * 1.3 ) * 0.045 + 0.04 ) * lvK * lvG; }`;
+        const PALMG = `{ vec4 lvW = modelMatrix * vec4( transformed, 1.0 ); float lvD = 99.0; vec3 lvC = uLvPalm[ 0 ];
+  for ( int i = 0; i < 4; i ++ ) { float d = distance( lvW.xz, uLvPalm[ i ].xy ); if ( d < lvD ) { lvD = d; lvC = uLvPalm[ i ]; } }
+  float lvK = clamp( lvD / 3.4, 0.0, 1.0 ); lvK *= lvK; float lvF = sin( uLvT * 2.2 + lvC.z + lvD * 1.3 ), lvG = 0.1 + 0.06 * sin( uLvT * 0.9 + lvC.z );
+  vec2 lvR = ( lvW.xz - lvC.xy ) / max( lvD, 0.001 );
+  transformed.y += lvF * 0.09 * lvK; transformed.xz += ( vec2( 0.6, 0.8 ) * lvG + lvR * lvF * 0.035 ) * lvK; }`;
+        const sway = (m, palm) => { m.onBeforeCompile = sh => { sh.uniforms.uLvT = lvT; if (palm) sh.uniforms.uLvPalm = { value: palms };
+            sh.vertexShader = 'uniform float uLvT;\n' + (palm ? 'uniform vec3 uLvPalm[ 4 ];\n' : '') + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (palm ? PALMG : TREE)); };
+          m.customProgramCacheKey = () => (palm ? 'lv-palm' : 'lv-tree'); m.needsUpdate = true; };
+        const done = new Set();
+        scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const m = o.material; if (!m || Array.isArray(m) || !m.isMeshStandardMaterial || done.has(m) || m.onBeforeCompile.toString().indexOf('uLvT') > 0) return;
+          const h = m.color.getHex(); if (h === PALM && m.side === THREE.DoubleSide) { sway(m, true); done.add(m); } else if (TREES.has(h) && !m.map) { sway(m, false); done.add(m); } });
+        window.__lvSway = done.size;
+      }
+      // ---------- Diwali night: bulbs twinkle softly, the diyas flicker, quiet fireworks far away ----------
+      {
+        for (const o of lightsG.children) { if (!o.isInstancedMesh) continue; const m = o.material, diya = m.color.getHex() === 0xff8a1e;
+          m.onBeforeCompile = sh => { sh.uniforms.uLvT = lvT;
+            sh.vertexShader = 'uniform float uLvT;\nvarying float vLvTw;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+#ifdef USE_INSTANCING
+  float lvS = fract( sin( dot( instanceMatrix[ 3 ].xyz, vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 ) * 6.2831;
+#else
+  float lvS = 0.0;
+#endif
+  ${diya ? 'vLvTw = 0.8 + 0.12 * sin( uLvT * 9.0 + lvS ) + 0.08 * sin( uLvT * 23.0 + lvS * 2.0 );' : 'vLvTw = 0.72 + 0.28 * sin( uLvT * ( 1.4 + 0.5 * fract( lvS ) ) + lvS );'}`);
+            sh.fragmentShader = 'varying float vLvTw;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n\tdiffuseColor.rgb *= vLvTw;'); };
+          m.customProgramCacheKey = () => (diya ? 'lv-diya' : 'lv-bulb'); m.needsUpdate = true; }
+        // fireworks: 4 bursts at a time at most, all in one Points draw call
+        const S = 4, K = 64, n = S * (K + 1), pos = new Float32Array(n * 3), cl = new Float32Array(n * 3);
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage)); geo.setAttribute('color', new THREE.BufferAttribute(cl, 3).setUsage(THREE.DynamicDrawUsage));
+        const glow = new THREE.CanvasTexture(canvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
+        const fw = new THREE.Points(geo, new THREE.PointsMaterial({ size: 6, map: glow, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, sizeAttenuation: true }));
+        fw.frustumCulled = false; fw.visible = false; fw.renderOrder = -2; fw.userData.keep = true; fw.userData.noHit = true; scene.add(fw);
+        const PAL = [[1, 0.78, 0.3], [1, 0.3, 0.25], [0.35, 1, 0.45], [0.45, 0.6, 1], [1, 0.4, 0.85], [1, 1, 0.92]];
+        const slots = []; for (let s = 0; s < S; s++) { const d = new Float32Array(K * 3); slots.push({ d, wait: 0.4 + s * 1.1, a: -1, x: 0, y: 0, z: 0, rise: 1, life: 2, R: 16, c: PAL[0], c2: PAL[1] }); }
+        // each burst goes up in the part of the sky the visitor is looking at (upper half of the screen), always well outside the campus
+        const CF = new THREE.Vector3(), cl2 = THREE.MathUtils.clamp;
+        const launch = sl => { camera.getWorldDirection(CF); let hx = CF.x, hz = CF.z; const hl = Math.hypot(hx, hz); if (hl < 0.05) { hx = 1; hz = 0; } else { hx /= hl; hz /= hl; }
+          const va = THREE.MathUtils.degToRad(camera.fov) / 2, ha = Math.atan(Math.tan(va) * camera.aspect), e = Math.asin(cl2(CF.y, -1, 1)) + va * lvRnd(0.5, 0.88), yw = lvRnd(-0.6, 0.6) * ha;
+          const dx = hx * Math.cos(yw) - hz * Math.sin(yw), dz = hx * Math.sin(yw) + hz * Math.cos(yw), cp = camera.position; let r, y;
+          if (e > 0.05) { r = lvRnd(170, 250); y = cp.y + Math.tan(e) * r; } else { y = lvRnd(18, 40); r = e < -0.02 ? (cp.y - y) / Math.tan(-e) : 420; }
+          r = cl2(r, 100, 420); sl.y = cl2(y, 14, 95); sl.x = cp.x + dx * r; sl.z = cp.z + dz * r;
+          const ox = sl.x - 54, oz = sl.z + 2, od = Math.hypot(ox, oz); if (od < 100) { sl.x = 54 + ox / od * 100; sl.z = -2 + oz / od * 100; }
+          sl.a = 0; sl.rise = lvRnd(1.0, 1.5); sl.life = lvRnd(1.9, 2.6); sl.R = Math.hypot(sl.x - cp.x, sl.z - cp.z) * lvRnd(0.1, 0.14); sl.h = Math.min(34, sl.y - 1);
+          sl.c = PAL[Math.floor(Math.random() * PAL.length)]; sl.c2 = Math.random() < 0.4 ? PAL[Math.floor(Math.random() * PAL.length)] : sl.c;
+          for (let k = 0; k < K; k++) { const u = Math.random() * 2 - 1, f = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), sp = 0.82 + Math.random() * 0.18; sl.d[k * 3] = q * Math.cos(f) * sp; sl.d[k * 3 + 1] = u * sp; sl.d[k * 3 + 2] = q * Math.sin(f) * sp; } };
+        lvHooks.push(dt => {
+          fw.visible = lightsG.visible && !lvRM; if (!fw.visible) return;
+          for (let s = 0; s < S; s++) { const sl = slots[s], o = s * (K + 1);
+            if (sl.a < 0) { if ((sl.wait -= dt) <= 0) launch(sl); }
+            else if ((sl.a += dt) > sl.rise + sl.life) { sl.a = -1; sl.wait = lvRnd(0.5, 2.6); }
+            for (let k = 0; k <= K; k++) cl[(o + k) * 3] = cl[(o + k) * 3 + 1] = cl[(o + k) * 3 + 2] = 0;
+            if (sl.a < 0) continue;
+            if (sl.a < sl.rise) { const u = sl.a / sl.rise, e = 1 - (1 - u) * (1 - u); pos[o * 3] = sl.x; pos[o * 3 + 1] = sl.y - sl.h * (1 - e); pos[o * 3 + 2] = sl.z; cl[o * 3] = 1; cl[o * 3 + 1] = 0.75; cl[o * 3 + 2] = 0.45; continue; }
+            const b = sl.a - sl.rise, ex = 1 - Math.exp(-b * 3.2), drop = 2.2 * b * b, f = Math.pow(Math.max(0, 1 - b / sl.life), 1.6);
+            for (let k = 0; k < K; k++) { const i = (o + 1 + k) * 3, c = k & 1 ? sl.c2 : sl.c, fl = f * (0.75 + 0.25 * Math.sin(lvT.value * 30 + k * 1.7));
+              pos[i] = sl.x + sl.d[k * 3] * sl.R * ex; pos[i + 1] = sl.y + sl.d[k * 3 + 1] * sl.R * ex - drop; pos[i + 2] = sl.z + sl.d[k * 3 + 2] * sl.R * ex;
+              cl[i] = c[0] * fl; cl[i + 1] = c[1] * fl; cl[i + 2] = c[2] * fl; } }
+          geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+        });
+        window.__lvFw = { slots, fw };
+      }
+      // ---------- clouds drift slowly around the sky ----------
+      {
+        const cs = sprites.map(s => ({ s, r: Math.hypot(s.position.x - 40, s.position.z), a: Math.atan2(s.position.z, s.position.x - 40) }));
+        if (!lvRM) lvHooks.push(dt => { for (const c of cs) { c.a += dt * 0.0045; c.s.position.x = 40 + Math.cos(c.a) * c.r; c.s.position.z = Math.sin(c.a) * c.r; } });
+      }
+      NAV.hooks.push((dt, now) => { if (!lvRM) lvT.value += dt; for (const h of lvHooks) h(dt, now); });
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
