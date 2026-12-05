@@ -7019,6 +7019,609 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       for (let i = 0; i < 2; i++) for (const c of AV.arms[i].children.slice()) if (c !== AV.fig.elbows[i]) AV.fig.hands[i].attach(c);
       NAV.hooks.push(dt => { if (avatar.visible) AV.kit.settle(AV.fig, dt); else AV.fig.st.driven = false; });
     }
+    { // hs: every other student of the school in a real school dress (house dress in the four house colours, about a third in the formal uniform),
+      // each with their own look (age, build, skin, hair, glasses), drawn from ONE set of instanced body parts with knees and elbows.
+      // The figures the blocks already make stay where they are and keep moving as before: they are only hidden (layer 31) and
+      // used as pose sources. Just before each render the new bodies are posed from them (hips, shoulders, the hand points that
+      // hold rackets and balls, the dancers' elbows and knees). Near the camera a detailed body, further away a simple one.
+      // Nothing outside this block is changed. NAV.hs has the switches for tests (NAV.hs.mode('old' | 'new' | 'both')).
+      let hsUndo = null;
+      if (!window.__hsOff) try {
+      const hsT0 = performance.now();
+      const HS = { figs: [], mirror: [], ms: 0, n: 0 }, PI = Math.PI, TAU = PI * 2, clamp = THREE.MathUtils.clamp, lerp = (a, b, t) => a + (b - a) * t;
+      const ss = u => { u = u < 0 ? 0 : u > 1 ? 1 : u; return u * u * (3 - 2 * u); };
+      const cc = new THREE.Color(), lin = hex => { cc.set(hex).convertSRGBToLinear(); return [cc.r, cc.g, cc.b]; };
+      const HIDE = 31;
+      // ---------- measures (built in the walking student's units, then scaled by S: about 1.49 m tall at scale 1) ----------
+      const S = 0.88, HIPX = 0.085 * S, HIPY = 0.84 * S, TH = 0.39 * S, SHN = 0.375 * S, ANK = 0.075 * S, SHX = 0.165 * S, SHY = 1.365 * S, UA = 0.28 * S, FA = 0.235 * S, GRIP = FA + 0.06 * S;
+      const NECK = (1.4 - 0.84) * S;                       // neck base above the hip pivot (body part space): the head scales about it
+      // ---------- region codes (one float per vertex): what colour a vertex takes from the student ----------
+      const R = { BORDER2: 39, BORDER: 32, BANGLE: 33, PEN: 34, MOUST: 35, REG: 36, TILAK: 37, THREAD: 38, BELT: 29, SHIRTLO: 30, BUCKLE: 31, PLAIT1: 24, RIB1: 25, BOB: 26, BAG: 27, BAGD: 28, FIX: 0, SHIRT: 1, TRIM: 2, SKIN: 3, HAIR: 4, PANTS: 5, STRIPE: 6, PLAIT: 7, RIBBON: 8, SOCK: 9, SHOE: 10, SOLE: 11, ARM: 12, TIE: 13, VEST: 14, VESTP: 15, KURTA: 16, SAREE: 17, BUN: 18, GLASS: 19, BADGE: 20, LANY: 21, CARD: 22, COLLAR: 23 };
+      // ---------- geometry helpers ----------
+      const lathe = (rows, seg, cx = 0, cz = 0, disp) => { const pos = [], idx = [];
+        for (const r of rows) { const a0 = r[3] === undefined ? -PI : r[3], a1 = r[4] === undefined ? PI : r[4];
+          for (let i = 0; i <= seg; i++) { const th = a0 + (a1 - a0) * i / seg; let rx = r[1], rz = r[2]; if (disp) { const d = disp(th, r[0]); rx += d; rz += d; } pos.push(cx + Math.sin(th) * rx, r[0], cz + Math.cos(th) * rz); } }
+        for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        if (rows.every(r => r[3] === undefined)) { const n = g.attributes.normal; for (let j = 0; j < rows.length; j++) { const a = j * (seg + 1), b = a + seg; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } }
+        return g; };
+      const rbox = (w, h, d, r, x, y, z, seg = 2) => { const g = new THREE.BoxGeometry(w, h, d, seg, seg, seg), p = g.attributes.position, n = g.attributes.normal, hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
+        for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), ix = clamp(px, -hx, hx), iy = clamp(py, -hy, hy), iz = clamp(pz, -hz, hz);
+          let nx = px - ix, ny = py - iy, nz = pz - iz; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; p.setXYZ(i, ix + nx * r + x, iy + ny * r + y, iz + nz * r + z); n.setXYZ(i, nx, ny, nz); }
+        return g; };
+      const at = (g, x, y, z, rx, ry, rz, sx, sy, sz) => { if (sx) g.scale(sx, sy, sz); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); if (rz) g.rotateZ(rz); g.translate(x, y, z); return g; };
+      const sph = (r, ws, hs) => new THREE.SphereGeometry(r, ws, hs);
+      const prof = (rows, y) => { if (y >= rows[0][0]) return [rows[0][1], rows[0][2]]; for (let j = 1; j < rows.length; j++) if (y >= rows[j][0]) { const a = rows[j - 1], b = rows[j], t = (y - b[0]) / (a[0] - b[0]); return [lerp(b[1], a[1], t), lerp(b[2], a[2], t)]; } const l = rows[rows.length - 1]; return [l[1], l[2]]; };
+      // a part = vertices tagged with a region; c = shade (grey, for coloured regions) or a fixed colour (for R.FIX)
+      const builder = () => { const P = [], N = [], C = [], K = [], I = [];
+        let lastBase = 0;
+        const add = (geo, k, c, shade) => { const p = geo.attributes.position, n = geo.attributes.normal, base = P.length / 3, fix = k === R.FIX ? lin(c) : null, kf = typeof k === 'function' ? k : null; lastBase = base;
+          for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); P.push(x, y, z); N.push(n.getX(i), n.getY(i), n.getZ(i));
+            const s = shade ? shade(x, y, z) : 1; if (fix) C.push(fix[0] * s, fix[1] * s, fix[2] * s); else { const v = (typeof c === 'number' ? c : 1) * s; C.push(v, v, v); } K.push(kf ? kf(x, y, z) : k); }
+          const ix = geo.index; if (ix) for (let i = 0; i < ix.count; i++) I.push(base + ix.getX(i)); else for (let i = 0; i < p.count; i++) I.push(base + i); geo.dispose(); };
+        const hairW = fn => { for (let i = lastBase; i < K.length; i++) K[i] = R.HAIR - 0.4 * (1 - fn(P[i * 3 + 1])); };
+        const done = (px, py, pz) => { const g = new THREE.BufferGeometry(); for (let i = 0; i < P.length; i += 3) { P[i] = (P[i] - px) * S; P[i + 1] = (P[i + 1] - py) * S; P[i + 2] = (P[i + 2] - pz) * S; }
+          g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+          g.setAttribute('hk', new THREE.Float32BufferAttribute(K, 1)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1.2); return g; };
+        return { add, done, hairW }; };
+      // ---------- body shapes (rest pose, facing +z, feet at y 0, in walking-student units) ----------
+      const TORSO = [[1.418, 0.05, 0.05], [1.408, 0.078, 0.066], [1.392, 0.108, 0.078], [1.372, 0.138, 0.088], [1.345, 0.148, 0.095], [1.3, 0.142, 0.1], [1.24, 0.134, 0.103], [1.17, 0.13, 0.101], [1.1, 0.13, 0.099], [1.04, 0.134, 0.098], [0.98, 0.142, 0.102], [0.92, 0.152, 0.108], [0.86, 0.162, 0.116], [0.815, 0.167, 0.12]];
+      const HEAD = [[1.676, 0.012, 0.012], [1.668, 0.045, 0.05], [1.652, 0.07, 0.078], [1.63, 0.084, 0.094], [1.6, 0.092, 0.103], [1.57, 0.094, 0.105], [1.54, 0.091, 0.102], [1.515, 0.084, 0.096], [1.495, 0.074, 0.089], [1.478, 0.06, 0.08], [1.465, 0.042, 0.066], [1.456, 0.02, 0.045], [1.452, 0.004, 0.01]];
+      const HZ = 0.008, chin = (th, y) => { const f = Math.max(0, Math.cos(th)); return 0.009 * f * f * f * ss((1.51 - y) / 0.04) - 0.004 * f * f * f * f * ss((y - 1.55) / 0.02) * ss((1.62 - y) / 0.02); };
+      const headZ = (x, y) => { const p = prof(HEAD, y), s = clamp(x / p[0], -1, 1), th = Math.asin(s); return HZ + Math.cos(th) * (p[1] + chin(th, y)); };
+      const torsoZ = (x, y) => { const p = prof(TORSO, y), s = clamp(x / p[0], -1, 1); return Math.cos(Math.asin(s)) * p[1]; };
+      // a strip lying on the torso (tie, lanyard, piping): rows [y, half width, centre angle]
+      const onTorso = (list, lift) => { const rows = []; for (const [y, w, c] of list) { const p = prof(TORSO, y), a = w / p[0]; rows.push([y, p[0] + lift, p[1] + lift, c - a, c + a]); } return lathe(rows, 2); };
+
+      // ===== near body: pelvis, polo / shirt / kurta / saree, neck, head, face, hair, plaits, ID card =====
+      function nearBody() { const B = builder(), a = B.add, PL = [[1.0, 0.128, 0.093], [0.96, 0.136, 0.097], [0.9, 0.146, 0.102], [0.84, 0.151, 0.104], [0.8, 0.14, 0.097], [0.775, 0.108, 0.08], [0.758, 0.05, 0.045]];
+        a(lathe(PL, 12), R.PANTS, 0.95);
+        a(lathe(TORSO, 16), (x, y) => (y < 0.95 ? R.SHIRTLO : R.SHIRT), 1, (x, y) => (1 - 0.1 * ss((Math.abs(x) - 0.105) / 0.03) * ss((1.3 - y) / 0.05) * ss((y - 1.05) / 0.05)) * (y < 0.86 ? 0.93 : 1));
+        a(lathe([[0.818, 0.168, 0.121], [0.808, 0.162, 0.115], [0.812, 0.15, 0.104]], 16), R.SHIRTLO, 0.85);
+        a(lathe([[0.995, 0.1405, 0.103], [0.958, 0.1445, 0.106]], 16), R.BELT, 1); a(rbox(0.04, 0.03, 0.01, 0.004, 0, 0.977, 0.108, 1), R.BUCKLE, 1);                       // the hem turns in
+        // flat polo collar (open V at the front) and the placket with two buttons
+        a(lathe([[1.448, 0.052, 0.052, 0.36, TAU - 0.36], [1.42, 0.072, 0.072, 0.36, TAU - 0.36], [1.388, 0.112, 0.098, 0.36, TAU - 0.36]], 10, 0, -0.003), R.COLLAR, 1);
+        for (const s of [-1, 1]) a(at(new THREE.BoxGeometry(0.05, 0.04, 0.006), s * 0.034, 1.392, torsoZ(s * 0.034, 1.392) + 0.006, -0.55, 0, s * 0.55), R.COLLAR, 1.04);
+        a(onTorso([[1.385, 0.008, 0], [1.335, 0.008, 0]], 0.002), R.COLLAR, 0.9);
+        // formal: tie (knot and blade); girls' formal: a navy vest with maroon piping and a kurta to the knees
+        a(rbox(0.026, 0.024, 0.016, 0.006, 0, 1.392, torsoZ(0, 1.392) + 0.012, 1), R.TIE, 1);
+        a(onTorso([[1.38, 0.011, 0], [1.33, 0.015, 0], [1.25, 0.019, 0], [1.16, 0.022, 0], [1.1, 0.023, 0], [1.085, 0.012, 0], [1.078, 0.001, 0]], 0.007), R.TIE, 1);
+        { const V = TORSO.filter(r => r[0] <= 1.392 && r[0] >= 0.98).map(r => [r[0], r[1] + 0.009, r[2] + 0.01, 0.06 + 0.6 * ss((r[0] - 1.18) / 0.2), TAU - 0.06 - 0.6 * ss((r[0] - 1.18) / 0.2)]);
+          V.push([0.95, 0.155, 0.12, 0.06, TAU - 0.06]); a(lathe(V, 10), R.VEST, 1);
+          for (const s of [-1, 1]) a(lathe(V.map(r => [r[0], r[1] + 0.002, r[2] + 0.002, s > 0 ? r[3] - 0.03 : r[4], s > 0 ? r[3] : r[4] + 0.03]), 1), R.VESTP, 1);
+          a(lathe([[0.96, 0.157, 0.122, 0.06, TAU - 0.06], [0.945, 0.157, 0.122, 0.06, TAU - 0.06]], 12), R.VESTP, 1); }
+        a(lathe([[0.83, 0.17, 0.123], [0.7, 0.185, 0.14], [0.58, 0.198, 0.152], [0.5, 0.206, 0.158], [0.49, 0.2, 0.15]], 12), R.KURTA, 1, (x, y) => 0.9 + 0.1 * ss((y - 0.5) / 0.3));
+        // saree (teachers): pleated skirt to the ankles, the pallu across the chest and over the left shoulder
+        a(lathe([[1.0, 0.142, 0.106], [0.9, 0.165, 0.125], [0.6, 0.2, 0.16], [0.3, 0.215, 0.175], [0.175, 0.219, 0.179], [0.17, 0.219, 0.179], [0.09, 0.223, 0.183], [0.08, 0.223, 0.183], [0.06, 0.225, 0.185], [0.05, 0.215, 0.175]], 12, 0, 0, th => 0.004 * Math.sin(th * 6)), (x, y) => (y < 0.085 ? R.BORDER : y < 0.172 ? R.BORDER2 : R.SAREE), 1, (x, y, z) => 0.92 + 0.08 * Math.sin(Math.atan2(x, z) * 7));
+        { const rows = [], edge = [], grey = []; for (let j = 0; j <= 6; j++) { const t = j / 6, y = lerp(0.99, 1.4, t), p = prof(TORSO, y), c = lerp(-0.95, 1.15, t);
+            rows.unshift([y, p[0] + 0.016, p[1] + 0.02, c - 0.3, c + 0.72]); edge.unshift([y, p[0] + 0.017, p[1] + 0.021, c - 0.62, c - 0.3]); grey.unshift([y, p[0] + 0.0175, p[1] + 0.0215, c - 0.74, c - 0.62]); }
+          a(lathe(rows, 6), R.SAREE, 1.05); a(lathe(edge, 2), R.BORDER2, 1.05); a(lathe(grey, 1), R.BORDER, 1.05); }
+        a(rbox(0.09, 0.36, 0.03, 0.012, 0.118, 1.19, -0.108, 1), R.SAREE, 0.9); a(rbox(0.092, 0.07, 0.032, 0.012, 0.118, 1.02, -0.108, 1), R.BORDER2, 0.9); a(rbox(0.093, 0.02, 0.033, 0.006, 0.118, 0.985, -0.108, 1), R.BORDER, 0.9);
+        a(rbox(0.035, 0.26, 0.2, 0.008, 0.19, 1.02, 0.07, 1), R.REG, 1);
+        a(at(new THREE.CylinderGeometry(0.0045, 0.0045, 0.06, 5, 1), 0.075, 1.27, torsoZ(0.075, 1.27) + 0.006), R.PEN, 1);
+        a(at(rbox(0.05, 0.009, 0.014, 0.004, 0, 1.531, headZ(0, 1.531) - 0.001, 1), 0, 0, 0), R.MOUST, 1);
+        a(rbox(0.007, 0.026, 0.006, 0.002, 0, 1.612, headZ(0, 1.612) + 0.001, 1), R.TILAK, 1);
+        // school badge on the pocket, ID card on its lanyard
+        { const x = 0.07, y = 1.24, z = torsoZ(x, y); a(at(new THREE.CylinderGeometry(0.016, 0.016, 0.004, 8, 1), x, y, z + 0.004, PI / 2, Math.atan2(x, 0.3), 0), R.BADGE, 1); }
+        for (const s of [-1, 1]) a(onTorso([[1.4, 0.006, s * 0.42], [1.33, 0.006, s * 0.3], [1.25, 0.006, s * 0.16], [1.2, 0.006, s * 0.07]], 0.004), R.LANY, 1);
+        a(rbox(0.046, 0.064, 0.005, 0.003, 0, 1.16, torsoZ(0, 1.16) + 0.008, 1), R.CARD, 1);
+        // neck, head, ears, face
+        a(at(new THREE.CylinderGeometry(0.039, 0.045, 0.13, 10, 1, true), 0, 1.445, -0.006), R.SKIN, 0.9);
+        a(lathe(HEAD, 14, 0, HZ, chin), R.SKIN, 1);
+        for (const s of [-1, 1]) { a(at(sph(0.02, 5, 3), s * 0.093, 1.556, -0.002, 0, 0, 0, 0.55, 1.5, 1), R.SKIN, 0.9);
+          const ex = s * 0.034, ey = 1.571, ez = headZ(ex, ey);
+          a(at(sph(0.0105, 6, 3), ex, ey, ez - 0.006, 0, 0, 0, 1.25, 0.72, 0.5), R.FIX, 0xefebe3);
+          a(at(sph(0.0068, 5, 3), ex, ey - 0.0005, ez - 0.0015, 0, 0, 0, 1, 1, 0.45), R.FIX, 0x1b120c);
+          a(at(new THREE.BoxGeometry(0.03, 0.0065, 0.008), s * 0.035, 1.594, headZ(s * 0.035, 1.594) - 0.001, 0, s * 0.3, s * -0.08), R.HAIR, 1);
+          a(at(new THREE.TorusGeometry(0.019, 0.0028, 3, 6), ex, ey, ez + 0.006, 0, 0, 0, 1.1, 0.85, 1), R.GLASS, 1); }
+        a(at(new THREE.BoxGeometry(0.03, 0.004, 0.004), 0, 1.574, headZ(0, 1.574) + 0.008), R.GLASS, 1);
+        a(at(sph(0.0105, 5, 3), 0, 1.553, headZ(0, 1.553) - 0.003, -0.3, 0, 0, 0.8, 1.35, 0.9), R.SKIN, 0.93);
+        a(at(new THREE.TorusGeometry(0.012, 0.0025, 3, 8, PI), 0, 1.512, headZ(0, 1.512) - 0.002, 0, 0, PI, 1, 0.5, 1), R.FIX, 0x7c3f33);
+        // hair: a shell down to a hairline, a fringe; the girls' plaits hang behind the shoulders with a ribbon at each end; the teachers' bun
+        { const seg = 16, RR = 7, pos = [], idx = [], hl = th => 1.626 - 0.136 * ss(Math.abs(th) / PI);
+          for (let j = 0; j <= RR; j++) for (let i = 0; i <= seg; i++) { const th = -PI + TAU * i / seg, top = 1.676, y0 = hl(th), y = top - (top - y0) * Math.pow(j / RR, 1.15), p = prof(HEAD, y), e = ss((y - y0) / 0.02);
+            const fr = Math.max(0, Math.cos(th)), fringe = 0.011 * fr * fr * ss((y - y0) / 0.012) * ss((1.668 - y) / 0.02), t = (0.004 + 0.009 * e) + fringe;
+            if (j === 0) pos.push(0, top + 0.016, HZ); else pos.push(Math.sin(th) * (p[0] + t), y + 0.004 * e, HZ + Math.cos(th) * (p[1] + t + chin(th, y))); }   // one closed crown point: never a bare spot on top
+          for (let j = 0; j < RR; j++) for (let i = 0; i < seg; i++) { const q = j * (seg + 1) + i, b = q + seg + 1; idx.push(q, b, q + 1, b, b + 1, q + 1); }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); a(g, R.HAIR, 1, (x, y) => 1 + 0.4 * ss((y - 1.66) / 0.025)); B.hairW(y => ss((y - 1.5) / 0.08)); }
+        for (const s of [-1, 1]) { const x = s * 0.07;
+          { const rows = []; for (let j = 0; j <= 10; j++) { const t = j / 10, r = (0.021 - 0.008 * t) * (0.82 + 0.18 * Math.abs(Math.cos(t * PI * 4.5))); rows.push([-0.33 * t, j === 0 || j === 10 ? 0.004 : r, j === 0 || j === 10 ? 0.004 : r]); }
+            const g = lathe(rows, 4); g.rotateX(0.14); g.rotateZ(-s * 0.06); g.translate(x + s * 0.008, 1.56, -0.085); a(g, R.PLAIT, 1); }
+          a(at(new THREE.TorusGeometry(0.019, 0.008, 3, 6), x + s * 0.025, 1.25, -0.13, 0, PI / 2, 0, 1, 1.25, 1), R.RIBBON, 1);
+          a(at(sph(0.02, 5, 3), x + s * 0.004, 1.565, -0.09), R.RIBBON, 1); }
+        a(at(sph(0.05, 7, 4), 0, 1.535, -0.108, 0, 0, 0, 1.15, 0.9, 0.85), R.BUN, 1);
+        { const rows = []; for (let j = 0; j <= 12; j++) { const t = j / 12, r = (0.026 - 0.01 * t) * (0.82 + 0.18 * Math.abs(Math.cos(t * PI * 5.5))); rows.push([-0.4 * t, j === 0 || j === 12 ? 0.005 : r, j === 0 || j === 12 ? 0.005 : r]); }
+          const g = lathe(rows, 4); g.rotateX(0.16); g.translate(0, 1.6, -0.095); a(g, R.PLAIT1, 1);
+          a(at(new THREE.TorusGeometry(0.02, 0.009, 3, 6), 0, 1.215, -0.16, 0, PI / 2, 0, 1, 1.25, 1), R.RIB1, 1); a(at(sph(0.024, 5, 3), 0, 1.6, -0.1), R.RIB1, 1); }
+        { const rows = []; for (const [y, e] of [[1.665, 0.016], [1.62, 0.017], [1.56, 0.019], [1.51, 0.02], [1.478, 0.016]]) { const p = prof(HEAD, Math.max(y, 1.47)); rows.push([y, p[0] + e, p[1] + e + 0.004, 0.9, TAU - 0.9]); }
+          a(lathe(rows, 10, 0, HZ), R.BOB, 1); }
+        // a school bag on the back with its straps (the visitor's is red: these are other colours)
+        a(rbox(0.25, 0.31, 0.12, 0.045, 0, 1.15, -0.165, 2), R.BAG, 1); a(rbox(0.19, 0.13, 0.04, 0.016, 0, 1.06, -0.235, 1), R.BAGD, 1);
+        for (const s of [-1, 1]) a(onTorso([[1.392, 0.012, s * 0.95], [1.33, 0.012, s * 0.98], [1.24, 0.012, s * 1.05], [1.12, 0.012, s * 1.2]], 0.005), R.BAGD, 1);
+        return B.done(0, 0.84, 0); }
+      // ===== near limbs =====
+      function nearUArm() { const B = builder(), a = B.add, y = 1.365;
+        a(at(sph(0.046, 7, 4), 0, y - 0.01, 0, 0, 0, 0, 1, 0.9, 0.95), R.SHIRT, 1);
+        a(lathe([[y - 0.012, 0.047, 0.046], [1.25, 0.048, 0.046], [1.215, 0.05, 0.048]], 8), R.SHIRT, 1);
+        a(lathe([[1.218, 0.0515, 0.0495], [1.192, 0.0515, 0.0495], [1.188, 0.044, 0.043]], 8), R.TRIM, 1);
+        a(lathe([[1.24, 0.041, 0.042], [1.16, 0.04, 0.041], [1.1, 0.037, 0.038], [1.085, 0.035, 0.036]], 7), R.ARM, 1);
+        a(at(sph(0.035, 6, 4), 0, 1.085, 0), R.ARM, 1);
+        return B.done(0, y, 0); }
+      function nearFArm() { const B = builder(), a = B.add, y = 1.085;
+        a(lathe([[1.09, 0.036, 0.037], [1.03, 0.036, 0.036], [0.95, 0.032, 0.031], [0.875, 0.027, 0.026], [0.86, 0.027, 0.026]], 7), R.ARM, 1);
+        a(lathe([[0.872, 0.024, 0.022], [0.84, 0.027, 0.033], [0.79, 0.022, 0.038], [0.75, 0.017, 0.03], [0.73, 0.006, 0.012]], 6, 0, 0.006), R.SKIN, 1);
+        a(at(sph(0.011, 4, 3), 0, 0.81, 0.036, 0.4, 0, 0, 1, 2.2, 1), R.SKIN, 0.95);
+        a(at(new THREE.TorusGeometry(0.031, 0.005, 3, 8), 0, 0.885, 0, PI / 2, 0, 0), R.BANGLE, 1); a(at(new THREE.TorusGeometry(0.029, 0.003, 3, 8), 0, 0.875, 0, PI / 2, 0, 0), R.THREAD, 1);
+        return B.done(0, y, 0); }
+      const LEGR = [[0.83, 0.068, 0.074], [0.79, 0.074, 0.08], [0.74, 0.073, 0.079], [0.63, 0.066, 0.071], [0.53, 0.06, 0.064], [0.465, 0.058, 0.062], [0.4, 0.055, 0.058], [0.28, 0.052, 0.055], [0.17, 0.053, 0.056], [0.12, 0.055, 0.058]];
+      const stripe = (rows, side) => lathe(rows.map(r => [r[0], r[1] + 0.0025, r[2] + 0.0025, side * PI / 2 - 0.1, side * PI / 2 + 0.1]), 2);
+      // one thigh and one shin for each side: the stripe is on the outer side
+      function nearThigh(side) { const B = builder(), a = B.add, cx = 0, rows = LEGR.filter(r => r[0] >= 0.44);
+        a(at(sph(0.068, 7, 4), 0, 0.84, 0, 0, 0, 0, 1, 1, 1.05), R.PANTS, 1);
+        a(lathe(rows, 9, cx, 0), R.PANTS, 1, (x) => 1 - 0.08 * clamp((-side * x) / 0.07, 0, 1));
+        a(stripe(rows.slice(1), side), R.STRIPE, 1);
+        a(at(sph(0.058, 6, 4), 0, 0.45, 0.004), R.PANTS, 1);
+        return B.done(0, 0.84, 0); }
+      function nearShin(side) { const B = builder(), a = B.add, rows = LEGR.filter(r => r[0] <= 0.47).map((r, j) => j ? r : [0.47, r[1], r[2]]);
+        a(lathe(rows, 9), R.PANTS, 1);
+        a(stripe(rows.slice(0, -1), side), R.STRIPE, 1);
+        a(lathe([[0.125, 0.05, 0.053], [0.085, 0.047, 0.05]], 9), R.SOCK, 1);
+        const shoe = (g, top) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), t = ss((z - 0.06) / 0.12);
+          p.setX(i, x * (1 - 0.22 * t)); if (top && y > 0.03) p.setY(i, 0.03 + (y - 0.03) * (1 - 0.45 * ss(z / 0.15))); } return g; };
+        a(shoe(rbox(0.092, 0.075, 0.25, 0.03, 0, 0.042, 0.048, 2), true), R.SHOE, 1, (x, y) => 1 + 0.15 * ss((y - 0.05) / 0.02));
+        a(shoe(rbox(0.097, 0.02, 0.258, 0.008, 0, 0.01, 0.049, 1), false), R.SOLE, 1);
+        a(at(new THREE.BoxGeometry(0.004, 0.012, 0.09), side * 0.047, 0.04, 0.03), R.STRIPE, 1);
+        return B.done(0, 0.45, 0); }
+      // ===== far parts (a few hundred triangles for a whole student) =====
+      function farBody() { const B = builder(), a = B.add;
+        a(lathe([[0.84, 0.15, 0.104], [0.76, 0.06, 0.05]], 6), R.PANTS, 0.95);
+        a(lathe([[1.39, 0.11, 0.08], [1.34, 0.148, 0.096], [1.1, 0.13, 0.1], [0.97, 0.142, 0.103], [0.815, 0.166, 0.12]], 8), (x, y) => (y < 0.95 ? R.SHIRTLO : R.SHIRT), 1);
+        a(lathe([[0.99, 0.141, 0.104], [0.96, 0.145, 0.107]], 8), R.BELT, 1);
+        a(lathe([[1.445, 0.055, 0.055], [1.385, 0.115, 0.1]], 6), R.COLLAR, 1);
+        a(lathe([[1.39, 0.03, 0.04, -0.35, 0.35], [1.1, 0.03, 0.105, -0.12, 0.12]], 1), R.TIE, 1);
+        a(lathe([[1.38, 0.142, 0.1, 0.4, TAU - 0.4], [1.1, 0.14, 0.108, 0.1, TAU - 0.1], [0.96, 0.157, 0.122, 0.06, TAU - 0.06]], 5), R.VEST, 1);
+        a(lathe([[0.83, 0.17, 0.123], [0.49, 0.205, 0.156]], 6), R.KURTA, 0.95);
+        a(lathe([[1.0, 0.145, 0.108], [0.6, 0.2, 0.16], [0.2, 0.218, 0.178], [0.19, 0.218, 0.178], [0.06, 0.225, 0.185]], 7), (x, y) => (y < 0.195 ? R.BORDER : R.SAREE), 1);
+        a(lathe([[1.4, 0.15, 0.106, 0.5, 1.6], [1.0, 0.152, 0.116, -1.4, -0.3]], 2), R.SAREE, 1.05);
+        a(at(sph(0.096, 6, 4), 0, 1.565, 0.008, 0, 0, 0, 1, 1.15, 1.07), R.SKIN, 1);
+        a(at(new THREE.SphereGeometry(0.103, 6, 3, 0, TAU, 0, PI * 0.56), 0, 1.575, -0.006, -0.22, 0, 0, 1, 1.05, 1.08), R.HAIR, 1);
+        for (const s of [-1, 1]) { a(rbox(0.04, 0.3, 0.04, 0.015, s * 0.075, 1.38, -0.1, 1), R.PLAIT, 1); a(rbox(0.05, 0.035, 0.05, 0.012, s * 0.075, 1.24, -0.105, 1), R.RIBBON, 1); }
+        a(at(sph(0.05, 4, 2), 0, 1.535, -0.108), R.BUN, 1);
+        a(rbox(0.045, 0.36, 0.045, 0.018, 0, 1.42, -0.12, 1), R.PLAIT1, 1);
+        a(lathe([[1.66, 0.11, 0.12, 1.0, TAU - 1.0], [1.48, 0.112, 0.122, 1.0, TAU - 1.0]], 4, 0, HZ), R.BOB, 1);
+        a(new THREE.BoxGeometry(0.26, 0.33, 0.12).translate(0, 1.15, -0.165), R.BAG, 1);
+        return B.done(0, 0.84, 0); }
+      function farArm() { const B = builder(), a = B.add, y = 1.365;
+        a(lathe([[y + 0.04, 0.0, 0.0], [y + 0.01, 0.045, 0.045], [1.23, 0.048, 0.046]], 4), R.SHIRT, 1);
+        a(lathe([[1.23, 0.049, 0.047], [1.2, 0.047, 0.045]], 4), R.TRIM, 1);
+        a(lathe([[1.2, 0.04, 0.04], [0.88, 0.03, 0.03]], 4), R.ARM, 1);
+        a(lathe([[0.88, 0.03, 0.032], [0.76, 0.022, 0.03], [0.74, 0.0, 0.0]], 3), R.SKIN, 1);
+        return B.done(0, y, 0); }
+      function farLeg() { const B = builder(), a = B.add;
+        a(lathe([[0.9, 0.075, 0.08], [0.46, 0.058, 0.062], [0.12, 0.052, 0.055]], 5), R.PANTS, 1);
+        a(lathe([[0.12, 0.05, 0.053], [0.08, 0.048, 0.05]], 5), R.SOCK, 1);
+        a(new THREE.BoxGeometry(0.085, 0.075, 0.24).translate(0, 0.04, 0.045), R.SHOE, 1);
+        return B.done(0, 0.84, 0); }
+
+      // ---------- one material for every part: the colours of each student come from per-instance attributes ----------
+      const DECL = 'attribute float hk;\nattribute vec4 iA;\nattribute vec4 iB;\nattribute vec4 iC;\nattribute vec4 iD;\nattribute vec4 iE;\n' +
+        'float hsBit(float f, float b) { return mod(floor(f / b + 0.001), 2.0); }\n';
+      // what is shown for this student (girls' plaits, tie, vest, kurta, saree, bun, glasses, ID card) and the head size / build / hair volume
+      const SHAPE = `
+        float hsF = iA.w, hsK = floor(hk + 0.5);
+        float hsShow = 1.0;
+        if (hsK == 7.0 || hsK == 8.0) hsShow = hsBit(hsF, 1.0);
+        else if (hsK == 13.0) hsShow = hsBit(hsF, 2.0);
+        else if (hsK == 14.0 || hsK == 15.0) hsShow = hsBit(hsF, 4.0);
+        else if (hsK == 16.0) hsShow = hsBit(hsF, 8.0);
+        else if (hsK == 17.0) hsShow = hsBit(hsF, 16.0);
+        else if (hsK == 18.0) hsShow = hsBit(hsF, 16.0) * (1.0 - hsBit(hsF, 256.0));
+        else if (hsK == 19.0) hsShow = hsBit(hsF, 128.0);
+        else if (hsK == 20.0) hsShow = 1.0 - hsBit(hsF, 64.0);
+        else if (hsK == 21.0 || hsK == 22.0) hsShow = 1.0 - hsBit(hsF, 16.0);
+        else if (hsK == 32.0 || hsK == 33.0 || hsK == 39.0) hsShow = hsBit(hsF, 16.0);
+        else if (hsK == 34.0) hsShow = hsBit(hsF, 64.0) * (1.0 - hsBit(hsF, 16.0));
+        else if (hsK == 35.0) hsShow = hsBit(hsF, 2048.0);
+        else if (hsK == 36.0) hsShow = hsBit(hsF, 4096.0);
+        else if (hsK == 37.0) hsShow = hsBit(hsF, 16384.0);
+        else if (hsK == 38.0) hsShow = hsBit(hsF, 32768.0);
+        else if (hsK == 23.0) hsShow = 1.0 - hsBit(hsF, 16.0);
+        else if (hsK >= 29.0 && hsK <= 31.0) { float fo = hsBit(hsF, 32.0) * (1.0 - hsBit(hsF, 8.0)), te = hsBit(hsF, 64.0); hsShow = hsK == 30.0 ? 1.0 - max(fo, te) : max(fo, te * (1.0 - hsBit(hsF, 16.0))); }
+        else if (hsK == 24.0) hsShow = hsBit(hsF, 256.0);
+        else if (hsK == 25.0) hsShow = hsBit(hsF, 256.0) * (1.0 - hsBit(hsF, 64.0));
+        else if (hsK == 26.0) hsShow = hsBit(hsF, 512.0);
+        else if (hsK == 27.0 || hsK == 28.0) hsShow = hsBit(hsF, 1024.0);
+        vec3 transformed = vec3(position);
+        /*HV*/
+        float hsW = smoothstep(${(NECK - 0.03).toFixed(4)}, ${(NECK + 0.02).toFixed(4)}, transformed.y) * step(abs(transformed.x), 0.3);
+        transformed = mix(transformed, vec3(0.0, ${NECK.toFixed(4)}, 0.0) + (transformed - vec3(0.0, ${NECK.toFixed(4)}, 0.0)) * iB.w, hsW);
+        transformed.xz *= mix(iC.w, 1.0, hsW);
+        if (hsShow < 0.5) transformed = vec3(0.0, 0.05, 0.0);
+      `;
+      const COLOR = `
+        vColor = color;
+        { float formal = hsBit(hsF, 32.0), teach = hsBit(hsF, 64.0); vec3 rc = vec3(1.0);
+          if (hsK == 1.0 || hsK == 16.0 || hsK == 30.0) rc = iA.rgb;
+          else if (hsK == 2.0 || hsK == 23.0) rc = iB.rgb;
+          else if (hsK == 3.0) rc = iD.rgb;
+          else if (hsK == 4.0 || hsK == 7.0 || hsK == 18.0 || hsK == 24.0 || hsK == 26.0) rc = iE.rgb;
+          else if (hsK == 5.0) rc = hsBit(hsF, 16.0) > 0.5 ? iB.rgb : iC.rgb;
+          else if (hsK == 6.0) rc = (formal + teach > 0.5) ? iC.rgb : iA.rgb;
+          else if (hsK == 8.0 || hsK == 25.0) rc = formal > 0.5 ? vec3(0.86) : iA.rgb;
+          else if (hsK == 9.0) rc = teach > 0.5 ? vec3(0.012) : formal > 0.5 ? iC.rgb : vec3(0.82);
+          else if (hsK == 10.0) rc = (formal + teach > 0.5) ? vec3(0.008) : vec3(0.72, 0.73, 0.76);
+          else if (hsK == 11.0) rc = (formal + teach > 0.5) ? vec3(0.02) : vec3(0.9);
+          else if (hsK == 12.0) rc = (formal + teach > 0.5 && hsBit(hsF, 16.0) < 0.5) ? iA.rgb : iD.rgb;
+          else if (hsK == 13.0 || hsK == 14.0) rc = vec3(0.012, 0.016, 0.06);
+          else if (hsK == 15.0) rc = vec3(0.22, 0.012, 0.03);
+          else if (hsK == 17.0) rc = iB.rgb;
+          else if (hsK == 19.0) rc = vec3(0.01);
+          else if (hsK == 20.0) rc = vec3(0.6, 0.03, 0.03);
+          else if (hsK == 21.0) rc = teach > 0.5 ? vec3(0.06, 0.04, 0.32) : formal > 0.5 ? vec3(0.03, 0.2, 0.06) : vec3(0.015, 0.02, 0.08);
+          else if (hsK == 32.0) rc = iC.rgb;
+          else if (hsK == 39.0) rc = vec3(0.16, 0.15, 0.16);
+          else if (hsK == 33.0) rc = vec3(0.62, 0.42, 0.08);
+          else if (hsK == 34.0) rc = vec3(0.02, 0.03, 0.2);
+          else if (hsK == 35.0) rc = iE.rgb;
+          else if (hsK == 36.0) rc = vec3(0.2, 0.03, 0.03);
+          else if (hsK == 37.0) rc = vec3(0.75, 0.08, 0.02);
+          else if (hsK == 38.0) rc = vec3(0.6, 0.02, 0.02);
+          if (hsK == 4.0 && hsBit(hsF, 8192.0) > 0.5) rc = mix(iE.rgb, iD.rgb * 0.92, smoothstep(0.55, 0.85, (hk - 3.6) / 0.4));
+          else if (hsK == 22.0) rc = vec3(0.85);
+          else if (hsK == 29.0) rc = vec3(0.012);
+          else if (hsK == 31.0) rc = vec3(0.45);
+          else if (hsK == 27.0 || hsK == 28.0) { float b = iE.w; rc = b < 0.5 ? vec3(0.018, 0.035, 0.16) : b < 1.5 ? vec3(0.014, 0.1, 0.042) : b < 2.5 ? vec3(0.042) : b < 3.5 ? vec3(0.1, 0.028, 0.16) : b < 4.5 ? vec3(0.012) : b < 5.5 ? vec3(0.028, 0.15, 0.27) : vec3(0.15, 0.065, 0.023); if (hsK == 28.0) rc *= 0.55; }
+          if (hsK > 0.5) vColor = rc * color.r; }
+      `;
+      const mainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, envMapIntensity: 0.3 });
+      const hook = (m, key, depth) => { m.onBeforeCompile = sh => {
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + DECL)
+            .replace('#include <begin_vertex>', SHAPE.replace('/*HV*/', depth ? '' : 'if (hsK == 4.0) transformed += normal * iD.w * clamp((hk - 3.6) / 0.35, 0.0, 1.0);'));
+          if (!depth) sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n#include <color_vertex>');
+          // the colour needs the flags read in SHAPE: so the colour is set after the shape (it only writes vColor)
+          if (!depth) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', COLOR + '\n#include <project_vertex>');
+        }; m.customProgramCacheKey = () => key; return m; };
+      hook(mainMat, 'hs-crowd', false);
+      const depthMat = hook(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), 'hs-crowd-depth', true);
+      HS.mat = mainMat;
+
+      // ---------- the students' looks ----------
+      // the same identities as the walking student's kit (NAV.studentKit.identityFromSeed: age in years, girl, dress, house, build, skin, hairColor, hair,
+      // glasses, bag) when it is there; without it a seeded copy of the same choices. The colours are the kit's (the owner's photos).
+      const KIT = NAV.studentKit || null;
+      const HOUSE = Object.assign({ blue: 0x2747c4, green: 0x23a447, red: 0xd0202b, yellow: 0xf3c21a }, KIT && KIT.HOUSES || {}), HOUSES = ['blue', 'green', 'red', 'yellow'];
+      const NAVY = 0x182038, FORMAL_SHIRT = 0xa9bbec, FORMAL_PANTS = 0x1d2747, TRACK = 0x16151a;
+      // per age class: head size (the whole figure is scaled, so young children get a bigger head), build, height (m)
+      const AGE = { nursery: { h: 1.36, b: 1.07, m: 1.05 }, primary: { h: 1.18, b: 1.03, m: 1.3 }, middle: { h: 1.06, b: 1.0, m: 1.5 }, senior: { h: 0.99, b: 1.0, m: 1.64 }, adult: { h: 0.96, b: 1.05, m: 1.7 } };
+      const clsOf = a => a < 6.5 ? 'nursery' : a < 10.5 ? 'primary' : a < 13.5 ? 'middle' : a < 20 ? 'senior' : 'adult';
+      const ageOfScale = s => s < 0.75 ? 'nursery' : s < 0.86 ? 'primary' : s < 0.98 ? 'middle' : 'senior';
+      const hash = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+      const prng = seed => { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+      const SKINS = KIT && KIT.SKINS || [0xd6a37c, 0xc99269, 0xb9805a, 0xa9714d, 0x956142, 0x7e5136], HAIRC = [0x17110d, 0x1e1510, 0x2a1d15, 0x120e0c];
+      const BOYH = ['short', 'side', 'top', 'curly'], GIRLH = ['plaits', 'plait', 'pony', 'bob'], BAGS = [0x24356e, 0x1f5a3a, 0x3a3a40, 0x5b2f6e, 0x1d1d22, 0x2f6c8f, 0x6b4a2a];
+      const fallbackId = seed => { const r = prng(seed ^ 0x51ed27), pick = a => a[Math.floor(r() * a.length) % a.length], u = r(), girl = r() < 0.5;
+        const age = u < 0.12 ? 4 + r() * 1.5 : u < 0.42 ? 7.5 + r() * 2.5 : u < 0.72 ? 11 + r() * 2.4 : 14 + r() * 3, b = r(), bg = r();
+        return { age, girl, dress: r() < 0.7 ? 'house' : 'formal', house: pick(HOUSES), build: b < 0.3 ? 'slim' : b < 0.82 ? 'average' : 'sturdy', skin: pick(SKINS), hairColor: pick(HAIRC),
+          hair: girl ? pick(GIRLH) : pick(BOYH), glasses: age > 9 && r() < 0.12, bag: bg < 0.45 ? 'normal' : 'none', bagColor: pick(BAGS) }; };
+      let houseTurn = 0;
+      // o fixes what the place needs: { age ('nursery'|'primary'|'middle'|'senior'|years), girl, dress, house, bag, teacher ('man'|'woman'), shirt, pants, saree }
+      function identity(seed, o) {
+        let k = null; if (KIT && typeof KIT.identityFromSeed === 'function') { try { k = KIT.identityFromSeed(seed); } catch (e) { k = null; } }
+        const id = Object.assign(fallbackId(seed), k || {}), r = prng(seed ^ 0x2545f491);
+        if (!k) id.house = HOUSES[(houseTurn++) % 4];                       // an even mix of the four houses
+        for (const n of ['age', 'girl', 'dress', 'house', 'bag', 'hair', 'glasses']) if (o[n] !== undefined) id[n] = o[n];
+        id.teacher = o.teacher || null;
+        if (id.teacher) { id.girl = id.teacher === 'woman'; id.age = 'adult'; id.dress = 'teacher'; id.bag = 'none';
+          // women: a saree with a contrasting border, a blouse, the pallu over the left shoulder, hair tied back; men: a pale formal shirt tucked into dark trousers, a belt
+          const SAR = [0xb3b4b1, 0x7a1e2a, 0x7a1e2a];   // the women's staff saree: silver grey with a maroon and grey border, a maroon blouse
+          const MEN = [0x5c7cb6, 0x161719];   // the men's staff uniform: a steel-blue shirt, black trousers
+          if (id.girl) { id.saree = o.saree != null ? o.saree : SAR[0]; id.shirt = o.shirt != null ? o.shirt : SAR[2]; id.pants = o.border != null ? o.border : SAR[1]; id.register = o.register != null ? o.register : r() < 0.35; id.tplait = r() < 0.4; }
+          else { id.shirt = o.shirt != null ? o.shirt : MEN[0]; id.pants = o.pants != null ? o.pants : MEN[1]; id.moustache = o.moustache != null ? o.moustache : r() < 0.5;
+            const hr = r(); id.bald = o.bald != null ? o.bald : hr < 0.25; id.crop = hr >= 0.25 && hr < 0.55; id.tilak = o.tilak != null ? o.tilak : r() < 0.18; id.thread = o.thread != null ? o.thread : r() < 0.3; id.clasp = true; } }
+        id.cls = typeof id.age === 'string' ? (AGE[id.age] ? id.age : 'middle') : clsOf(+id.age || 12);
+        if (id.dress !== 'formal' && id.dress !== 'teacher') id.dress = 'house';
+        if (!HOUSE[id.house]) id.house = HOUSES[seed % 4];
+        id.skin = typeof id.skin === 'number' && id.skin > 64 ? id.skin : SKINS[seed % SKINS.length];
+        id.hairC = typeof id.hairColor === 'number' ? id.hairColor : HAIRC[seed % 4]; if (id.teacher && r() < 0.3) id.hairC = 0x3b3633;
+        if (!(id.girl ? GIRLH : BOYH).includes(id.hair)) id.hair = id.girl ? 'plaits' : 'short';
+        id.glasses = !!id.glasses || (!!id.teacher && r() < 0.4);
+        id.build = ({ slim: 0.94, average: 1.0, sturdy: 1.07 }[id.build] || 1) * AGE[id.cls].b;
+        id.headH = AGE[id.cls].h * (0.98 + r() * 0.04);
+        id.hairVol = id.crop ? 0.0005 : id.teacher === 'woman' ? 0.003 : { short: 0.002, side: 0.005, top: 0.008, curly: 0.011 }[id.hair] || 0.005;
+        id.kurta = id.girl && id.dress === 'formal' && r() < 0.7;
+        id.bagOn = !!id.bag && id.bag !== 'none' && id.cls !== 'nursery'; id.bagC = BAGS.indexOf(id.bagColor); if (id.bagC < 0) id.bagC = seed % BAGS.length;
+        id.height = AGE[id.cls].m * (id.hk || (0.96 + r() * 0.08)) - (id.girl && id.cls === 'senior' ? 0.04 : 0) - (id.girl && id.cls === 'adult' ? 0.1 : 0);
+        if (!id.teacher) { id.shirt = o.shirt; id.pants = o.pants; id.saree = o.saree; }
+        return id; }
+      // per-instance values: iA = shirt + flags, iB = trim (or saree) + head size, iC = trousers + build, iD = skin + hair volume, iE = hair + bag colour
+      // flags: 1 two plaits, 2 tie, 4 vest, 8 kurta, 16 saree and bun, 32 formal, 64 teacher, 128 glasses, 256 one plait / pony, 512 bob, 1024 bag, 2048 moustache, 4096 register
+      function lookOf(id) { const L = new Float32Array(20); let shirt, trim, pants, f = 0;
+        if (id.dress === 'teacher') { shirt = id.shirt != null ? id.shirt : 0xe9e9e4; pants = id.pants != null ? id.pants : 0x4b4f55; trim = id.saree != null ? id.saree : shirt; f |= 64; if (id.teacher === 'woman') f |= 16; if (id.tplait) f |= 256; if (id.moustache) f |= 2048; if (id.register) f |= 4096; if (id.bald) f |= 8192; if (id.tilak) f |= 16384; if (id.thread) f |= 32768; }
+        else { if (id.dress === 'formal') { shirt = FORMAL_SHIRT; trim = FORMAL_SHIRT; pants = FORMAL_PANTS; f |= 32; f |= id.kurta ? 4 | 8 : 2; }
+          else { shirt = HOUSE[id.house]; trim = NAVY; pants = TRACK; }
+          if (id.girl) f |= id.hair === 'plaits' ? 1 : id.hair === 'bob' ? 512 : 256;
+          if (id.bagOn) f |= 1024; }
+        if (id.glasses) f |= 128;
+        const s = lin(shirt), t = lin(trim), p = lin(pants), k = lin(id.skin), h = lin(id.hairC);
+        L.set([s[0], s[1], s[2], f, t[0], t[1], t[2], id.headH, p[0], p[1], p[2], id.build, k[0], k[1], k[2], id.hairVol, h[0], h[1], h[2], id.bagC]); return L; }
+      HS.identity = identity; HS.lookOf = lookOf;
+
+      // ---------- pools: instanced meshes for a list of figures (near detailed parts and far simple parts) ----------
+      const GEO = { nB: nearBody(), nU: nearUArm(), nF: nearFArm(), nT: [nearThigh(-1), nearThigh(1)], nS: [nearShin(-1), nearShin(1)], fB: farBody(), fA: farArm(), fL: farLeg() };
+      const tri = g => g.index.count / 3; HS.tris = { near: tri(GEO.nB) + 2 * (tri(GEO.nU) + tri(GEO.nF)) + tri(GEO.nT[0]) + tri(GEO.nT[1]) + tri(GEO.nS[0]) + tri(GEO.nS[1]), far: tri(GEO.fB) + 2 * (tri(GEO.fA) + tri(GEO.fL)) };
+      // a slot list = one InstancedMesh fed from part index `pi` of every figure (0 body, 1-2 thighs, 3-4 shins, 5-6 upper arms, 7-8 forearms)
+      function slots(geo, cap, parts, mat, parent, shadow) {
+        const m = new THREE.InstancedMesh(geo, mat, cap); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.count = 0; m.frustumCulled = false; m.castShadow = shadow; m.receiveShadow = false;
+        if (shadow) m.customDepthMaterial = depthMat;
+        const at4 = n => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
+        const A = { iA: at4(4), iB: at4(4), iC: at4(4), iD: at4(4), iE: at4(4) }; for (const k in A) m.geometry.setAttribute(k, A[k]);
+        m.userData.keep = true; m.userData.noHit = true; parent.add(m);
+        return { m, A, parts, cap, n: 0, ids: new Int32Array(cap).fill(-1), dirty: false }; }
+      // the geometry is shared by several meshes: each needs its own copy with its own instance attributes
+      const cg = g => { const c = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color', 'hk']) c.setAttribute(k, g.attributes[k]); c.setIndex(g.index); c.boundingSphere = g.boundingSphere; return c; };
+      // shadows: every student casts the shadow of the simple body. The far meshes also hold the near students at the end of their list:
+      // the sun's shadow pass draws them all, the picture draws only the far ones (count set just before and after drawing)
+      const farSet = (cap, mat, parent, shadow) => [slots(cg(GEO.fB), cap, [0], mat, parent, shadow), slots(cg(GEO.fA), cap * 2, [5, 6], mat, parent, shadow), slots(cg(GEO.fL), cap * 2, [1, 2], mat, parent, shadow)];
+      function pool(cap, capNear, mat, parent, withFar, withShadow) {
+        const near = [slots(cg(GEO.nB), capNear, [0], mat, parent, false), slots(cg(GEO.nU), capNear * 2, [5, 6], mat, parent, false), slots(cg(GEO.nF), capNear * 2, [7, 8], mat, parent, false),
+          slots(cg(GEO.nT[0]), capNear, [1], mat, parent, false), slots(cg(GEO.nT[1]), capNear, [2], mat, parent, false), slots(cg(GEO.nS[0]), capNear, [3], mat, parent, false), slots(cg(GEO.nS[1]), capNear, [4], mat, parent, false)];
+        const far = withFar ? farSet(cap, mat, parent, withShadow) : [];
+        for (const sl of far) { sl.main = 0; sl.m.onBeforeRender = function () { this.count = sl.main; }; sl.m.onAfterRender = function () { this.count = sl.tot; }; }
+        return { near, far, capNear, all: [...near, ...far] }; }
+      const put = (sl, f) => { const M = f.M, IA = sl.m.instanceMatrix.array; for (let q = 0; q < sl.parts.length; q++) { const pi = sl.parts[q] * 16, k = sl.n++, o = k * 16; for (let j = 0; j < 16; j++) IA[o + j] = M[pi + j];
+          if (sl.ids[k] !== f.uid) { sl.ids[k] = f.uid; const L = f.L, A = sl.A; A.iA.array.set(L.subarray(0, 4), k * 4); A.iB.array.set(L.subarray(4, 8), k * 4); A.iC.array.set(L.subarray(8, 12), k * 4); A.iD.array.set(L.subarray(12, 16), k * 4); A.iE.array.set(L.subarray(16, 20), k * 4); sl.dirty = true; } } };
+      const flush = P => { for (const sl of P.all) { const im = sl.m.instanceMatrix, pre = sl.full || !sl.pre ? 0 : sl.pre; sl.m.count = sl.tot = sl.n; sl.full = false;
+          if (sl.n > pre) { im.updateRange.offset = pre * 16; im.updateRange.count = pre ? (sl.n - pre) * 16 : -1; im.needsUpdate = true; } if (sl.dirty) { for (const k in sl.A) sl.A[k].needsUpdate = true; sl.dirty = false; } sl.n = 0; } };
+
+      // ---------- posing: a canonical pose per figure -> 9 matrices ----------
+      const V = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), QX = new THREE.Quaternion(), EU = new THREE.Euler();
+      const M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), M3 = new THREE.Matrix4(), MB = new THREE.Matrix4(), MP = new THREE.Matrix4(), DOWN = new THREE.Vector3(0, -1, 0), XA = new THREE.Vector3(1, 0, 0);
+      let uid = 0;
+      function fig(src, kind, id, o) {
+        const f = Object.assign({ uid: uid++, src, kind, id, L: lookOf(id), M: new Float32Array(144), W: new THREE.Matrix4(), P: new THREE.Matrix4(), T: new THREE.Matrix4(), k: 0.72 / HIPY,
+          q: Array.from({ length: 8 }, () => new THREE.Quaternion()), kn: [0.06, 0.06], pl: [0, 0], near: false, stat: false, ok: false, st: -1, skip: 0, key: '', vis: () => true }, o);
+        HS.figs.push(f); return f; }
+      // matrices from the pose: body = W P T, thighs/shins from the pelvis, arms from the torso
+      function compose(f) { const M = f.M, W = f.W;
+        MP.multiplyMatrices(W, f.P); MB.multiplyMatrices(MP, f.T); MB.toArray(M, 0);
+        for (let i = 0; i < 2; i++) { const s = i ? 1 : -1;
+          M1.makeRotationFromQuaternion(f.q[i]); M1.setPosition(s * HIPX, 0, 0); M2.multiplyMatrices(MP, M1); M2.toArray(M, (1 + i) * 16);
+          M1.makeRotationFromQuaternion(f.q[2 + i]); M1.setPosition(0, -TH, 0); M3.multiplyMatrices(M2, M1); M3.toArray(M, (3 + i) * 16);
+          M1.makeRotationFromQuaternion(f.q[4 + i]); M1.setPosition(s * SHX, SHY - HIPY, 0); M2.multiplyMatrices(MB, M1); M2.toArray(M, (5 + i) * 16);
+          M1.makeRotationFromQuaternion(f.q[6 + i]); M1.setPosition(0, -UA, 0); M3.multiplyMatrices(M2, M1); M3.toArray(M, (7 + i) * 16); } }
+      // two-bone arm: from my shoulder to the hand point the old figure meant (so rackets, balls and handles stay in the hands)
+      function armTo(f, i, hx, hy, hz, qRig, minBend) { const s = i ? 1 : -1;
+        V.set(hx - s * SHX, hy - (SHY - HIPY), hz); let d = V.length(); if (d < 1e-4) { V.set(0, -1, 0); d = 1e-4; } V.divideScalar(d);
+        V2.copy(DOWN).applyQuaternion(qRig); Q.setFromUnitVectors(V2, V); Q.multiply(qRig);
+        const L1 = UA, L2 = GRIP, cmax = Math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * Math.cos(minBend)), dc = clamp(d, Math.abs(L1 - L2) + 0.02, cmax);
+        const e = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - dc * dc) / (2 * L1 * L2), -1, 1)), ph = Math.acos(clamp((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc), -1, 1));
+        f.q[4 + i].copy(Q).multiply(QX.setFromAxisAngle(XA, ph)); f.q[6 + i].setFromAxisAngle(XA, -e); }
+      // a leg turned by qRig; the knee bends while the leg swings forward (from how fast the hip angle changes)
+      function legSwing(f, i, rx, qRig, dt) { const w = dt > 0 ? (rx - f.pl[i]) / dt : 0; f.pl[i] = rx;
+        const tgt = 0.06 + clamp(-w * 0.2, 0, 1.25) + 0.12 * ss((rx - 0.2) / 0.3); f.kn[i] += (tgt - f.kn[i]) * Math.min(1, dt * 16);
+        const kk = f.kn[i]; f.q[i].copy(qRig).multiply(QX.setFromAxisAngle(XA, -kk * 0.35)); f.q[2 + i].setFromAxisAngle(XA, kk); }
+      // lower the pelvis so the lower foot stands on the ground (a straight swinging leg would lift both feet)
+      function plant(f, maxDrop) { let lo = 0;
+        for (let i = 0; i < 2; i++) { V.set(0, -SHN, 0).applyQuaternion(f.q[2 + i]); V.y -= TH; V.applyQuaternion(f.q[i]); lo = Math.min(lo, V.y); }
+        const drop = clamp(HIPY + lo - ANK, 0, maxDrop); f.P.elements[13] -= drop; return drop; }
+
+      // ---------- sources ----------
+      const SK = new THREE.Matrix4(), ZQ = new THREE.Quaternion(), QR = new THREE.Quaternion();   // ZQ: no turn
+      const shownIn = (o, stop) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o === stop) return true; } return true; };
+      const hideObj = []; hsUndo = () => { HS.dead = true; for (const o of hideObj) o.layers.mask = o.userData.hsHid; if (HS.root) HS.root.visible = false; if (HS.MIR) HS.MIR.all.forEach(sl => { sl.m.visible = false; }); };
+      const hideMesh = o => { if (o && o.isMesh && !o.userData.hsHid) { o.userData.hsHid = o.layers.mask; o.layers.set(HIDE); hideObj.push(o); } };
+      const personMats = new Set();
+      // walking and running from the distance the figure really moves: the foot on the ground stays where it is (no sliding),
+      // the other swings forward with a lift; steps get longer and quicker with speed. mode 1 = legs, 2 = legs and arms.
+      const LEGL = TH + SHN, stepL = v => v < 2.4 ? 0.22 + 0.17 * v : Math.min(1.0, 0.63 + 0.15 * (v - 2.4));
+      function gait(f, dt, mode) { const e = f.W.elements, x = e[12], z = e[14], sc = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1;
+        const G = f.G || (f.G = { px: x, pz: z, v: 0, ph: (f.uid * 2.39) % TAU });
+        let dist = Math.sqrt((x - G.px) * (x - G.px) + (z - G.pz) * (z - G.pz)); G.px = x; G.pz = z; if (dt <= 0 || dist / dt > 9 || dist > 1.5) dist = 0;
+        G.v += ((dt > 0 ? dist / dt : 0) - G.v) * Math.min(1, dt * 7); const vl = G.v / sc, gw = ss(vl / 0.45), run = ss((vl - 2.0) / 1.4);
+        const SL = stepL(vl); G.ph += PI * (dist / sc) / SL;
+        const beta = lerp(0.56, 0.36, run), Ls = 2 * SL * beta * gw, lift = lerp(0.06, 0.15, run) * gw, ph = G.ph;
+        const drop = gw * (0.028 + 0.015 * run) + 0.012 * gw * (1 - run) * Math.cos(2 * ph), pY = HIPY - drop; f.P.makeTranslation(0, pY, 0);
+        for (let i = 0; i < 2; i++) { const u = ((ph / TAU + (i ? 0.5 : 0)) % 1 + 1) % 1; let zf, yf = 0;
+          if (u < beta) zf = Ls * (0.45 - u / beta); else { const w = (u - beta) / (1 - beta); zf = Ls * (-0.55 + ss(w)); yf = lift * Math.sin(PI * w); }
+          let dy = ANK + yf - pY, dz = zf; if (Math.abs(dz) > LEGL - 0.002) dz = Math.sign(dz) * (LEGL - 0.002); const need = -Math.sqrt(LEGL * LEGL - dz * dz) + 0.001; if (dy < need) dy = need;
+          const c = Math.max(0.2, Math.sqrt(dy * dy + dz * dz)), th = Math.atan2(dz, -dy), kn = PI - Math.acos(clamp((TH * TH + SHN * SHN - c * c) / (2 * TH * SHN), -1, 1)), fi = Math.acos(clamp((TH * TH + c * c - SHN * SHN) / (2 * TH * c), -1, 1));
+          f.q[i].setFromAxisAngle(XA, -(th + fi)); f.q[2 + i].setFromAxisAngle(XA, kn); }
+        if (mode > 1) { const A = gw * lerp(0.3, 0.8, run), c0 = Math.cos(ph);
+          for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, x = (i ? -1 : 1) * A * c0; EU.set(x, 0, s * (0.07 + 0.04 * run)); f.q[4 + i].setFromEuler(EU); f.q[6 + i].setFromAxisAngle(XA, -(lerp(0.22, 1.3, run) + 0.25 * Math.max(0, -x) * (1 - run))); } }
+        return drop; }
+      // a jointed figure of the blocks (wanderers, the first round's walkers and jumpers, the badminton / volleyball players, the badminton opponent):
+      // legs[i] and arms[i] are pivots (hip, shoulder) on the root g; rh = the old hand distance below the shoulder pivot
+      function stdRig(name, idx, g, legs, arms, idOpt, o = {}) {
+        const k = (legs[0].position.y || 0.72) / HIPY, rh = o.rh || 0.5;
+        const f = fig(name, 'std', identity(hash(name + ':' + idx), idOpt), { g, legs, arms, k, rh, stand: o.stand });
+        f.read = dt => { SK.makeScale(f.k, f.k, f.k);
+          // the first round's running children: their lean and bounce go to the torso and the stride (feet stay on the grass)
+          if (o.flat) { const a = o.flat; Q.setFromAxisAngle(V.set(0, 1, 0), g.rotation.y); M1.compose(V2.set(g.position.x, a.y0, g.position.z), Q, V3.setScalar(g.scale.x)); f.W.multiplyMatrices(M1, SK); f.P.makeTranslation(0, HIPY, 0); f.T.makeRotationX(g.rotation.x); }
+          else { f.W.multiplyMatrices(g.matrixWorld, SK); f.P.makeTranslation(0, HIPY, 0); f.T.identity(); }
+          const gm = o.gait ? o.gait() : 0; let drop;
+          if (gm) drop = gait(f, dt, gm);
+          else { if (f.G) f.G.px = f.W.elements[12], f.G.pz = f.W.elements[14]; for (let i = 0; i < 2; i++) { const l = legs[i].rotation; QR.setFromEuler(l); legSwing(f, i, l.x, QR, dt); } drop = plant(f, 0.14); }
+          for (let i = 0; i < 2; i++) { const a = arms[i]; if (gm > 1 && Math.abs(a.rotation.z) < 0.005) continue; QR.setFromEuler(a.rotation); V3.set(0, -rh, 0).applyQuaternion(QR).add(a.position).divideScalar(f.k); armTo(f, i, V3.x, V3.y - HIPY + drop, V3.z, QR, 0.14); }
+          compose(f); };
+        return f; }
+
+      // 1. the standing and sitting students of person() (merged at load): one still pose each, from their parts
+      const isPerson = g => g.isGroup && g.children.length === 9 && g.children.every(c => c.isMesh) && g.children[4].geometry.type === 'BoxGeometry' && g.children[7].geometry.type === 'SphereGeometry';
+      const TEACH = new Set([0xe8b04a, 0xb03060, 0xe9e9e9]), statics = [];
+      for (const g of studentsG.children) if (isPerson(g)) statics.push(g);
+      const bgS = window.__bgStatics || [], vbS = window.__vbStatics || [];
+      for (const g of [...statics, ...bgS, ...vbS]) g.traverse(o => { if (o.isMesh && o.material && !o.material.vertexColors) personMats.add(o.material); });
+      const TR0 = (window.__lvPeople && window.__lvPeople.AG || []).filter(a => a.kind === 'jump').map(a => a.g.position), nearNursery = (x, z) => TR0.some(q => Math.hypot(q.x - x, q.z - z) < 14);
+      const zone = (x, y, z) => y > 4 ? 'up' : y > 1.2 ? 'up' : (Math.hypot(x - 10, z - 17.5) < 3.2 && y < 0.2) ? 'circle' : y > 0.3 && y < 0.6 ? 'stage' : 'ground';
+      let tIdx = 0;
+      statics.forEach((g, n) => {
+        const c = g.children, sit = Math.abs(c[0].rotation.x - PI / 2) < 0.01, top = c[4].material.color.getHex(), teacher = TEACH.has(top);
+        const p = g.position, zn = zone(p.x, p.y, p.z), seed = hash('person:' + n), r = prng(seed ^ 0x9e3779b9);
+        let opt = {};
+        if (teacher) opt = { teacher: tIdx++ % 2 === 0 ? 'woman' : 'man' };
+        // ages by place: a younger class sits in the circle on the grass, little ones near the nursery play area, mostly middle and senior students elsewhere
+        else { const k0 = identity(seed, {}), c0 = k0.cls; houseTurn--;
+          opt.age = zn === 'circle' ? 'primary' : nearNursery(p.x, p.z) ? (c0 === 'nursery' || c0 === 'primary' ? c0 : 'primary') : zn === 'up' || zn === 'stage' ? (c0 === 'senior' ? 'senior' : 'middle') : (c0 === 'nursery' || c0 === 'primary' ? (r() < 0.3 ? 'primary' : 'middle') : c0); }
+        const id = identity(seed, opt), sc = id.height / (1.49 * (1 + (id.headH - 1) * 0.15));
+        const f = fig('person', 'static', id, { g, stat: true, sit, sc });
+        f.vis = () => shownIn(g, studentsG);
+        f.read = () => { SK.makeScale(f.sc, f.sc, f.sc); M1.compose(g.position, g.quaternion, V.set(1, 1, 1)); f.W.multiplyMatrices(M1, SK); f.P.makeTranslation(0, HIPY, 0); f.T.identity();
+          if (sit) { // sitting cross-legged on the grass, hands on the knees
+            f.P.makeTranslation(0, 0.11, -0.04); f.T.makeRotationX(0.1);
+            for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; V.set(s * 0.62, -0.12, 0.78).normalize(); f.q[i].setFromUnitVectors(DOWN, V);
+              V2.set(-s * 0.8, -0.1, -0.35).normalize(); Q2.copy(f.q[i]).invert(); V2.applyQuaternion(Q2); f.q[2 + i].setFromUnitVectors(DOWN, V2);
+              V3.set(s * HIPX, 0, 0).add(V.multiplyScalar(TH)); V3.y += 0.05; V3.applyMatrix4(M1.makeRotationX(-0.1)); armTo(f, i, V3.x, V3.y, V3.z, ZQ, 0.3); } }
+          else { const wk = c[2].rotation.x * 0.7;
+            for (let i = 0; i < 2; i++) { const rx = i ? wk : -wk; QR.setFromAxisAngle(XA, rx); f.q[i].copy(QR); f.q[2 + i].setFromAxisAngle(XA, rx > 0.05 ? 0.25 : 0.04); }
+            plant(f, 0.1);
+            for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, ax = c[5 + i].rotation.x; QR.setFromAxisAngle(XA, ax < -2 ? ax : ax * 0.7);
+              V3.set(0, -0.5, 0).applyQuaternion(QR); V3.x += s * 0.2; V3.y += 1.2 - 0.72; V3.divideScalar(0.974); armTo(f, i, V3.x, V3.y + (HIPY - f.P.elements[13]), V3.z, QR, ax < -2 ? 0.3 : 0.16); }
+            // the men teachers stand with their hands clasped in front; a woman teacher may hold the register at her left hip
+            if (f.id.clasp) for (let i = 0; i < 2; i++) armTo(f, i, (i ? 1 : -1) * 0.028, 0.07, 0.14, ZQ, 0.3);
+            if (f.id.register) armTo(f, 1, 0.168, 0.075, 0.078, ZQ, 0.3); }
+          compose(f); f.px = p.x; f.py = p.y; f.pz = p.z; f.ry = g.rotation.y; f.ok = true; };
+      });
+      // the merged copies made at load (same materials as the person() parts)
+      for (const o of studentsG.children) if (o.isMesh && !o.isInstancedMesh && personMats.has(o.material)) hideMesh(o);
+      // 2. the badminton pair and the six volleyball players (jointed by the volleyball block and lv3): std rigs
+      const L3 = window.__lv3;
+      const grounded = g => { const y0 = g.position.y; return () => (Math.abs(g.position.y - y0) < 0.01 ? 1 : 0); };
+      const rigOf = (g) => { const p = g.children.filter(o => o.isGroup); return p.length === 4 ? { legs: [p[0], p[1]], arms: [p[2], p[3]] } : null; };
+      bgS.forEach((g, i) => { const r = L3 && L3.BG && L3.BG.P ? L3.BG.P[i] : rigOf(g); if (!r) return; g.traverse(o => { if (o.isMesh && personMats.has(o.material)) hideMesh(o); });
+        const f = stdRig('bg', i, g, r.legs, r.arms, { house: i ? 'yellow' : 'green', dress: 'house', age: 'senior', bag: 'none' }, { rh: 0.53, gait: grounded(g) }); f.vis = () => shownIn(g, null); });
+      vbS.forEach((g, i) => { const r = rigOf(g); if (!r) return; g.traverse(o => { if (o.isMesh && personMats.has(o.material)) hideMesh(o); });
+        const f = stdRig('vb', i, g, r.legs, r.arms, { house: i < 3 ? 'blue' : 'red', dress: 'house', age: 'senior', bag: 'none' }, { rh: 0.53, gait: grounded(g) }); f.vis = () => shownIn(g, null); });
+      // 3. the wanderers (and the first round's walkers pushed into the same list) and the trampoline children
+      const LP = window.__lvPeople, AG = new Set(LP && LP.AG || []), wset = [];
+      // (wanderers is the navigation block's list: walkers of lv1 are in it too; the jumpers are only in LP.AG)
+      const W0 = typeof wanderers !== 'undefined' ? wanderers : [];
+      W0.forEach((w, i) => { if (AG.has(w)) return; if (!w.g || !w.legs || !w.arms) return; w.g.children.forEach(hideMesh);
+        const f = stdRig('wander', i, w.g, w.legs, w.arms, { age: ageOfScale(w.g.scale.x) === 'nursery' ? 'primary' : ageOfScale(w.g.scale.x) }, { gait: () => 2 }); f.vis = () => shownIn(w.g, null); f.w = w; wset.push(f); });
+      [...AG].forEach((a, i) => { const kid = a.kind !== 'walk'; const f = stdRig('lv1', i, a.g, a.legs, a.arms, { age: a.kind === 'jump' ? 'nursery' : kid ? (a.g.scale.x < 0.75 ? 'nursery' : 'primary') : ageOfScale(a.g.scale.x), dress: kid ? 'house' : undefined, bag: kid ? 'none' : undefined }, { gait: a.kind === 'jump' ? null : () => 2, flat: a.kind === 'run' ? a : null });
+        f.vis = () => studentsG.visible; });
+      for (const o of studentsG.children) if (o.isInstancedMesh && o.material && o.material.customProgramCacheKey && o.material.customProgramCacheKey() === 'lv-people') hideMesh(o);
+      // 4. the second round (lv2): basketball (red against blue house, seniors), PT (one age, all four houses), water cooler, skipping rope (girls)
+      const L2 = window.__lv2;
+      if (L2 && L2.F) {
+        const BB = new Set(L2.BB ? L2.BB.P : []), PTf = L2.ACT && L2.ACT[1] ? L2.ACT[1].figs : [], SKf = new Set(L2.ACT && L2.ACT[3] ? L2.ACT[3].figs : []), WKf = new Set(L2.ACT && L2.ACT[2] ? L2.ACT[2].figs : []);
+        L2.F.forEach((d, i) => {
+          let o = { age: ageOfScale(d.s) };
+          if (BB.has(d)) o = { house: d.team ? 'blue' : 'red', dress: 'house', age: 'senior', bag: 'none' };
+          else if (d === PTf[0]) o = { teacher: 'man' };
+          else if (PTf.includes(d)) o = { age: 'middle', dress: 'house', house: HOUSES[PTf.indexOf(d) % 4], bag: 'none' };
+          else if (SKf.has(d)) o = { girl: true, age: 'primary', bag: 'none' };
+          const wk = L2.WK && L2.WK.find(a => a.f === d);
+          const gaitOf = BB.has(d) ? () => (!d.jump && d.pose !== 'shoot' && d.pose !== 'reb' && !(d.pose === 'def' && d.vx * d.vx + d.vz * d.vz < 6.76) ? 1 : 0) : wk ? () => (wk.st === 'go' ? 2 : 1) : null;
+          const f = fig('lv2', 'lv2', identity(hash('lv2:' + i), o), { d, k: 0.72 / HIPY });
+          f.vis = () => studentsG.visible && !d.hide;
+          f.read = dt => { const k = f.k; Q.setFromAxisAngle(V.set(0, 1, 0), d.yaw); f.W.compose(V2.set(d.x, d.y, d.z), Q, V3.set(d.s * k, d.s * k, d.s * k));
+            f.P.makeTranslation(0, HIPY, 0); EU.set(d.bx, 0, d.bz); f.T.makeRotationFromEuler(EU);
+            const gm = gaitOf ? gaitOf() : 0; let drop;
+            if (gm) drop = gait(f, dt, gm);
+            else { if (f.G) f.G.px = f.W.elements[12], f.G.pz = f.W.elements[14]; for (let i2 = 0; i2 < 2; i2++) { EU.set(d.lg[2 * i2], 0, d.lg[2 * i2 + 1]); QR.setFromEuler(EU); legSwing(f, i2, d.lg[2 * i2], QR, dt); } drop = plant(f, 0.14); }
+            if (gm < 2) for (let i2 = 0; i2 < 2; i2++) { const s = i2 ? 1 : -1; EU.set(d.am[2 * i2], 0, d.am[2 * i2 + 1]); QR.setFromEuler(EU); V3.set(0, -0.5, 0).applyQuaternion(QR); V3.x += s * 0.23; V3.y += 0.48; V3.divideScalar(k);
+              armTo(f, i2, V3.x, V3.y + drop, V3.z, QR, 0.14); }
+            compose(f); };
+        });
+        for (const o of studentsG.children) if (o.isInstancedMesh && o.material && o.material.customProgramCacheKey && o.material.customProgramCacheKey() === 'lv-people') hideMesh(o);
+      }
+      // 5. the badminton game's other student (the block keeps it to itself: found by its shape)
+      { const opp = scene.children.find(o => o.isGroup && o.children.filter(c => c.isGroup).length === 4 && o.children.some(c => c.isGroup && Math.abs(c.position.y - 1.32) < 0.01 && Math.abs(Math.abs(c.position.x) - 0.25) < 0.01));
+        if (opp) { const gs = opp.children.filter(c => c.isGroup), legs = gs.filter(c => Math.abs(c.position.y - 0.8) < 0.01).sort((a, b) => a.position.x - b.position.x), arms = gs.filter(c => Math.abs(c.position.y - 1.32) < 0.01).sort((a, b) => a.position.x - b.position.x);
+          if (legs.length === 2 && arms.length === 2) { opp.traverse(o => { if (o.isMesh && (o.geometry.type === 'BoxGeometry' || o.geometry.type === 'SphereGeometry')) hideMesh(o); });
+            const f = stdRig('bgopp', 0, opp, legs, arms, { house: 'green', dress: 'house', age: 'senior', bag: 'none' }, { rh: 0.54, gait: () => 1 }); f.vis = () => shownIn(opp, null); HS.opp = opp; } } }
+      // 6. the dance class: real dancers from their jointed rigs (elbows, knees by squash), and their copies in the mirror
+      const DN = NAV.dance, dRefl = DN && DN.dbg && DN.dbg.dRefl;
+      const dancers = [];
+      if (DN && DN.rigs && dRefl) {
+        const shared = new Set(dRefl.children.filter(o => o.isInstancedMesh).map(o => o.instanceMatrix));
+        const dReal = studentsG.children.find(o => o.isGroup && o.children.some(c => c.isInstancedMesh && shared.has(c.instanceMatrix)));
+        const vcM = dReal && dReal.children[0] && dReal.children[0].material;
+        const dFar = vcM && studentsG.children.find(o => o.isMesh && !o.isInstancedMesh && o.material === vcM);
+        if (dReal) dReal.children.forEach(hideMesh); dRefl.children.forEach(o => { if (o.isInstancedMesh) hideMesh(o); }); if (dFar) hideMesh(dFar);
+        const HIPD = 0.72;
+        DN.rigs.forEach((r, i) => { const teacher = i === 0;
+          const id = identity(hash('dance:' + i), teacher ? { teacher: 'woman', register: false } : { dress: 'house', age: i % 3 ? 'middle' : 'senior', bag: 'none' });
+          const f = fig('dance', 'dance', id, { r, k: HIPD / HIPY });
+          f.vis = () => studentsG.visible && ((dReal && dReal.visible) || (dFar && dFar.visible));
+          f.read = () => { const k = f.k; SK.makeScale(k, k, k); r.root.updateMatrix(); f.W.multiplyMatrices(r.root.matrix, SK);
+            f.P.makeTranslation(r.P.position.x / k, r.P.position.y / k, r.P.position.z / k); f.T.makeRotationFromEuler(r.B.rotation);
+            for (let j = 0; j < 2; j++) { const L = r.legs[j], sq = clamp(L.scale.y, 0.5, 1), c = (TH + SHN) * sq;
+              const kn = PI - Math.acos(clamp((TH * TH + SHN * SHN - c * c) / (2 * TH * SHN), -1, 1)), ph = Math.acos(clamp((TH * TH + c * c - SHN * SHN) / (2 * TH * c), -1, 1));
+              QR.setFromEuler(L.rotation); f.q[j].copy(QR).multiply(QX.setFromAxisAngle(XA, -ph)); f.q[2 + j].setFromAxisAngle(XA, kn);
+              f.q[4 + j].setFromEuler(r.sh[j].rotation); f.q[6 + j].setFromEuler(r.el[j].rotation); }
+            compose(f); };
+          dancers.push(f); });
+        HS.dReal = dReal; HS.dFar = dFar;
+      }
+      // the passers-by in front of the studio also show in the mirror (their old copies there are hidden)
+      if (DN && DN.dbg && DN.dbg.roomR) { const wg = new Set(); W0.forEach(w => { if (w.g && w.g.children) w.g.children.forEach(c => { if (c.geometry) wg.add(c.geometry); }); });
+        DN.dbg.roomR.traverse(o => { if (o.isMesh && wg.has(o.geometry)) hideMesh(o); }); }
+      const passers = wset.filter(f => f.w.r && f.w.r[0] > 70 + CL && f.w.r[0] < 75 + CL);
+
+      // ---------- the pools ----------
+      const root = new THREE.Group(); root.userData.keep = true; root.userData.noHit = true; studentsG.add(root);
+      const N = HS.figs.length, CAPN = coarse ? 14 : 28;
+      const MAIN = pool(N, CAPN, mainMat, root, true, true);
+      let MIR = null;
+      if (dRefl && dancers.length) { const mm = mainMat.clone(); Object.assign(mm, { stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 1, stencilWriteMask: 0 }); mm.color.multiplyScalar(0.8); hook(mm, 'hs-crowd-mirror', false);
+        const g = new THREE.Group(); dRefl.add(g); MIR = pool(dancers.length + passers.length, dancers.length + passers.length, mm, g, false, false); MIR.mat = mm; MIR.list = [...dancers, ...passers];
+        MIR.all.forEach(sl => { sl.m.renderOrder = 3; }); }
+      HS.MAIN = MAIN; HS.MIR = MIR; HS.root = root;
+
+      // ---------- every frame, just before the picture is drawn (after every block has posed its figures) ----------
+      const FR = new THREE.Frustum(), PMX = new THREE.Matrix4(), SPH = new THREE.Sphere(), CP = new THREE.Vector3();
+      let acc = 0, mode = 'new', frameT = 0, lastFrame = -1;
+      NAV.hooks.push(dt => { acc += dt; frameT++; });
+      const NEAR_IN = coarse ? 11 : 15, NEAR_OUT = NEAR_IN + 2;
+      // the standing / sitting students go first in every instanced list and are rewritten only when one of them changes
+      // (shown or not, near or far, moved); the moving ones follow, posed every frame while on screen (every second frame when far)
+      const STAT = HS.figs.filter(f => f.stat), DYN = HS.figs.filter(f => !f.stat);
+      let sDirty = true;
+      function update(force) {
+        if (mode === 'old' || HS.dead) return; if (!force && lastFrame === frameT) return; lastFrame = frameT;
+        const t0 = performance.now(), dt = Math.min(0.1, acc); acc = 0;
+        camera.updateMatrixWorld(); PMX.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); FR.setFromProjectionMatrix(PMX); CP.setFromMatrixPosition(camera.matrixWorld);
+        let outside = false, nNear = 0, shown = 0; const P = MAIN;
+        for (const f of STAT) { const v = f.vis(); let st = 0;
+          if (v) { const p = f.g.position; if (!f.ok || p.x !== f.px || p.y !== f.py || p.z !== f.pz || f.g.rotation.y !== f.ry) { f.read(0); sDirty = true; }
+            const m = f.M, dx = m[12] - CP.x, dy = m[13] + 0.8 - CP.y, dz = m[14] - CP.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz), nr = HS.lod !== 'far' && (f.near ? d < NEAR_OUT : d < NEAR_IN) && nNear < CAPN; f.near = nr; if (nr) nNear++; st = nr ? 2 : 1; shown++; }
+          else f.near = false;
+          if (st !== f.st) { f.st = st; sDirty = true; } }
+        if (sDirty || force) { for (const sl of P.all) sl.n = 0;
+          for (const f of STAT) { if (f.st === 1) for (const sl of P.far) put(sl, f); else if (f.st === 2) for (const sl of P.near) put(sl, f); }
+          for (const sl of P.all) { sl.pre = sl.n; sl.full = true; } sDirty = false; }
+        else for (const sl of P.all) sl.n = sl.pre;
+        for (const f of DYN) {
+          if (!f.vis()) { f.near = false; continue; }
+          if (!studentsG.visible) outside = true;
+          // the root position from the last pose: cheap culling before posing
+          const m = f.W.elements; SPH.center.set(m[12], m[13] + 0.8, m[14]); SPH.radius = 2.6;
+          if (f.ok && !FR.intersectsSphere(SPH)) { f.near = false; continue; }
+          const d = SPH.center.distanceTo(CP);
+          if (!f.ok || d < 45 || ((frameT + f.uid) & 1)) { f.read(f.ok ? dt + (f.skip || 0) : 0); f.ok = true; f.skip = 0; } else f.skip = dt;
+          const nr = HS.lod !== 'far' && (f.near ? d < NEAR_OUT : d < NEAR_IN) && nNear < CAPN; f.near = nr;
+          if (nr) { nNear++; for (const sl of P.near) put(sl, f); } else for (const sl of P.far) put(sl, f);
+          shown++; }
+        // the near students' shadows: simple bodies after the far ones (drawn only in the shadow pass)
+        for (const sl of P.far) sl.main = sl.n;
+        for (const f of HS.figs) if (f.near && f.ok) for (const sl of P.far) put(sl, f);
+        flush(P);
+        // the volleyball game moves its players out of studentsG: if the Students box is off, draw from the scene instead
+        if (outside !== (root.parent === scene)) (outside ? scene : studentsG).add(root);
+        if (MIR && MIR.all[0].m.parent.parent && MIR.all[0].m.parent.parent.visible) { for (const f of MIR.list) { if (!f.vis() || !f.ok) continue; for (const sl of MIR.near) put(sl, f); } flush(MIR); }
+        HS.n = shown; HS.near = nNear; HS.ms += (performance.now() - t0 - HS.ms) * 0.05; }
+      const prevOBR = scene.onBeforeRender;
+      scene.onBeforeRender = function (rnd, sc, cam) { if (prevOBR) prevOBR.apply(this, arguments); try { update(false); } catch (e) { if (!HS.err) { HS.err = String(e && e.stack || e); console.warn('hs', e); try { hsUndo(); } catch (er) {} } } };
+      // the mirror copies: warm at Diwali night, like the room
+      NAV.hooks.push(() => { if (MIR) { const n = lightsG.visible; if (MIR.night !== n) { MIR.night = n; MIR.mat.emissive.setHex(n ? 0x2a1606 : 0); } } });
+      HS.update = () => { lastFrame = -1; update(true); };
+      HS.mode = m => { mode = m; const old = m !== 'new', neu = m !== 'old'; for (const o of hideObj) o.layers.mask = old ? o.userData.hsHid : 1 << HIDE; root.visible = neu; if (MIR) MIR.all.forEach(sl => { sl.m.visible = neu; }); if (neu) HS.update(); };
+      update(true);
+      HS.buildMs = Math.round(performance.now() - hsT0); window.__hsBuildMs = HS.buildMs;
+      NAV.hs = HS; window.__hsStat = { get n() { return HS.n; }, get near() { return HS.near; }, get ms() { return +HS.ms.toFixed(3); }, figs: N, tris: HS.tris, get err() { return HS.err || null; } };
+      } catch (e) { console.warn('hs: house dress crowd off', e); window.__hsErr = String(e && e.stack || e); if (hsUndo) try { hsUndo(); } catch (er) {} }
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
