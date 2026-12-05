@@ -157,6 +157,7 @@
   #bgQuit { background: var(--panel); color: var(--ink); border: 1px solid var(--panel-line); padding: 11px 14px; }
   @media (max-width: 700px) { #bgHud { left: 12px; transform: none; padding: 7px 12px; } #bgScore { font-size: 16px; } #bgSub { font-size: 11px; } #bgBtn { left: auto; right: 14px; transform: none; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
   body.bg #walkBar, body.bg #joy, body.bg #placeChip, body.bg #mapWrap, body.bg #card, body.bg #labels, body.bg #bgBtn, body.bg #toast { display: none !important; }
+  /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
   #siteBack { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 30; background: #1f2937; color: #fff; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 10px 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
@@ -210,6 +211,7 @@
 <div id="bgHud" hidden role="status"><div id="bgScore"></div><div id="bgSub"></div></div>
 <div id="bgMsg" hidden></div>
 <div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit">Leave game</button></div>
+<!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
 <script src="../assets/js/vendor/three-0.128/RoomEnvironment.js"></script>
@@ -2231,6 +2233,8 @@
       $('bgBtn').addEventListener('click', start); $('bgDock').addEventListener('click', start);
       NAV.bg = { get on() { return G.on; }, step, swing, start, end, G };
     }
+    NAV.hooks = []; NAV.say = (m, ms) => showToast(m, ms); NAV.groundAt = groundAt; NAV.avatar = avatar; NAV.AV = AV; NAV.keys = keys; NAV.coarse = coarse;
+    //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
     NAV.pre = (dt, now) => {
@@ -2239,6 +2243,7 @@
       else glide(dt);
       wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
       if ((clockT -= dt) <= 0) { clockT = 1; if (state.after) drawClock(); }
+      for (const h of NAV.hooks) h(dt, now);
     };
     NAV.post = () => {
       if (walk.on && !anim && !(NAV.bg && NAV.bg.on)) {
@@ -2268,6 +2273,7 @@
     if (NAV.pre) NAV.pre(dt, now);
     controls.update();
     if (NAV.post) NAV.post(dt, now);
+    { const nd = (NAV.walking && NAV.walking()) ? 0.1 : Math.min(6, Math.max(0.1, camera.position.distanceTo(controls.target) * 0.02)); if (Math.abs(nd - camera.near) > camera.near * 0.15) { camera.near = nd; camera.updateProjectionMatrix(); } }
     renderer.render(scene, camera); updateLabels();
     requestAnimationFrame(loop);
   })(performance.now());
