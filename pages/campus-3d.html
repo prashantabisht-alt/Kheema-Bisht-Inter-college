@@ -289,7 +289,7 @@
 <script>
 (async function () {
   const BAY = 4, XS = 6, XE = 66, DEPTH = 14, VER = 2.7;
-  const CW = 10, CH = CW / 2, WZ = CW - 4;
+  const CW = 10, CH = CW / 2, WZ = CW - 4, BZ = 8;
   const PL = 0.45, F2 = 4.2, BAND = 7.2, ROOF = 8.75, PAR = ROOF + 0.1;
   const C = {
     wall: 0x9fb4c8, wallLight: 0xb7cde0, grey: 0x8b98a5, yellow: 0xf2c200, red: 0xb4473a, maroon: 0x8e3a2f,
@@ -749,9 +749,9 @@
   flat(70.5, -20, 95, 0.5, dirtMat, 0.02);
   flat(100, -44, 123, -12, dirtMat, 0.02);
   flat(-4, -21, 0, 38 + CW, M.ground, 0.006); flat(-4, -21, 70, -14, dirtMat, 0.008);
-  lines(29.2, 9.8, 34.8, 21.6, (g, w, h) => { const m = h / 11.8; g.strokeRect(2, 2, w - 4, h - 4); g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.moveTo(0, h / 2 - 1.98 * m); g.lineTo(w, h / 2 - 1.98 * m); g.moveTo(0, h / 2 + 1.98 * m); g.lineTo(w, h / 2 + 1.98 * m); g.moveTo(w / 2, 2); g.lineTo(w / 2, h / 2 - 1.98 * m); g.moveTo(w / 2, h / 2 + 1.98 * m); g.lineTo(w / 2, h - 2); g.moveTo(0.46 * m, 0); g.lineTo(0.46 * m, h); g.moveTo(w - 0.46 * m, 0); g.lineTo(w - 0.46 * m, h); g.stroke(); });
-  for (const x of [29.2, 34.8]) cyl(x, 0, 15.7, 0.04, 1.55, M.rail, campus, 6);
-  { const net = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); net.position.set(32, 1.2, 15.7); campus.add(net); }
+  lines(29.2, 9.8 + BZ, 34.8, 21.6 + BZ, (g, w, h) => { const m = h / 11.8; g.strokeRect(2, 2, w - 4, h - 4); g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.moveTo(0, h / 2 - 1.98 * m); g.lineTo(w, h / 2 - 1.98 * m); g.moveTo(0, h / 2 + 1.98 * m); g.lineTo(w, h / 2 + 1.98 * m); g.moveTo(w / 2, 2); g.lineTo(w / 2, h / 2 - 1.98 * m); g.moveTo(w / 2, h / 2 + 1.98 * m); g.lineTo(w / 2, h - 2); g.moveTo(0.46 * m, 0); g.lineTo(0.46 * m, h); g.moveTo(w - 0.46 * m, 0); g.lineTo(w - 0.46 * m, h); g.stroke(); });
+  for (const x of [29.2, 34.8]) cyl(x, 0, 15.7 + BZ, 0.04, 1.55, M.rail, campus, 6);
+  { const net = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); net.position.set(32, 1.2, 15.7 + BZ); campus.add(net); }
   {
     const NB_LIFT = 2.4, NB_SY = 0.85, nbG = new THREE.Group(); nbG.position.y = NB_LIFT; nbG.position.z = CW; nbG.scale.y = NB_SY; campus.add(nbG); window.__nb = { lift: NB_LIFT, sy: NB_SY };
     const NX1 = -4, NX2 = 66.74, NZF = 22, NZB = 37, NV = 2.7, NR = 7.9, NG = nbG;
@@ -1458,10 +1458,10 @@
       g.traverse(o => { if (o.isMesh) o.castShadow = true; }); studentsG.add(g); return g;
     };
     const rnd = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i < 34; i++) { let x, z; do { x = rnd(2, 62); z = rnd(2.5, 20.5 + CW); } while ((x > 27 && x < 37 && z < 10) || (x > 29 && x < 35 && z > 10 && z < 22) || (x < 24.8 && z > 6.3 && z < 7.6) || (x < 2.4 && z > 9 && z < 21 + CW) || (x > 0.2 && x < 3.7 && z > 16.6 + CW) || (x > 11.8 && x < 15.2 && z > 10.3 && z < 13.3)); person(x, 0, z, rnd(0, Math.PI * 2), { walk: true }); }
+    for (let i = 0; i < 34; i++) { let x, z; do { x = rnd(2, 62); z = rnd(2.5, 20.5 + CW); } while ((x > 27 && x < 37 && z < 10) || (x > 28.5 && x < 35.5 && z > 9.5 + BZ && z < 22 + BZ) || (x < 24.8 && z > 6.3 && z < 7.6) || (x < 2.4 && z > 9 && z < 21 + CW) || (x > 0.2 && x < 3.7 && z > 16.6 + CW) || (x > 11.8 && x < 15.2 && z > 10.3 && z < 13.3)); person(x, 0, z, rnd(0, Math.PI * 2), { walk: true }); }
     for (let i = 0; i < 9; i++) person(rnd(51, 67), 0, rnd(6 + CH, 16 + CH), rnd(0, Math.PI * 2), { walk: true, uniform: i % 2 ? 1 : 2, raise: i === 0 });
-    window.__bgStatics = [person(32, 0, 12.2, 0, { uniform: 3, raise: true }), person(32, 0, 19.2, Math.PI, { uniform: 2, raise: true })]; window.__bgStatics.forEach(g => g.traverse(o => { o.userData.keep = true; }));
-    for (let i = 0; i < 4; i++) person(27.8, 0, 12 + i * 2, Math.PI / 2, {});
+    window.__bgStatics = [person(32, 0, 12.2 + BZ, 0, { uniform: 3, raise: true }), person(32, 0, 19.2 + BZ, Math.PI, { uniform: 2, raise: true })]; window.__bgStatics.forEach(g => g.traverse(o => { o.userData.keep = true; }));
+    for (let i = 0; i < 4; i++) person(27.8, 0, 12 + BZ + i * 2, Math.PI / 2, {});
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; person(10 + Math.cos(a) * 2.2, 0, 17.5 + Math.sin(a) * 2.2, -a - Math.PI / 2, { sit: true }); }
     for (let i = 0; i < 6; i++) person(rnd(28, 36), 0.45, rnd(7.4, 10), rnd(0, Math.PI * 2), {});
     window.__vbStatics = [[77.3, -6.2, Math.PI], [80, -4.6, Math.PI], [82.7, -6.4, Math.PI], [77.6, -13.8, 0], [80.2, -15.6, 0], [82.6, -13.6, 0]].map(([x, z, r], i) => person(x, 0.02, z, r, { uniform: i < 3 ? 4 : 1 })); window.__vbStatics.forEach(g => g.traverse(o => { o.userData.keep = true; o.userData.noHit = true; }));
@@ -1772,7 +1772,7 @@
     { p: [window.__home.FX + 6.5, 3.0, window.__home.Z0 + 4], t: 'Dance class', g: 'ctx' },
     { p: [-5.8, 7.4, 5.75], t: 'Main gate', g: 'ctx' },
     { p: [-5, 4.4, 14.9 + WZ], t: 'Water cooler room', g: 'ctx' }, { p: [-2.45, 4.6, 19.6 + CW], t: 'Office stairs', g: 'ctx' }, { p: [5.8, 10.4, 8.4], t: 'Big tree', g: 'ctx' },
-    { p: [32, 1.2, 17.5], t: 'Badminton', g: 'ctx' },
+    { p: [32, 1.2, 17.5 + BZ], t: 'Badminton', g: 'ctx' },
     { p: [59, 1.2, 11 + CH], t: 'Basketball court', g: 'ctx' },
     { p: [-2.2, 3.6, -8], t: 'Nursery play area', g: 'ctx' }, { p: [10.5, 4.0, -15.5], t: 'Nursery class', g: 'ctx' }, { p: [4.5, 3.6, 0.4], t: 'Wall paintings', g: 'ctx' },
     { p: [26, 14.6, 37.4 + CW], t: 'KHEEMA S.M.I.C. sign', g: 'ctx' },
@@ -2071,7 +2071,7 @@
       if (inR(-8.5, -1.8, 1.5, 10)) return 'Main gate';
       if (inR(-6.9 - 4 * WZ / 59, -1.5, 14.6 + WZ, 21 + WZ)) return 'Drinking water';
       if (inR(1.8, 24.3, 7.25, 21.7 + CW)) return 'Grass ground';
-      if (inR(29.2, 34.8, 9.8, 21.6)) return 'Badminton court';
+      if (inR(29.2, 34.8, 9.8 + BZ, 21.6 + BZ)) return 'Badminton court';
       if (inR(48, 70, 4 + CH, 18 + CH)) return 'Basketball court';
       if (inR(70.5, 97.8, -20.8, 0.5)) return 'Volleyball ground';
       if (inR(99.5, 124, -45, -11)) return 'Bus parking';
@@ -2197,8 +2197,8 @@
     {
       // Badminton on the courtyard court. You stand on the stage side (z < net), the other student on the far side.
       // One button: press when the falling shuttle reaches your racket. First to 7 points.
-      const CX = 32, NETZ = 15.7, WIN = 7, UH = 0.84, HALF = coarse ? 0.27 : 0.23, PERF = 0.09;
-      const G = { on: false, phase: 'idle', me: 0, opp: 0, rally: 0, best: 0, timer: 0, fl: null, swing: 0, oswing: 0, px: CX, pz: 12.3, ox: CX, oz: 19.0, tx: CX, tz: 12.3, otx: CX, otz: 19.0, ph: 0, oph: 0, fov: camera.fov, msgT: 0 };
+      const CX = 32, NETZ = 15.7 + BZ, WIN = 7, UH = 0.84, HALF = coarse ? 0.27 : 0.23, PERF = 0.09;
+      const G = { on: false, phase: 'idle', me: 0, opp: 0, rally: 0, best: 0, timer: 0, fl: null, swing: 0, oswing: 0, px: CX, pz: 12.3 + BZ, ox: CX, oz: 19.0 + BZ, tx: CX, tz: 12.3 + BZ, otx: CX, otz: 19.0 + BZ, ph: 0, oph: 0, fov: camera.fov, msgT: 0 };
       try { G.best = Number(localStorage.getItem('kbic-badminton-best')) || 0; } catch (e) {}
       const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; if (m.isMesh) m.castShadow = true; }); return o; };
       const std = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
@@ -2233,8 +2233,8 @@
       const launch = (from, to, T, h, toMe) => { const f = G.fl = { p0: from.clone(), p1: to.clone(), T, h, t: 0, toMe, miss: false, hit: new THREE.Vector3() }; at(f, UH, f.hit); return f; };
       const wide = () => (innerWidth < innerHeight ? 1.25 : 2.0);
       function oppHits(from, firstServe) {
-        const T = firstServe ? 1.7 : Math.max(1.05, 1.6 - 0.04 * G.rally), f = launch(from, new THREE.Vector3(CX + rnd(-wide(), wide()), GY, rnd(12.0, 13.6)), T, 3.3, true);
-        G.tx = f.hit.x - 0.27; G.tz = f.hit.z - 0.32; G.oswing = 0.3; G.otx = CX + rnd(-0.6, 0.6); G.otz = 18.8;
+        const T = firstServe ? 1.7 : Math.max(1.05, 1.6 - 0.04 * G.rally), f = launch(from, new THREE.Vector3(CX + rnd(-wide(), wide()), GY, rnd(12.0 + BZ, 13.6 + BZ)), T, 3.3, true);
+        G.tx = f.hit.x - 0.27; G.tz = f.hit.z - 0.32; G.oswing = 0.3; G.otx = CX + rnd(-0.6, 0.6); G.otz = 18.8 + BZ;
       }
       function serve() { G.phase = 'play'; G.rally = 0; hud(); say(''); shuttle.visible = true; oppHits(new THREE.Vector3(G.ox - 0.27, 2.0, G.oz - 0.3), true); }
       function point(mine, why) {
@@ -2243,7 +2243,7 @@
         hud();
         if (G.me >= WIN || G.opp >= WIN) { G.phase = 'over'; say(G.me > G.opp ? 'You won ' + G.me + ' – ' + G.opp + '! 🏆' : 'The student won ' + G.opp + ' – ' + G.me + '. Try again!'); $('bgHit').textContent = 'Play again';
           try { gtag('event', 'badminton_match_end', { won: G.me > G.opp ? 1 : 0, best_rally: G.best }); } catch (e) {} }
-        else { G.phase = 'pause'; G.timer = 1.6; say(why || (mine ? 'Point to you!' : 'Missed!'), 1.4); G.tx = CX; G.tz = 12.8; G.otx = CX; G.otz = 19.0; }
+        else { G.phase = 'pause'; G.timer = 1.6; say(why || (mine ? 'Point to you!' : 'Missed!'), 1.4); G.tx = CX; G.tz = 12.8 + BZ; G.otx = CX; G.otz = 19.0 + BZ; }
       }
       function swing() {
         if (!G.on) return;
@@ -2252,20 +2252,20 @@
         const f = G.fl; if (G.phase !== 'play' || !f || !f.toMe) return;
         const d = f.t - UH * f.T; if (Math.abs(d) > HALF) { if (d < 0) say('Too early!', 0.7); return; }
         const perfect = Math.abs(d) < PERF; G.rally++; hud(); say(perfect ? 'Perfect!' : '', 0.6);
-        at(f, Math.min(0.98, f.t / f.T), P); const tgt = new THREE.Vector3(CX + rnd(-1.7, 1.7), GY, rnd(17.6, 19.6));
+        at(f, Math.min(0.98, f.t / f.T), P); const tgt = new THREE.Vector3(CX + rnd(-1.7, 1.7), GY, rnd(17.6 + BZ, 19.6 + BZ));
         const nf = launch(P, tgt, perfect ? 0.95 : 1.25, perfect ? 2.3 : 3.1, false); nf.miss = Math.random() < Math.min(0.6, 0.05 + 0.03 * G.rally + (perfect ? 0.22 : 0));
         G.otx = nf.hit.x + 0.27 + (nf.miss ? (Math.random() < 0.5 ? -1.1 : 1.1) : 0); G.otz = nf.hit.z + 0.32; ring.visible = false;
       }
       function start() {
         if (G.on) return; if (!walk.on) startWalk(); if (!walk.on) return;
         G.on = true; document.body.classList.add('bg'); $('bgHud').hidden = false; $('bgBar').hidden = false; $('bgHit').textContent = 'Hit';
-        G.me = G.opp = 0; G.rally = 0; G.fl = null; G.swing = G.oswing = 0; G.px = G.tx = CX; G.pz = G.tz = 12.8; G.ox = G.otx = CX; G.oz = G.otz = 19.0; G.phase = 'pause'; G.timer = 2.6; hud();
+        G.me = G.opp = 0; G.rally = 0; G.fl = null; G.swing = G.oswing = 0; G.px = G.tx = CX; G.pz = G.tz = 12.8 + BZ; G.ox = G.otx = CX; G.oz = G.otz = 19.0 + BZ; G.phase = 'pause'; G.timer = 2.6; hud();
         say(coarse ? 'Tap when the shuttle reaches your racket' : 'Press Space or click when the shuttle reaches your racket');
-        const gy = groundAt(CX, 12.8, 2.2); walk.pos.set(G.px, gy, G.pz); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.yaw = 0; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0;
+        const gy = groundAt(CX, 12.8 + BZ, 2.2); walk.pos.set(G.px, gy, G.pz); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.yaw = 0; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0;
         avatar.position.set(G.px, gy, G.pz); avatar.rotation.y = 0; avatar.visible = true; AV.marker.visible = false; AV.body.rotation.x = 0; AV.body.position.y = 0; myRacket.visible = true;
         opp.position.set(G.ox, gy, G.oz); opp.visible = true; (window.__bgStatics || []).forEach(g => { g.visible = false; });
         G.fov = camera.fov; const tall = innerWidth < innerHeight; camera.fov = tall ? 54 : 44; camera.updateProjectionMatrix();
-        camP.set(CX, tall ? 4.6 : 4.2, tall ? 8.2 : 7.6); camT.set(CX, 0.9, NETZ); controls.enabled = false;
+        camP.set(CX, tall ? 4.6 : 4.2, (tall ? 8.2 : 7.6) + BZ); camT.set(CX, 0.9, NETZ); controls.enabled = false;
         anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: camP.clone(), t: camT.clone() }, t0: performance.now(), dur: 1100, arc: 0 };
         try { gtag('event', 'badminton_start'); } catch (e) {}
       }
@@ -2280,12 +2280,12 @@
         if (G.msgT > 0 && (G.msgT -= dt) <= 0) say('');
         // you
         { const dx = G.tx - G.px, dz = G.tz - G.pz, d = Math.hypot(dx, dz), st = Math.min(d, 6.2 * dt); if (d > 0.01) { G.px += dx / d * st; G.pz += dz / d * st; G.ph += st * 3.4; }
-          G.px = THREE.MathUtils.clamp(G.px, 29.4, 34.6); G.pz = THREE.MathUtils.clamp(G.pz, 10.2, 14.9);
+          G.px = THREE.MathUtils.clamp(G.px, 29.4, 34.6); G.pz = THREE.MathUtils.clamp(G.pz, 10.2 + BZ, 14.9 + BZ);
           const sw = d > 0.05 ? Math.sin(G.ph) * 0.6 : 0; AV.legs[0].rotation.x = sw; AV.legs[1].rotation.x = -sw; AV.arms[0].rotation.x = -sw * 0.6; G.swing = Math.max(0, G.swing - dt); pose(AV.arms[1], G.swing);
           walk.pos.x = G.px; walk.pos.z = G.pz; avatar.position.set(G.px, walk.pos.y, G.pz); avatar.rotation.y = 0; avatar.visible = true; }
         // the other student
         { const dx = G.otx - G.ox, dz = G.otz - G.oz, d = Math.hypot(dx, dz), st = Math.min(d, 5.6 * dt); if (d > 0.01) { G.ox += dx / d * st; G.oz += dz / d * st; G.oph += st * 3.4; }
-          G.ox = THREE.MathUtils.clamp(G.ox, 29.4, 34.6); G.oz = THREE.MathUtils.clamp(G.oz, 16.6, 21.2);
+          G.ox = THREE.MathUtils.clamp(G.ox, 29.4, 34.6); G.oz = THREE.MathUtils.clamp(G.oz, 16.6 + BZ, 21.2 + BZ);
           const sw = d > 0.05 ? Math.sin(G.oph) * 0.6 : 0; O.legs[0].rotation.x = sw; O.legs[1].rotation.x = -sw; O.arms[0].rotation.x = -sw * 0.6; G.oswing = Math.max(0, G.oswing - dt); pose(O.arms[1], G.oswing);
           opp.position.x = G.ox; opp.position.z = G.oz; }
         if (G.phase === 'pause' && (G.timer -= dt) <= 0) serve();
