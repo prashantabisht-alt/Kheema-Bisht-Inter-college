@@ -9335,6 +9335,12 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           else if (jm.mode === 'wait') { jm.t -= dt; const p = me(); if (p) face(JS, p.x, p.z, dt, 3); if (jm.t <= 0) { jm.mode = 'home'; ball.visible = false; } }
           else if (jm.mode === 'home') { face(JS, mHome.x, mHome.z, dt); const there = step(JS, mHome.x, mHome.z, dt * 1.8, 0.05); fx.get(JS).run = there ? 0 : 1; fx.get(JS).spd = there ? 0 : 1.8;
             if (there) { JL.position.copy(mHome); JL.rotation.y = mRot; JL.visible = true; JS.visible = false; jm.mode = 'lie'; } }
+          // ---- the dogs are solid: walking students step round them ----
+          if (!jk.wan) { jk.wan = []; try { for (const w of wanderers) if (w.g && w.kind !== 'jump') jk.wan.push(w); } catch (e) {} const LP = window.__lvPeople; if (LP && LP.AG) for (const a of LP.AG) if (a.g && a.kind !== 'jump') jk.wan.push(a); }
+          for (const w of jk.wan) { const q = w.g.position;
+            for (const g of [J, JL, JS]) { if (!g.visible) continue; const R = (g === J ? 0.62 : 0.48) + 0.28, dx = q.x - g.position.x, dz = q.z - g.position.z; if (dx > R || dx < -R || dz > R || dz < -R || Math.abs(q.y - g.position.y) > 0.9) continue;
+              const d = Math.hypot(dx, dz); if (d >= R) continue; const ux = d > 1e-3 ? dx / d : 1, uz = d > 1e-3 ? dz / d : 0; q.x = g.position.x + ux * R; q.z = g.position.z + uz * R;
+              if (w.r && w.r.length === 4) { q.x = Math.min(w.r[1], Math.max(w.r[0], q.x)); q.z = Math.min(w.r[3], Math.max(w.r[2], q.z)); } } }
           // ---- spin, hop, trot bob, tails ----
           for (const [g, e] of fx) { if (!g.visible) continue; const k = g.scale.x, base = g === J ? jk.by : (g === JL ? mHome.y : 0.02);
             if (e.spin > 0) { const s0 = e.spin; e.spin = Math.max(0, e.spin - dt); g.rotation.y += (s0 - e.spin) / 0.7 * TAU; }
