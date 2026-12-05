@@ -144,6 +144,19 @@
   #toast { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); bottom: calc(128px + env(safe-area-inset-bottom, 0px)); max-width: min(520px, calc(100vw - 48px));
     background: var(--chip); color: var(--chip-ink); font: 600 12.5px/1.4 var(--font); padding: 9px 13px; border-radius: 9px; text-align: center; pointer-events: none; transition: opacity 0.6s; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
   @media (max-width: 560px) { #mapBox { width: 176px; } #walkHelp { display: none; } #toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
+  #bgBtn[hidden], #bgHud[hidden], #bgBar[hidden], #bgMsg[hidden] { display: none !important; }
+  #bgDock { background: #1f6f3a; color: #fff; border-color: #185a2f; font-weight: 700; }
+  #bgBtn { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); font: 700 15px/1 var(--font); color: #fff; background: #1f6f3a; border: 2px solid #fff; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); white-space: nowrap; }
+  #bgHud { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); top: calc(14px + env(safe-area-inset-top, 0px)); background: var(--chip); color: var(--chip-ink); border-radius: 12px; padding: 8px 16px; text-align: center; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); white-space: nowrap; }
+  #bgScore { font: 800 19px/1.2 var(--font); }
+  #bgSub { font: 600 12px/1.3 var(--font); opacity: 0.85; margin-top: 2px; }
+  #bgMsg { position: fixed; z-index: 8; left: 50%; top: 30%; transform: translate(-50%, -50%); font: 800 26px/1.2 var(--font); color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9); text-align: center; pointer-events: none; max-width: calc(100vw - 40px); }
+  #bgBar { position: fixed; z-index: 9; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: center; justify-content: center; pointer-events: none; }
+  #bgBar button { pointer-events: auto; cursor: pointer; font: 700 13px/1 var(--font); border-radius: 999px; touch-action: manipulation; }
+  #bgHit { background: #f2c200; color: #1f2d3a; border: 2px solid #fff; padding: 18px 34px; font-size: 17px !important; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+  #bgQuit { background: var(--panel); color: var(--ink); border: 1px solid var(--panel-line); padding: 11px 14px; }
+  @media (max-width: 700px) { #bgHud { left: 12px; transform: none; padding: 7px 12px; } #bgScore { font-size: 16px; } #bgSub { font-size: 11px; } #bgBtn { left: auto; right: 14px; transform: none; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
+  body.bg #walkBar, body.bg #joy, body.bg #placeChip, body.bg #mapWrap, body.bg #card, body.bg #labels, body.bg #bgBtn, body.bg #toast { display: none !important; }
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
   #siteBack { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 30; background: #1f2937; color: #fff; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 10px 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
@@ -165,6 +178,7 @@
 <div class="dock" role="toolbar" aria-label="Views and options">
   <div class="row group" id="views">
     <button type="button" id="walkBtn">🚶 Walk as a student</button>
+    <button type="button" id="bgDock">🏸 Play badminton</button>
     <button type="button" data-view="campus" class="on">Whole campus</button>
     <button type="button" data-view="front">Front</button>
     <button type="button" data-view="maingate">Main gate</button>
@@ -192,6 +206,10 @@
 <div id="joy" hidden aria-label="Move the student"><div id="joyKnob"></div></div>
 <div id="placeChip" hidden role="status"></div>
 <div id="toast" hidden role="status"></div>
+<button type="button" id="bgBtn" hidden>🏸 Play badminton</button>
+<div id="bgHud" hidden role="status"><div id="bgScore"></div><div id="bgSub"></div></div>
+<div id="bgMsg" hidden></div>
+<div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit">Leave game</button></div>
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
 <script src="../assets/js/vendor/three-0.128/RoomEnvironment.js"></script>
@@ -1370,7 +1388,7 @@
     const rnd = (a, b) => a + Math.random() * (b - a);
     for (let i = 0; i < 34; i++) { let x, z; do { x = rnd(2, 62); z = rnd(2.5, 20.5); } while ((x > 27 && x < 37 && z < 10) || (x > 29 && x < 35 && z > 10) || (x < 24.8 && z > 6.3 && z < 7.6) || (x < 2.4 && z > 9 && z < 21) || (x > 0.2 && x < 3.7 && z > 16.6) || (x > 11.8 && x < 15.2 && z > 10.3 && z < 13.3)); person(x, 0, z, rnd(0, Math.PI * 2), { walk: true }); }
     for (let i = 0; i < 9; i++) person(rnd(51, 67), 0, rnd(6, 16), rnd(0, Math.PI * 2), { walk: true, uniform: i % 2 ? 1 : 2, raise: i === 0 });
-    person(32, 0, 12.2, 0, { uniform: 3, raise: true }); person(32, 0, 19.2, Math.PI, { uniform: 2, raise: true });
+    window.__bgStatics = [person(32, 0, 12.2, 0, { uniform: 3, raise: true }), person(32, 0, 19.2, Math.PI, { uniform: 2, raise: true })]; window.__bgStatics.forEach(g => g.traverse(o => { o.userData.keep = true; }));
     for (let i = 0; i < 4; i++) person(27.8, 0, 12 + i * 2, Math.PI / 2, {});
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; person(10 + Math.cos(a) * 2.2, 0, 17.5 + Math.sin(a) * 2.2, -a - Math.PI / 2, { sit: true }); }
     for (let i = 0; i < 6; i++) person(rnd(28, 36), 0.45, rnd(7.4, 10), rnd(0, Math.PI * 2), {});
@@ -1874,7 +1892,7 @@
       else { camera.position.sub(P).multiplyScalar(s).add(P); controls.target.sub(P).multiplyScalar(s).add(P); }
       if (camera.position.y < 0.5) camera.position.y = 0.5; if (controls.target.y < 0) controls.target.y = 0;
     }, { capture: true, passive: false });
-    function onDouble(cx, cy) { if (drawing()) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
+    function onDouble(cx, cy) { if (drawing() || (NAV.bg && NAV.bg.on)) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
     renderer.domElement.addEventListener('dblclick', e => { e.preventDefault(); onDouble(e.clientX, e.clientY); });
     let tap = { t: 0, x: 0, y: 0 }, down = null, touches = 0;
     renderer.domElement.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; touches++; down = touches === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
@@ -1886,6 +1904,7 @@
     addEventListener('keydown', e => {
       if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
+      if (NAV.bg && NAV.bg.on && (k === ' ' || k === 'enter')) { e.preventDefault(); if (!e.repeat) NAV.bg.swing(); return; }
       if (k === 'escape' && walk.on) { stopWalk(); return; }
       if (k === ' ' && walk.on) { e.preventDefault(); walk.jump = true; return; }
       if (!KEYS.includes(k)) return;
@@ -1961,7 +1980,7 @@
       AV.body.position.y = walk.grounded ? Math.abs(Math.sin(walk.phase)) * Math.min(0.035, sp * 0.008) : 0;
       avatar.position.set(walk.pos.x, walk.avY, walk.pos.z); avatar.rotation.y = walk.yaw;
       const shift = new THREE.Vector3(walk.pos.x, walk.avY + EYE, walk.pos.z).sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 14)); controls.target.add(shift); camera.position.add(shift);
-      walk.placeT = (walk.placeT || 0) - dt; if (walk.placeT <= 0) { walk.placeT = 0.3; const nm = placeName(walk.pos.x, walk.pos.y, walk.pos.z); if (nm !== walk.place) { walk.place = nm; const chip = $('placeChip'); chip.textContent = nm; chip.hidden = false; chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } }
+      walk.placeT = (walk.placeT || 0) - dt; if (walk.placeT <= 0) { walk.placeT = 0.3; const nm = placeName(walk.pos.x, walk.pos.y, walk.pos.z); if (nm !== walk.place) { walk.place = nm; $('bgBtn').hidden = nm !== 'Badminton court'; const chip = $('placeChip'); chip.textContent = nm; chip.hidden = false; chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } }
     }
     function placeName(x, y, z) {
       const h = window.__home, inR = (x1, x2, z1, z2) => x > x1 && x < x2 && z > z1 && z < z2;
@@ -2004,7 +2023,7 @@
       showToast(coarse ? 'Move with the circle at the bottom left. Drag the picture to look around. Double-tap a place, or tap the map, to go there.' : 'You are the student with the red bag. Walk with W A S D or the arrow keys, drag to look around, double-click a place to go there.', 7000);
     }
     function stopWalk(silent) {
-      if (!walk.on) return; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
+      if (!walk.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true); $('bgBtn').hidden = true; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
       controls.minDistance = 2; controls.maxDistance = 380; controls.maxPolarAngle = Math.PI * 0.495; controls.enablePan = true; controls.enabled = !drawing();
       document.body.classList.remove('walking'); $('walkBar').hidden = true; $('joy').hidden = true; $('placeChip').hidden = true;
       if (!silent) { const t = new THREE.Vector3(walk.pos.x, walk.pos.y + 1, walk.pos.z), off = camera.position.clone().sub(controls.target); off.setLength(28); if (off.y < 12) off.y = 12;
@@ -2100,16 +2119,129 @@
         bp[o + 9] = fx; bp[o + 10] = y; bp[o + 11] = fz; bp[o + 12] = x - sx * span; bp[o + 13] = y + wy; bp[o + 14] = z - sz * span; bp[o + 15] = bx; bp[o + 16] = y; bp[o + 17] = bz; }
       birdGeo.attributes.position.needsUpdate = true;
     }
+    {
+      // Badminton on the courtyard court. You stand on the stage side (z < net), the other student on the far side.
+      // One button: press when the falling shuttle reaches your racket. First to 7 points.
+      const CX = 32, NETZ = 15.7, WIN = 7, UH = 0.84, HALF = coarse ? 0.27 : 0.23, PERF = 0.09;
+      const G = { on: false, phase: 'idle', me: 0, opp: 0, rally: 0, best: 0, timer: 0, fl: null, swing: 0, oswing: 0, px: CX, pz: 12.3, ox: CX, oz: 19.0, tx: CX, tz: 12.3, otx: CX, otz: 19.0, ph: 0, oph: 0, fov: camera.fov, msgT: 0 };
+      try { G.best = Number(localStorage.getItem('kbic-badminton-best')) || 0; } catch (e) {}
+      const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; if (m.isMesh) m.castShadow = true; }); return o; };
+      const std = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+      const mkRacket = () => { const r = new THREE.Group(), fm = std(0xc9302c), hm = std(0x222222);
+        const h = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8), hm); h.position.y = -0.2; r.add(h);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.013, 6, 18), fm); rim.scale.y = 1.2; rim.position.y = -0.5; r.add(rim);
+        const st = new THREE.Mesh(new THREE.CircleGeometry(0.115, 18), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false })); st.scale.y = 1.2; st.position.y = -0.5; r.add(st);
+        return r; };
+      // your racket, in the hand of the walking student
+      const myRacket = mkRacket(); myRacket.position.y = -0.58; myRacket.visible = false; AV.arms[1].add(myRacket); flag(myRacket);
+      // the other student
+      const opp = new THREE.Group(), O = {}; opp.visible = false; scene.add(opp);
+      { const top = std(0x1f2f6b), bot = std(0x1f2f6b), skin = std(0xb9805a), hair = std(0x18120e), shoe = std(0x111111);
+        const add = (g, m, x, y, z, par) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); (par || opp).add(o); return o; };
+        add(new THREE.BoxGeometry(0.38, 0.56, 0.22), top, 0, 1.08, 0); add(new THREE.SphereGeometry(0.125, 14, 10), skin, 0, 1.52, 0); add(new THREE.SphereGeometry(0.13, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hair, 0, 1.53, 0);
+        O.legs = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.set(sd * 0.09, 0.8, 0); add(new THREE.BoxGeometry(0.12, 0.8, 0.14), bot, 0, -0.4, 0, p); add(new THREE.BoxGeometry(0.13, 0.07, 0.22), shoe, 0, -0.77, 0.03, p); opp.add(p); return p; });
+        O.arms = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.set(sd * 0.25, 1.32, 0); add(new THREE.BoxGeometry(0.1, 0.5, 0.11), top, 0, -0.25, 0, p); add(new THREE.SphereGeometry(0.05, 8, 6), skin, 0, -0.54, 0, p); opp.add(p); return p; });
+        const r = mkRacket(); r.position.y = -0.54; O.arms[1].add(r); opp.rotation.y = Math.PI; flag(opp); }
+      // shuttle and the ring on the ground that shows where it will come down
+      const shuttle = new THREE.Group(); { const wm = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }), cm = new THREE.MeshBasicMaterial({ color: 0xf2c200 });
+        const sk = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.2, 10, 1, true), wm); sk.rotation.x = Math.PI / 2; sk.position.z = -0.08; shuttle.add(sk);
+        const ck = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), cm); ck.position.z = 0.03; shuttle.add(ck); }
+      shuttle.scale.setScalar(1.35); shuttle.visible = false; scene.add(shuttle); flag(shuttle); shuttle.traverse(m => { m.castShadow = false; });
+      const ringM = new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 32), ringM); ring.rotation.x = -Math.PI / 2; ring.visible = false; ring.renderOrder = 3; scene.add(ring); flag(ring); ring.castShadow = false;
+      const spot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false })); spot.rotation.x = -Math.PI / 2; spot.visible = false; spot.renderOrder = 2; scene.add(spot); flag(spot); spot.castShadow = false;
+      const P = new THREE.Vector3(), Pn = new THREE.Vector3(), camP = new THREE.Vector3(), camT = new THREE.Vector3();
+      const rnd = (a, b) => a + Math.random() * (b - a), GY = 0.03;
+      const hud = () => { $('bgScore').textContent = 'You ' + G.me + '  :  ' + G.opp + ' Student'; $('bgSub').textContent = 'Rally ' + G.rally + ' · Best rally ' + G.best + ' · First to ' + WIN; };
+      const say = (t, sec) => { const m = $('bgMsg'); m.textContent = t; m.hidden = !t; G.msgT = sec || 0; };
+      const at = (f, u, out) => { const s = 1 - Math.pow(1 - u, 1.5); return out.set(f.p0.x + (f.p1.x - f.p0.x) * s, f.p0.y + (f.p1.y - f.p0.y) * u + 4 * f.h * u * (1 - u), f.p0.z + (f.p1.z - f.p0.z) * s); };
+      const launch = (from, to, T, h, toMe) => { const f = G.fl = { p0: from.clone(), p1: to.clone(), T, h, t: 0, toMe, miss: false, hit: new THREE.Vector3() }; at(f, UH, f.hit); return f; };
+      const wide = () => (innerWidth < innerHeight ? 1.25 : 2.0);
+      function oppHits(from, firstServe) {
+        const T = firstServe ? 1.7 : Math.max(1.05, 1.6 - 0.04 * G.rally), f = launch(from, new THREE.Vector3(CX + rnd(-wide(), wide()), GY, rnd(12.0, 13.6)), T, 3.3, true);
+        G.tx = f.hit.x - 0.27; G.tz = f.hit.z - 0.32; G.oswing = 0.3; G.otx = CX + rnd(-0.6, 0.6); G.otz = 18.8;
+      }
+      function serve() { G.phase = 'play'; G.rally = 0; hud(); say(''); shuttle.visible = true; oppHits(new THREE.Vector3(G.ox - 0.27, 2.0, G.oz - 0.3), true); }
+      function point(mine, why) {
+        G.fl = null; ring.visible = false; if (mine) G.me++; else G.opp++;
+        if (G.rally > G.best) { G.best = G.rally; try { localStorage.setItem('kbic-badminton-best', String(G.best)); } catch (e) {} }
+        hud();
+        if (G.me >= WIN || G.opp >= WIN) { G.phase = 'over'; say(G.me > G.opp ? 'You won ' + G.me + ' – ' + G.opp + '! 🏆' : 'The student won ' + G.opp + ' – ' + G.me + '. Try again!'); $('bgHit').textContent = 'Play again';
+          try { gtag('event', 'badminton_match_end', { won: G.me > G.opp ? 1 : 0, best_rally: G.best }); } catch (e) {} }
+        else { G.phase = 'pause'; G.timer = 1.6; say(why || (mine ? 'Point to you!' : 'Missed!'), 1.4); G.tx = CX; G.tz = 12.8; G.otx = CX; G.otz = 19.0; }
+      }
+      function swing() {
+        if (!G.on) return;
+        if (G.phase === 'over') { G.me = G.opp = 0; G.rally = 0; $('bgHit').textContent = 'Hit'; hud(); say('Get ready…'); G.phase = 'pause'; G.timer = 1.2; return; }
+        if (G.swing > 0) return; G.swing = 0.42;
+        const f = G.fl; if (G.phase !== 'play' || !f || !f.toMe) return;
+        const d = f.t - UH * f.T; if (Math.abs(d) > HALF) { if (d < 0) say('Too early!', 0.7); return; }
+        const perfect = Math.abs(d) < PERF; G.rally++; hud(); say(perfect ? 'Perfect!' : '', 0.6);
+        at(f, Math.min(0.98, f.t / f.T), P); const tgt = new THREE.Vector3(CX + rnd(-1.7, 1.7), GY, rnd(17.6, 19.6));
+        const nf = launch(P, tgt, perfect ? 0.95 : 1.25, perfect ? 2.3 : 3.1, false); nf.miss = Math.random() < Math.min(0.6, 0.05 + 0.03 * G.rally + (perfect ? 0.22 : 0));
+        G.otx = nf.hit.x + 0.27 + (nf.miss ? (Math.random() < 0.5 ? -1.1 : 1.1) : 0); G.otz = nf.hit.z + 0.32; ring.visible = false;
+      }
+      function start() {
+        if (G.on) return; if (!walk.on) startWalk(); if (!walk.on) return;
+        G.on = true; document.body.classList.add('bg'); $('bgHud').hidden = false; $('bgBar').hidden = false; $('bgHit').textContent = 'Hit';
+        G.me = G.opp = 0; G.rally = 0; G.fl = null; G.swing = G.oswing = 0; G.px = G.tx = CX; G.pz = G.tz = 12.8; G.ox = G.otx = CX; G.oz = G.otz = 19.0; G.phase = 'pause'; G.timer = 2.6; hud();
+        say(coarse ? 'Tap when the shuttle reaches your racket' : 'Press Space or click when the shuttle reaches your racket');
+        const gy = groundAt(CX, 12.8, 2.2); walk.pos.set(G.px, gy, G.pz); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.yaw = 0; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0;
+        avatar.position.set(G.px, gy, G.pz); avatar.rotation.y = 0; avatar.visible = true; AV.marker.visible = false; AV.body.rotation.x = 0; AV.body.position.y = 0; myRacket.visible = true;
+        opp.position.set(G.ox, gy, G.oz); opp.visible = true; (window.__bgStatics || []).forEach(g => { g.visible = false; });
+        G.fov = camera.fov; const tall = innerWidth < innerHeight; camera.fov = tall ? 54 : 44; camera.updateProjectionMatrix();
+        camP.set(CX, tall ? 4.6 : 4.2, tall ? 8.2 : 7.6); camT.set(CX, 0.9, NETZ); controls.enabled = false;
+        anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: camP.clone(), t: camT.clone() }, t0: performance.now(), dur: 1100, arc: 0 };
+        try { gtag('event', 'badminton_start'); } catch (e) {}
+      }
+      function end(fromStop) {
+        if (!G.on) return; G.on = false; G.phase = 'idle'; G.fl = null; document.body.classList.remove('bg'); $('bgHud').hidden = true; $('bgBar').hidden = true; say('');
+        shuttle.visible = ring.visible = spot.visible = opp.visible = false; myRacket.visible = false; (window.__bgStatics || []).forEach(g => { g.visible = true; });
+        camera.fov = G.fov; camera.updateProjectionMatrix(); controls.enabled = !drawing(); walk.pos.x = G.px; walk.pos.z = G.pz; walk.place = ''; walk.placeT = 0;
+        if (!fromStop) { walk.camDist = 6.6; const head = new THREE.Vector3(G.px, walk.pos.y + EYE, G.pz); anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: head.clone().add(new THREE.Vector3(0, 2.0, -6.2)) }, t0: performance.now(), dur: 800, arc: 0 }; }
+      }
+      const pose = (arm, sw) => { const k = sw > 0 ? Math.sin(Math.min(1, (0.42 - Math.min(0.42, sw)) / 0.2) * Math.PI) : 0; arm.rotation.x = -2.35 + k * 1.75; };
+      function step(dt) {
+        if (G.msgT > 0 && (G.msgT -= dt) <= 0) say('');
+        // you
+        { const dx = G.tx - G.px, dz = G.tz - G.pz, d = Math.hypot(dx, dz), st = Math.min(d, 6.2 * dt); if (d > 0.01) { G.px += dx / d * st; G.pz += dz / d * st; G.ph += st * 3.4; }
+          G.px = THREE.MathUtils.clamp(G.px, 29.4, 34.6); G.pz = THREE.MathUtils.clamp(G.pz, 10.2, 14.9);
+          const sw = d > 0.05 ? Math.sin(G.ph) * 0.6 : 0; AV.legs[0].rotation.x = sw; AV.legs[1].rotation.x = -sw; AV.arms[0].rotation.x = -sw * 0.6; G.swing = Math.max(0, G.swing - dt); pose(AV.arms[1], G.swing);
+          walk.pos.x = G.px; walk.pos.z = G.pz; avatar.position.set(G.px, walk.pos.y, G.pz); avatar.rotation.y = 0; avatar.visible = true; }
+        // the other student
+        { const dx = G.otx - G.ox, dz = G.otz - G.oz, d = Math.hypot(dx, dz), st = Math.min(d, 5.6 * dt); if (d > 0.01) { G.ox += dx / d * st; G.oz += dz / d * st; G.oph += st * 3.4; }
+          G.ox = THREE.MathUtils.clamp(G.ox, 29.4, 34.6); G.oz = THREE.MathUtils.clamp(G.oz, 16.6, 21.2);
+          const sw = d > 0.05 ? Math.sin(G.oph) * 0.6 : 0; O.legs[0].rotation.x = sw; O.legs[1].rotation.x = -sw; O.arms[0].rotation.x = -sw * 0.6; G.oswing = Math.max(0, G.oswing - dt); pose(O.arms[1], G.oswing);
+          opp.position.x = G.ox; opp.position.z = G.oz; }
+        if (G.phase === 'pause' && (G.timer -= dt) <= 0) serve();
+        const f = G.fl;
+        if (G.phase === 'play' && f) {
+          f.t += dt; const u = Math.min(1, f.t / f.T); at(f, u, P); at(f, Math.min(1, u + 0.02), Pn); shuttle.position.copy(P); if (Pn.distanceToSquared(P) > 1e-8) shuttle.lookAt(Pn);
+          spot.visible = true; spot.position.set(P.x, GY + 0.01, P.z);
+          if (f.toMe) { const left = UH * f.T - f.t, inWin = Math.abs(left) <= HALF; ring.visible = true; ring.position.set(f.hit.x, GY + 0.02, f.hit.z); ring.scale.setScalar(1 + Math.max(0, left) * 2.2); ringM.color.setHex(inWin ? 0x35d04f : 0xffd400);
+            if (u >= 1) point(false, 'Missed!'); }
+          else { ring.visible = false;
+            if (!f.miss && f.t >= UH * f.T) { G.oswing = 0.42; oppHits(P, false); }
+            else if (u >= 1) point(true, 'Point to you!'); }
+        } else { spot.visible = false; if (G.phase !== 'play') shuttle.visible = false; }
+        if (!anim) { camP.x += ((CX + (G.px - CX) * 0.55) - camP.x) * Math.min(1, dt * 4); camT.x = camP.x; camera.position.copy(camP); controls.target.copy(camT); }
+      }
+      renderer.domElement.addEventListener('pointerdown', e => { if (G.on && e.isPrimary !== false) swing(); });
+      $('bgHit').addEventListener('click', swing); $('bgQuit').addEventListener('click', () => end(false));
+      $('bgBtn').addEventListener('click', start); $('bgDock').addEventListener('click', start);
+      NAV.bg = { get on() { return G.on; }, step, swing, start, end, G };
+    }
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
     NAV.pre = (dt, now) => {
-      if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
+      if (NAV.bg && NAV.bg.on) NAV.bg.step(dt);
+      else if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
       else glide(dt);
       wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
       if ((clockT -= dt) <= 0) { clockT = 1; if (state.after) drawClock(); }
     };
     NAV.post = () => {
-      if (walk.on && !anim) {
+      if (walk.on && !anim && !(NAV.bg && NAV.bg.on)) {
         const t = controls.target, dir = V1.copy(camera.position).sub(t), d = dir.length(); walk.camDist = d;
         if (d > 0.4) { dir.divideScalar(d); const hit = cast(t, dir, d, occ); if (hit) camera.position.copy(t).addScaledVector(dir, Math.max(0.3, hit.distance - 0.3)); }
         if (camera.position.y < walk.avY + 0.2) camera.position.y = walk.avY + 0.2;
