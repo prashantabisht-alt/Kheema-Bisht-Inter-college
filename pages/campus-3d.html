@@ -6931,7 +6931,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           // stars: place them once the walls are known
           if (!S.ready) { if (now > 1500 || wOn) placeStars(); else return; }
           if ((modeT -= dt) <= 0) { modeT = 0.4; const n = lightsG.visible; if (n !== night) { night = n; starM.emissive.setHex(n ? 0xc88a00 : 0x6a4a00); } }
-          const showStars = !busy;
+          const showStars = false;   // star hunt removed (owner, 6 Dec): the stars, their glow, pick-up and finish card stay off
           stars.visible = glows.visible = showStars;
           if (showStars) {
             const cd = camera.position.distanceTo(controls.target), far = !wOn;
@@ -6962,7 +6962,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
               cPos[i * 3] += (cVel[i * 3] + Math.sin(now * 0.004 + i) * 0.4) * dt; cPos[i * 3 + 1] += cVel[i * 3 + 1] * dt; cPos[i * 3 + 2] += (cVel[i * 3 + 2] + Math.cos(now * 0.0037 + i) * 0.4) * dt; }
             cGeo.attributes.position.needsUpdate = true; if (CF.t >= 4.5) confetti.visible = false; }
           // where you are (a few times a second), the button and the chip
-          if (wOn !== wasWalk) { wasWalk = wOn; chipNow = true; if (wOn && !fGet('kbic-fun-intro', 0) && !S.got) introT = 8.5; if (wOn && S.fresh) { S.fresh = false; introT = -1; freshT = 8.5; } if (wOn && S.done) doneT = 1.5; if (!wOn) setDone(false); }
+          if (wOn !== wasWalk) { wasWalk = wOn; chipNow = true; if (!wOn) setDone(false); }
           if (freshT > 0 && (freshT -= dt) <= 0 && walk.on && !ACT) showToast('New stars are hidden in other places. Happy hunting!', 6000);
           if (doneT > 0 && (doneT -= dt) <= 0 && walk.on && S.done && !ACT && !busy && !dOn) setDone(true);
           if (introT > 0 && (introT -= dt) <= 0) { if (walk.on && !ACT) { showToast('Gold stars are hidden around the school. Walk into one to collect it. Can you find all ' + NS + '?', 7000); fPut('kbic-fun-intro', 1); } }
@@ -6983,7 +6983,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             if (fAct.hidden === showBtn) { fAct.hidden = !showBtn; chipNow = true; }
             fBtn.classList.toggle('funWait', spot === 'bell' && !bellOK());
             if (lastSpot !== spot) { lastSpot = spot; chipNow = true; }
-            const showChip = wOn && !busy && !dOn && fDone.hidden;
+            const showChip = wOn && !busy && !dOn && fDone.hidden && (ACT === 'tramp' || ACT === 'rope');
             if (fChip.hidden === showChip) { fChip.hidden = !showChip; chipNow = true; }
             if ((layT -= 0.15) <= 0) { layT = 1; chipNow = true; } }
           if (ACT === 'tramp') fBtn.classList.toggle('funNow', tWin()); else if (fBtn.classList.contains('funNow')) fBtn.classList.remove('funNow');
