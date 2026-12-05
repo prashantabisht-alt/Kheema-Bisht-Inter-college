@@ -363,6 +363,14 @@
   body.bg #funChip, body.vb #funChip, body.phOpen #funChip, body.bg #funAct, body.vb #funAct, body.phOpen #funAct, body.phOpen #funDone, body.bg #funDone, body.vb #funDone { display: none !important; }
   body.funDoneOn #toast#toast { display: none !important; }
   @media (prefers-reduced-motion: reduce) { #funBtn, #funDone { animation: none !important; transition: none !important; } }
+  /* col: the speech bubble of a student at a playground (follows the student's head; never takes a tap) */
+  #colTalk { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; max-width: 200px; box-sizing: border-box; padding: 7px 12px 8px;
+    border-radius: 14px; background: #fff8e8; color: #1f2d3a; border: 1.5px solid #e2b52a; box-shadow: 0 6px 16px -6px rgba(4, 9, 16, 0.45);
+    font: 600 15px/1.3 var(--font); text-align: center; white-space: normal; opacity: 0; transition: opacity 0.25s ease; will-change: transform; }
+  #colTalk::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #fff8e8;
+    border-right: 1.5px solid #e2b52a; border-bottom: 1.5px solid #e2b52a; transform: rotate(45deg); border-bottom-right-radius: 3px; }
+  #colTalk.colOn { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #colTalk { transition: opacity 0.2s linear; } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -3132,7 +3140,7 @@
       return false;
     }
     function placeAvatar(x, y, z) {
-      walk.pos.set(x, y, z); walk.avY = y; walk.vy = 0; walk.grounded = true;
+      walk.pos.set(x, y, z); if (NAV.col) { const f = NAV.col.free(x, y, z); x = f.x; y = f.y; z = f.z; walk.pos.set(x, y, z); } walk.avY = y; walk.vy = 0; walk.grounded = true;
       const shift = new THREE.Vector3(x, y + EYE, z).sub(controls.target); controls.target.add(shift); camera.position.add(shift);
     }
     function teleport(h) {
@@ -3162,6 +3170,7 @@
         walk.pos.x = THREE.MathUtils.clamp(nx, -60, 140 + CL); walk.pos.z = THREE.MathUtils.clamp(nz, -80, 90);
         let dyaw = Math.atan2(dir.x, dir.z) - walk.yaw; dyaw = Math.atan2(Math.sin(dyaw), Math.cos(dyaw)); walk.yaw += dyaw * Math.min(1, dt * 12);
       }
+      if (NAV.col) NAV.col.resolve(ox, oz, dt);
       const g = groundAt(walk.pos.x, walk.pos.z, walk.pos.y + STEP + 0.02);
       if (walk.jump && walk.grounded) { walk.vy = 4.6; walk.grounded = false; } walk.jump = false;
       if (walk.grounded) { if (g >= walk.pos.y - STEP) walk.pos.y = g; else { walk.grounded = false; walk.vy = 0; } }
@@ -7669,6 +7678,235 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       HS.buildMs = Math.round(performance.now() - hsT0); window.__hsBuildMs = HS.buildMs;
       NAV.hs = HS; window.__hsStat = { get n() { return HS.n; }, get near() { return HS.near; }, get ms() { return +HS.ms.toFixed(3); }, figs: N, tris: HS.tris, get err() { return HS.err || null; } };
       } catch (e) { console.warn('hs: house dress crowd off', e); window.__hsErr = String(e && e.stack || e); if (hsUndo) try { hsUndo(); } catch (er) {} }
+    }
+    // Solid people for the walker (job col). When the visitor walks as a student, the other people (standing, sitting, walking,
+    // playing, dancing, the Principal) are circles on the ground with a height; the walker is pushed out of them and slides along them.
+    // Walls still win: a push is only kept if the wall test allows it. A walking student the visitor bumps into steps aside a little.
+    // Called from walkStep (NAV.col.resolve) and from placeAvatar (NAV.col.free, for the double-click and the map tap).
+    {
+      const RA = 0.27, RS = 0.2;                         // the walker's radius against people, with 2 cm to spare (walls use RAD); RS: squeezing past
+      let ra = RA;                                       // shrinks towards RS while the walker pushes against people without getting anywhere
+      const BLO = 1.2, BHI = 1.3;                        // a person counts if their feet are from 1.2 m below (a jump) to 1.3 m above the walker's feet
+      const REACH = 2.2;                                 // people farther than this (in x or z) are not looked at
+      const rad = s => THREE.MathUtils.clamp(0.28 * s, 0.21, 0.3), ADULT = 0.35;
+      // ---------- standing and sitting students made by person() (merged into big meshes at load: their groups keep the positions) ----------
+      const bgS = new Set(window.__bgStatics || []), vbS = new Set(window.__vbStatics || []), wgS = new Set(wanderers.map(w => w.g));
+      const TEACH = new Set([0xe8b04a, 0xb03060, 0xe9e9e9]);
+      const sx = [], sz = [], sy = [], sr = [], ss = [];
+      for (const o of studentsG.children) {
+        if (!o.isGroup || o.children.length !== 9 || bgS.has(o) || vbS.has(o) || wgS.has(o)) continue;
+        const s = o.scale.x, c = o.children, m = c[4] && c[4].material, adult = !!(m && m.color && TEACH.has(m.color.getHex())), sit = Math.abs(c[0].rotation.x - Math.PI / 2) < 0.01;
+        let x = o.position.x, z = o.position.z, r = adult ? ADULT : rad(s);
+        if (sit) { x += Math.sin(o.rotation.y) * 0.25 * s; z += Math.cos(o.rotation.y) * 0.25 * s; r = 0.36 * s; }   // legs stretched forward
+        sx.push(x); sz.push(z); sy.push(o.position.y); sr.push(r); ss.push(s);
+      }
+      const NS = sx.length, SX = Float32Array.from(sx), SZ = Float32Array.from(sz), SY = Float32Array.from(sy), SR = Float32Array.from(sr), SS = Float32Array.from(ss);
+      // a uniform grid of 2 m cells over the whole site, built once (cell start offsets + indices)
+      const GC = 2, GX0 = -80, GZ0 = -100, GNX = 150, GNZ = 110;
+      const cell = (x, z) => { const i = Math.floor((x - GX0) / GC), j = Math.floor((z - GZ0) / GC); return i < 0 || j < 0 || i >= GNX || j >= GNZ ? -1 : j * GNX + i; };
+      const GS = new Int32Array(GNX * GNZ + 1), GI = new Int32Array(Math.max(1, NS));
+      { const cnt = new Int32Array(GNX * GNZ); for (let k = 0; k < NS; k++) { const c = cell(SX[k], SZ[k]); if (c >= 0) cnt[c]++; }
+        for (let c = 0; c < GNX * GNZ; c++) GS[c + 1] = GS[c] + cnt[c]; cnt.fill(0);
+        for (let k = 0; k < NS; k++) { const c = cell(SX[k], SZ[k]); if (c >= 0) GI[GS[c] + cnt[c]++] = k; } }
+      // ---------- people who move: read where they are every frame (nothing in their blocks is changed) ----------
+      // each entry: an object with x, y, z (a Vector3 or a figure), its radius, a fixed height or NaN, what hides it, and the walker for the make-way step
+      const DP = [], DR = [], DY = [], DV = [], DK = [], DA = [];   // DK: 0 always shown, 1 hidden when DV[i].visible is false, 2 hidden when DV[i].hide
+      const addD = (p, r, y0, v, k, a) => { DP.push(p); DR.push(r); DY.push(y0); DV.push(v); DK.push(k); DA.push(a); };
+      const seen = new Set();
+      for (const w of wanderers) { if (!w.g || seen.has(w.g)) continue; seen.add(w.g); addD(w.g.position, rad(w.g.scale.x), w.kind === 'jump' ? w.y0 : NaN, null, 0, w.kind !== 'jump' && w.r ? w : null); }
+      const LP = window.__lvPeople; if (LP && LP.AG) for (const a of LP.AG) { if (!a.g || seen.has(a.g)) continue; seen.add(a.g); addD(a.g.position, rad(a.g.scale.x), a.kind === 'jump' ? a.y0 : NaN, null, 0, null); }
+      for (const g of [...bgS, ...vbS]) addD(g.position, rad(g.scale.x), NaN, g, 1, null);
+      const L2 = window.__lv2; if (L2 && L2.F) for (const f of L2.F) addD(f, rad(f.s || 1), NaN, f, 2, null);
+      if (NAV.dance && NAV.dance.rigs) NAV.dance.rigs.forEach((r, i) => addD(r.root.position, i ? rad(r.root.scale.x) : ADULT, NaN, null, 0, null));
+      if (NAV.principal && NAV.principal.group) addD(NAV.principal.group.position, ADULT, NaN, NAV.principal.group, 1, null);
+      const ND = DP.length;
+      // ---------- the people near the walker this frame (fixed arrays, no allocation) ----------
+      // after 2 s of pushing against the same person without getting past (a narrow stair, a student by a pillar), that one person lets the walker through for 2 s
+      const GH = { id: -1e9, t: 0, stall: 0 };
+      const MAXN = 64, NX = new Float32Array(MAXN), NZ = new Float32Array(MAXN), NR = new Float32Array(MAXN), NI = new Int32Array(MAXN); let nn = 0;
+      const gather = (x, z, y, reach) => { nn = 0;
+        for (let i = 0; i < ND && nn < MAXN; i++) { const k = DK[i]; if ((k === 1 && !DV[i].visible) || (k === 2 && DV[i].hide)) continue;
+          const p = DP[i], py = DY[i] === DY[i] ? DY[i] : p.y, dy = py - y; if (dy < -BLO || dy > BHI) continue;
+          const dx = p.x - x, dz = p.z - z; if (dx > reach || dx < -reach || dz > reach || dz < -reach) continue;
+          if (i === GH.id && GH.t > 0) continue; NX[nn] = p.x; NZ[nn] = p.z; NR[nn] = DR[i]; NI[nn] = i; nn++; }
+        const r = Math.ceil(reach / GC), i0 = Math.floor((x - GX0) / GC), j0 = Math.floor((z - GZ0) / GC);
+        for (let j = Math.max(0, j0 - r); j <= Math.min(GNZ - 1, j0 + r); j++) for (let i = Math.max(0, i0 - r); i <= Math.min(GNX - 1, i0 + r); i++) {
+          const c = j * GNX + i; for (let q = GS[c]; q < GS[c + 1] && nn < MAXN; q++) { const k = GI[q], dy = SY[k] - y; if (dy < -BLO || dy > BHI) continue;
+            const dx = SX[k] - x, dz = SZ[k] - z; if (dx > reach || dx < -reach || dz > reach || dz < -reach) continue;
+            if (-1 - k === GH.id && GH.t > 0) continue; NX[nn] = SX[k]; NZ[nn] = SZ[k]; NR[nn] = SR[k]; NI[nn] = -1 - k; nn++; } } };
+      // the deepest overlap of a walker standing at (x, z) with the people gathered
+      const pen = (x, z) => { let m = 0; for (let k = 0; k < nn; k++) { const dx = x - NX[k], dz = z - NZ[k], R = NR[k] + ra, d2 = dx * dx + dz * dz; if (d2 < R * R) { const p = R - Math.sqrt(d2); if (p > m) m = p; } } return m; };
+      // push (x, z) out of every circle it is in, a few passes; returns the result in OUT and the person touched most deeply in the first pass
+      const OUT = { x: 0, z: 0, k: -1 };
+      const pushOut = (x, z, bx, bz, passes) => { let deep = 0; OUT.k = -1;
+        for (let it = 0; it < passes; it++) { let any = false;
+          for (let k = 0; k < nn; k++) { const dx = x - NX[k], dz = z - NZ[k], R = NR[k] + ra, d2 = dx * dx + dz * dz; if (d2 >= R * R) continue;
+            const d = Math.sqrt(d2); let ux, uz; if (d > 1e-4) { ux = dx / d; uz = dz / d; } else { ux = bx - NX[k]; uz = bz - NZ[k]; const l = Math.hypot(ux, uz); if (l > 1e-4) { ux /= l; uz /= l; } else { ux = 1; uz = 0; } }
+            if (it === 0 && R - d > deep) { deep = R - d; OUT.k = k; }
+            x = NX[k] + ux * R; z = NZ[k] + uz * R; any = true; }
+          if (!any) break; }
+        OUT.x = x; OUT.z = z; return OUT; };
+      const funOn = () => { const f = NAV.fun; if (!f) return false; const a = f.active !== undefined ? f.active : f.on; return typeof a === 'function' ? !!a.call(f) : !!a; };
+      const busy = () => (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on) || (NAV.bb && NAV.bb.on) || (NAV.dance && NAV.dance.on) || funOn();
+      // ---------- making way: a walking student the visitor bumps into takes a short step aside (inside their own walking area) ----------
+      const NSL = 6, SLA = new Array(NSL).fill(null), SLX = new Float32Array(NSL), SLZ = new Float32Array(NSL), SLT = new Float32Array(NSL);
+      const makeWay = (a, mx, mz, L) => { if (C.time - (a.colWay || -9) < 4) return; for (let s = 0; s < NSL; s++) if (SLA[s] === a) return;
+        let s = 0; while (s < NSL && SLA[s]) s++; if (s === NSL) return;
+        const p = a.g.position, px = -mz / L, pz = mx / L, side = (p.x - walk.pos.x) * px + (p.z - walk.pos.z) * pz >= 0 ? 1 : -1;
+        SLA[s] = a; SLX[s] = px * side * 0.85; SLZ[s] = pz * side * 0.85; SLT[s] = 0.55; a.colWay = C.time; C.ways++; };
+      const stepAside = dt => { for (let s = 0; s < NSL; s++) { const a = SLA[s]; if (!a) continue;
+          const p = a.g.position, r = a.r, st = Math.min(dt, SLT[s]); p.x = THREE.MathUtils.clamp(p.x + SLX[s] * st, r[0], r[1]); p.z = THREE.MathUtils.clamp(p.z + SLZ[s] * st, r[2], r[3]);
+          a.ph += st * 0.85 * 3.6; a.sw = Math.sin(a.ph) * 0.55; a.wait = Math.max(a.wait || 0, 0.8);
+          if ((SLT[s] -= dt) <= 0) SLA[s] = null; } };
+      // the same, moving along one axis only (the other is held by a wall): to the edge of each circle, on the side the walker came from
+      const pushAxis = (x, z, bx, bz, ax) => {
+        for (let it = 0; it < 3; it++) { let any = false;
+          for (let k = 0; k < nn; k++) { const dx = x - NX[k], dz = z - NZ[k], R = NR[k] + ra; if (dx * dx + dz * dz >= R * R) continue;
+            if (ax === 0) { const s = Math.sqrt(Math.max(0, R * R - dz * dz)) + 1e-3; x = NX[k] + (bx >= NX[k] ? s : -s); } else { const s = Math.sqrt(Math.max(0, R * R - dx * dx)) + 1e-3; z = NZ[k] + (bz >= NZ[k] ? s : -s); }
+            any = true; }
+          if (!any) break; }
+        OUT.x = x; OUT.z = z; return OUT; };
+      // ---------- the walker against the people: called by walkStep after the wall test ----------
+      const TOL = 0.02;
+      const C = { on: true, prof: false, ms: 0, buf: new Float32Array(2000), i: 0, time: 0, bufC: new Float32Array(2000), iC: 0, side: 0, sideT: 0, lockT: 0, sq: 0, hits: 0, ways: 0, stalls: 0, ghosts: 0, rx: 0, rz: 0, rt: 0, want: 0, NS, ND, get near() { return nn; } };
+      // one slide step round the person on side sd from the pushed-out place, if no wall and nobody else is there (else null)
+      const RS_ = { px: 0, pz: 0, tx: 0, tz: 0, sl: 0, ix: 0, iz: 0 };
+      const round = sd => { const q = pushOut(RS_.px + RS_.tx * sd * RS_.sl, RS_.pz + RS_.tz * sd * RS_.sl, RS_.px, RS_.pz, 3); return pen(q.x, q.z) <= TOL && !blocked(RS_.ix, RS_.iz, q.x, q.z) ? q : null; };
+      const resolve = (ox, oz, dt) => {
+        const t0 = C.prof ? performance.now() : 0, h0 = C.hits; C.time += dt; GH.t -= dt;
+        if (C.on && walk.on && studentsG.visible && !busy()) {
+          stepAside(dt);
+          const ix = walk.pos.x, iz = walk.pos.z; gather(ix, iz, walk.pos.y, REACH);
+          if ((C.sideT -= dt) <= 0) { C.side = 0; C.rt = 0; } C.lockT -= dt;
+          ra = RA - (RA - RS) * C.sq;
+          let r = nn ? pushOut(ix, iz, ox, oz, 4) : null;
+          if (!r || r.k < 0) C.sq = Math.max(0, C.sq - dt / 0.6);
+          let k0 = r ? r.k : -1, mx = ix - ox, mz = iz - oz, L = Math.hypot(mx, mz);
+          // a wall stopped the step while the walker leans on someone (a pillar beside a student): go on as if stepping forward, so the walker goes round
+          if (r && L < 1e-4 && (keys.has('w') || keys.has('s') || keys.has('a') || keys.has('d') || keys.has('arrowup') || keys.has('arrowdown') || keys.has('arrowleft') || keys.has('arrowright') || (walk.joy.active && Math.hypot(walk.joy.x, walk.joy.y) > 0.05))) {
+            if (k0 < 0) { let bd = 1e9; for (let k = 0; k < nn; k++) { const d = Math.hypot(ix - NX[k], iz - NZ[k]) - (NR[k] + ra); if (d < 0.03 && d < bd) { bd = d; k0 = k; } } }
+            if (k0 >= 0) { L = 2.6 * dt; mx = Math.sin(walk.yaw) * L; mz = Math.cos(walk.yaw) * L; } }
+          if (k0 >= 0) {
+            let x = r.x, z = r.z, ok = false; C.hits++; C.sideT = 0.6;
+            // walking (nearly) head-on into someone: slide round them instead of stopping; keep the same side while in contact,
+            // take the other side if a wall or another person is there
+            const prog = ((x - ox) * mx + (z - oz) * mz) / Math.max(L, 1e-6);
+            if (L > 1e-4 && prog >= 0.5 * L && pen(x, z) <= TOL && !blocked(ix, iz, x, z)) ok = true;   // a glancing touch: the plain push already slides
+            let tx = 0, tz = 0; RS_.px = x; RS_.pz = z; RS_.sl = 0.75 * L; RS_.ix = ix; RS_.iz = iz;
+            if (!ok && L > 1e-4) {
+              let nx = x - NX[k0], nz = z - NZ[k0]; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl; tx = -nz; tz = nx; RS_.tx = tx; RS_.tz = tz;
+              if (C.lockT > 0) {   // going round on the chosen side: keep to it; if that side is shut this frame, wait (no shaking) and choose again next frame
+                const q = round(C.side); if (q) { x = q.x; z = q.z; } else { x = ox; z = oz; C.lockT = 0; } ok = true; }
+              else {
+                const dot = (tx * mx + tz * mz) / L;
+                if (Math.abs(dot) > 0.25 || !C.side) C.side = Math.abs(dot) > 0.05 ? (dot > 0 ? 1 : -1) : (pen(x + tx * 0.3, z + tz * 0.3) <= pen(x - tx * 0.3, z - tz * 0.3) ? 1 : -1);
+                let q = round(C.side); if (!q) { q = round(-C.side); if (q) { C.side = -C.side; C.lockT = 1.2; } }   // the heading side is shut: commit to the open one
+                if (q) { x = q.x; z = q.z; ok = true; } } }
+            if (L > 1e-4) { const a = NI[k0] >= 0 ? DA[NI[k0]] : null; if (a) makeWay(a, mx, mz, L); }
+            // walls win, and the walker is never left inside anyone: along x or z only, else stay where it was
+            if (!ok) {
+              let q = pushAxis(ix, iz, ox, oz, 0);
+              if (pen(q.x, iz) <= TOL && !blocked(ix, iz, q.x, iz)) { x = q.x; z = iz; }
+              else { q = pushAxis(ix, iz, ox, oz, 1); if (pen(ix, q.z) <= TOL && !blocked(ix, iz, ix, q.z)) { x = ix; z = q.z; } else { x = ox; z = oz; } }
+              if (L > 1e-4 && (x - ox) * mx + (z - oz) * mz < 0) { x = ox; z = oz; } }   // never step back against the walker's own push (that shakes)
+            // no progress: squeeze a little (the walker's circle shrinks until it is clear of everyone); and when 0.5 s of pushing has gained
+            // less than a quarter of the way, go round the other side for 1.2 s if that side is open (round the back of the person)
+            if (L > 1e-4) { const fp = ((x - ox) * mx + (z - oz) * mz) / L;
+              if (fp < 0.15 * L) C.sq = Math.min(1, C.sq + dt / 0.35);
+              if (C.rt <= 0) { C.rx = ox; C.rz = oz; C.want = 0; C.rt = 0.5; }
+              C.want += L; if ((C.rt -= dt) <= 0) { const got = ((x - C.rx) * mx + (z - C.rz) * mz) / L;
+                if (got < 0.25 * C.want) { if ((GH.stall += 0.5) >= 2) { GH.id = NI[k0]; GH.t = 2; GH.stall = 0; C.ghosts++; } } else GH.stall = 0;
+                if (got < 0.25 * C.want && C.lockT <= 0) { C.stalls++; C.sq = Math.min(1, C.sq + 0.5); if ((tx || tz) && round(-C.side)) { C.side = -C.side; C.lockT = 1.2; } } } }
+            walk.pos.x = x; walk.pos.z = z; } else GH.stall = 0; }
+        if (C.prof) { const d = performance.now() - t0; C.ms += (d - C.ms) * 0.05; C.buf[C.i++ % C.buf.length] = d; if (C.hits !== h0) C.bufC[C.iC++ % C.bufC.length] = d; } };
+      // ---------- a free spot for the double-click / map tap: nearest place on the same ground, not inside anyone, no wall in between ----------
+      const FREE = { x: 0, y: 0, z: 0 };
+      const free = (x, y, z) => { FREE.x = x; FREE.y = y; FREE.z = z;
+        if (!studentsG.visible || busy()) return FREE;
+        ra = RA; gather(x, z, y, 2.6); if (!nn || pen(x, z) <= 0) return FREE;
+        const a0 = Math.atan2(camera.position.x - x, camera.position.z - z);
+        for (let rr = 0.15; rr <= 1.65; rr += 0.15) for (let q = 0; q < 16; q++) { const a = a0 + (q % 2 ? 1 : -1) * Math.ceil(q / 2) * Math.PI / 8, cx = x + Math.sin(a) * rr, cz = z + Math.cos(a) * rr;
+          if (pen(cx, cz) > 0) continue; const gy = groundAt(cx, cz, y + 0.4); if (Math.abs(gy - y) > 0.08 || blocked(x, z, cx, cz)) continue;
+          FREE.x = cx; FREE.y = gy; FREE.z = cz; return FREE; }
+        return FREE; };
+      NAV.col = C; C.resolve = resolve; C.free = free; C.gather = (x, z, y, r) => { gather(x, z, y, r); return nn; }; C.pen = pen;
+      // ---------- students at the playgrounds call out to the visitor: a small speech bubble over one of them ----------
+      {
+        const LINES = {
+          bb: ['Come play!', 'Pass it here!', 'Can you shoot a three?', 'आओ खेलें!'],
+          bg: ['Want a game?', 'Take my racket!', 'Can you beat me?', 'चलो!'],
+          vb: ['We need one more!', 'Come on, join us!', 'Can you serve?', 'आओ खेलें!'],
+          pt: ['Arms up! Like this!', 'Sir is watching!', 'One, two, three, four!', 'चलो, साथ में!'],
+          sk: ['Your turn next!', 'Jump in!', 'Count with us!'],
+          tr: ['Jump with us!', 'So bouncy!', 'Higher, higher!'],
+          dc: ['Come dance!', 'आओ नाचें!', 'Follow the teacher!'],
+          wc: ["Thirsty? It's cold!", 'Have some water!', 'ठंडा पानी!'] };
+        const CHEER = { bb: ['Nice shot!', 'Go, go, go!', 'बहुत बढ़िया!'], bg: ['Good luck!', 'Wah!'], vb: ['Go team!', 'Wah!'], dc: ['Wah! Nice moves!', 'बहुत बढ़िया!'] };
+        const RMq = matchMedia('(prefers-reduced-motion: reduce)'), V = new THREE.Vector3();
+        const el = document.createElement('div'); el.id = 'colTalk'; el.setAttribute('aria-live', 'polite'); el.setAttribute('role', 'status'); document.body.appendChild(el);
+        // who can speak at each place: [object with x, y, z, scale, kind]; kind 0 = a Vector3 of a group (hidden with the group), 1 = an lv2 figure, 2 = a standing student (fixed)
+        const spk = (o, s, k, g, y0) => ({ o, s, k, g: g || null, y0: y0 === undefined ? NaN : y0 });
+        const statsIn = (x0, x1, z0, z1, m) => { const a = []; for (let k = 0; k < NS; k++) if (SY[k] < 1 && SX[k] > x0 - m && SX[k] < x1 + m && SZ[k] > z0 - m && SZ[k] < z1 + m) a.push(spk({ x: SX[k], y: SY[k], z: SZ[k] }, SS[k], 2)); return a; };
+        const L2 = window.__lv2, LP = window.__lvPeople, ACT = L2 && L2.ACT, H = window.__home, PLC = [];
+        const place = (id, x0, x1, z0, z1, m, ymax, who, on, game) => PLC.push({ id, x0: x0 - m, x1: x1 + m, z0: z0 - m, z1: z1 + m, ymax, who, on: on || (() => true), game: game || (() => false), inside: false, next: 0, last: -1, wasGame: false, cheerAt: 0 });
+        const actOn = k => () => !!(ACT && ACT[k] && ACT[k].on);
+        const bx = k => ACT[k].box;
+        if (ACT && ACT.length >= 4) {
+          place('bb', bx(0).min.x, bx(0).max.x, bx(0).min.z, bx(0).max.z, 1.5, 1.2, [...ACT[0].figs.map(f => spk(f, f.s, 1)), ...statsIn(bx(0).min.x, bx(0).max.x, bx(0).min.z, bx(0).max.z, 2.5)], actOn(0), () => !!(NAV.bb && NAV.bb.on));
+          place('pt', bx(1).min.x, bx(1).max.x, bx(1).min.z, bx(1).max.z, 1.5, 1.2, ACT[1].figs.map(f => spk(f, f.s, 1)), actOn(1));
+          place('wc', bx(2).min.x, bx(2).max.x, bx(2).min.z, bx(2).max.z, 0.3, 1.2, ACT[2].figs.map(f => spk(f, f.s, 1)), actOn(2));
+          place('sk', bx(3).min.x, bx(3).max.x, bx(3).min.z, bx(3).max.z, 2, 1.2, ACT[3].figs.map(f => spk(f, f.s, 1)), actOn(3)); }
+        place('bg', 29.2, 34.8, 9.8 + BZ, 21.6 + BZ, 2, 1.2, [...(window.__bgStatics || []).map(g => spk(g.position, g.scale.x, 0, g)), ...statsIn(29.2, 34.8, 9.8 + BZ, 21.6 + BZ, 3)], null, () => !!(NAV.bg && NAV.bg.on));
+        place('vb', 70.5 + CL, 97.8 + CL, -20.8, 0.5, 1, 1.2, [...(window.__vbStatics || []).map(g => spk(g.position, g.scale.x, 0, g)), ...statsIn(70.5 + CL, 97.8 + CL, -20.8, 0.5, 2)], null, () => !!(NAV.vb && NAV.vb.on));
+        if (LP && LP.AG) { const J = LP.AG.filter(a => a.kind === 'jump'); if (J.length) place('tr', 5.15, 6.1, -17.5, -16.95, 3.2, 2, J.map(a => spk(a.g.position, a.g.scale.x, 0, null, a.y0))); }
+        if (H && NAV.dance && NAV.dance.rigs) place('dc', H.FX - 0.3, H.BX, H.Z0, H.Z3, 0, 2.5, NAV.dance.rigs.map(r => spk(r.root.position, r.root.scale.x, 0)), null, () => !!(NAV.dance && NAV.dance.on));
+        const AVOID = ['joy', 'walkBar', 'bgBtn', 'vbBtn', 'dcBtn', 'bbBtn', 'placeChip', 'siteBack', 'phBtn', 'toast', 'uiDock', 'mapWrap', 'wxPill', 'sndBtn', 'bgBar', 'vbBar', 'bbBar'].map(id => $(id)).filter(Boolean);
+        const RECTS = new Float32Array(AVOID.length * 4); let nRect = 0;
+        const readRects = () => { nRect = 0; for (const e of AVOID) { if (e.hidden) continue; const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+            RECTS[nRect * 4] = r.left - 6; RECTS[nRect * 4 + 1] = r.top - 6; RECTS[nRect * 4 + 2] = r.right + 6; RECTS[nRect * 4 + 3] = r.bottom + 6; nRect++; } };
+        const T = { sx: 0, sy: 0, t: 0, chk: 0, gnext: 2, lastCheer: -1e9, lastText: '', said: 0, on: false, life: 0, who: null, bw: 0, bh: 0, rectT: 0, place: '', text: '', shown: false, log: [] };
+        const head = (w, out) => { const o = w.o; return out.set(o.x, (w.y0 === w.y0 ? w.y0 : o.y) + 1.52 * w.s + 0.06, o.z); };
+        const usable = w => !(w.k === 1 && w.o.hide) && !(w.g && !w.g.visible);
+        const clear = (x, y) => { for (let r = 0; r < nRect; r++) { const q = r * 4; if (x < RECTS[q + 2] && x + T.bw > RECTS[q] && y < RECTS[q + 3] && y + T.bh > RECTS[q + 1]) return false; } return true; };
+        const at = () => { const cw = innerWidth, ch = innerHeight; T.sx = (V.x + 1) / 2 * cw - T.bw / 2; T.sy = (1 - V.y) / 2 * ch - T.bh - 10;
+          return V.z < 1 && T.sx > 4 && T.sx < cw - T.bw - 4 && T.sy > 4 && T.sy < ch - T.bh - 4; };
+        // the nearest student of the place whose bubble would be on the screen and clear of the controls
+        const pick = p => { let best = null, bd = 14 * 14; const W = walk.pos;
+          for (const w of p.who) { if (!usable(w)) continue; const dx = w.o.x - W.x, dz = w.o.z - W.z, d2 = dx * dx + dz * dz; if (d2 > bd || d2 < 0.2) continue;
+            head(w, V).project(camera); if (!at() || !clear(T.sx, T.sy)) continue; bd = d2; best = w; }
+          return best; };
+        // is any student of the place on the screen at all? (cheap: no layout)
+        const anyoneSeen = p => { const W = walk.pos; for (const w of p.who) { if (!usable(w)) continue; const dx = w.o.x - W.x, dz = w.o.z - W.z; if (dx * dx + dz * dz > 196) continue;
+            head(w, V).project(camera); if (V.z < 1 && Math.abs(V.x) < 0.9 && Math.abs(V.y) < 0.9) return true; } return false; };
+        const say = (p, list, cheer) => { if (!anyoneSeen(p)) return false;
+          let i = Math.floor(Math.random() * list.length); if (list[i] === T.lastText || i === p.last) i = (i + 1) % list.length;
+          el.textContent = list[i]; el.style.visibility = 'hidden'; T.shown = false; T.bw = el.offsetWidth; T.bh = el.offsetHeight; readRects(); T.rectT = 0.5;
+          const w = pick(p); if (!w) return false;
+          p.last = i; T.text = T.lastText = list[i]; T.who = w; T.place = p.id; T.on = true; T.life = 2.5; T.said++;
+          el.classList.add('colOn'); T.gnext = T.t + 4 + Math.random() * 2;
+          if (T.log.length < 50) T.log.push([+T.t.toFixed(2), p.id, T.text, !!cheer]);
+          if (cheer) T.lastCheer = T.t; return true; };
+        const off = () => { if (T.on) { T.on = false; el.classList.remove('colOn'); } };
+        const photo = () => document.body.classList.contains('phOpen') || !$('phSheet').hidden;
+        NAV.hooks.push(dt => {
+          T.t += dt;
+          if (!walk.on || !studentsG.visible || photo()) { off(); if (!walk.on) for (const p of PLC) p.inside = false; return; }
+          if ((T.chk -= dt) <= 0) { T.chk = 0.25; const W = walk.pos;
+            for (const p of PLC) {
+              const near = W.x > p.x0 && W.x < p.x1 && W.z > p.z0 && W.z < p.z1 && W.y < p.ymax && p.on();
+              if (near && !p.inside) { p.inside = true; p.next = T.t + 0.6; } else if (!near && p.inside) p.inside = false;
+              const g = p.game(); if (g && !p.wasGame && T.t - T.lastCheer > 60 && CHEER[p.id]) p.cheerAt = T.t + 2.5; if (!g) p.cheerAt = 0; p.wasGame = g;
+              if (p.cheerAt && T.t >= p.cheerAt && T.t >= T.gnext && !T.on) { p.cheerAt = 0; say(p, CHEER[p.id], true); continue; }
+              if (p.inside && !g && !busy() && !T.on && T.t >= p.next && T.t >= T.gnext) { if (say(p, LINES[p.id])) p.next = T.t + 20; else p.next = T.t + 1.5; } } }
+          if (!T.on) return;
+          if ((T.life -= dt) <= 0) { off(); return; }
+          // the bubble follows the speaker's head on the screen, and steps out of the way of the controls
+          head(T.who, V).project(camera); let vis = at() && !(T.who.k === 1 && T.who.o.hide); const x = T.sx, y = T.sy - (RMq.matches ? 0 : Math.abs(Math.sin(T.t * 3.2)) * 3);
+          if (vis) { if ((T.rectT -= dt) <= 0) { T.rectT = 0.5; readRects(); } vis = clear(x, y); }
+          el.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
+          if (vis !== T.shown) { T.shown = vis; el.style.visibility = vis ? 'visible' : 'hidden'; } });
+        C.talk = T; C.talkPlaces = PLC;
+      }
     }
     //@slot-js
     let clockT = 0;
