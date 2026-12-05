@@ -5376,7 +5376,7 @@
           { c: (x, y, z, i) => i % 2 === e ? lin(0xb8506e) : lin(0xe7cdb6), b: tw });
         part(lathe(rows.slice(NR - 3).map(r => [r[0], r[1] - 0.002, r[2] - 0.002, r[4], r[3]]), 6, 0, 0, (th, y, t, j) => [0, j >= 2 ? -0.06 * t * (j - 1) / 2 : 0]), { c: lin(0xb99682), b: tw }); }   // its back side
       // ---- the blazer: hip length, the front open (the pallu shows between the lapels), notched lapels, a collar round the back of the neck ----
-      const BLZ = [[1.372, 0.072, 0.066], [1.36, 0.108, 0.079], [1.345, 0.15, 0.095], [1.325, 0.186, 0.107], [1.3, 0.208, 0.117], [1.27, 0.214, 0.127], [1.24, 0.212, 0.134], [1.21, 0.209, 0.142], [1.15, 0.202, 0.146],
+      const BLZ = [[1.372, 0.072, 0.066], [1.36, 0.108, 0.079], [1.345, 0.15, 0.095], [1.325, 0.186, 0.107], [1.3, 0.198, 0.117], [1.27, 0.205, 0.127], [1.24, 0.208, 0.134], [1.21, 0.209, 0.142], [1.15, 0.202, 0.146],
         [1.08, 0.196, 0.143], [1.01, 0.197, 0.146], [0.94, 0.207, 0.157], [0.87, 0.219, 0.168], [0.8, 0.228, 0.178], [0.77, 0.231, 0.182]];
       const bust = (th, y) => { const f = Math.max(0, Math.cos(th)); return 0.02 * f * f * ss((y - 1.08) / 0.07) * ss((1.29 - y) / 0.08) + 0.012 * f * f * ss((y - 0.86) / 0.06) * ss((1.04 - y) / 0.08) + 0.006 * Math.max(0, -Math.cos(th)) ** 2 * ss((y - 1.12) / 0.06) * ss((1.3 - y) / 0.06); };
       // half width of the front opening: the roll line of the lapels from the side of the neck down to the break, then the open front edges down to the hem
@@ -5407,8 +5407,8 @@
       // ---- arms: teal sleeves with a fold at the elbow and a cuff, hands (the kit's), a thin gold bangle on her right wrist, a watch on her left ----
       for (let k = 0; k < 2; k++) { const s = k ? 1 : -1, cx = s * PM.shX, arm = I.arm[k], el = I.el[k], ha = I.ha[k], yE = PM.shY - PM.ua, yW = yE - PM.fa;
         const armW = (x, y) => y > yE + 0.085 ? [arm, arm, 0] : y > yE + 0.01 ? [arm, el, ss((yE + 0.085 - y) / 0.075)] : y > yW + 0.03 ? [el, el, 0] : [el, ha, ss((yW + 0.03 - y) / 0.03)];
-        part(at(sph(0.058, 14, 9), cx - s * 0.006, PM.shY - 0.036, -0.004, 0, 0, 0, 1, 0.72, 1.04), { c: TEAL, b: arm });
-        const SL = [[PM.shY + 0.01, 0.058, 0.057], [1.25, 0.057, 0.056], [1.17, 0.053, 0.052], [1.1, 0.05, 0.049], [yE + 0.02, 0.05, 0.049], [yE - 0.01, 0.048, 0.047], [0.95, 0.045, 0.044], [0.89, 0.042, 0.041], [yW + 0.04, 0.04, 0.039], [yW + 0.027, 0.043, 0.042], [yW + 0.018, 0.036, 0.035]];
+        part(at(sph(0.05, 14, 9), cx - s * 0.01, PM.shY - 0.03, 0, 0, 0, 0, 1, 0.9, 1), { c: TEAL, b: arm });
+        const SL = [[PM.shY + 0.03, 0.04, 0.04], [PM.shY - 0.01, 0.055, 0.054], [1.25, 0.057, 0.056], [1.17, 0.053, 0.052], [1.1, 0.05, 0.049], [yE + 0.02, 0.05, 0.049], [yE - 0.01, 0.048, 0.047], [0.95, 0.045, 0.044], [0.89, 0.042, 0.041], [yW + 0.04, 0.04, 0.039], [yW + 0.027, 0.043, 0.042], [yW + 0.018, 0.036, 0.035]];
         part(lathe(SL, 12, cx, 0), { c: (x, y) => y < yW + 0.03 ? sh(TEALD, 1.25) : TEAL, k: (x, y, z) => 1 - 0.28 * ss(1 - Math.abs(y - yE) / 0.035) * ss(z / 0.03), b: armW });
         part(at(sph(0.047, 10, 6), cx, yE, -0.003), { c: TEAL, b: el });
         // the hand, a little smaller than the kit's senior hand
@@ -5774,15 +5774,16 @@
       const stepW = v => 0.18 + 0.3 * clamp(v, 0, 1.1), BETA = 0.58;
       const GT = { t: 0, v: 0, turn: 0, gw: 0, ph: 0, lx: null, lz: 0, lyaw: 0, sw: 0, swV: 0, tw: 0, twV: 0, pa: 0, paV: 0, pz: 0, pzV: 0, lv: 0, blink: 2.5, bl: -1, sacT: 1, sx: 0, sy: 0 };
       const FK = [{ x: 0, z: 0, e: 0 }, { x: 0, z: 0, e: 0 }];
+      const FT = [-1, 1].map(s => ({ x: s * 0.095, y: 0.075, z: 0.035, p: 0, ox: 0, oz: 0, step: -1, sx: 0, sy: 0, sz: 0 }));
       let fseed = 12345; const fr = (a, b) => { fseed = (fseed * 16807) % 2147483647; return a + (b - a) * fseed / 2147483647; };   // her own random numbers for blinks and glances (the rounds keep their Math.random stream)
       const gaitH = (dt, moved, dyaw, up) => {
-        GT.t += dt; GT.v += (moved / Math.max(dt, 1e-3) - GT.v) * Math.min(1, dt * 10); if (GT.v < 0.02 && moved < 1e-4) GT.v *= 0.5;
+        const v0 = GT.v; GT.t += dt; GT.v += (moved / Math.max(dt, 1e-3) - GT.v) * Math.min(1, dt * 10); if (GT.v < 0.02 && moved < 1e-4) GT.v *= 0.5;
         const mv = ss(GT.v / 0.18), turnIn = clamp(Math.abs(dyaw) / Math.max(dt, 1e-3) / 1.7, 0, 1) * (1 - mv);
         GT.turn += (turnIn - GT.turn) * Math.min(1, dt * 8);
         const gw = Math.max(mv, GT.turn * 0.8); GT.gw = gw;
         GT.ph += PI * moved / stepW(GT.v) + Math.abs(dyaw) * 2.0 * (1 - mv);
         const ph = GT.ph, S = stepW(GT.v) * mv, Ls = 2 * S * BETA, zL = Ls * 0.53, zT = zL - Ls;
-        const lift = 0.07 * clamp(S / 0.42, 0, 1) + 0.05 * GT.turn + 0.12 * up, hs = 0.2, to = 0.4, fx = lerp(0.095, 0.078, gw);
+        const lift = 0.052 * clamp(S / 0.42, 0, 1) + 0.04 * GT.turn + 0.12 * up, hs = 0.2, to = 0.4, fx = lerp(0.095, 0.078, gw);
         const c1 = Math.cos(ph), cm = Math.cos(2 * (ph - BETA * PI)), csw = Math.cos(ph - BETA * PI);
         // standing: breathing, the weight going slowly from one foot to the other (the other knee eases), the feet a little turned out
         const idle = 1 - gw, br = Math.sin(GT.t * 1.6), shift = Math.sin(GT.t * 0.42 + P.wph) * 0.02 * idle;
@@ -5790,13 +5791,24 @@
         const py = PM.pelY - gw * 0.045 + gw * 0.02 * cm + 0.003 * br * idle - 0.01 * Math.abs(shift) / 0.02 * idle;
         bBody.position.set(0, 0, 0); bBody.rotation.set(0, 0, 0);
         bPel.position.set(shift - 0.02 * gw * csw, py, 0); bPel.rotation.set(0.02 * gw, yawP, rollP);
-        hips();
+        hips(); const stopping = mv < 0.98 && GT.turn < 0.05 && GT.v <= v0 + 1e-5;
         for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, u = ((ph / TAU + (i ? 0.5 : 0)) % 1 + 1) % 1;
           let z, y = PM.ank, p;
           if (u < BETA) { const q = u / BETA; z = zL - Ls * q; p = hs * (1 - ss(q / 0.18)) - to * ss((q - 0.62) / 0.38); }   // heel strike, flat, heel off
           else { const w = (u - BETA) / (1 - BETA); z = zT + (zL - zT) * ss(w); y += lift * Math.sin(PI * w); p = -to * (1 - ss(w / 0.35)) + 0.2 * ss((w - 0.6) / 0.4); }   // toe off, swing
           if (p < 0) { y += PM.ballZ * Math.sin(-p) * 0.9; z -= PM.ballZ * (1 - Math.cos(p)); }
-          foot(i, s * fx, lerp(PM.ank, y, gw), lerp(0.035, z, gw), p * gw, s * 0.12 * idle); }
+          const T = FT[i], gx = s * fx, gy = lerp(PM.ank, y, gw), gz = lerp(0.035, z, gw), stance = u < BETA;
+          if (stopping) {   // slowing to a stop: the planted foot stays on the ground; a small step sets a foot back under her
+            if (T.step >= 0) { T.step = Math.min(1, T.step + dt / 0.34); const k = ss(T.step); T.x = lerp(T.sx, s * 0.095, k); T.z = lerp(T.sz, 0.035, k); T.y = lerp(T.sy, PM.ank, k) + 0.032 * Math.sin(PI * T.step); T.p = 0; if (T.step >= 1) T.step = -1; }
+            else { T.z -= moved; T.p *= 1 - Math.min(1, dt * 8); } }
+          else {   // walking: the solver's foot plus an offset that is only taken away while that foot is in the air (so starting does not slide either)
+            T.step = -1; if (stance && mv < 0.98) T.z -= moved; else { if (!stance) { const k = Math.min(1, dt * 6); T.ox *= 1 - k; T.oz *= 1 - k; } T.x = gx + T.ox; T.z = gz + T.oz; }
+            T.y = gy; T.p = p * gw; }
+          T.ox = T.x - gx; T.oz = T.z - gz;
+          foot(i, T.x, T.y, T.z, T.p, s * 0.12 * idle); }
+        if (stopping && FT[0].step < 0 && FT[1].step < 0) { let bi = -1, be = 0.025;   // one small step at a time: the foot in the air, or the one farthest from its place under her
+          for (let i = 0; i < 2; i++) { const T = FT[i], e = Math.hypot(T.x - (i ? 1 : -1) * 0.095, T.z - 0.035) + (T.y > PM.ank + 0.003 ? 1 : 0); if (e > be) { be = e; bi = i; } }
+          if (bi >= 0) { const T = FT[bi]; T.step = 0; T.sx = T.x; T.sy = T.y; T.sz = T.z; } }
         // the spine: the shoulders turn against the hips, the chest rolls back so the head stays level
         bSp.rotation.set(0.012 * gw, -yawP * 0.55, -rollP * 0.55); bCh.rotation.set(0.012 * gw + 0.012 * br * (0.4 + idle), -yawP * 0.65, -rollP * 0.3);
         bNk.rotation.set(-0.01 * gw, yawP * 0.12, -rollP * 0.1); bHd.rotation.set(-0.012 * gw * cm, yawP * 0.08, -rollP * 0.05);
@@ -5879,8 +5891,8 @@
         GT.sw = clamp(GT.sw, -0.12, 0.12); GT.tw = clamp(GT.tw, -0.15, 0.15); GT.pa = clamp(GT.pa, 0, 0.3); GT.pz = clamp(GT.pz, -0.15, 0.15);
         // a saree is narrow and pulled across the legs: it moves much less than the legs (the toes of the front foot show under the hem)
         const f1 = Math.min(fA * 0.48, fK * 0.36), b1 = Math.max(bA * 0.55, bK * 0.4), px = bPel.rotation.x;
-        skF.rotation.set(f1 - px + GT.sw, GT.tw, 0); skFk.rotation.set(clamp((fA * 0.48 - f1) * 0.7, -0.1, 0.1), 0, 0);
-        skB.rotation.set(b1 - px + GT.sw * 0.7, GT.tw, 0); skBk.rotation.set(clamp((bA * 0.55 - b1) * 0.7, -0.1, 0.1) + 0.12 * ss((bA - 0.15) / 0.2), 0, 0);
+        skF.rotation.set(f1 - px + GT.sw, GT.tw, 0); skFk.rotation.set(clamp((fA * 0.48 - f1) * 0.7, -0.1, 0.1) - 0.1 * ss((-fA - 0.1) / 0.18), 0, 0);
+        skB.rotation.set(b1 - px + GT.sw * 0.7, GT.tw, 0); skBk.rotation.set(clamp((bA * 0.55 - b1) * 0.7, -0.1, 0.1) + 0.19 * ss((bA - 0.12) / 0.2), 0, 0);
         bPallu.rotation.set(GT.pa, 0, GT.pz); };
       // one still pose (reduced motion; a held pose): stand there long enough for the smoothing to settle, eyes open
       const settlePose = n => { const f = P.f; P.f = null; for (let i = 0; i < n; i++) animate(0.05); P.f = f; GT.bl = -1; GT.blink = 3; for (const e of eyes) e.scale.set(1, 1, 1); };
