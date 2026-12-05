@@ -1436,7 +1436,7 @@
   for (let i = 0; i < 6; i++) bus(104 + CL + i * 3.4, -31, Math.PI / 2);
   bus(110 + CL, -23.4, 0); bus(110 + CL, -20.0, 0); bus(110 + CL, -16.6, 0);
   suv(106.6 + CL, -13.3, 0, 0xf1f1f1); { const van = car(112.6 + CL, -13.3, 0, 0xf2c200); if (van && van.scale) van.scale.set(0.95, 1.3, 1); }
-  { const h = window.__home; suv(h.FX + 4.4, h.Z3 - 2.4, Math.PI); car(h.FX + 4.4, h.Z3 - 5.4, Math.PI, 0xf1f1f1); }
+  { const h = window.__home; suv(h.BX - 3.1, h.Z3 - 2.2, Math.PI); car(h.BX - 3.1, h.Z3 - 5.6, Math.PI, 0xf1f1f1); }
   { const vStripe = tex(canvas(16, 128, (g, w, h) => { for (let y = 0; y < 8; y++) { g.fillStyle = y % 2 ? '#1f1f1f' : '#f4f4f4'; g.fillRect(0, y * 16, w, 16); } }), 1, 3);
     for (const x of [74 + CL, 86 + CL]) cyl(x, 0, -10, 0.08, 2.9, mat(0xffffff, { map: vStripe }), campus);
     for (const [xa, xb, ha, hb] of [[74 + CL, 80 + CL, 1.1, 0.75], [81.5 + CL, 87 + CL, 1.0, 0.6]]) { const sb = mat(0xffffff, { map: vStripe }); bar([xa, ha, -19.3], [xb, hb, -19.3], 0.04, sb, campus); for (let i = 0; i < 4; i++) { const t = i / 3; cyl(xa + (xb - xa) * t, 0, -19.3, 0.035, ha + (hb - ha) * t, sb, campus, 6); } }
