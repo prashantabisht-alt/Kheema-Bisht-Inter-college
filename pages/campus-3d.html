@@ -157,6 +157,52 @@
   #bgQuit { background: var(--panel); color: var(--ink); border: 1px solid var(--panel-line); padding: 11px 14px; }
   @media (max-width: 700px) { #bgHud { left: 12px; transform: none; padding: 7px 12px; } #bgScore { font-size: 16px; } #bgSub { font-size: 11px; } #bgBtn { left: auto; right: 14px; transform: none; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
   body.bg #walkBar, body.bg #joy, body.bg #placeChip, body.bg #mapWrap, body.bg #card, body.bg #labels, body.bg #bgBtn, body.bg #toast { display: none !important; }
+  #vbBtn[hidden], #vbHud[hidden], #vbBar[hidden], #vbMsg[hidden], #vbAgain[hidden], #vbSteps[hidden] { display: none !important; }
+  #vbDock { background: #1d4f91; color: #fff; border-color: #163f75; font-weight: 700; }
+  #vbBtn { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); font: 700 15px/1 var(--font); color: #fff; background: #1d4f91; border: 2px solid #fff; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); white-space: nowrap; }
+  #vbHud { position: fixed; z-index: 8; left: 50%; transform: translateX(-50%); top: calc(14px + env(safe-area-inset-top, 0px)); background: var(--chip); color: var(--chip-ink); border-radius: 12px; padding: 8px 16px; text-align: center; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); white-space: nowrap; }
+  #vbScore { font: 800 19px/1.2 var(--font); }
+  #vbSub { font: 600 12px/1.3 var(--font); opacity: 0.85; margin-top: 2px; }
+  #vbMsg { position: fixed; z-index: 8; left: 50%; top: calc(84px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); font: 800 26px/1.2 var(--font); color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9); text-align: center; pointer-events: none; width: max-content; max-width: calc(100vw - 40px); }
+  #vbMsg small { display: block; font-size: 15px; font-weight: 700; margin-top: 6px; }
+  #vbBar { position: fixed; z-index: 9; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: center; justify-content: center; pointer-events: none; }
+  #vbSteps { display: flex; gap: 4px; background: rgba(20,28,38,0.72); border-radius: 999px; padding: 5px; pointer-events: none; }
+  #vbSteps span { font: 800 13px/1 var(--font); color: rgba(255,255,255,0.6); padding: 9px 11px; border-radius: 999px; }
+  #vbSteps span.vbNow { background: #f2c200; color: #1f2d3a; }
+  #vbSteps span.vbOk { color: #fff; background: rgba(53,208,79,0.55); }
+  #vbSteps span.vbTop { color: #1f2d3a; background: #6ee07f; }
+  #vbBar button { pointer-events: auto; cursor: pointer; font: 700 13px/1 var(--font); border-radius: 999px; touch-action: manipulation; }
+  #vbAgain { background: #f2c200; color: #1f2d3a; border: 2px solid #fff; padding: 14px 22px; font-size: 16px !important; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+  #vbQuit { background: var(--panel); color: var(--ink); border: 1px solid var(--panel-line); padding: 11px 14px; }
+  @media (max-width: 700px) { #vbHud { left: 12px; transform: none; padding: 7px 12px; } #vbScore { font-size: 16px; } #vbSub { font-size: 11px; } #vbBtn { left: auto; right: 14px; transform: none; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } #vbMsg { font-size: 22px; } #vbSteps span { padding: 9px 9px; } }
+  body.vb #walkBar, body.vb #joy, body.vb #placeChip, body.vb #mapWrap, body.vb #card, body.vb #labels, body.vb #bgBtn, body.vb #vbBtn, body.vb #toast, body.bg #vbBtn { display: none !important; }
+  #phBtn { position: fixed; z-index: 20; right: calc(12px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: 60px; height: 60px; padding: 0; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 18px; border: 2px solid #f2c200; background: rgba(31,45,58,0.9); color: #fff;
+    font: 700 11px/1 var(--font); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #phBtn .phIc { font-size: 23px; line-height: 1; }
+  #phBtn:active { transform: translateY(-50%) scale(0.93); }
+  #phBtn:focus-visible { outline: 3px solid #f2c200; outline-offset: 3px; }
+  #phBtn[hidden], #phSheet[hidden], #phFlash[hidden], #phShare[hidden] { display: none !important; }
+  body.bg #phBtn, body.vb #phBtn, body.phOpen #phBtn { display: none !important; }
+  #phFlash { position: fixed; inset: 0; z-index: 26; background: #fff; pointer-events: none; opacity: 0; }
+  #phFlash.go { animation: phFlash 0.5s ease-out; }
+  @keyframes phFlash { from { opacity: 0.9; } to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #phFlash.go { animation: none; } }
+  #phSheet { position: fixed; inset: 0; z-index: 25; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12,18,26,0.66);
+    padding: calc(104px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  #phPanel { box-sizing: border-box; max-width: min(860px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; border-radius: 16px;
+    background: #1f2d3a; color: #fff; border-top: 3px solid #f2c200; box-shadow: 0 14px 40px rgba(0,0,0,0.45); }
+  #phTitle { font: 700 15px/1.3 var(--font); margin: 0; }
+  #phImg { display: block; min-height: 0; max-width: 100%; max-height: calc(100vh - 296px); object-fit: contain; border-radius: 8px; background: #0f1720; -webkit-touch-callout: default; }
+  @supports (height: 100dvh) { #phImg { max-height: calc(100dvh - 296px); } }
+  #phRow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  #phRow button { font: 700 14px/1 var(--font); min-height: 44px; padding: 12px 20px; border-radius: 999px; cursor: pointer; border: 2px solid transparent; touch-action: manipulation; }
+  #phShare { background: #f2c200; color: #1f2d3a; }
+  #phSave { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6) !important; }
+  #phSheet.noShare #phSave { background: #f2c200; color: #1f2d3a; border-color: #f2c200 !important; }
+  #phClose { background: transparent; color: #c9d4de; }
+  #phRow button:focus-visible { outline: 3px solid #f2c200; outline-offset: 2px; }
+  #phHint { font: 400 12px/1.4 var(--font); color: #b9c6d2; text-align: center; max-width: 420px; margin: 0; }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -180,6 +226,7 @@
   <div class="row group" id="views">
     <button type="button" id="walkBtn">🚶 Walk as a student</button>
     <button type="button" id="bgDock">🏸 Play badminton</button>
+    <button type="button" id="vbDock">🏐 Play volleyball</button>
     <button type="button" data-view="campus" class="on">Whole campus</button>
     <button type="button" data-view="front">Front</button>
     <button type="button" data-view="maingate">Main gate</button>
@@ -211,6 +258,13 @@
 <div id="bgHud" hidden role="status"><div id="bgScore"></div><div id="bgSub"></div></div>
 <div id="bgMsg" hidden></div>
 <div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit">Leave game</button></div>
+<button type="button" id="vbBtn" hidden>🏐 Play volleyball</button>
+<div id="vbHud" hidden role="status"><div id="vbScore"></div><div id="vbSub"></div></div>
+<div id="vbMsg" hidden></div>
+<div id="vbBar" hidden><div id="vbSteps" aria-hidden="true"><span>Bump</span><span>Set</span><span>Spike</span></div><button type="button" id="vbAgain" hidden>Play again</button><button type="button" id="vbQuit">Leave game</button></div>
+<button type="button" id="phBtn" aria-label="Take a photo of this view"><span class="phIc" aria-hidden="true">📷</span><span>Photo</span></button>
+<div id="phFlash" hidden></div>
+<div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -1394,8 +1448,8 @@
     for (let i = 0; i < 4; i++) person(27.8, 0, 12 + i * 2, Math.PI / 2, {});
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; person(10 + Math.cos(a) * 2.2, 0, 17.5 + Math.sin(a) * 2.2, -a - Math.PI / 2, { sit: true }); }
     for (let i = 0; i < 6; i++) person(rnd(28, 36), 0.45, rnd(7.4, 10), rnd(0, Math.PI * 2), {});
-    for (const [x, z, r] of [[77.3, -6.2, Math.PI], [80, -4.6, Math.PI], [82.7, -6.4, Math.PI], [77.6, -13.8, 0], [80.2, -15.6, 0], [82.6, -13.6, 0]]) person(x, 0.02, z, r, {});
-    { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(0xf7f3e6)); ball.position.set(80.4, 3.3, -8.9); campus.add(ball); }
+    window.__vbStatics = [[77.3, -6.2, Math.PI], [80, -4.6, Math.PI], [82.7, -6.4, Math.PI], [77.6, -13.8, 0], [80.2, -15.6, 0], [82.6, -13.6, 0]].map(([x, z, r], i) => person(x, 0.02, z, r, { uniform: i < 3 ? 4 : 1 })); window.__vbStatics.forEach(g => g.traverse(o => { o.userData.keep = true; o.userData.noHit = true; }));
+    { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(0xf7f3e6)); ball.position.set(80.4, 3.3, -8.9); campus.add(ball); ball.userData.keep = true; ball.userData.noHit = true; window.__vbBall = ball; }
     for (let i = 0; i < 12; i++) person(rnd(7, 62), PL, rnd(-2.3, -0.6), rnd(0, Math.PI * 2), { walk: true });
     for (let i = 0; i < 9; i++) person(rnd(7, 62), F2, rnd(-2.3, -0.7), rnd(0, Math.PI * 2), { walk: true });
     const nb = window.__nb, Wn = y => nb.lift + y * nb.sy;
@@ -1894,7 +1948,7 @@
       else { camera.position.sub(P).multiplyScalar(s).add(P); controls.target.sub(P).multiplyScalar(s).add(P); }
       if (camera.position.y < 0.5) camera.position.y = 0.5; if (controls.target.y < 0) controls.target.y = 0;
     }, { capture: true, passive: false });
-    function onDouble(cx, cy) { if (drawing() || (NAV.bg && NAV.bg.on)) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
+    function onDouble(cx, cy) { if (drawing() || (NAV.bg && NAV.bg.on)) return; if (NAV.vb && NAV.vb.on) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
     renderer.domElement.addEventListener('dblclick', e => { e.preventDefault(); onDouble(e.clientX, e.clientY); });
     let tap = { t: 0, x: 0, y: 0 }, down = null, touches = 0;
     renderer.domElement.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; touches++; down = touches === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
@@ -1907,6 +1961,7 @@
       if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (NAV.bg && NAV.bg.on && (k === ' ' || k === 'enter')) { e.preventDefault(); if (!e.repeat) NAV.bg.swing(); return; }
+      if (NAV.vb && NAV.vb.on && NAV.vb.key(k, e)) return;
       if (k === 'escape' && walk.on) { stopWalk(); return; }
       if (k === ' ' && walk.on) { e.preventDefault(); walk.jump = true; return; }
       if (!KEYS.includes(k)) return;
@@ -1982,7 +2037,7 @@
       AV.body.position.y = walk.grounded ? Math.abs(Math.sin(walk.phase)) * Math.min(0.035, sp * 0.008) : 0;
       avatar.position.set(walk.pos.x, walk.avY, walk.pos.z); avatar.rotation.y = walk.yaw;
       const shift = new THREE.Vector3(walk.pos.x, walk.avY + EYE, walk.pos.z).sub(controls.target).multiplyScalar(1 - Math.exp(-dt * 14)); controls.target.add(shift); camera.position.add(shift);
-      walk.placeT = (walk.placeT || 0) - dt; if (walk.placeT <= 0) { walk.placeT = 0.3; const nm = placeName(walk.pos.x, walk.pos.y, walk.pos.z); if (nm !== walk.place) { walk.place = nm; $('bgBtn').hidden = nm !== 'Badminton court'; const chip = $('placeChip'); chip.textContent = nm; chip.hidden = false; chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } }
+      walk.placeT = (walk.placeT || 0) - dt; if (walk.placeT <= 0) { walk.placeT = 0.3; const nm = placeName(walk.pos.x, walk.pos.y, walk.pos.z); if (nm !== walk.place) { walk.place = nm; $('bgBtn').hidden = nm !== 'Badminton court'; $('vbBtn').hidden = nm !== 'Volleyball ground'; const chip = $('placeChip'); chip.textContent = nm; chip.hidden = false; chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } }
     }
     function placeName(x, y, z) {
       const h = window.__home, inR = (x1, x2, z1, z2) => x > x1 && x < x2 && z > z1 && z < z2;
@@ -2025,7 +2080,7 @@
       showToast(coarse ? 'Move with the circle at the bottom left. Drag the picture to look around. Double-tap a place, or tap the map, to go there.' : 'You are the student with the red bag. Walk with W A S D or the arrow keys, drag to look around, double-click a place to go there.', 7000);
     }
     function stopWalk(silent) {
-      if (!walk.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true); $('bgBtn').hidden = true; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
+      if (!walk.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true); if (NAV.vb && NAV.vb.on) NAV.vb.end(true); $('vbBtn').hidden = true; $('bgBtn').hidden = true; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
       controls.minDistance = 2; controls.maxDistance = 380; controls.maxPolarAngle = Math.PI * 0.495; controls.enablePan = true; controls.enabled = !drawing();
       document.body.classList.remove('walking'); $('walkBar').hidden = true; $('joy').hidden = true; $('placeChip').hidden = true;
       if (!silent) { const t = new THREE.Vector3(walk.pos.x, walk.pos.y + 1, walk.pos.z), off = camera.position.clone().sub(controls.target); off.setLength(28); if (off.y < 12) off.y = 12;
@@ -2234,11 +2289,361 @@
       NAV.bg = { get on() { return G.on; }, step, swing, start, end, G };
     }
     NAV.hooks = []; NAV.say = (m, ms) => showToast(m, ms); NAV.groundAt = groundAt; NAV.avatar = avatar; NAV.AV = AV; NAV.keys = keys; NAV.coarse = coarse;
+    {
+      // Volleyball on the volleyball ground: your team of three (you are the hitter, white shirts) against three students (maroon).
+      // Every rally has three touches: tap when the ball is in the ring to bump, to set, and to spike. Aim the spike by where you tap,
+      // away from the red block. The other team digs, sets and spikes back by itself. First to 7 points.
+      const NETZ = -10, WIN = 7, YB = 0.13, W0 = coarse ? 0.27 : 0.22, PERF = 0.09, LANES = [77.6, 80, 82.4];
+      const V = { on: false, phase: 'idle', me: 0, opp: 0, streak: 0, best: 0, rally: 0, timer: 0, msgT: 0, fl: null, lock: 0, q: [false, false, false], serveUs: false, block: 1, hx: 81, fov: 50, tips: 0, overT: 0, tall: null, left: 0, need: '', W: 0, touches: 0, why: '', log: [] };
+      try { V.best = Number(localStorage.getItem('kbic-volleyball-best')) || 0; } catch (e) {}
+      const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; }); return o; };
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      // the six static students on the ground become the players (their arms and legs get hip and shoulder joints)
+      const figs = (window.__vbStatics || []).slice(0, 6), sball = window.__vbBall;
+      const rest = figs.map(g => ({ x: g.position.x, y: g.position.y, z: g.position.z, r: g.rotation.y }));
+      const rig = g => {
+        const c = g.children.slice(), legs = [], arms = []; if (c.length !== 9) return { legs, arms };
+        for (const k of [0, 1]) { const s = k ? 1 : -1, l = c[k * 2], sh = c[k * 2 + 1], p = new THREE.Group(); p.position.set(s * 0.08, 0.72, 0); l.position.set(0, -0.36, 0); l.rotation.set(0, 0, 0); sh.position.set(0, -0.69, 0.03); p.add(l); p.add(sh); g.add(p); legs.push(p); }
+        for (const k of [0, 1]) { const s = k ? 1 : -1, a = c[5 + k], p = new THREE.Group(); p.position.set(s * 0.23, 1.21, 0); a.position.set(0, -0.25, 0); a.rotation.set(0, 0, 0); p.add(a); g.add(p); arms.push(p); }
+        return { legs, arms };
+      };
+      const mkP = (g, r, hx, hz, face, sp) => ({ g, legs: r.legs, arms: r.arms, x: hx, z: hz, tx: hx, tz: hz, hx, hz, face, sp, ph: 0, act: '', at: 0, jt: 0, jd: 0.7, jh: 1, y0: 0.02 });
+      const ok = figs.length === 6;
+      const R = ok ? figs.map(rig) : [];
+      // our team faces -z (towards the net), the other team faces +z
+      const P0 = ok ? mkP(figs[0], R[0], 78.2, -4.9, Math.PI, 6.5) : null, P1 = ok ? mkP(figs[1], R[1], 80, -8.1, Math.PI, 5) : null;
+      const ME = mkP(avatar, { legs: AV.legs, arms: AV.arms }, 81.6, -6.4, Math.PI, 6);
+      const Q0 = ok ? mkP(figs[4], R[4], 80.4, -15.3, 0, 7) : null, Q1 = ok ? mkP(figs[3], R[3], 79, -11.9, 0, 5) : null, Q2 = ok ? mkP(figs[5], R[5], 81.4, -12.6, 0, 6) : null;
+      const team = ok ? [P0, P1, ME, Q0, Q1, Q2] : [ME];
+      // ball, its shadow, the timing ring, and the three spike lanes on the other side
+      const ballTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d');
+        g.fillStyle = '#fbfaf3'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#1d5fbf'; g.fillRect(0, 10, 128, 12); g.fillStyle = '#f2c200'; g.fillRect(0, 40, 128, 12);
+        g.fillStyle = '#1d5fbf'; for (let x = 0; x < 128; x += 32) g.fillRect(x, 22, 3, 18); const t = new THREE.CanvasTexture(c); return t; })();
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 12), new THREE.MeshBasicMaterial({ map: ballTex })); ball.visible = false; scene.add(ball); flag(ball);
+      const spot = new THREE.Mesh(new THREE.CircleGeometry(0.17, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false })); spot.rotation.x = -Math.PI / 2; spot.visible = false; spot.renderOrder = 2; scene.add(spot); flag(spot);
+      const ringM = new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false, depthTest: false });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.27, 36), ringM); ring.visible = false; ring.renderOrder = 5; scene.add(ring); flag(ring);
+      const laneM = [0, 1, 2].map(() => new THREE.MeshBasicMaterial({ color: 0x35d04f, transparent: true, opacity: 0.25, depthWrite: false }));
+      const lanes = LANES.map((x, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 6.4), laneM[i]); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.04, -14.6); m.visible = false; m.renderOrder = 2; scene.add(m); flag(m); return m; });
+      // a clearer net while you play (the court's own net is very light): dark mesh with a white top band
+      const netTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 40; const g = c.getContext('2d');
+        g.strokeStyle = 'rgba(25,30,36,0.85)'; g.lineWidth = 2; for (let x = 1; x < 512; x += 9) { g.beginPath(); g.moveTo(x, 4); g.lineTo(x, 36); g.stroke(); } for (let y = 6; y < 40; y += 9) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+        g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 5); g.fillRect(0, 36, 512, 4); return new THREE.CanvasTexture(c); })();
+      const net = new THREE.Mesh(new THREE.PlaneGeometry(12, 0.92), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide, depthWrite: false })); net.position.set(80, 2.35, NETZ + 0.02); net.visible = false; net.renderOrder = 1; scene.add(net); flag(net);
+      const B = new THREE.Vector3(), T1 = new THREE.Vector3(), T2 = new THREE.Vector3(), PV = new THREE.Vector3(), camP = new THREE.Vector3(), camT = new THREE.Vector3();
+      // one flight at a time: a parabola from p0 to p1 in T seconds with extra height h. 'need' = the touch you must time at the end.
+      const F = { p0: new THREE.Vector3(), p1: new THREE.Vector3(), T: 1, h: 1, t: 0, need: '', W: 0, end: null, jumper: null, jh: 1 };
+      const at = (u, out) => out.set(F.p0.x + (F.p1.x - F.p0.x) * u, F.p0.y + (F.p1.y - F.p0.y) * u + 4 * F.h * u * (1 - u), F.p0.z + (F.p1.z - F.p0.z) * u);
+      function fly(to, T, h, need, W, end, jumper, jh) { F.p0.copy(B); F.p1.copy(to); F.T = T; F.h = h; F.t = 0; F.need = need || ''; F.W = W || 0; F.end = end || null; F.jumper = jumper || null; F.jh = jh || 1; V.fl = F; V.need = F.need; V.left = T; V.W = F.W; }
+      const speed = () => 1 + 0.06 * Math.min(V.rally, 8);
+      const $s = () => $('vbSteps').children;
+      V.marks = ['', '', ''];
+      const steps = now => { const s = $s(); for (let i = 0; i < 3; i++) s[i].className = i === now ? 'vbNow' : V.marks[i]; };
+      const hud = () => { $('vbScore').textContent = 'You ' + V.me + '  :  ' + V.opp + ' Them'; $('vbSub').textContent = 'Streak ' + V.streak + ' · Best streak ' + V.best + ' · First to ' + WIN; };
+      const say = (t, sec, sub) => { const m = $('vbMsg'); m.textContent = t; if (sub) { const s = document.createElement('small'); s.textContent = sub; m.appendChild(s); } m.hidden = !t; V.msgT = sec || 0; };
+      const act = (P, a, sec) => { if (P) { P.act = a; P.at = sec; } };
+      const jump = (P, d, h) => { if (P && P.jt <= 0) { P.jt = P.jd = d; P.jh = h; } };
+      const home = () => { for (const P of team) { P.tx = P.hx; P.tz = P.hz; } };
+      // the other team plays its three touches by itself
+      function theirDig() {
+        act(Q0, 'bump', 0.4); V.rally++; home(); T1.set(79.2, 1.85, -11.75); if (Q1) { Q1.tx = 79.2; Q1.tz = -12.05; }
+        fly(T1, 0.95 / speed() + 0.1, 2.0, '', 0, theirSet);
+      }
+      function theirSet() {
+        act(Q1, 'set', 0.45); const x = rnd(78.4, 81.6); if (Q2) { Q2.tx = x; Q2.tz = -10.9; }
+        T1.set(x + 0.2, 3.15, -10.55); fly(T1, 0.85 / speed() + 0.08, 1.4, '', 0, theirSpike, Q2, 1.05);
+      }
+      function theirSpike() {
+        act(Q2, 'spike', 0.35);
+        if (Math.random() < Math.min(0.3, 0.05 + 0.025 * V.rally)) { T1.set(B.x, 2.3, -10.08); fly(T1, 0.2, 0, '', 0, () => { T1.set(B.x + rnd(-0.3, 0.3), YB, -10.7); fly(T1, 0.4, 0.05, '', 0, () => point(true, 'Into the net!')); }); return; }
+        incoming(Math.max(0.72, 1.15 / speed()), 0.4);
+      }
+      // the ball comes to your side: your passer runs under it and you time the bump
+      function incoming(T, h) {
+        const x = rnd(77.4, 82.4), z = rnd(-4.2, -6.4); if (P0) { P0.tx = x; P0.tz = z; }
+        T1.set(x, 0.72, z - 0.42); fly(T1, T, h, 'bump', W0);
+        V.q[0] = V.q[1] = V.q[2] = false; V.marks = ['', '', '']; steps(0);
+        ME.tx = ME.hx; ME.tz = ME.hz; if (P1) { P1.tx = 80; P1.tz = -8.1; }
+      }
+      function serve() {
+        V.phase = 'play'; V.rally = 0; ball.visible = true; say(''); steps(-1);
+        if (V.serveUs && P0) { B.set(P0.x, 2.0, P0.z - 0.35); act(P0, 'set', 0.45); const x = rnd(78.2, 82.2), z = rnd(-14.6, -16.2); if (Q0) { Q0.tx = x; Q0.tz = z; }
+          T1.set(x, 0.72, z + 0.42); fly(T1, 1.5, 2.6, '', 0, theirDig); P0.tx = P0.hx; P0.tz = P0.hz; }
+        else { const sx = Q0 ? Q0.x : 80; B.set(sx, 2.0, (Q0 ? Q0.z : -18) + 0.35); act(Q0, 'set', 0.45); incoming(1.55, 2.6); if (Q0) { Q0.tx = Q0.hx; Q0.tz = Q0.hz; } }
+      }
+      function point(mine, why) {
+        V.need = ''; ring.visible = false; lanes.forEach(l => { l.visible = false; });
+        if (mine) { V.me++; V.streak++; if (V.streak > V.best) { V.best = V.streak; try { localStorage.setItem('kbic-volleyball-best', String(V.best)); } catch (e) {} } } else { V.opp++; V.streak = 0; }
+        V.serveUs = mine; V.why = (mine ? '+ ' : '- ') + why; V.log.push(V.why); hud(); steps(-1);
+        // the dead ball hops once and rolls a little
+        T2.set(F.p1.x - F.p0.x, 0, F.p1.z - F.p0.z); if (T2.lengthSq() > 1e-6) T2.setLength(0.9); T1.set(B.x + T2.x, YB, B.z + T2.z); fly(T1, 0.55, 0.32);
+        if (V.me >= WIN || V.opp >= WIN) {
+          const won = V.me > V.opp; V.phase = 'over'; V.overT = 0.9; home(); $('vbAgain').hidden = false; $('vbSteps').hidden = true;
+          say(won ? 'You won ' + V.me + ' – ' + V.opp + '! 🏆' : 'They won ' + V.opp + ' – ' + V.me + '.', 0, won ? 'Your team played well.' : 'Tap to try again.');
+          for (const P of (won ? [P0, P1, ME] : [Q0, Q1, Q2])) act(P, 'cheer', 2.6);
+          try { gtag('event', 'volleyball_match_end', { won: won ? 1 : 0, best_streak: V.best }); } catch (e) {}
+        } else { V.phase = 'pause'; V.timer = 1.7; say(why, 1.5); home(); if (mine) act(ME, 'cheer', 0.8);
+          if (V.serveUs && P0) { P0.tx = 78.6; P0.tz = -3.2; } else if (Q0) { Q0.tx = 80.4; Q0.tz = -18.2; } }
+      }
+      // your touches
+      function touch(kind, perfect, lane) {
+        V.touches++;
+        if (kind === 'bump') {
+          act(P0, 'bump', 0.4); V.q[0] = perfect; V.marks[0] = perfect ? 'vbTop' : 'vbOk'; steps(1); say(perfect ? 'Perfect bump!' : 'Bump!', 0.6);
+          T1.set(80.1, 1.85, -8.45); fly(T1, perfect ? 1.0 : 1.15, 2.1, 'set', W0 * (perfect ? 1 : 0.8));
+          V.hx = Math.random() < 0.5 ? 78.9 : 81.2; ME.tx = V.hx + 0.3; ME.tz = -7.2;
+        } else if (kind === 'set') {
+          act(P1, 'set', 0.45); V.q[1] = perfect; V.marks[1] = perfect ? 'vbTop' : 'vbOk'; steps(2); say(perfect ? 'Perfect set!' : 'Set!', 0.6);
+          V.block = Math.floor(Math.random() * 3); if (Q2) { Q2.tx = LANES[V.block]; Q2.tz = -10.75; }
+          lanes.forEach((l, i) => { l.visible = true; laneM[i].color.setHex(i === V.block ? 0xe5372b : 0x35d04f); laneM[i].opacity = i === V.block ? 0.42 : 0.22; });
+          T1.set(V.hx - 0.2, 3.2, -9.45); fly(T1, 0.95, 1.5, 'spike', W0 * (perfect ? 1.15 : 0.85), null, ME, 1.15);
+          ME.tx = V.hx; ME.tz = -9.15; if (P0) { P0.tx = P0.hx; P0.tz = P0.hz; }
+          if (V.tips < 2) { V.tips++; say(perfect ? 'Perfect set!' : 'Set!', 1.2, coarse ? 'Spike away from the red block: tap on that side' : 'Spike away from the red block: click that side, or press ← / →'); }
+        } else {
+          B.copy(F.p1); // the spike always starts from the hitter's hand, so even a late tap clears the net
+          act(ME, 'spike', 0.35); V.q[2] = perfect; V.marks[2] = perfect ? 'vbTop' : 'vbOk'; steps(-1); lanes.forEach(l => { l.visible = false; });
+          const power = (V.q[0] ? 1 : 0) + (V.q[1] ? 1 : 0) + (perfect ? 1 : 0), lx = LANES[lane];
+          if (Q2) jump(Q2, 0.6, 1.05); act(Q2, 'block', 0.6);
+          if (lane === V.block) {
+            if (Math.random() < 0.15 + 0.1 * power) { say('Off the block!', 0.9); T1.set(lx + (lane === 0 ? -3.5 : 3.5), YB, -19.5); fly(T1, 0.9, 1.6, '', 0, () => point(true, 'Off the block! Point')); }
+            else { say('Blocked!', 0.9); T1.set(lx, 3.0, -10.2); fly(T1, 0.1, 0, '', 0, () => { T1.set(V.hx + rnd(-1, 1), YB, rnd(-7.2, -8.6)); fly(T1, 0.55, 0.5, '', 0, () => point(false, 'Blocked!')); }); }
+            return;
+          }
+          const kill = Math.random() < [0.25, 0.45, 0.65, 0.85][power], x = lx + rnd(-0.7, 0.7), z = rnd(-15.0, -17.4), T = 0.42 + (3 - power) * 0.05;
+          if (power === 3) say('SUPER SPIKE!', 0.9); else say('Spike!', 0.6);
+          if (kill) { T1.set(x, YB, z); fly(T1, T, 0.3, '', 0, () => point(true, power === 3 ? 'Unstoppable! Point' : 'Point to you!')); if (Q0) { Q0.tx = (Q0.x + x) / 2; Q0.tz = (Q0.z + z) / 2; } }
+          else { if (Q0) { Q0.tx = x; Q0.tz = z; } T1.set(x, 0.72, z + 0.42); fly(T1, T * 1.3, 0.3, '', 0, () => { say('They dug it!', 0.8); theirDig(); }); }
+        }
+      }
+      function laneAt(cx) {
+        const r = renderer.domElement.getBoundingClientRect(); let best = 1, bd = 1e9;
+        for (let i = 0; i < 3; i++) { PV.set(LANES[i], 0.5, -14.5).project(camera); const sx = r.left + (PV.x + 1) / 2 * r.width, d = Math.abs(sx - cx); if (d < bd) { bd = d; best = i; } }
+        return best;
+      }
+      function again() { V.log.length = 0; $('vbSteps').hidden = false; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.serveUs = false; $('vbAgain').hidden = true; hud(); steps(-1); say('Get ready…', 1.2); V.phase = 'pause'; V.timer = 1.3; home(); if (Q0) { Q0.tx = 80.4; Q0.tz = -18.2; } }
+      function tap(cx, lane) {
+        if (!V.on) return;
+        if (V.phase === 'over') { if (V.overT <= 0) again(); return; }
+        if (V.phase !== 'play' || V.fl !== F || !F.need || V.lock > 0) return;
+        const d = F.t - F.T;
+        if (d < -F.W) { V.lock = 0.35; say('Too early!', 0.6); return; }
+        if (lane < 0) lane = cx >= 0 ? laneAt(cx) : 1;
+        const kind = F.need; F.need = V.need = ''; ring.visible = false; touch(kind, Math.abs(d) < PERF, lane);
+      }
+      function key(k, e) {
+        if (!V.on) return false;
+        const lane = (k === ' ' || k === 'enter') ? 1 : (k === 'arrowleft' || k === 'a') ? 0 : (k === 'arrowright' || k === 'd') ? 2 : -1;
+        if (lane < 0) return false; e.preventDefault(); if (!e.repeat) tap(-1, lane); return true;
+      }
+      const pose = () => { const tall = innerWidth < innerHeight; if (tall === V.tall) return; V.tall = tall;
+        camera.fov = tall ? 60 : 52; camera.updateProjectionMatrix(); if (tall) { camP.set(80, 10, 3); camT.set(80, 0.3, -9); } else { camP.set(80, 6, 3); camT.set(80, 0, -11); } };
+      function start() {
+        if (V.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true);
+        if (!walk.on) startWalk(); if (!walk.on) return;
+        V.on = true; document.body.classList.add('vb'); $('vbHud').hidden = false; $('vbBar').hidden = false; $('vbAgain').hidden = true; $('vbSteps').hidden = false;
+        V.log.length = 0; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.fl = null; V.need = ''; V.lock = 0; V.tips = 0; V.serveUs = false; V.phase = 'pause'; V.timer = 2.8; hud(); steps(-1);
+        say(coarse ? 'Tap when the ball is in the ring' : 'Click, or press Space, when the ball is in the ring', 2.6, 'Three touches: bump, set, spike!');
+        figs.forEach(g => { scene.add(g); }); if (figs[2]) figs[2].visible = false; if (sball) sball.visible = false;
+        for (const P of team) { P.x = P.tx = P.hx; P.z = P.tz = P.hz; P.act = ''; P.at = P.jt = 0; P.y0 = P === ME ? groundAt(P.hx, P.hz, 2.2) : rest[0].y; }
+        if (Q0) { Q0.tx = 80.4; Q0.tz = -18.2; }
+        walk.pos.set(ME.x, ME.y0, ME.z); walk.avY = ME.y0; walk.vy = 0; walk.grounded = true; walk.jump = false; walk.yaw = Math.PI; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0;
+        avatar.visible = true; AV.marker.visible = false; AV.body.rotation.x = 0; AV.body.position.y = 0;
+        ball.visible = false; net.visible = true; B.set(80, 1, -14); ball.position.copy(B);
+        V.fov = camera.fov; V.tall = null; pose(); controls.enabled = false;
+        anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: camP.clone(), t: camT.clone() }, t0: performance.now(), dur: 1100, arc: 0 };
+        try { gtag('event', 'volleyball_start'); } catch (e) {}
+      }
+      function end(fromStop) {
+        if (!V.on) return; V.on = false; V.phase = 'idle'; V.fl = null; V.need = ''; document.body.classList.remove('vb'); $('vbHud').hidden = true; $('vbBar').hidden = true; say('');
+        ball.visible = spot.visible = ring.visible = net.visible = false; lanes.forEach(l => { l.visible = false; });
+        figs.forEach((g, i) => { studentsG.add(g); g.visible = true; g.position.set(rest[i].x, rest[i].y, rest[i].z); g.rotation.set(0, rest[i].r, 0); });
+        for (const P of team) { for (const l of P.legs) l.rotation.x = 0; for (const a of P.arms) a.rotation.x = 0; }
+        if (sball) sball.visible = true;
+        camera.fov = V.fov; camera.updateProjectionMatrix(); controls.enabled = !drawing(); keys.clear();
+        walk.pos.set(ME.x, ME.y0, ME.z); walk.avY = ME.y0; walk.yaw = Math.PI; walk.place = ''; walk.placeT = 0; avatar.position.set(ME.x, ME.y0, ME.z);
+        if (!fromStop) { walk.camDist = 6.6; const head = new THREE.Vector3(ME.x, ME.y0 + EYE, ME.z); anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: head.clone().add(new THREE.Vector3(0, 2.0, 6.2)) }, t0: performance.now(), dur: 800, arc: 0 }; }
+      }
+      function moveP(P, dt) {
+        const dx = P.tx - P.x, dz = P.tz - P.z, d = Math.hypot(dx, dz), st = Math.min(d, P.sp * dt);
+        if (d > 0.01) { P.x += dx / d * st; P.z += dz / d * st; P.ph += st * 3.2; }
+        let y = 0; if (P.jt > 0) { P.jt = Math.max(0, P.jt - dt); y = Math.sin(Math.PI * (1 - P.jt / P.jd)) * P.jh; }
+        if (P.at > 0 && (P.at -= dt) <= 0) { P.at = 0; P.act = ''; }
+        if (P.act === 'cheer' && P.jt <= 0) jump(P, 0.5, 0.35);
+        const run = d > 0.05 ? Math.sin(P.ph) * 0.7 : 0, air = y > 0.05;
+        if (P.legs.length) { P.legs[0].rotation.x = air ? 0.45 : run; P.legs[1].rotation.x = air ? -0.35 : -run; }
+        if (P.arms.length) { let a0 = -run * 0.6, a1 = run * 0.6;
+          if (P.act === 'bump') a0 = a1 = -1.05;
+          else if (P.act === 'set' || P.act === 'block' || P.act === 'cheer') a0 = a1 = -2.9;
+          else if (P.act === 'wind') { a0 = -2.0; a1 = -3.05; }
+          else if (P.act === 'spike') { a0 = -1.3; a1 = -3.05 + (1 - P.at / 0.35) * 2.5; }
+          P.arms[0].rotation.x = a0; P.arms[1].rotation.x = a1; }
+        P.g.position.set(P.x, P.y0 + y, P.z); P.g.rotation.y = P.face;
+      }
+      function step(dt) {
+        pose(); if (V.msgT > 0 && (V.msgT -= dt) <= 0) say('');
+        V.lock = Math.max(0, V.lock - dt); V.overT = Math.max(0, V.overT - dt);
+        if (V.phase === 'pause' && (V.timer -= dt) <= 0) serve();
+        if (V.fl) {
+          F.t += dt; const W = F.need ? F.W : 0, u = F.t / F.T;
+          if (F.jumper && F.jumper.jt <= 0 && F.t >= F.T - 0.38 && F.t < F.T) { jump(F.jumper, 0.76, F.jh); act(F.jumper, 'wind', 0.38); }
+          if (F.need && F.need === 'spike' && Q2 && Q2.jt <= 0 && F.t >= F.T - 0.3 && F.t < F.T) { jump(Q2, 0.62, 1.05); act(Q2, 'block', 0.62); }
+          at(F.need ? u : Math.min(1, u), B); if (B.y < YB) B.y = YB; ball.position.copy(B); ball.rotation.x += dt * 9; ball.rotation.z += dt * 4;
+          spot.visible = ball.visible; spot.position.set(B.x, 0.045, B.z);
+          V.left = F.T - F.t; V.W = W;
+          if (F.need) { ring.visible = true; ring.position.copy(F.p1); ring.quaternion.copy(camera.quaternion); ring.scale.setScalar(1 + Math.max(0, V.left) * 2.4); ringM.color.setHex(Math.abs(V.left) <= W ? 0x35d04f : 0xffd400);
+            if (F.t > F.T + W) { // missed the touch: the ball drops
+              const k = F.need; F.need = V.need = ''; ring.visible = false; lanes.forEach(l => { l.visible = false; }); T1.set(B.x + (F.p1.x - F.p0.x) * 0.08, YB, B.z + (F.p1.z - F.p0.z) * 0.08);
+              fly(T1, Math.max(0.12, Math.sqrt(Math.max(0, B.y - YB) / 5)), 0, '', 0, () => point(false, k === 'bump' ? 'Missed the bump!' : k === 'set' ? 'Missed the set!' : 'Missed the spike!')); }
+          } else if (u >= 1) { const e = F.end; V.fl = null; if (e) e(); }
+        } else spot.visible = false;
+        for (const P of team) moveP(P, dt);
+        walk.pos.x = ME.x; walk.pos.z = ME.z; avatar.visible = true;
+        if (!anim) { camera.position.copy(camP); controls.target.copy(camT); }
+      }
+      renderer.domElement.addEventListener('pointerdown', e => { if (V.on && e.isPrimary !== false && !e.button) tap(e.clientX, -1); });
+      $('vbQuit').addEventListener('click', () => end(false)); $('vbAgain').addEventListener('click', () => { if (V.on && V.phase === 'over') again(); });
+      $('vbBtn').addEventListener('click', start); $('vbDock').addEventListener('click', start);
+      // only one game at a time: starting badminton ends volleyball first
+      const stopMe = () => { if (V.on) end(true); };
+      $('bgBtn').addEventListener('click', stopMe, true); $('bgDock').addEventListener('click', stopMe, true);
+      if (NAV.bg) { const bgStart = NAV.bg.start; NAV.bg.start = () => { stopMe(); bgStart(); }; }
+      NAV.vb = { get on() { return V.on; }, step, tap, key, start, end, V, F };
+    }
+    {
+      // Photo button: takes a picture of the 3D view (no buttons or labels), adds the school name and logo, then Share / Save.
+      const phBtn = $('phBtn'), phSheet = $('phSheet'), phImg = $('phImg'), phFlash = $('phFlash'), phHint = $('phHint');
+      const PH_FILE = 'kheema-bisht-inter-college.jpg', PH_LONG = [1600, 1200];
+      const phLogo = new Image(); phLogo.decoding = 'async'; phLogo.src = '../assets/images/brand/logo-192.png';
+      let phShot = null, phBusy = false;
+      const phGame = () => (NAV.bg && NAV.bg.on) || document.body.classList.contains('bg') || document.body.classList.contains('vb');
+      const phEvent = (n, p) => { try { gtag('event', n, p || {}); } catch (e) {} };
+      // true when a picture came back empty (all black or see-through), which some phones do on failure
+      function phBlank(c) {
+        try { const t = document.createElement('canvas'); t.width = t.height = 8; const g = t.getContext('2d'); g.drawImage(c, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && d[i] + d[i + 1] + d[i + 2] > 6) return false; return true; } catch (e) { return true; }
+      }
+      // Render one frame at photo size and copy it out in the same task (the renderer does not keep its buffer).
+      function phGrab() {
+        const el = renderer.domElement, gl = renderer.getContext(), pr0 = renderer.getPixelRatio(), long = Math.max(innerWidth, innerHeight), mk = AV.marker.visible;
+        let cap = 4096; try { const vd = gl.getParameter(gl.MAX_VIEWPORT_DIMS); cap = Math.min(renderer.capabilities.maxTextureSize || 4096, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) || 4096, vd[0], vd[1]); } catch (e) {}
+        let out = null; AV.marker.visible = false;
+        try {
+          for (const L of PH_LONG.concat([0])) {
+            const target = L ? Math.min(L, cap - 16) : Math.max(el.width, el.height);
+            const pr = (L && Math.max(el.width, el.height) < target) ? target / long : pr0;
+            try {
+              if (pr !== renderer.getPixelRatio()) renderer.setPixelRatio(pr);
+              renderer.render(scene, camera);
+              const bw = gl.drawingBufferWidth, bh = gl.drawingBufferHeight; if (bw < 64 || bh < 64 || Math.abs(bw - el.width) > 1 || Math.abs(bh - el.height) > 1) continue;
+              const s = Math.min(1, target / Math.max(bw, bh)), c = document.createElement('canvas'); c.width = Math.round(bw * s); c.height = Math.round(bh * s);
+              const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(el, 0, 0, bw, bh, 0, 0, c.width, c.height);
+              if (phBlank(c)) { c.width = c.height = 0; continue; }
+              out = c; break;
+            } catch (e) {}
+          }
+        } finally {
+          if (renderer.getPixelRatio() !== pr0) renderer.setPixelRatio(pr0);
+          AV.marker.visible = mk; try { renderer.render(scene, camera); } catch (e) {}
+        }
+        return out;
+      }
+      // largest font size (px) at which text fits in width w
+      function phFit(g, txt, weight, size, w) { let s = size; g.font = weight + ' ' + s + 'px ' + 'Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; const m = g.measureText(txt).width; if (m > w) { s = Math.max(8, Math.floor(s * w / m)); g.font = weight + ' ' + s + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; } return s; }
+      // Put the view on top and a navy band with the logo, name and address under it (the band never covers the view).
+      async function phCompose(photo) {
+        const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+        try { await wait(Promise.all([document.fonts.ready, document.fonts.load('700 40px Inter'), document.fonts.load('600 30px Inter')]), 1500); } catch (e) {}
+        if (!(phLogo.complete && phLogo.naturalWidth)) { try { await wait(phLogo.decode(), 1500); } catch (e) {} }
+        const W = photo.width, H = photo.height, base = Math.min(W, H), BH = Math.round(Math.max(96, base * (W > H ? 0.165 : 0.2))), GL = Math.max(3, Math.round(BH * 0.035));
+        const c = document.createElement('canvas'); c.width = W; c.height = H + BH; const g = c.getContext('2d');
+        g.drawImage(photo, 0, 0);
+        const gr = g.createLinearGradient(0, H, 0, H + BH); gr.addColorStop(0, '#22323f'); gr.addColorStop(1, '#17222c'); g.fillStyle = gr; g.fillRect(0, H, W, BH);
+        g.fillStyle = '#f2c200'; g.fillRect(0, H, W, GL);
+        const pad = Math.round(BH * 0.2), cy = H + GL + (BH - GL) / 2; let x = pad;
+        if (phLogo.complete && phLogo.naturalWidth) {
+          // the round emblem sits at x 13..181, y 1..168 of the 192 x 172 logo; cut it out as a circle (drops the white corners)
+          const k = phLogo.naturalWidth / 192, D = Math.min(Math.round(168 * k), Math.round((BH - GL) * 0.76)), r = D / 2, lx = x + r, ly = cy;
+          g.save(); g.beginPath(); g.arc(lx, ly, r + Math.max(2, D * 0.03), 0, Math.PI * 2); g.fillStyle = '#f2c200'; g.fill();
+          g.beginPath(); g.arc(lx, ly, r - 0.5, 0, Math.PI * 2); g.clip(); g.drawImage(phLogo, 13 * k, 0.5 * k, 168 * k, 168 * k, x, ly - r, D, D); g.restore();
+          x += D + Math.round(pad * 0.9);
+        }
+        const room = W - x - pad, NAME = 'Kheema Bisht Inter College', PLACE = 'Gaujhariya, Khatima', SITE = 'kheemabishtintercollege.in', DOT = '  ·  ';
+        g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+        const f1 = phFit(g, NAME, '700', Math.round(BH * 0.27), room);
+        let f2 = Math.round(BH * 0.19); g.font = '600 ' + f2 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif';
+        const twoLine = g.measureText(PLACE + DOT + SITE).width <= room;
+        if (twoLine) {
+          const total = f1 * 1.12 + f2 * 1.25, y1 = cy - total / 2 + f1 * 0.92, y2 = y1 + f1 * 0.3 + f2 * 1.12;
+          g.font = '700 ' + f1 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#ffffff'; g.fillText(NAME, x, y1);
+          g.font = '600 ' + f2 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#d3dce4'; g.fillText(PLACE + DOT, x, y2);
+          const px = x + g.measureText(PLACE + DOT).width; g.font = '700 ' + f2 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#f2c200'; g.fillText(SITE, px, y2);
+        } else {
+          f2 = Math.min(phFit(g, PLACE, '600', Math.round(BH * 0.16), room), phFit(g, SITE, '700', Math.round(BH * 0.16), room));
+          const total = f1 * 1.1 + f2 * 2.4, y1 = cy - total / 2 + f1 * 0.9, y2 = y1 + f1 * 0.22 + f2 * 1.15, y3 = y2 + f2 * 1.25;
+          g.font = '700 ' + f1 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#ffffff'; g.fillText(NAME, x, y1);
+          g.font = '600 ' + f2 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#d3dce4'; g.fillText(PLACE, x, y2);
+          g.font = '700 ' + f2 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; g.fillStyle = '#f2c200'; g.fillText(SITE, x, y3);
+        }
+        // on wide pictures, a quiet "3D campus tour" on the right when there is room for it
+        g.font = '700 ' + f1 + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; const used = x + g.measureText(NAME).width;
+        g.font = '600 ' + Math.round(BH * 0.15) + 'px Inter, -apple-system, "Segoe UI", Roboto, sans-serif'; const tw = g.measureText('3D campus tour').width;
+        if (W - pad - tw > used + pad * 3) { g.textAlign = 'right'; g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillText('3D campus tour', W - pad, cy + Math.round(BH * 0.05)); }
+        photo.width = photo.height = 0;
+        return c;
+      }
+      function phKey(e) {
+        if (e.key === 'Tab') { const f = [...phSheet.querySelectorAll('button')].filter(b => !b.hidden); const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } return; }
+        e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); phClose(); }
+      }
+      function phOpen(shot) {
+        phShot = shot; phImg.src = shot.url;
+        let can = false; try { can = !!(shot.file && navigator.share && navigator.canShare && navigator.canShare({ files: [shot.file] })); } catch (e) {}
+        $('phShare').hidden = !can; phSheet.classList.toggle('noShare', !can);
+        phHint.textContent = can ? 'Share sends it to WhatsApp or any other app.' : (coarse ? 'Save puts it in your downloads. You can also press and hold the picture.' : 'Save puts the picture in your downloads.');
+        keys.clear(); phSheet.hidden = false; document.body.classList.add('phOpen'); addEventListener('keydown', phKey, true);
+        try { (can ? $('phShare') : $('phSave')).focus({ preventScroll: true }); } catch (e) {}
+      }
+      function phClose() {
+        if (phSheet.hidden) return; phSheet.hidden = true; document.body.classList.remove('phOpen'); removeEventListener('keydown', phKey, true);
+        phImg.removeAttribute('src'); if (phShot) { try { URL.revokeObjectURL(phShot.url); } catch (e) {} if (phShot.canvas) phShot.canvas.width = phShot.canvas.height = 0; } phShot = null;
+        try { phBtn.focus({ preventScroll: true }); } catch (e) {}
+      }
+      phBtn.addEventListener('click', () => {
+        if (phBusy || phGame() || !phSheet.hidden) return; phBusy = true;
+        try { NAV.sfx && NAV.sfx('shutter'); } catch (e) {}
+        phFlash.hidden = false; phFlash.classList.remove('go'); void phFlash.offsetWidth; phFlash.classList.add('go'); clearTimeout(phFlash.t); phFlash.t = setTimeout(() => { phFlash.classList.remove('go'); phFlash.hidden = true; }, 600);
+        let photo = null; try { photo = phGrab(); } catch (e) {}
+        if (!photo) { phBusy = false; showToast('Sorry, the photo did not work here.', 4000); return; }
+        phEvent('photo_taken', { where: walk.on ? 'walking' : 'overview' });
+        phCompose(photo).then(c => new Promise(res => c.toBlob(b => res({ c, b }), 'image/jpeg', 0.9)))
+          .then(({ c, b }) => {
+            if (!b) { c.width = c.height = 0; throw new Error('no blob'); }
+            let file = null; try { file = new File([b], PH_FILE, { type: 'image/jpeg', lastModified: Date.now() }); } catch (e) {}
+            phOpen({ canvas: c, blob: b, file, url: URL.createObjectURL(b) });
+          })
+          .catch(() => showToast('Sorry, the photo did not work here.', 4000))
+          .finally(() => { phBusy = false; });
+      });
+      $('phShare').addEventListener('click', () => {
+        if (!phShot || !phShot.file) return;
+        let p; try { p = navigator.share({ files: [phShot.file] }); } catch (e) { phHint.textContent = 'Sharing did not work here. Please use Save.'; return; }
+        Promise.resolve(p).then(() => phEvent('photo_shared', { method: 'share' }), e => { if (!e || e.name !== 'AbortError') phHint.textContent = 'Sharing did not work here. Please use Save.'; });
+      });
+      $('phSave').addEventListener('click', () => {
+        if (!phShot) return; const a = document.createElement('a'); a.href = phShot.url; a.download = PH_FILE; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+        phEvent('photo_shared', { method: 'save' });
+      });
+      $('phClose').addEventListener('click', phClose);
+      phSheet.addEventListener('click', e => { if (e.target === phSheet) phClose(); });
+      NAV.photo = { take: () => phBtn.click(), close: phClose };
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
     NAV.pre = (dt, now) => {
       if (NAV.bg && NAV.bg.on) NAV.bg.step(dt);
+      else if (NAV.vb && NAV.vb.on) NAV.vb.step(dt);
       else if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
       else glide(dt);
       wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
@@ -2246,7 +2651,7 @@
       for (const h of NAV.hooks) h(dt, now);
     };
     NAV.post = () => {
-      if (walk.on && !anim && !(NAV.bg && NAV.bg.on)) {
+      if (walk.on && !anim && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on)) {
         const t = controls.target, dir = V1.copy(camera.position).sub(t), d = dir.length(); walk.camDist = d;
         if (d > 0.4) { dir.divideScalar(d); const hit = cast(t, dir, d, occ); if (hit) camera.position.copy(t).addScaledVector(dir, Math.max(0.3, hit.distance - 0.3)); }
         if (camera.position.y < walk.avY + 0.2) camera.position.y = walk.avY + 0.2;
