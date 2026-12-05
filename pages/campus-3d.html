@@ -4137,66 +4137,501 @@
       NAV.hooks.push(tick);
     }
     {
-      // The Principal: cream saree, teal blazer, glasses, hair tied back. She walks a round of the courtyard and stops to watch the students.
-      const pr = new THREE.Group(); pr.userData.keep = true; scene.add(pr);
-      const pm = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
-      const SAREE = pm(0xe3d3b3), BORDER = pm(0xc9858d), BLAZER = pm(0x1c6b66), SKINM = pm(0xb9805a), HAIRM = pm(0x1a1310), DARK = pm(0x23262b), PALLU = pm(0xe6c9c0), SOLE = pm(0x5a4636);
-      const padd = (g, m, x, y, z, par) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); (par || pr).add(o); return o; };
-      const body = new THREE.Group(); pr.add(body);
-      padd(new THREE.CylinderGeometry(0.2, 0.31, 0.98, 14), SAREE, 0, 0.51, 0, body);
-      padd(new THREE.CylinderGeometry(0.312, 0.318, 0.09, 14), BORDER, 0, 0.075, 0, body);
-      const feet = [-1, 1].map(sd => padd(new THREE.BoxGeometry(0.09, 0.05, 0.2), SOLE, sd * 0.08, 0.025, 0.1, body));
-      padd(new THREE.BoxGeometry(0.43, 0.56, 0.27), BLAZER, 0, 1.24, 0, body);
-      padd(new THREE.BoxGeometry(0.47, 0.1, 0.3), BLAZER, 0, 0.96, 0, body);
-      padd(new THREE.BoxGeometry(0.13, 0.5, 0.02), SAREE, 0, 1.25, 0.137, body);
-      { const p1 = padd(new THREE.BoxGeometry(0.13, 0.62, 0.02), PALLU, -0.07, 1.27, 0.142, body); p1.rotation.z = -0.34; padd(new THREE.BoxGeometry(0.15, 0.7, 0.02), PALLU, -0.13, 1.15, -0.142, body); padd(new THREE.BoxGeometry(0.15, 0.03, 0.3), PALLU, -0.16, 1.53, 0, body); }
-      padd(new THREE.CylinderGeometry(0.05, 0.055, 0.08, 10), SKINM, 0, 1.55, 0, body);
-      const head = new THREE.Group(); head.position.set(0, 1.68, 0); body.add(head);
-      padd(new THREE.SphereGeometry(0.118, 18, 14), SKINM, 0, 0, 0, head).scale.set(0.95, 1.05, 1);
-      { const cap = padd(new THREE.SphereGeometry(0.126, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), HAIRM, 0, 0.012, -0.014, head); cap.rotation.x = -0.38; padd(new THREE.SphereGeometry(0.062, 12, 10), HAIRM, 0, -0.03, -0.135, head); }
-      for (const sd of [-1, 1]) { const r = padd(new THREE.TorusGeometry(0.03, 0.006, 6, 16), DARK, sd * 0.045, 0.012, 0.112, head); r.scale.y = 0.8; padd(new THREE.BoxGeometry(0.07, 0.006, 0.006), DARK, sd * 0.1, 0.014, 0.075, head).rotation.y = sd * 1.1; }
-      padd(new THREE.BoxGeometry(0.03, 0.006, 0.006), DARK, 0, 0.016, 0.114, head);
-      const arms = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.set(sd * 0.265, 1.47, 0); padd(new THREE.BoxGeometry(0.105, 0.52, 0.115), BLAZER, 0, -0.26, 0, p); padd(new THREE.SphereGeometry(0.05, 10, 8), SKINM, 0, -0.56, 0, p); body.add(p); return p; });
-      pr.traverse(o => { o.userData.keep = true; o.userData.noHit = true; if (o.isMesh) o.castShadow = true; });
-      const tag = null;
-      // her round: [x, z, seconds to stand and watch, x and z of what she looks at]; walk-through points have 0 seconds
-      const R = [
-        [26.2, 14.5 + CH, 13, 19.5, 14.5 + CH],                 // the PT class on the grass
-        [27.4, 16.6, 0],
-        [37.6, 16.6, 0],
-        [37.6, 15.7 + BZ, 12, 32, 15.7 + BZ],                   // the badminton court
-        [45.4 + CL, 11 + CH + 3, 13, 59 + CL, 11 + CH],         // the basketball court
-        [SX2 + 5.2, 16.6, 11, SX2, SZ2 + 2.8],                  // the skipping rope and the stage
-        [37.6, 16.6, 0],
-        [27.4, 16.6, 0]
-      ];
-      const P = { i: 0, x: R[0][0], z: R[0][1], yaw: 0, wait: 6, ph: 0, look: 0, t: 0 };
+      // The Principal on her rounds (prin). She is recognised by how she looks and what she does, so there is no name tag:
+      // a cream saree with a printed border and pallu under a teal blazer, spectacles, hair parted in the middle and tied in a low bun.
+      // She walks the whole school, stops where the students are busy, watches them, and the students near her stop and greet her.
+      // Every place below is written with the campus expressions (CL, CH, CW, BZ, WZ, SC, STAIR_X, STP, SX2, SZ2, window.__home),
+      // so her round follows when the sizes change; each path is checked against the walls once after load (cheap rays, in small slices).
+      const clamp = THREE.MathUtils.clamp, sstep = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+      const angD = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), rr = (a, b) => a + Math.random() * (b - a);
       const prRM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const turn = (to, dt, k) => { let d = to - P.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); P.yaw += d * Math.min(1, dt * k); };
-      pr.position.set(P.x, 0.02, P.z); P.yaw = Math.atan2(R[0][3] - P.x, R[0][4] - P.z); pr.rotation.y = P.yaw;
+      // ---------- the figure: one skinned mesh (one draw call, one shadow call), one material, one small canvas atlas ----------
+      // Built in her own space: feet at the origin, facing +z, about 1.64 m tall. Her left is +x.
+      const AW = 512, AH = 512;
+      // atlas: rows 0..95 the printed border of the saree, rows 104..343 the printed pallu, a white block (bottom left) for the plain parts
+      const atlas = tex(canvas(AW, AH, (g, w, h) => {
+        const paisley = (x, y, s, rot, c1, c2, c3) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+          g.fillStyle = c1; g.beginPath(); g.moveTo(0, -14); g.bezierCurveTo(9, -10, 12, 2, 6, 9); g.bezierCurveTo(1, 14, -9, 12, -10, 4); g.bezierCurveTo(-11, -3, -4, -4, -1, -7); g.bezierCurveTo(1, -9, 0, -12, 0, -14); g.fill();
+          g.fillStyle = c2; g.beginPath(); g.ellipse(-1, 4, 5, 5.5, 0, 0, 7); g.fill(); g.fillStyle = c3; g.beginPath(); g.arc(-1, 4, 2.2, 0, 7); g.fill(); g.restore(); };
+        const flower = (x, y, r, c1, c2) => { g.fillStyle = c1; for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, 0, 7); g.fill(); } g.fillStyle = c2; g.beginPath(); g.arc(x, y, r * 0.32, 0, 7); g.fill(); };
+        const leaf = (x, y, s, rot, c) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 6 * s, 2.4 * s, 0, 0, 7); g.fill(); g.restore(); };
+        const PINK = '#d8668f', ROSE = '#e9a3b8', BLUE = '#3f78b8', SKY = '#86b4dc', GREEN = '#5d9a62', SAGE = '#9cc59a', MAR = '#a83a5c', GOLD = '#d9b25c';
+        g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+        // the border (hem): cream ground, a deep rose edge, a row of paisleys with leaves and dots, a thin blue line above
+        g.fillStyle = '#d6c19e'; g.fillRect(0, 0, w, 96);
+        g.fillStyle = MAR; g.fillRect(0, 84, w, 12); g.fillStyle = GOLD; g.fillRect(0, 81, w, 3); g.fillStyle = BLUE; g.fillRect(0, 10, w, 3);
+        for (let i = 0; i < 8; i++) { const x = 32 + i * 64; paisley(x, 47, 2.0, 0.5 + (i % 2) * 0.3, i % 2 ? BLUE : PINK, i % 2 ? SKY : ROSE, i % 2 ? PINK : BLUE);
+          leaf(x - 24, 64, 1.6, -0.6, GREEN); leaf(x + 24, 30, 1.5, 0.7, SAGE); flower(x + 30, 66, 7, i % 2 ? PINK : SKY, GOLD); g.fillStyle = GREEN; g.beginPath(); g.arc(x - 26, 24, 3, 0, 7); g.fill(); }
+        // the pallu: a peach-pink ground densely printed with small flowers, paisleys and leaves, and a few blue peacocks (drawn narrow: the body stretches it back)
+        g.fillStyle = '#d4a28c'; g.fillRect(0, 104, w, 240); g.save(); g.beginPath(); g.rect(0, 104, w, 240); g.clip(); g.scale(0.62, 1);
+        const VW = w / 0.62, ORG = '#df8d5e', PCH = '#e8b49a';
+        let sd = 7; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+        const peacock = (x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); for (let k = 0; k < 9; k++) { const a = -2.2 + k * 0.28; g.fillStyle = k % 2 ? GREEN : SKY; g.beginPath(); g.ellipse(Math.cos(a) * 16 - 8, Math.sin(a) * 16 + 6, 5, 3, a, 0, 7); g.fill(); g.fillStyle = BLUE; g.beginPath(); g.arc(Math.cos(a) * 18 - 8, Math.sin(a) * 18 + 6, 1.6, 0, 7); g.fill(); }
+          g.fillStyle = BLUE; g.beginPath(); g.ellipse(4, 4, 6, 9, -0.3, 0, 7); g.fill(); g.beginPath(); g.arc(8, -7, 3.2, 0, 7); g.fill(); g.fillStyle = GOLD; g.fillRect(10, -8, 4, 1.5); g.restore(); };
+        for (let i = 0; i < 420; i++) { const x = R() * VW, y = 108 + R() * 232, k = R();
+          if (k < 0.3) paisley(x, y, 0.9 + R() * 0.5, R() * 6, [PINK, ORG, GREEN, MAR][i % 4], [ROSE, PCH, SAGE, ROSE][i % 4], [BLUE, GREEN, PINK, BLUE][i % 4]);
+          else if (k < 0.72) flower(x, y, 5 + R() * 5, [PINK, ROSE, ORG, MAR][i % 4], GOLD); else leaf(x, y, 0.8 + R() * 0.5, R() * 6, [GREEN, SAGE][i % 2]); }
+        for (const [x, y] of [[110, 170], [430, 290], [640, 200], [250, 300], [760, 140]]) peacock(x, y, 1.25);
+        g.restore();
+        g.fillStyle = '#ffffff'; g.fillRect(0, 480, 40, 32);
+      }));
+      const UVW = [20 / AW, 1 - 496 / AH];                                     // the white block
+      const UB = (u, t) => [u, 1 - (92 - t * 86) / AH];                         // border strip: t = 0 at the hem edge, 1 at the top
+      const UP = (u, t) => [u, 1 - (338 - t * 228) / AH];                       // pallu
+      // ---- bones (rest pose = the shape below) ----
+      const BL = [], BN = {};
+      const bone = (name, par, x, y, z) => { const b = new THREE.Bone(); b.name = name; b.position.set(x, y, z); if (par) BN[par].add(b); BN[name] = b; BL.push(b); return BL.length - 1; };
+      const I = {};
+      I.root = bone('root', null, 0, 0, 0); I.pel = bone('pel', 'root', 0, 0.92, 0);
+      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { I['th' + k] = bone('th' + k, 'pel', s * 0.085, -0.06, 0); I['sn' + k] = bone('sn' + k, 'th' + k, 0, -0.39, 0); I['ft' + k] = bone('ft' + k, 'sn' + k, 0, -0.39, 0); }
+      I.sp = bone('sp', 'pel', 0, 0.1, 0); I.ch = bone('ch', 'sp', 0, 0.18, 0); I.nk = bone('nk', 'ch', 0, 0.21, 0); I.hd = bone('hd', 'nk', 0, 0.1, 0);
+      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { I['sh' + k] = bone('sh' + k, 'ch', s * 0.222, 0.115, 0); I['el' + k] = bone('el' + k, 'sh' + k, 0, -0.28, 0); I['ha' + k] = bone('ha' + k, 'el' + k, 0, -0.245, 0); }
+      // ---- geometry accumulator: indexed, smooth normals per part, vertex colours (linear), uv into the atlas, two bones per vertex ----
+      const GP = [], GN = [], GU = [], GC = [], GI = [], GJ = [], GW = [], cc = new THREE.Color();
+      const lin = hex => { cc.set(hex).convertSRGBToLinear(); return [cc.r, cc.g, cc.b]; };
+      const part = (geo, o) => {   // o: { c: hex | fn(x,y,z,i)->[r,g,b], uv: fn(i, u, v, x, y, z)->[u,v] | null (white), b: bone index | fn(x,y,z)->[b0, b1, w1] }
+        if (!geo.attributes.normal) geo.computeVertexNormals();
+        const p = geo.attributes.position, n = geo.attributes.normal, u = geo.attributes.uv, base = GP.length / 3, fixedC = typeof o.c === 'function' ? null : lin(o.c);
+        for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); GP.push(x, y, z); GN.push(n.getX(i), n.getY(i), n.getZ(i));
+          const c = fixedC || o.c(x, y, z, i); GC.push(c[0], c[1], c[2]);
+          const t = o.uv ? o.uv(i, u ? u.getX(i) : 0, u ? u.getY(i) : 0, x, y, z) : UVW; GU.push(t[0], t[1]);
+          if (typeof o.b === 'number') { GJ.push(o.b, 0, 0, 0); GW.push(1, 0, 0, 0); } else { const s = o.b(x, y, z); GJ.push(s[0], s[1], 0, 0); GW.push(1 - s[2], s[2], 0, 0); } }
+        const ix = geo.index; if (ix) for (let i = 0; i < ix.count; i++) GI.push(base + ix.getX(i)); else for (let i = 0; i < p.count; i++) GI.push(base + i); };
+      // a lathe of elliptic rings: rows = [y, rx, rz, a0, a1] from top to bottom; angle 0 = front (+z), growing towards her left (+x)
+      const lathe = (rows, seg, disp) => { const pos = [], uv = [], idx = [];
+        rows.forEach((r, j) => { for (let i = 0; i <= seg; i++) { const t = i / seg, th = r[3] + (r[4] - r[3]) * t; let x = Math.sin(th) * r[1], z = Math.cos(th) * r[2], y = r[0];
+          if (disp) { const d = disp(th, y, t, j, i); x += Math.sin(th) * d[0]; z += Math.cos(th) * d[0]; y += d[1] || 0; } pos.push(x, y, z); uv.push(t, 1 - j / (rows.length - 1)); } });
+        for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+      const at = (g, x, y, z, rx, ry, rz, sx, sy, sz) => { if (sx) g.scale(sx, sy, sz); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); if (rz) g.rotateZ(rz); g.translate(x, y, z); return g; };
+      const CREAM = 0xcfb894, TEAL = 0x17605d, TEALD = 0x0f4644, SKIN = 0x9c6646, HAIR = 0x17110e, DARK = 0x1c1c1f, GOLDC = 0xd8b04a, SOLE = 0x4a3426, BTN = 0x0f3b3a;
+      const W = [1, 1, 1];
+      // skirt weights: the waist follows the pelvis, the lower front follows the nearer thigh (so the hem swings with each step)
+      const skirtB = (x, y, z) => { const k = 0.6 * sstep((0.8 - y) / 0.72) * clamp(0.35 + 0.65 * z / 0.22, 0, 1); return [I.pel, x >= 0 ? I.thL : I.thR, k * clamp(Math.abs(x) / 0.12, 0.25, 1)]; };
+      // the saree below the blazer: gently flared, a little fuller to her left, soft pleats falling at the front, the hem a little higher at the front
+      const SK = [[1.0, 0.18, 0.14], [0.9, 0.218, 0.168], [0.8, 0.238, 0.186], [0.62, 0.246, 0.194], [0.44, 0.254, 0.202], [0.3, 0.264, 0.21], [0.2, 0.274, 0.218]];
+      const pleat = (th, y) => { const f = clamp(1 - Math.abs(angD(0, th)) / 0.62, 0, 1), fade = sstep((0.86 - y) / 0.4); return 0.011 * fade * f * Math.cos(th * 22) + 0.012 * fade * Math.max(0, Math.sin(th)) ; };
+      const hemY = th => 0.035 + 0.03 * Math.max(0, Math.cos(th));
+      part(lathe(SK.map(r => [r[0], r[1], r[2], -Math.PI, Math.PI]), 40, (th, y) => [pleat(th, y)]), { c: CREAM, b: skirtB });
+      // the printed border: the same surface from y 0.2 down to the hem
+      { const rows = [], N = 4; for (let j = 0; j <= N; j++) { const t = j / N; rows.push([0.2 - t * 0.2, 0.274 + t * 0.018, 0.218 + t * 0.016, -Math.PI, Math.PI]); }
+        part(lathe(rows, 40, (th, y, t, j) => [pleat(th, 0.2 - j / 4 * 0.2), j === 4 ? hemY(th) : j === 3 ? hemY(th) * 0.5 + 0.0125 : 0]), { c: W, b: skirtB, uv: (i, u, v) => UB((u * 3) % 1 * 0.999, v) }); }
+      // ---- the blazer: open at the front in a V (the printed pallu shows between the lapels), hip length, darker lapel edges ----
+      const OPEN = y => y > 1.15 ? 0.36 + (y - 1.15) * 2.0 : y > 0.98 ? 0.1 + (y - 0.98) * 1.5 : 0.1 + (0.98 - y) * 1.1;
+      const BZr = [[1.405, 0.075, 0.065], [1.39, 0.155, 0.095], [1.36, 0.222, 0.124], [1.3, 0.228, 0.152], [1.22, 0.232, 0.178], [1.12, 0.228, 0.186], [1.0, 0.222, 0.176], [0.9, 0.246, 0.192], [0.8, 0.258, 0.204], [0.77, 0.26, 0.206]];
+      const torsoB = (x, y) => y < 0.97 ? [I.pel, I.sp, 0] : y < 1.12 ? [I.sp, I.ch, sstep((y - 0.97) / 0.15)] : [I.ch, I.ch, 0];
+      { const seg = 36; part(lathe(BZr.map(r => { const a = Math.min(OPEN(r[0]), 1.2); return [r[0], r[1], r[2], a, Math.PI * 2 - a]; }), seg, (th, y, t, j, i) => [(i <= 1 || i >= seg - 1) && y > 0.95 ? 0.007 : 0]),
+          { c: (x, y, z, i) => { const col = i % (seg + 1); return lin((col <= 1 || col >= seg - 1) && y > 0.97 ? TEALD : TEAL); }, b: torsoB }); }
+      // the printed pallu behind the opening, from the neck down to the waist
+      { const rows = [[1.415, 0.07, 0.07], [1.385, 0.16, 0.1], [1.34, 0.205, 0.13], [1.28, 0.222, 0.158], [1.2, 0.226, 0.175], [1.1, 0.222, 0.178], [1.0, 0.214, 0.168], [0.955, 0.214, 0.166]].map(r => { const a = Math.min(OPEN(r[0]), 1.2) + 0.08; return [r[0], r[1] * 0.985, r[2] * 0.985, -a, a]; });
+        part(lathe(rows, 10), { c: () => W, uv: (i, u, v, x, y) => UP(clamp(0.36 + x * 1.5, 0.01, 0.99), clamp((y - 0.955) / 0.46, 0, 1)), b: torsoB }); }
+      // below the waist the pallu falls on her right side: its edge runs diagonally from her left hip down to her right thigh; the cream pleats show to the left of it
+      { const rows = [], N = 7, edgeX = y => 0.15 + (y - 0.98) / 1.03, sk = y => { let a = SK[0]; for (const r of SK) if (r[0] >= y) a = r; return a; };
+        for (let j = 0; j <= N; j++) { const y = 0.99 - j * (0.99 - 0.6) / N, r = sk(y), rx = r[1] * 1.035 + 0.004, rz = r[2] * 1.035 + 0.004, ex = edgeX(y), a1 = Math.asin(clamp(ex / rx, -1, 1));
+          rows.push([y, rx, rz, -1.05, Math.max(-1.0, a1)]); }
+        part(lathe(rows, 8, (th, y) => [pleat(th, y) * 0.8]), { c: () => W, uv: (i, u, v, x, y) => UP(clamp(0.45 + x * 1.5, 0.01, 0.99), clamp((y - 0.6) / 0.85, 0.01, 0.99)), b: skirtB });
+        // the pallu's edge: a narrow cream band with a rose line
+        part(lathe(rows.map(r => [r[0], r[1] * 1.004, r[2] * 1.004, r[4] - 0.07, r[4] + 0.005]), 2), { c: (x, y, z, i) => lin(i % 3 === 2 ? 0xb8506e : 0xe6d2b2), b: skirtB }); }
+      // three buttons on her left front edge, two pocket flaps
+      for (const y of [1.06, 0.99, 0.92]) { const a = OPEN(y) + 0.13, r = 0.222 + (y < 1.0 ? (1.0 - y) * 0.24 : 0); part(at(new THREE.SphereGeometry(0.011, 6, 4), Math.sin(a) * r, y, Math.cos(a) * 0.188 + 0.004, 0, 0, 0, 1, 1, 0.55), { c: BTN, b: torsoB }); }
+      for (const s of [1, -1]) part(at(new THREE.BoxGeometry(0.1, 0.012, 0.01), s * 0.165, 0.86, 0.178, 0, s * 0.62, 0), { c: TEALD, b: I.pel });
+      // ---- neck, head, face, hair, spectacles, earrings, bindi ----
+      part(at(new THREE.CylinderGeometry(0.043, 0.048, 0.12, 10, 1), 0, 1.44, -0.005), { c: SKIN, b: (x, y) => [I.ch, I.nk, sstep((y - 1.4) / 0.06)] });
+      const HY = 1.55, HZ = 0.0;
+      part(at(new THREE.SphereGeometry(0.1, 20, 16), 0, HY, HZ, 0, 0, 0, 0.9, 1.1, 0.98), { c: SKIN, b: I.hd });
+      { // hair: a cap over the top and the back, parted in the middle (a thin line at x = 0 on the top), pulled back to a low bun
+        const g = new THREE.SphereGeometry(0.106, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.6); g.rotateX(-0.42); g.scale(0.92, 1.08, 1.0); g.translate(0, HY + 0.012, HZ - 0.012);
+        part(g, { c: (x, y, z) => (Math.abs(x) < 0.004 && z > -0.02 && y > HY + 0.05) ? lin(0x6a2a22) : lin(HAIR), b: I.hd });
+        part(at(new THREE.SphereGeometry(0.052, 12, 9), 0, HY - 0.06, HZ - 0.1, 0, 0, 0, 1.15, 0.88, 0.8), { c: HAIR, b: I.hd });
+        part(at(new THREE.SphereGeometry(0.06, 12, 8), 0, HY - 0.03, HZ - 0.06, 0, 0, 0, 1.25, 0.9, 0.95), { c: HAIR, b: I.hd }); }
+      for (const s of [1, -1]) {
+        part(at(new THREE.SphereGeometry(0.0085, 6, 5), s * 0.031, HY + 0.008, HZ + 0.088, 0, 0, 0, 1, 0.8, 0.6), { c: 0x120c0a, b: I.hd });                 // eye
+        part(at(new THREE.BoxGeometry(0.03, 0.005, 0.006), s * 0.032, HY + 0.035, HZ + 0.091, 0, 0, s * -0.12), { c: 0x1a120e, b: I.hd });                  // eyebrow
+        part(at(new THREE.TorusGeometry(0.023, 0.0032, 4, 16), s * 0.033, HY + 0.006, HZ + 0.101, 0, 0, 0, 1, 0.78, 1), { c: DARK, b: I.hd });            // spectacle rim
+        part(at(new THREE.BoxGeometry(0.004, 0.004, 0.09), s * 0.058, HY + 0.012, HZ + 0.056, 0, s * 0.18, 0), { c: DARK, b: I.hd });                       // temple
+        part(at(new THREE.SphereGeometry(0.0075, 6, 4), s * 0.091, HY - 0.02, HZ + 0.005), { c: GOLDC, b: I.hd });                                          // earring
+      }
+      part(at(new THREE.BoxGeometry(0.02, 0.0035, 0.004), 0, HY + 0.012, HZ + 0.103), { c: DARK, b: I.hd });                                               // bridge
+      part(at(new THREE.ConeGeometry(0.012, 0.03, 5), 0, HY - 0.012, HZ + 0.097, Math.PI / 2 - 0.25, 0, 0), { c: 0x9a6240, b: I.hd });                     // nose
+      part(at(new THREE.TorusGeometry(0.014, 0.0026, 4, 8, Math.PI), 0, HY - 0.035, HZ + 0.089, 0, 0, Math.PI, 1, 0.55, 1), { c: 0x7a3a34, b: I.hd });  // a gentle smile
+      part(at(new THREE.CylinderGeometry(0.0055, 0.0055, 0.003, 8), 0, HY + 0.048, HZ + 0.096, Math.PI / 2 - 0.3, 0, 0), { c: 0xb3122a, b: I.hd });      // bindi
+      // ---- arms: teal sleeves with elbows, skin hands, a thin gold bangle on the right wrist, a watch on the left ----
+      for (const [s, k] of [[1, 'L'], [-1, 'R']]) {
+        const sh = I['sh' + k], el = I['el' + k], ha = I['ha' + k], X = s * 0.222, Y = 1.335;
+        part(at(new THREE.SphereGeometry(0.058, 10, 8), X - s * 0.008, Y - 0.004, 0, 0, 0, 0, 1, 0.78, 1), { c: TEAL, b: sh });
+        part(at(new THREE.CylinderGeometry(0.055, 0.047, 0.28, 10, 2), X, Y - 0.14, 0), { c: TEAL, b: (x, y) => [sh, el, sstep((Y - 0.2 - y) / 0.08) * 0.5] });
+        part(at(new THREE.SphereGeometry(0.047, 10, 6), X, Y - 0.28, 0), { c: TEAL, b: el });
+        part(at(new THREE.CylinderGeometry(0.046, 0.04, 0.24, 10, 1), X, Y - 0.28 - 0.12, 0), { c: TEAL, b: el });
+        part(at(new THREE.CylinderGeometry(0.042, 0.042, 0.018, 10, 1), X, Y - 0.515, 0), { c: TEALD, b: el });
+        part(at(new THREE.CylinderGeometry(0.026, 0.028, 0.05, 8, 1), X, Y - 0.545, 0), { c: SKIN, b: ha });
+        part(at(new THREE.SphereGeometry(0.042, 10, 8), X, Y - 0.61, 0.005, 0, 0, 0, 0.55, 1.15, 0.95), { c: SKIN, b: ha });
+        part(at(new THREE.SphereGeometry(0.016, 6, 5), X + s * 0.012, Y - 0.59, 0.03, 0, 0, 0, 0.8, 1.4, 0.8), { c: SKIN, b: ha });
+        if (s < 0) part(at(new THREE.TorusGeometry(0.031, 0.0045, 4, 14), X, Y - 0.548, 0, Math.PI / 2, 0, 0), { c: GOLDC, b: ha });
+        else { part(at(new THREE.TorusGeometry(0.03, 0.0055, 4, 12), X, Y - 0.542, 0, Math.PI / 2, 0, 0), { c: 0x2a2320, b: ha }); part(at(new THREE.BoxGeometry(0.008, 0.024, 0.024), X + 0.03, Y - 0.542, 0), { c: 0xd8d4c8, b: ha }); }
+      }
+      // ---- feet in flat sandals (the toes show under the front of the hem) ----
+      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { const ft = I['ft' + k], X = s * 0.085;
+        part(at(new THREE.BoxGeometry(0.088, 0.022, 0.235), X, 0.011, 0.06), { c: SOLE, b: ft });
+        part(at(new THREE.SphereGeometry(0.05, 10, 6), X, 0.03, 0.07, 0, 0, 0, 0.78, 0.52, 2.0), { c: SKIN, b: ft });
+        part(at(new THREE.BoxGeometry(0.084, 0.012, 0.022), X, 0.05, 0.1), { c: SOLE, b: ft });
+        part(at(new THREE.CylinderGeometry(0.036, 0.04, 0.12, 8, 1), X, 0.1, 0.0), { c: SKIN, b: (x, y) => [ft, I['sn' + k], sstep((y - 0.08) / 0.08)] }); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(GP, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(GN, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(GU, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(GC, 3));
+      geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(GJ, 4)); geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(GW, 4)); geo.setIndex(GI);
+      geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.85, 0), 1.15);
+      const prM = new THREE.MeshStandardMaterial({ map: atlas, vertexColors: true, skinning: true, roughness: 0.8, metalness: 0, envMapIntensity: 0.45 });
+      const body = new THREE.SkinnedMesh(geo, prM); body.add(BN.root); body.updateMatrixWorld(true); body.bind(new THREE.Skeleton(BL));
+      body.castShadow = true; body.receiveShadow = true; body.userData.keep = true; body.userData.noHit = true;
+      const pr = new THREE.Group(); pr.add(body); pr.userData.keep = true; pr.userData.noHit = true; studentsG.add(pr);
+      // her umbrella for the rain (hidden otherwise): a black canopy on a thin stick, held in her right hand
+      const umbM = (() => { const parts = [new THREE.SphereGeometry(0.6, 14, 3, 0, Math.PI * 2, 0, 1.05), new THREE.CylinderGeometry(0.012, 0.012, 1.02, 5), new THREE.CylinderGeometry(0.02, 0.02, 0.13, 6)];
+        parts[0].scale(1, 0.5, 1); parts[0].translate(0, 0.86, 0); parts[1].translate(0, 0.47, 0); parts[2].translate(0, -0.02, 0);
+        const Pp = [], Nn = []; for (const g0 of parts) { const g = g0.toNonIndexed(), p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { Pp.push(p.getX(i), p.getY(i), p.getZ(i)); Nn.push(n.getX(i), n.getY(i), n.getZ(i)); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3));
+        const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x1b1d24, roughness: 0.5, metalness: 0, envMapIntensity: 0.4, side: THREE.DoubleSide }));
+        m.visible = false; m.castShadow = true; m.userData.keep = true; m.userData.noHit = true; pr.add(m); return m; })();
+      // ---------- poses: named joint angles ----------
+      const K = ['py', 'px', 'prx', 'pry', 'prz', 'thLx', 'thLz', 'snLx', 'ftLx', 'thRx', 'thRz', 'snRx', 'ftRx', 'spx', 'spy', 'spz', 'chx', 'chy', 'nkx', 'nky', 'hdx', 'hdy', 'hdz',
+        'shLx', 'shLy', 'shLz', 'elLx', 'elLy', 'haLx', 'haLz', 'shRx', 'shRy', 'shRz', 'elRx', 'elRy', 'haRx', 'haRz'];
+      const mkPose = o => { const p = {}; for (const k of K) p[k] = 0; return Object.assign(p, o); };
+      const POSES = {
+        rest: mkPose({ shLz: 0.1, shRz: -0.1, elLx: -0.12, elRx: -0.12 }),
+        front: mkPose({ shLx: -0.3, shLy: -0.9, shLz: 0.02, elLx: -1.35, shRx: -0.3, shRy: 0.9, shRz: -0.02, elRx: -1.35 }),     // hands clasped in front
+        back: mkPose({ shLx: 0.3, shLy: -2.4, shLz: 0.28, elLx: -1.7, shRx: 0.3, shRy: 2.4, shRz: -0.28, elRx: -1.7, chx: -0.02 })    // hands clasped behind her back
+      };
+      // short actions laid over the standing pose (only the channels they name)
+      const ACTS = {
+        glasses: { d: 2.4, q: { shRx: -0.75, shRz: 0.28, shRy: 0.6, elRx: -2.35, elRy: 0, hdx: 0.05 } },                                  // a hand to her spectacles
+        watch: { d: 2.8, q: { shLx: -0.45, shLz: -0.12, shLy: -0.75, elLx: -1.55, elLy: 0, haLz: -0.5, hdx: 0.4 } },                       // a glance at her watch
+        gesture: { d: 2.6, q: { shRx: -0.8, shRz: -0.22, shRy: 0, elRx: -0.45, elRy: 0, haRz: -0.3 } },                                    // an open hand towards a student
+        nod: { d: 1.2, q: null }                                                                                                       // a small nod
+      };
+      const UMBQ = { shRx: -0.5, shRy: 0.35, shRz: 0.12, elRx: -1.3, elRy: 0, haRx: 0.2, haRz: 0 };   // the right hand holding the umbrella in front of her shoulder
+      const ARMK = { L: ['shLx', 'shLy', 'shLz', 'elLx', 'elLy', 'haLx', 'haLz'], R: ['shRx', 'shRy', 'shRz', 'elRx', 'elRy', 'haRx', 'haRz'] };
+      const cur = mkPose(POSES.rest), stand = mkPose(POSES.rest), out = mkPose(POSES.rest), gait = mkPose(POSES.rest);
+      const B = BN;
+      const applyPose = q => {
+        B.pel.position.set(q.px, 0.92 + q.py, 0); B.pel.rotation.set(q.prx, q.pry, q.prz);
+        B.thL.rotation.set(q.thLx, 0, q.thLz); B.snL.rotation.x = q.snLx; B.ftL.rotation.x = q.ftLx;
+        B.thR.rotation.set(q.thRx, 0, q.thRz); B.snR.rotation.x = q.snRx; B.ftR.rotation.x = q.ftRx;
+        B.sp.rotation.set(q.spx, q.spy, q.spz); B.ch.rotation.set(q.chx, q.chy, 0); B.nk.rotation.set(q.nkx, q.nky, 0); B.hd.rotation.set(q.hdx, q.hdy, q.hdz);
+        B.shL.rotation.set(q.shLx, q.shLy, q.shLz); B.elL.rotation.set(q.elLx, q.elLy, 0); B.haL.rotation.set(q.haLx, 0, q.haLz);
+        B.shR.rotation.set(q.shRx, q.shRy, q.shRz); B.elR.rotation.set(q.elRx, q.elRy, 0); B.haR.rotation.set(q.haRx, 0, q.haRz); };
+      applyPose(cur);
+
+      // ---------- the places, from the campus expressions ----------
+      const CT = { x0: 48 + CL, x1: 70 + CL, z0: 4 + CH, z1: 18 + CH, cz: 11 + CH };                 // basketball court (as in the lv2 block)
+      const PTc = { x: 19.5, z: 14.5 + CH, dx: 1.5, dz: 1.4 };                                      // centre of the PT class (lv2)
+      const SKc = { x: SX2, z: SZ2 + 2.8 };                                                          // skipping rope (lv2)
+      const WC = { x: -3.8 + 0.55 - 4 * WZ / 59, z1: 13.4 + WZ, z2: 16.4 + WZ };                     // water cooler counters (lv2)
+      const BD = { x0: 29.2, x1: 34.8, z0: 9.8 + BZ, z1: 21.6 + BZ, net: 15.7 + BZ, cx: 32 };        // badminton court lines
+      const VB = { x0: 75.5 + CL, x1: 84.5 + CL, z0: -19, z1: -1, net: -10, cx: 80 + CL };           // volleyball ground lines
+      const HM = window.__home || { FX: 76 + CL, Z0: 10, Z1: 17 }, ZV = -0.65 * VER, NZF = 22 + CW, ZS = NZF - 2.4, VBAND = [-VER + 0.3, -1.3];
+      const TRAMP = [5.4, -18.2];                                                                      // the nursery trampoline (the nursery corner does not change size)
+      // nodes: [x, z, y hint]; the y on every path is measured once after load (see "check the paths")
+      const N = {
+        nw: [-0.8, 3.0], n10: [10, 2.6], n24: [25.5, 2.4], nsw: [STAIR_X - 7.6, 2.0], wa: [STAIR_X - 4, 1.4], va: [STAIR_X + 4, 1.4], nse: [STAIR_X + 7.6, 2.0],
+        n56: [(STAIR_X + CT.x0) / 2, 2.6], n70: [CT.x0 + 6, 3.4], ne: [CT.x1 + 2, 3.6],
+        wu: [STAIR_X - 4, ZV, PL], vu: [STAIR_X + 4, ZV, PL],
+        lb: [STP.x1 - (STP.n - 1) * STP.tread - 0.9, (STP.z1 + STP.z2) / 2], lt: [STP.x1 + 0.5, (STP.z1 + STP.z2) / 2, STP.y], ls: [STP.x1 + 0.42, STP.z2 - 0.8, STP.y], lse: [STP.x2 - 0.42, STP.z2 - 0.8, STP.y],
+        lte: [STP.x2 - 0.5, (STP.z1 + STP.z2) / 2, STP.y], lbe: [STP.x2 + (STP.n - 1) * STP.tread + 0.9, (STP.z1 + STP.z2) / 2],
+        gt: [-3.3, 6.8], w1: [-0.6, 8.6], w2: [0.4, 13.0], wcs: [WC.x + 4.1, WC.z1 - 3.2], gin: [3.0, 11.2], g1: [9.0, 12.2], g2: [14.6, 13.6], pts: [PTc.x - 4.4, PTc.z - 2.4],
+        g25: [26.0, 12.4], cmid: [Math.max(STAIR_X, BD.x1 + 4.5), 16], skp: [SKc.x + 1.6, SKc.z + 3.0], c56: [(STAIR_X + CT.x0) / 2 + 4, 16], bdw: [BD.x1 + 1.8, BD.net + 1.2],
+        s40: [Math.max(STAIR_X, BD.x1 + 4.5), ZS], s60: [CT.x0 - 4, ZS], bbs: [(CT.x0 + CT.x1) / 2 + 1, CT.z1 + 2.5], bbn: [(CT.x0 + CT.x1) / 2 - 1.8, CT.z0 - 2.1],
+        ev1: [HM.FX - 2.6, HM.Z0 - 4.6], e88: [CT.x1 + 2.2, CT.z0 + 2], dcs: [HM.FX - 1.4, HM.Z0 + 5.5], ev2: [VB.x1 + 3.6, HM.Z0 - 4.6], ev3: [VB.x1 + 3.6, -4], vbs: [VB.x1 + 2.6, VB.net + 1.4],
+        p1: [-0.45, -1.0], p2: [-0.45, -14.7], p3: [0.6, -14.8], nur: [2.8, -14.85]
+      };
+      // the verandah of the old building: a stop in front of every second bay, as far as the building goes
+      const VE = [], VW = [];
+      for (let k = 1; STAIR_X + 4 + 8 * k < Math.min(XE - 6, 64 + CL); k++) { const n = 've' + k; N[n] = [STAIR_X + 4 + 8 * k, ZV, PL]; VE.push(n); }
+      for (let k = 1; STAIR_X - 4 - 8 * k > XS + 3; k++) { const n = 'vw' + k; N[n] = [STAIR_X - 4 - 8 * k, ZV, PL]; VW.push(n); }
+      // edges: [a, b, kind]  kind: 0 open ground (she may step aside to pass someone), 1 narrow (a passage: she waits instead), 2 a step or stairs (narrow, slower),
+      //   3 along the verandah (she may step aside within the lane between the classroom wall and the flower pots: VBAND)
+      const E = [['nw', 'n10', 0], ['n10', 'n24', 0], ['n24', 'nsw', 0], ['nsw', 'wa', 0], ['wa', 'va', 1], ['va', 'nse', 0], ['nse', 'n56', 0], ['n56', 'n70', 0], ['n70', 'ne', 0],
+        ['wa', 'wu', 2], ['va', 'vu', 2], ['wu', 'vu', 3], ['nsw', 'lb', 0], ['lb', 'lt', 2], ['lt', 'ls', 1], ['ls', 'lse', 1], ['lse', 'lte', 1], ['lte', 'lbe', 2], ['lbe', 'nse', 0],
+        ['nw', 'w1', 0], ['gt', 'w1', 0], ['w1', 'w2', 0], ['w2', 'wcs', 1], ['w1', 'gin', 0], ['gin', 'g1', 0], ['g1', 'g2', 0], ['g2', 'pts', 0], ['g2', 'g25', 0], ['g25', 'n24', 0],
+        ['g25', 'cmid', 0], ['cmid', 'bdw', 0], ['cmid', 'skp', 0], ['cmid', 'c56', 0], ['c56', 'skp', 0], ['c56', 'n56', 0], ['nse', 'c56', 0], ['cmid', 's40', 0], ['s40', 'bdw', 0], ['s40', 's60', 0], ['s60', 'bbs', 0], ['c56', 's60', 0],
+        ['bbn', 'n70', 0], ['ne', 'ev1', 0], ['ev1', 'e88', 0], ['ne', 'e88', 0], ['e88', 'dcs', 0], ['ev1', 'ev2', 0], ['ev2', 'ev3', 0], ['ev3', 'vbs', 0],
+        ['nw', 'p1', 1], ['p1', 'p2', 1], ['p2', 'p3', 1], ['p3', 'nur', 1]];
+      { let a = 'vu'; for (const n of VE) { E.push([a, n, 3]); a = n; } a = 'wu'; for (const n of VW) { E.push([a, n, 3]); a = n; } }
+      // keep-out rectangles (x0, x1, z0, z1): the courts, the PT rows, the skipping rope; the game ones close only while that game is on
+      const KO = { bb: [CT.x0 - 1.6, CT.x1 + 1.6, CT.z0 - 1.6, CT.z1 + 1.6], bd: [BD.x0 - 1.4, BD.x1 + 0.8, BD.z0 - 0.8, BD.z1 + 0.8], pt: [PTc.x - PTc.dx - 0.5, PTc.x + PTc.dx + 0.5, PTc.z - 2 * PTc.dz - 0.6, PTc.z + 2 * PTc.dz + 0.6],
+        sk: [SKc.x - 1.9, SKc.x + 1.9, SKc.z - 0.9, SKc.z + 0.9], vb: [VB.x0 - 0.8, VB.x1 + 0.8, VB.z0 - 0.8, VB.z1 + 0.8] };
+      const GAME = { bg: [BD.x0 - 3, BD.x1 + 1.3, BD.net - 8.2, BD.z1 + 1.2], vb: [VB.x0 - 3, VB.x1 + 2.1, VB.z0 - 2, VB.z1 + 2.5] };   // the court and what the game camera sees of it
+      // what she watches at each place (into F); the ball, the shuttle and the dancers are read from their own blocks
+      const F = new THREE.Vector3(), lv2 = () => window.__lv2;
+      const PL_ = {
+        pt: { at: 'pts', dw: [40, 70], w: 3, f: t => F.set(PTc.x - 0.6 + Math.sin(t * 0.23) * 1.6, 0.8, PTc.z + Math.sin(t * 0.13) * 2.2) },
+        bbn: { at: 'bbn', dw: [38, 64], w: 2, f: () => { const b = lv2() && lv2().B; return b ? F.set(b.x, Math.min(b.y, 2.2), b.z) : F.set(CT.x0 + 11, 1, CT.cz); } },
+        bbs: { at: 'bbs', dw: [32, 56], w: 1.5, f: () => { const b = lv2() && lv2().B; return b ? F.set(b.x, Math.min(b.y, 2.2), b.z) : F.set(CT.x0 + 11, 1, CT.cz); } },
+        bd: { at: 'bdw', dw: [22, 36], w: 1.3, f: t => { const G = NAV.bg && NAV.bg.on && NAV.bg.G; const fl = G && G.fl; if (fl) { const u = clamp(fl.t / fl.T, 0, 1); return F.set(fl.p0.x + (fl.p1.x - fl.p0.x) * u, 1.6, fl.p0.z + (fl.p1.z - fl.p0.z) * u); }
+          return F.set(BD.cx, 1.2, BD.net + Math.sin(t * 0.4) * 3.2); } },
+        sk: { at: 'skp', dw: [24, 40], w: 2, f: t => F.set(SKc.x + Math.sin(t * 0.3) * 0.5, 0.8, SKc.z) },
+        vb: { at: 'vbs', dw: [20, 34], w: 1.2, f: t => { const V = NAV.vb && NAV.vb.on && NAV.vb.F; if (V && V.T > 0) { const u = clamp(V.t / V.T, 0, 1); return F.set(V.p0.x + (V.p1.x - V.p0.x) * u, 2, V.p0.z + (V.p1.z - V.p0.z) * u); }
+          return F.set(VB.cx + Math.sin(t * 0.2) * 2, 1.2, VB.net + Math.sin(t * 0.31) * 4); } },
+        dc: { at: 'dcs', dw: [40, 70], w: 2.2, f: t => F.set(HM.FX + 6.5 + Math.sin(t * 0.25) * 2.5, 1.1, HM.Z0 + 4.2) },
+        wc: { at: 'wcs', dw: [14, 24], w: 1, f: () => F.set(WC.x + 0.6, 1.0, (WC.z1 + WC.z2) / 2) },
+        asm: { at: 'ls', dw: [30, 50], w: 1.2, f: t => F.set(STAIR_X + Math.sin(t * 0.17) * 14, 0.9, 16 + Math.sin(t * 0.11) * 6) },     // at the top of the front steps, beside the arch,
+        asm2: { at: 'lse', dw: [30, 50], w: 1.2, f: t => F.set(STAIR_X + Math.sin(t * 0.17) * 14, 0.9, 16 + Math.sin(t * 0.11) * 6) },    //   looking over the courtyard as at assembly
+        nur: { at: 'nur', dw: [20, 34], w: 1.3, f: t => F.set(TRAMP[0], 1.0 + 0.4 * Math.abs(Math.sin(t * 3.3)), TRAMP[1]) },
+        gate: { at: 'gt', dw: [14, 24], w: 1, f: t => F.set(-6.5, 1.5, 5.6 + Math.sin(t * 0.2) * 1.5) },
+        verE: { walk: VE, w: 1.6 }, verW: { walk: VW, w: 1.6 }
+      };
+      const NIGHT = new Set(['asm', 'asm2', 'verE', 'verW', 'sk', 'bd']);   // Diwali night: a short, slow round of the courtyard among the lights
+
+      // ---------- the path graph ----------
+      const NL = [], NODE = {};
+      for (const k in N) { const v = N[k], o = { i: NL.length, n: k, x: v[0], z: v[1], y: v[2] || 0, adj: [] }; NODE[k] = o; NL.push(o); }
+      // does the segment (a -> b), widened by r, cross the rectangle q = [x0, x1, z0, z1]?
+      const segRect = (ax, az, bx, bz, q, r) => { let t0 = 0, t1 = 1; const dx = bx - ax, dz = bz - az;
+        for (const [p, v] of [[-dx, ax - (q[0] - r)], [dx, (q[1] + r) - ax], [-dz, az - (q[2] - r)], [dz, (q[3] + r) - az]]) {
+          if (Math.abs(p) < 1e-9) { if (v < 0) return false; } else { const t = v / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } } }
+        return true; };
+      const ED = E.map(([a, b, kind], i) => { const A = NODE[a], Bn = NODE[b], L = Math.hypot(Bn.x - A.x, Bn.z - A.z), e = { i, a: A.i, b: Bn.i, kind, L, ok: false, ys: null, pen: 1, game: '', ko: '' };
+        for (const k in KO) if (segRect(A.x, A.z, Bn.x, Bn.z, KO[k], 0.3)) e.ko = k;
+        for (const k in GAME) if (segRect(A.x, A.z, Bn.x, Bn.z, GAME[k], 0.3)) e.game = k;
+        A.adj.push(i); Bn.adj.push(i); return e; });
+      // ---------- check the paths once after load: the ground height along each one, and rays at knee, chest and head height ----------
+      const STEPV = 0.25, VO = new THREE.Vector3(), VD = new THREE.Vector3(), STATS = [];
+      let ready = false, vIdx = 0; const VT = { cpu: 0, n: 0, wall: 0, t0: 0 };
+      const clearRay = (x0, z0, x1, z1, y) => { const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz); if (L < 1e-4) return true; const list = near(x0, z0, x1, z1);
+        VO.set(x0, y, z0); VD.set(dx / L, 0, dz / L); if (cast(VO, VD, L, list)) return false;
+        for (const o of list) if (o.userData.plane) { VO.set(x1, y, z1); VD.set(-dx / L, 0, -dz / L); return !cast(VO, VD, L, list.filter(q => q.userData.plane)); }
+        return true; };
+      const clearStrip = (ax, az, bx, bz, ya, yb, m) => { const L = Math.hypot(bx - ax, bz - az); if (L < 1e-4) return true; const nx = -(bz - az) / L * m, nz = (bx - ax) / L * m;
+        for (const h of [0.5, 1.0, 1.6]) for (const s of (m > 0 ? [-1, 0, 1] : [0])) if (!clearRay(ax + nx * s, az + nz * s, bx + nx * s, bz + nz * s, Math.max(ya, yb) + h)) return false; return true; };
+      // one edge: the ground under it (no step higher than a stair), then the widest clear strip on each side (she may step aside within it), then the standing students near it
+      const checkEdge = e => { const A = NL[e.a], Bn = NL[e.b]; e.L = Math.hypot(Bn.x - A.x, Bn.z - A.z); const n = Math.max(1, Math.ceil(e.L / STEPV)), ys = new Float32Array(n + 1);
+        let y = groundAt(A.x, A.z, A.y + 0.6); if (Math.abs(y - A.y) > 0.12) { e.why = 'start ' + y.toFixed(2); return false; } ys[0] = y;
+        for (let k = 1; k <= n; k++) { const t = k / n, x = A.x + (Bn.x - A.x) * t, z = A.z + (Bn.z - A.z) * t, y2 = groundAt(x, z, y + 0.6);
+          if (Math.abs(y2 - y) > (e.kind === 2 ? 0.5 : 0.1)) { e.why = 'step ' + x.toFixed(1) + ',' + z.toFixed(1) + ' ' + y2.toFixed(2); return false; } ys[k] = y = y2; }
+        if (Math.abs(y - Bn.y) > 0.12) { e.why = 'end ' + y.toFixed(2); return false; }
+        e.m = -1; for (const m of (e.kind === 0 ? [0.9, 0.6, 0.24] : [0.24])) { let ok = true;
+          for (let k = 2; ok && k <= n + 1; k += 2) { const k1 = Math.min(k, n), k0 = k - 2, t0 = k0 / n, t1 = k1 / n; if (k0 >= n) break;
+            ok = clearStrip(A.x + (Bn.x - A.x) * t0, A.z + (Bn.z - A.z) * t0, A.x + (Bn.x - A.x) * t1, A.z + (Bn.z - A.z) * t1, ys[k0], ys[k1], m); }
+          if (ok) { e.m = Math.max(0, m - 0.3); break; } }
+        if (e.m < 0) { e.why = 'wall'; return false; }
+        if (e.kind === 3) for (const zb of VBAND) if (!clearStrip(A.x, zb, Bn.x, zb, A.y, Bn.y, 0)) { e.why = 'lane ' + zb; return false; }
+        // the standing students near this edge: one she cannot step around makes the edge very dear (a detour is taken); she checks only these while she walks here
+        e.ys = ys; const st = []; for (let k = 0; k < STATS.length; k += 3) { if (STATS[k + 1] < Math.min(A.y, Bn.y) - 1.2 || STATS[k + 1] > Math.max(A.y, Bn.y) + 1.2) continue;
+          const px = STATS[k] - A.x, pz = STATS[k + 2] - A.z, ux = (Bn.x - A.x) / e.L, uz = (Bn.z - A.z) / e.L, s = clamp(px * ux + pz * uz, 0, e.L), d = Math.hypot(px - ux * s, pz - uz * s);
+          if (d < 3.2) st.push(STATS[k], STATS[k + 1], STATS[k + 2]); if (Math.abs(STATS[k + 1] - (A.y + Bn.y) / 2) > 0.8 && e.kind !== 2) continue;
+          const room = e.kind === 3 ? 0.4 : e.m; if (d < 0.58 - room) e.pen += 20; else if (d < 1.0) e.pen += 0.1; }
+        e.st = Float32Array.from(st);
+        return true; };
+      // a node with a standing student on it moves aside a little (she turns at nodes, so she cannot step around anyone there)
+      const freeNode = (x, z, y, r) => { for (let k = 0; k < STATS.length; k += 3) if (Math.abs(STATS[k + 1] - y) < 0.8 && Math.hypot(STATS[k] - x, STATS[k + 2] - z) < r) return false; for (const q in KO) if (segRect(x, z, x, z, KO[q], 0.3)) return false; return true; };
+      const shiftNodes = () => { for (const nd of NL) { if (freeNode(nd.x, nd.z, nd.y, 0.8) || /^l/.test(nd.n)) continue; const along = /^(v|w)[euw]/.test(nd.n);
+          search: for (const r of [0.5, 0.8, 1.1]) for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, x = nd.x + (along ? (k % 2 ? r : -r) : Math.sin(a) * r), z = nd.z + (along ? 0 : Math.cos(a) * r);
+            if (freeNode(x, z, nd.y, 0.9) && Math.abs(groundAt(x, z, nd.y + 0.6) - nd.y) < 0.06) { nd.x = x; nd.z = z; break search; } } }
+        for (const e of ED) { const A = NL[e.a], Bn = NL[e.b]; e.ko = ''; e.game = ''; for (const k in KO) if (segRect(A.x, A.z, Bn.x, Bn.z, KO[k], 0.3)) e.ko = k; for (const k in GAME) if (segRect(A.x, A.z, Bn.x, Bn.z, GAME[k], 0.3)) e.game = k; } };
+      const others = new Set(wanderers.map(w => w.g));
+      const startCheck = () => { try { collectSolids(); } catch (er) { return; }
+        for (const o of studentsG.children) if (o.isGroup && o !== pr && !others.has(o) && o.children.length === 9) STATS.push(o.position.x, o.position.y, o.position.z);   // the standing (and sitting) students made by person()
+        shiftNodes();
+        // then, for each place, a free spot to stand on (a standing student may be on the node): worked out once here, so that choosing a place costs nothing later
+        const PN = [...new Set(Object.values(PL_).filter(p => p.at).map(p => NODE[p.at]))]; let sIdx = 0;
+        const slice = () => { const t0 = performance.now(); while (vIdx < ED.length && performance.now() - t0 < 4) { const e = ED[vIdx++]; e.ok = !e.ko && checkEdge(e); }
+          while (vIdx >= ED.length && sIdx < PN.length && performance.now() - t0 < 4) { const nd = PN[sIdx++]; nd.spot = spotNear(nd); } VT.cpu += performance.now() - t0; VT.n++;
+          if (vIdx < ED.length || sIdx < PN.length) setTimeout(slice, 40); else { ready = true; VT.wall = performance.now() - VT.t0; } };
+        VT.t0 = performance.now();
+        slice(); };
+      setTimeout(startCheck, 2600);
+
+      // ---------- planning: shortest path over the checked edges (the games close their own edges) ----------
+      const DI = new Float64Array(NL.length), PV = new Int32Array(NL.length), DN = new Uint8Array(NL.length);
+      const route = (from, to) => { DI.fill(1e9); PV.fill(-1); DN.fill(0); DI[from] = 0;
+        for (;;) { let u = -1, best = 1e9; for (let i = 0; i < NL.length; i++) if (!DN[i] && DI[i] < best) { best = DI[i]; u = i; } if (u < 0 || u === to) break; DN[u] = 1;
+          for (const ei of NL[u].adj) { const e = ED[ei]; if (!e.ok || (e.game && NAV[e.game] && NAV[e.game].on)) continue; const v = e.a === u ? e.b : e.a, d = DI[u] + e.L * e.pen; if (d < DI[v]) { DI[v] = d; PV[v] = ei; } } }
+        if (DI[to] >= 1e9) return null; const path = []; for (let v = to; v !== from;) { const e = ED[PV[v]], u = e.a === v ? e.b : e.a; path.unshift({ e, fwd: e.a === u }); v = u; } return path; };
+      // a segment she walks: from a to b; e = the checked edge it runs on (its ground profile is read at the edge coordinate o + sg * d), or null for a short step off the graph
+      const mkSeg = (ax, az, ay, bx, bz, by, e, fwd, kind, from, to, o, sg) => { const L = Math.hypot(bx - ax, bz - az); return { ax, az, ay, bx, bz, by, L, ux: (bx - ax) / (L || 1), uz: (bz - az) / (L || 1), e, kind, from, to, o: o != null ? o : (fwd ? 0 : (e ? e.L : 0)), sg: sg || (fwd ? 1 : -1) }; };
+      const segsOf = path => path.map(({ e, fwd }) => { const A = NL[fwd ? e.a : e.b], Bn = NL[fwd ? e.b : e.a]; return mkSeg(A.x, A.z, A.y, Bn.x, Bn.z, Bn.y, e, fwd, e.kind, A.i, Bn.i); });
+      const yOn = (s, d) => { if (!s.e || !s.e.ys) return s.ay + (s.by - s.ay) * clamp(d / (s.L || 1), 0, 1); const ys = s.e.ys, n = ys.length - 1, f = clamp((s.o + s.sg * d) / s.e.L, 0, 1) * n, i = Math.min(n - 1, Math.floor(f)), u = f - i; return ys[i] + (ys[i + 1] - ys[i]) * u; };
+      // a free spot near a place (a standing student may be there): the node itself, or up to 1.4 m away, off the courts, with a clear line
+      const freeAt = (x, z, y) => { for (let k = 0; k < STATS.length; k += 3) if (Math.abs(STATS[k + 1] - y) < 0.8 && Math.hypot(STATS[k] - x, STATS[k + 2] - z) < 0.85) return false; for (const k in KO) if (segRect(x, z, x, z, KO[k], 0.3)) return false; return true; };
+      const spotNear = nd => { if (freeAt(nd.x, nd.z, nd.y)) return null;
+        for (const r of [0.9, 1.4]) for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + 0.3, x = nd.x + Math.sin(a) * r, z = nd.z + Math.cos(a) * r;
+          if (freeAt(x, z, nd.y) && Math.abs(groundAt(x, z, nd.y + 0.6) - nd.y) < 0.06 && clearStrip(nd.x, nd.z, x, z, nd.y, nd.y, 0.24)) return [x, z]; }
+        return null; };
+
+      // ---------- her state ----------
+      const P = { mode: 'stand', x: 0, z: 0, y: 0, yaw: 0, v: 0, lat: 0, node: -1, place: '', last: [], steps: [], si: 0, segs: null, gi: 0, d: 0, rem: 0, t: 0, dwell: 8, f: null, face: null,
+        base: 'front', act: '', umb: 0, actT: 0, actE: 0, nextAct: 3, hy: 0, hp: 0, ph: 0, gw: 0, turnPh: 0, yieldT: 0, greetV: 0, vCool: 0, next: '', hold: null, look: 0, lookX: 0, lookZ: 0, lookY: 0, wph: rr(0, 6), stepUp: 0 };
+      const placeNode = id => NODE[PL_[id].at];
+      const beginStand = (dw, f, face) => { P.mode = 'turn'; P.dwell = dw; P.t = 0; P.f = f; P.face = face; P.base = Math.random() < 0.62 ? 'front' : 'back'; P.nextAct = rr(2.5, 6); P.v = 0; };
+      { const first = ['pt', 'bbn', 'asm', 'sk', 'dc'][Math.floor(Math.random() * 5)], nd = placeNode(prRM ? 'asm' : first);
+        P.x = nd.x; P.z = nd.z; P.y = nd.y; P.node = nd.i; P.place = prRM ? 'asm' : first; beginStand(rr(6, 12), PL_[P.place].f, null); P.mode = 'stand';
+        const f = PL_[P.place].f(0); P.yaw = Math.atan2(f.x - P.x, f.z - P.z); }
+      // choose the next place: more weight where more is happening, less for the ones just visited and the far ones
+      const choose = () => { const night = lightsG.visible, here = NL[P.node]; let tot = 0; const C = [];
+        for (const id in PL_) { const p = PL_[id]; if (night && !NIGHT.has(id)) continue; if (P.last.includes(id)) continue; if ((id === 'bd' && NAV.vb && NAV.vb.on) || (id === 'vb' && NAV.bg && NAV.bg.on)) continue;
+          const nd = p.at ? NODE[p.at] : NODE[p.walk === VE ? 'vu' : 'wu']; if (!nd || (p.walk && !p.walk.length)) continue;
+          let w = p.w / (1 + Math.hypot(nd.x - here.x, nd.z - here.z) / 14); if ((id === 'bd' && NAV.bg && NAV.bg.on) || (id === 'vb' && NAV.vb && NAV.vb.on) || (id === 'dc' && NAV.dance && NAV.dance.on)) w *= 8;
+          C.push(id, w); tot += w; }
+        let r = Math.random() * tot; for (let i = 0; i < C.length; i += 2) { r -= C[i + 1]; if (r <= 0) return C[i]; } return C.length ? C[0] : 'asm'; };
+      // a visit = steps; each step walks some segments, then maybe stands (a path with a student standing where she cannot pass is refused: another place)
+      const plan = id => { const p = PL_[id], steps = []; let at = P.node;
+        const go = (nodeName, stand) => { const nd = NODE[nodeName]; if (!nd) return false; const path = at === nd.i ? [] : route(at, nd.i); if (!path || path.some(q => q.e.pen >= 20)) return false; const segs = segsOf(path); at = nd.i; steps.push({ segs, stand, to: nd.i }); return true; };
+        if (p.walk) { const up = p.walk === VE ? ['va', 'vu'] : ['wa', 'wu']; if (!go(up[0]) || !go(up[1])) return false;
+          // walk as far as the last stop that has nobody standing on it (she turns back there), stopping at the free ones on the way
+          const free = p.walk.filter(n => freeAt(NODE[n].x, NODE[n].z, NODE[n].y)).slice(0, 4), n = Math.min(free.length, 1 + Math.floor(Math.random() * 3)); if (!n) return false;
+          for (let k = 0; k < n; k++) if (!go(free[k], { dw: rr(3.5, 7), face: Math.PI + rr(-0.25, 0.25), f: null, room: true })) return false;
+          if (!go(up[1]) || !go(up[0])) return false; }
+        else { const nd = NODE[p.at]; if (!go(p.at)) return false; const sp = nd.spot !== undefined ? nd.spot : spotNear(nd), last = steps[steps.length - 1];
+          if (sp) last.segs.push(mkSeg(nd.x, nd.z, nd.y, sp[0], sp[1], nd.y, null, true, 0, nd.i, -1));
+          last.stand = { dw: rr(p.dw[0], p.dw[1]) * (lightsG.visible ? 1.6 : 1.3), f: p.f, face: null, back: sp ? mkSeg(sp[0], sp[1], nd.y, nd.x, nd.z, nd.y, null, true, 0, -1, nd.i) : null }; }
+        P.steps = steps; P.si = -1; P.cut = 0; P.place = id; P.last.push(id); if (P.last.length > 3) P.last.shift(); return true; };
+      const nextStep = () => { if (P.cut) { P.cut = 0; P.mode = 'idle'; return; } P.si++; if (P.si >= P.steps.length) { P.mode = 'idle'; return; } const s = P.steps[P.si]; P.segs = s.segs; P.gi = 0; P.d = 0; P.lat = 0;
+        P.rem = 0; for (const g of s.segs) P.rem += g.L; if (!s.segs.length) arrive(); else P.mode = 'walk'; };
+      const arrive = () => { const s = P.steps[P.si]; P.v = 0; if (s) P.node = s.to; if (s && s.stand) beginStand(s.stand.dw, s.stand.f, s.stand.face); else nextStep(); };
+      const leaveStand = () => { const s = P.steps[P.si]; if (s && s.stand && s.stand.back) { P.segs = [s.stand.back]; P.gi = 0; P.d = 0; P.rem = s.stand.back.L; P.mode = 'walk'; s.stand = null; return; } nextStep(); };
+      const newVisit = () => { for (let tries = 0; tries < 6; tries++) { const id = P.next && PL_[P.next] ? P.next : choose(); P.next = ''; if (plan(id)) { nextStep(); return; } P.last.push(id); if (P.last.length > 4) P.last.shift(); }
+        beginStand(rr(5, 9), PL_.asm.f, null); P.mode = 'stand'; };
+
+      // ---------- walking: along the checked segments; she steps aside on open ground, waits on narrow ones ----------
+      // people near her path: their distance ahead (sa) and to the side (l) go into OB; then the best sideways offset is chosen among a few
+      const SV = { s: null, cx: 0, cz: 0, nx: 0, nz: 0, lo: 0, hi: 0, block: false, slow: false, n: 0 }, OB = new Float32Array(128);
+      const tst = (ox, oz, oy, rad) => { if (Math.abs(oy - P.y) > 1.2 || SV.n >= 64) return; const s = SV.s, rx = ox - SV.cx, rz = oz - SV.cz, sa = rx * s.ux + rz * s.uz; if (sa < -0.3 || sa > SV.far) return;
+        const l = rx * SV.nx + rz * SV.nz; if (l < SV.lo - 0.6 - rad || l > SV.hi + 0.6 + rad) return; OB[SV.n * 2] = sa; OB[SV.n * 2 + 1] = l; SV.n++; };
+      const bend = (a, b) => !a || !b || Math.abs(angD(Math.atan2(a.ux, a.uz), Math.atan2(b.ux, b.uz))) > 0.05 || a.kind !== b.kind;   // a corner (or a change of ground) between two segments
+      const steer = (dt, s, cx, cz) => { const left = s.L - P.d, ends = bend(s, P.segs[P.gi + 1]) ? clamp(left / 0.9, 0, 1) : 1;   // back on the line before a corner (the side step starts from 0 after one)
+        SV.s = s; SV.cx = cx; SV.cz = cz; SV.nx = -s.uz; SV.nz = s.ux; SV.n = 0; SV.far = ends < 1 || bend(s, P.segs[P.gi + 1]) ? Math.min(2.6, left + 0.3) : 2.6;   // beyond a corner, the next segment's own check takes over
+        // how far she may step aside: on open ground 0.42 m either way; on the verandah within the lane (the left side is +z when she walks towards +x)
+        let lo = 0, hi = 0; if (s.kind === 0) { const m = s.e ? s.e.m : 0.3; lo = -m * ends; hi = m * ends; } else if (s.kind === 3 && Math.abs(s.uz) < 0.05) { const a = (VBAND[0] - cz) / s.ux, b = (VBAND[1] - cz) / s.ux; lo = Math.min(a, b) * ends; hi = Math.max(a, b) * ends; }
+        SV.lo = Math.min(0, lo); SV.hi = Math.max(0, hi);
+        const ST = s.e && s.e.st ? s.e.st : STATS; for (let k = 0; k < ST.length; k += 3) tst(ST[k], ST[k + 2], ST[k + 1], 0.28);
+        for (const w of wanderers) { const p = w.g.position; tst(p.x, p.z, p.y, 0.26); }
+        const L2 = lv2(); if (L2 && L2.WK) for (const a of L2.WK) tst(a.f.x, a.f.z, a.f.y, 0.26);
+        if (walk.on) tst(walk.pos.x, walk.pos.z, walk.pos.y, 0.3);
+        let best = P.lat, bc = 1e9, bNear = 9; const span = SV.hi - SV.lo, nc = span > 0.02 ? 9 : 1;
+        for (let c = 0; c < nc; c++) { const lat = nc > 1 ? SV.lo + span * c / (nc - 1) : 0; let cost = Math.abs(lat - P.lat) * 0.6 + Math.abs(lat) * 0.2, near = 9;
+          for (let o = 0; o < SV.n; o++) { const sa = OB[o * 2], l = OB[o * 2 + 1]; if (Math.abs(l - lat) < (P.sq > 0 ? 0.48 : 0.58)) { cost += 4 - sa; if (sa > 0.05 && sa < near) near = sa; } }
+          if (cost < bc) { bc = cost; best = lat; bNear = near; } }
+        SV.block = bNear < 0.74; SV.slow = bNear < 2.6 || Math.abs(best - P.lat) > 0.12;
+        if (!SV.block) P.lat += clamp(best - P.lat, -0.7 * dt, 0.7 * dt); P.lat = clamp(P.lat, SV.lo, SV.hi);   // never slide sideways while waiting
+        if (SV.block) P.yieldT += dt; else P.yieldT = 0; return SV.block; };
+      const walkStep = dt => {
+        const s = P.segs[P.gi], left = s.L - P.d, nx = P.segs[P.gi + 1];
+        let vmax = (lightsG.visible ? 0.74 : 0.86) * (s.kind === 2 ? 0.6 : 1);
+        if (nx) { const ta = Math.abs(angD(Math.atan2(s.ux, s.uz), Math.atan2(nx.ux, nx.uz))); if (ta > 0.35 && left < 0.9) vmax = Math.min(vmax, 0.28 + (vmax - 0.28) * Math.max(left / 0.9, 1 - ta / 2.4)); }
+        let vT = Math.min(vmax, Math.sqrt(2 * 0.8 * Math.max(0, P.rem)) + 0.03);
+        let hx = s.ux, hz = s.uz; if (nx && left < 0.45) { const u = (1 - left / 0.45) * 0.6; hx += (nx.ux - s.ux) * u; hz += (nx.uz - s.uz) * u; }
+        const err = angD(P.yaw, Math.atan2(hx, hz)); P.yaw += clamp(err, -2.6 * dt, 2.6 * dt); vT *= clamp(1.15 - Math.abs(err) * 0.9, 0.1, 1);
+        const cx = s.ax + s.ux * P.d, cz = s.az + s.uz * P.d; if (steer(dt, s, cx, cz)) vT = 0; else if (SV.slow) vT = Math.min(vT, 0.35);
+        if (P.greetV > 0) vT = 0;
+        P.v += clamp(vT - P.v, -1.6 * dt, 0.9 * dt); if (P.v < 0) P.v = 0;
+        let adv = P.v * dt; P.rem -= adv; P.ph += adv / 0.46 * Math.PI;
+        while (adv > 0) { const g = P.segs[P.gi], r = g.L - P.d; if (adv < r) { P.d += adv; adv = 0; } else { adv -= r; P.gi++; P.d = 0; if (P.gi >= P.segs.length) { P.gi--; P.d = P.segs[P.gi].L; place(); arrive(); return; } } }
+        place(); const g = P.segs[P.gi]; P.stepUp = clamp((yOn(g, Math.min(g.L, P.d + 0.32)) - P.y) / 0.25, 0, 1) || (P.gi + 1 < P.segs.length && P.d > g.L - 0.3 ? clamp((yOn(P.segs[P.gi + 1], 0.3) - P.y) / 0.25, 0, 1) : 0); };
+      const place = () => { const g = P.segs[P.gi]; P.x = g.ax + g.ux * P.d - g.uz * P.lat; P.z = g.az + g.uz * P.d + g.ux * P.lat; P.y = yOn(g, P.d); };
+      // stuck behind someone who does not move: ask the students near her to walk on, then give up this place and go elsewhere
+      const abort = () => { const g = P.segs[P.gi]; if (g.from < 0) return; P.yieldT = 0; P.abN = (P.abN || 0) + 1;
+        P.steps = [{ segs: [mkSeg(P.x, P.z, P.y, g.ax, g.az, g.ay, g.e, true, g.kind, -1, g.from, g.o + g.sg * P.d, -g.sg)], stand: null, to: g.from }]; P.si = 0; P.segs = P.steps[0].segs; P.gi = 0; P.d = 0; P.lat = 0; P.rem = P.segs[0].L; };
+      // ---------- standing: turn to what she watches, small things now and then ----------
+      const LK = new THREE.Vector3(), LKS = new THREE.Vector3();
+      const standStep = dt => { P.t += dt; P.v = 0; P.stepUp = 0;
+        let want = P.face; if (want == null) { const f = P.f ? P.f(P.t) : null; if (f) want = Math.atan2(f.x - P.x, f.z - P.z); else want = P.yaw; }
+        const err = angD(P.yaw, want);
+        if (P.mode === 'turn') { const st = clamp(err, -1.7 * dt, 1.7 * dt); P.yaw += st; P.turnPh += Math.abs(st) * 2.2; if (Math.abs(err) < (P.face != null ? 0.05 : 0.3)) P.mode = 'stand'; return; }
+        if (Math.abs(err) > 1.1 && !P.act) { P.mode = 'turn'; return; }
+        if (P.place === 'bd' && NAV.bg && NAV.bg.on && P.t > P.dwell - 2) P.dwell += 4;
+        if (P.place === 'vb' && NAV.vb && NAV.vb.on && P.t > P.dwell - 2) P.dwell += 4;
+        if ((P.nextAct -= dt) <= 0 && !P.act && P.greetV <= 0) { P.nextAct = rr(4, 9.5); const r = Math.random() * 7.5, room = P.steps[P.si] && P.steps[P.si].stand && P.steps[P.si].stand.room;
+          if (room || r < 2.2 || (P.umb > 0.1 && r < 5.3 && r >= 4.1)) startAct('nod'); else if (r < 3.3) startAct(P.umb > 0.1 ? 'watch' : 'glasses'); else if (r < 4.1) startAct('watch'); else if (r < 5.3 && P.near) { startAct('gesture'); P.look = 2.6; LKS.copy(P.nearP); }
+          else if (r < 6.4) { P.base = P.base === 'front' ? 'back' : 'front'; P.wph += 1.3; } else { P.look = 2.2; const a = P.yaw + (Math.random() < 0.5 ? -1 : 1) * rr(0.6, 1.0); LKS.set(P.x + Math.sin(a) * 6, P.y + 1.2, P.z + Math.cos(a) * 6); } }
+        if (P.t > P.dwell && ready && !P.act) leaveStand(); };
+      const startAct = n => { P.act = n; P.actE = 0; };
+      // ---------- the visitor walking as a student: she turns, looks at them and nods, then carries on ----------
+      const visitor = dt => { if (P.greetV > 0) { P.greetV -= dt; if (P.greetV < 1.9 && P.greetV > 0.9 && P.act !== 'nod') startAct('nod'); }
+        if (!walk.on) { P.vCool = 0; return; } const d = Math.hypot(walk.pos.x - P.x, walk.pos.z - P.z);
+        if (!P.vCool && d < 2.3 && Math.abs(walk.pos.y - P.y) < 1) { P.vCool = 1; P.greetV = 2.6; if (P.act && P.act !== 'nod') P.act = ''; } else if (P.vCool && d > 4.5) P.vCool = 0; };
+      // ---------- the students near her: they stop and turn to her; now and then one bows a little (hands folded in front where the figure has its own arms) ----------
+      const GR = new Map(); let bowT = 0, gdt = 0, nearD = 9;
+      const release = (w, s) => { if (!s.run) w.g.rotation.x = 0; if (s.arm) { w.arms[0].rotation.z = 0; w.arms[1].rotation.z = 0; } GR.delete(w); };
+      const scan = () => { nearD = 9; P.near = false;
+        for (const w of wanderers) { const g = w.g, p = g.position; if (Math.abs(p.y - P.y) > 0.8) { const s0 = GR.get(w); if (s0) release(w, s0); continue; }
+          const dx = p.x - P.x, dz = p.z - P.z, d2 = dx * dx + dz * dz; let s = GR.get(w);
+          if (d2 < 6.25) { if (!s) { if (GR.size >= 6) continue; s = { bow: 0, free: 0, arm: !!(w.arms && w.arms[0] && w.arms[0].isMesh), run: w.kind === 'run' }; GR.set(w, s); g.rotation.order = 'YXZ';
+              if (!s.run && d2 < 4.84 && bowT <= 0 && Math.random() < 0.8) { s.bow = 1.7; bowT = 2.4; } }
+            if (s.free <= 0) w.wait = Math.max(w.wait, 0.7);
+            if (d2 < nearD * nearD) { nearD = Math.sqrt(d2); P.near = d2 < 10; if (!P.nearP) P.nearP = new THREE.Vector3(); P.nearP.set(p.x, p.y + 1.2, p.z); } }
+          else if (s && d2 > 10.5) release(w, s); }
+        if (P.yieldT > 2.5) GR.forEach(s => { s.free = 4; }); };
+      const gstep = (s, w) => { const g = w.g, p = g.position;
+        if (s.free > 0) { s.free -= gdt; if (s.bow > 0) s.bow = 0.01; }
+        else { g.rotation.y += angD(g.rotation.y, Math.atan2(P.x - p.x, P.z - p.z)) * Math.min(1, gdt * 4);
+          if (w.r && w.r[3] < 0.5 && P.y > 0.3) p.z += clamp(w.r[2] + 0.12 - p.z, -0.5 * gdt, 0.5 * gdt); }
+        if (s.bow > 0) { s.bow -= gdt; const e = s.bow > 0 ? Math.sin(Math.PI * clamp(1 - s.bow / 1.7, 0, 1)) : 0; if (!s.run) g.rotation.x = 0.2 * e;
+          if (s.arm) { w.arms[0].rotation.x = w.arms[1].rotation.x = -0.62 * e; w.arms[0].rotation.z = 0.4 * e; w.arms[1].rotation.z = -0.4 * e; } } };
+      // ---------- the brain ----------
+      const callTo = id => { if (P.place === id && P.mode !== 'walk') return; P.next = id; P.cut = 1; if (P.mode === 'stand' || P.mode === 'turn') P.dwell = Math.min(P.dwell, P.t + 1.2); };
+      const brain = dt => {
+        const bgOn = !!(NAV.bg && NAV.bg.on), vbOn = !!(NAV.vb && NAV.vb.on), dcOn = !!(NAV.dance && NAV.dance.on);
+        if (bgOn && !P.bgW) callTo('bd'); if (vbOn && !P.vbW) callTo('vb'); if (dcOn && !P.dcW) callTo('dc');
+        P.bgW = bgOn; P.vbW = vbOn; P.dcW = dcOn;
+        if (P.act) { P.actE += dt; if (P.actE > ACTS[P.act].d) P.act = ''; }
+        if (P.look > 0) P.look -= dt;
+        if (!ready && P.mode !== 'stand' && P.mode !== 'turn') { P.mode = 'stand'; P.dwell = 1e9; }
+        if (P.mode === 'idle') newVisit();
+        if (P.sq > 0) P.sq -= dt;
+        if (P.mode === 'walk') { walkStep(dt); if (P.yieldT > 9) { if (P.segs[P.gi].from >= 0) abort(); else if (P.sq <= 0) { P.sq = 4; P.sqN = (P.sqN || 0) + 1; P.yieldT = 0; } } } else standStep(dt); };
+      // ---------- the body: the standing pose, the walk, the head ----------
+      const lookAt = () => {
+        if (P.greetV > 0 || (walk.on && Math.hypot(walk.pos.x - P.x, walk.pos.z - P.z) < 3)) return LK.set(walk.pos.x, walk.pos.y + 1.35, walk.pos.z);
+        if (P.look > 0) return LKS;
+        if (P.mode === 'walk') return P.near && nearD < 2.6 && P.nearP ? LK.copy(P.nearP) : null;
+        const st = P.steps[P.si] && P.steps[P.si].stand; if (st && st.room) return LK.set(P.x + Math.sin(P.yaw) * 4, P.y + 1.1, P.z + Math.cos(P.yaw) * 4);
+        return P.f ? LK.copy(P.f(P.t)) : null; };
+      const gaitPose = (ph, a, up) => { Object.assign(gait, cur); const s = Math.sin(ph), c = Math.cos(ph), back = P.walkHands === 'back';
+        gait.thLx = -0.3 * s * a - up * 0.55 * Math.max(0, c); gait.thRx = 0.3 * s * a - up * 0.55 * Math.max(0, -c);
+        gait.snLx = 0.42 * Math.max(0, c) * a + up * 0.95 * Math.max(0, c); gait.snRx = 0.42 * Math.max(0, -c) * a + up * 0.95 * Math.max(0, -c);
+        gait.ftLx = -(gait.thLx + gait.snLx) * 0.85; gait.ftRx = -(gait.thRx + gait.snRx) * 0.85; gait.thLz = 0.015; gait.thRz = -0.015;
+        gait.py = -0.011 * Math.cos(2 * ph) * a - 0.006 - up * 0.02; gait.px = -0.012 * c * a; gait.prz = 0.03 * c * a; gait.pry = -0.075 * s * a; gait.prx = 0.015;
+        gait.spx = 0.025; gait.spy = 0; gait.spz = 0; gait.chx = 0.01; gait.chy = 0.055 * s * a; gait.nkx = 0; gait.nky = -0.02 * s * a; gait.hdz = 0;
+        if (!back) { gait.shLx = 0.24 * s * a; gait.shRx = -0.24 * s * a; gait.shLz = 0.14; gait.shRz = -0.14; gait.shLy = gait.shRy = 0; gait.elLx = -0.3 - 0.14 * Math.max(0, -s) * a; gait.elRx = -0.3 - 0.14 * Math.max(0, s) * a;
+          gait.elLy = gait.elRy = 0; gait.haLx = gait.haRx = 0; gait.haLz = 0.1; gait.haRz = -0.1; }
+        if (P.umb > 0.01) for (const k of ARMK.R) gait[k] = cur[k]; };
+      const animate = dt => { const walking = P.mode === 'walk', turning = P.mode === 'turn';
+        Object.assign(stand, walking ? (P.walkHands === 'back' ? POSES.back : POSES.rest) : POSES[P.base]);
+        let hw = 1;   // how much the head follows what she watches (acts that move the head take it over)
+        if (P.act) { const A = ACTS[P.act], e = P.actE, w = sstep(e / 0.45) * sstep((A.d - e) / 0.45);
+          if (A.q) { if (!walking) for (const k in A.q) stand[k] += (A.q[k] - stand[k]) * w; if (A.q.hdx) hw = 1 - w; }
+          else stand.hdx += 0.17 * Math.pow(Math.sin(Math.PI * clamp(e / A.d, 0, 1) * 2), 2); }
+        if (P.umb > 0.001) { const u = sstep(P.umb); for (const k of ARMK.R) stand[k] += (UMBQ[k] - stand[k]) * u; }
+        const tt = P.t + P.wph; stand.chx += 0.012 * Math.sin(tt * 1.7); stand.px += 0.013 * Math.sin(tt * 0.37); stand.prz -= 0.016 * Math.sin(tt * 0.37);
+        stand.snLx += 0.07 * (0.5 + 0.5 * Math.sin(tt * 0.37)); stand.snRx += 0.07 * (0.5 - 0.5 * Math.sin(tt * 0.37)); stand.ftLx = -stand.snLx * 0.6; stand.ftRx = -stand.snRx * 0.6;
+        const k = 1 - Math.exp(-dt * 5); for (const q of K) cur[q] += (stand[q] - cur[q]) * k;
+        P.gw += clamp((walking ? clamp(P.v / 0.4, 0, 1) : turning ? 0.55 : 0) - P.gw, -dt * 2.5, dt * 2.5);
+        if (P.gw > 0.002) { gaitPose(walking ? P.ph : P.turnPh, walking ? 1 : 0.45, walking ? P.stepUp : 0); for (const q of K) out[q] = cur[q] + (gait[q] - cur[q]) * P.gw; } else Object.assign(out, cur);
+        const t = lookAt(); let hy = 0, hp = walking ? 0.08 : 0.04;
+        if (t) { hy = clamp(angD(P.yaw, Math.atan2(t.x - P.x, t.z - P.z)), -1.2, 1.2); hp = clamp(-Math.atan2(t.y - (P.y + 1.55), Math.max(0.4, Math.hypot(t.x - P.x, t.z - P.z))), -0.35, 0.45); }
+        const hk = 1 - Math.exp(-dt * 2.4); P.hy += (hy * hw - P.hy) * hk; P.hp += (hp * hw - P.hp) * hk;
+        out.hdy += P.hy * 0.62; out.nky += P.hy * 0.22; out.chy += P.hy * 0.12; out.hdx += P.hp * 0.7; out.nkx += P.hp * 0.3;
+        applyPose(out); };
+      // ---------- the per-frame hook ----------
+      let farAcc = 0, scanT = 0; const UV = new THREE.Vector3();
+      const PRF = { ms: 0, prof: false, buf: new Float32Array(600), i: 0 };   // (for measuring the cost of this hook)
       NAV.hooks.push(dt => {
         pr.visible = studentsG.visible; if (!pr.visible) return;
-        const far = camera.position.distanceToSquared(pr.position) > 150 * 150;
-        if (tag) tag.visible = camera.position.distanceToSquared(pr.position) < 45 * 45;
-        if (prRM) { arms[0].rotation.set(-0.42, 0, 0.3); arms[1].rotation.set(-0.42, 0, -0.3); return; }
-        P.t += dt; const w = R[P.i];
-        if (P.wait > 0) {                                        // standing, watching
-          P.wait -= dt; if (w[2]) turn(Math.atan2(w[3] - P.x, w[4] - P.z), dt, 3);
-          if (!far) { head.rotation.y = Math.sin(P.t * 0.45) * 0.42; head.rotation.x = 0.06 + Math.sin(P.t * 0.31) * 0.04;
-            arms[0].rotation.x += (-0.42 - arms[0].rotation.x) * Math.min(1, dt * 5); arms[1].rotation.x += (-0.42 - arms[1].rotation.x) * Math.min(1, dt * 5);
-            arms[0].rotation.z += (0.3 - arms[0].rotation.z) * Math.min(1, dt * 5); arms[1].rotation.z += (-0.3 - arms[1].rotation.z) * Math.min(1, dt * 5);
-            feet[0].position.z = feet[1].position.z = 0.1; body.rotation.z *= 0.9; body.position.y = Math.sin(P.t * 1.1) * 0.004; }
-          if (P.wait <= 0) P.i = (P.i + 1) % R.length;
-        } else {                                                 // walking to the next point
-          const dx = w[0] - P.x, dz = w[1] - P.z, d = Math.hypot(dx, dz);
-          if (d < 0.08) { P.wait = w[2] || 0.01; }
-          else { const st = Math.min(d, 0.95 * dt); P.x += dx / d * st; P.z += dz / d * st; turn(Math.atan2(dx, dz), dt, 5); P.ph += st * 5.2;
-            if (!far) { const sw = Math.sin(P.ph); feet[0].position.z = 0.1 + sw * 0.1; feet[1].position.z = 0.1 - sw * 0.1; arms[0].rotation.x = -sw * 0.32; arms[1].rotation.x = sw * 0.32;
-              arms[0].rotation.z *= 0.85; arms[1].rotation.z *= 0.85; body.rotation.z = Math.sin(P.ph) * 0.025; body.position.y = Math.abs(Math.cos(P.ph)) * 0.012; head.rotation.y *= 0.9; head.rotation.x *= 0.9; } }
-        }
-        pr.position.set(P.x, 0.02, P.z); pr.rotation.y = P.yaw;
+        if (P.hold) { const h = P.hold; P.x = h.x; P.z = h.z; P.y = h.y || 0; P.yaw = h.yaw || 0; pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; const q = typeof h.pose === 'string' ? POSES[h.pose] : h.pose; if (q) { Object.assign(cur, POSES.rest, q); applyPose(cur); } else animate(dt); return; }
+        if (prRM) { if (!P.rm) { P.rm = 1; const nd = NODE.ls; P.x = nd.x; P.z = nd.z; P.y = nd.y; P.yaw = Math.atan2(STAIR_X + 3 - P.x, 16 - P.z); Object.assign(cur, POSES.front); cur.hdy = -0.12; cur.hdx = 0.08; applyPose(cur); pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; } return; }   // reduced motion: a still pose at the top of the front steps
+        const t0 = PRF.prof ? performance.now() : 0;
+        const cd2 = camera.position.distanceToSquared(pr.position), far = cd2 > 70 * 70, vfar = cd2 > 130 * 130;
+        farAcc += dt; if (vfar && farAcc < 0.2) return; const st = Math.min(farAcc, 0.25); farAcc = 0;
+        visitor(st); brain(st);
+        if ((scanT -= st) <= 0) { scanT = 0.25; scan(); } bowT -= st; gdt = st; GR.forEach(gstep);
+        if (P.mode === 'walk' && P.gi === 0 && P.d < 0.05 && !P.whSet) { P.whSet = 1; P.walkHands = Math.random() < 0.35 ? 'back' : 'swing'; } else if (P.mode !== 'walk') P.whSet = 0;
+        // rain: she opens her umbrella in the open (not under the verandah roof or the canopy by the old building)
+        { const W = NAV.weather, cov = (P.y > 0.3 && P.z < 0.3 && P.z > -VER - 0.1 && P.x > XS - 1 && P.x < XE) || (P.x < 0 && P.z < 0.3 && P.z > -14.5), want = !!(W && W.rain > 0.5) && !cov;
+          P.umb = clamp(P.umb + (want ? st / 1.0 : -st / 0.7), 0, 1); umbM.visible = P.umb > 0.01; }
+        if (!far) animate(st);
+        if (umbM.visible) { BN.haR.getWorldPosition(UV); pr.worldToLocal(UV); const u = sstep(P.umb); umbM.position.set(UV.x, UV.y - 0.02, UV.z); umbM.scale.set(Math.max(0.001, u), 1, Math.max(0.001, u)); }
+        pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw;
+        if (PRF.prof) { const d = performance.now() - t0; PRF.ms += (d - PRF.ms) * 0.05; PRF.buf[PRF.i++ % PRF.buf.length] = d; }
       });
-      NAV.principal = { group: pr, state: P, route: R };
+      NAV.principal = { group: pr, state: P, graph: { nodes: NL, edges: ED, KO, GAME, ready: () => ready, cost: VT }, places: PL_, poses: POSES, bones: BN, mesh: body, prof: PRF };
     }
     {
       // Weather (wx): Clear, Cloudy, Rain (monsoon) and Fog (winter morning), chosen by the visitor, on top of Day / Evening / Diwali night.
