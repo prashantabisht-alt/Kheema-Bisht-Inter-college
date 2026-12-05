@@ -227,6 +227,97 @@
   @media (hover: hover) { #wxPill .wxB:not(.on):hover { background: rgba(255,255,255,0.14); } }
   body.bg #wxPill, body.vb #wxPill, body.phOpen #wxPill { display: none !important; }
   @media (max-height: 640px) { #wxPill { top: clamp(84px, calc(50% - 80px), calc(100% - 400px)); transform: none; } #wxPill .wxB { width: 36px; height: 36px; } #walkBar:not([hidden]) ~ #wxPill { display: none; } }
+  /* ===== bb: basketball (HUD in the UI's navy glass and cream text; gold only for the shoot pad, Play again and the floating Play button) ===== */
+  #bbBtn[hidden], #bbHud[hidden], #bbBar[hidden], #bbMsg[hidden], #bbEnd[hidden], #bbAgain[hidden], #bbPad[hidden], #bbPull[hidden], #bbHint[hidden], #bbPops small[hidden] { display: none !important; }
+  #bbBtn { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: auto; bottom: calc(118px + var(--u-sb)); width: max-content; height: 50px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 9px;
+    padding: 0 22px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.75); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); font: 700 15px/1 var(--font);
+    white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(242, 194, 0, 0.22); animation: uiPop 0.35s var(--u-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #bbBtn .uiI { width: 22px; height: 22px; }
+  #bbBtn:hover { filter: brightness(1.05); }
+  @media (pointer: coarse) { #bbBtn { left: auto; right: calc(12px + var(--u-sr)); margin: 0; bottom: calc(134px + var(--u-sb)); } }
+  body.bb #walkBar, body.bb #joy, body.bb #placeChip, body.bb #mapWrap, body.bb #card, body.bb #labels, body.bb #bgBtn, body.bb #vbBtn, body.bb #dcBtn, body.bb #toast, body.bb #phBtn, body.bb #wxPill, body.bb #bbBtn,
+  body.bg #bbBtn, body.vb #bbBtn, body.phOpen #bbBtn { display: none !important; }
+  body.bb #sndBtn { top: calc(64px + var(--u-st)); }
+  /* score and clock at the top (left on phones, beside the Back link), messages under it */
+  #bbHud { position: fixed; z-index: 8; top: calc(12px + var(--u-st)); left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 24px - 340px); box-sizing: border-box; padding: 8px 16px 9px; border-radius: 18px;
+    text-align: center; pointer-events: none; background: var(--u-glass); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: var(--u-shadow); }
+  #bbScore { display: flex; align-items: center; justify-content: center; gap: 12px; font: 700 18px/1.2 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+  #bbPts b { font-weight: 800; font-size: 24px; margin-right: 3px; }
+  #bbClock { display: inline-block; min-width: 52px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 244, 222, 0.1); border: 1px solid var(--u-line); font-weight: 700; }
+  #bbClock.bbLow { background: var(--u-red); border-color: rgba(255, 200, 190, 0.45); color: #fff; animation: bbBeat 1s ease-in-out infinite; }
+  @keyframes bbBeat { 0%, 100% { transform: none; } 15% { transform: scale(1.12); } }
+  #bbSub { font: 600 12px/1.35 var(--font); color: var(--u-mute); margin-top: 3px; text-wrap: balance; }
+  #bbSub.bbFire { color: #ffb347; }
+  #bbMsg { position: fixed; z-index: 8; left: 0; right: 0; margin: 0 auto; top: calc(92px + var(--u-st)); width: max-content; max-width: calc(100vw - 40px); text-align: center; pointer-events: none;
+    font: 800 26px/1.2 var(--font); letter-spacing: -0.01em; color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.9); }
+  #bbMsg small { display: block; font-size: 15px; font-weight: 700; margin-top: 6px; }
+  /* points that rise from the ring */
+  #bbPops span { position: fixed; z-index: 8; left: 0; top: 0; opacity: 0; pointer-events: none; text-align: center; white-space: nowrap; transform: translate(-50%, -50%);
+    font: 800 34px/1 var(--font); color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 0 2px rgba(0, 0, 0, 0.9); }
+  #bbPops small { display: block; margin-top: 5px; font-size: 15px; font-weight: 800; color: var(--u-gold2); }
+  #bbPops span.bbGo { animation: bbRise 1.2s var(--u-ease) forwards; }
+  @keyframes bbRise { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); } 14% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); } 28% { transform: translate(-50%, -70%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -190%); } }
+  /* Leave game (quiet, left) and the gold shoot pad (right thumb) */
+  #bbBar { position: fixed; z-index: 9; left: 0; right: 0; bottom: calc(14px + var(--u-sb)); display: flex; gap: 14px; align-items: flex-end; justify-content: center; padding: 0 12px; box-sizing: border-box; pointer-events: none; }
+  #bbBar button { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px/1 var(--font); border-radius: 999px; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: background-color 0.18s var(--u-ease), box-shadow 0.18s var(--u-ease), transform 0.12s var(--u-ease); }
+  #bbBar button:focus-visible { outline: 2px solid var(--u-gold); outline-offset: 2px; }
+  #bbBar button:active { transform: scale(0.96); }
+  #bbQuit { height: 46px; padding: 0 16px 0 12px; background: var(--u-glass); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: var(--u-shadow); }
+  #bbQuit .uiI { width: 18px; height: 18px; color: var(--u-mute); }
+  #bbQuit:hover { border-color: var(--u-line2); }
+  #bbPad, #bbAgain { border: 1px solid rgba(255, 230, 140, 0.8); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(242, 194, 0, 0.25); }
+  #bbBar #bbPad { width: 88px; height: 88px; padding: 0; border-radius: 50%; flex-direction: column; gap: 3px; font: 700 13px/1 var(--font); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #bbPad .uiI { width: 30px; height: 30px; }
+  #bbPad.bbDown { transform: scale(0.94); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55), 0 0 0 9px rgba(242, 194, 0, 0.3); }
+  #bbAgain { height: 60px; min-width: 150px; padding: 0 26px; font: 700 17px/1 var(--font) !important; }
+  #bbBar { justify-content: space-between; padding: 0 calc(16px + var(--u-sr)) 0 calc(16px + var(--u-sl)); }
+  #bbPad, #bbAgain { order: 2; }
+  /* the pull line while you drag, and the first-time hint */
+  #bbPull { position: fixed; z-index: 9; left: 0; top: 0; width: 0; height: 0; border-top: 3px dashed rgba(255, 214, 64, 0.95); transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+  #bbPull::before { content: ""; position: absolute; left: -9px; top: -10.5px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--u-gold2); }
+  #bbHint { position: fixed; z-index: 9; right: calc(20px + var(--u-sr)); bottom: calc(118px + var(--u-sb)); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none;
+    font: 700 13px/1 var(--font); color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); animation: bbHint 1.6s var(--u-ease) infinite; }
+  #bbHint .uiI { width: 34px; height: 34px; color: var(--u-gold2); stroke-width: 2.6; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)); }
+  @keyframes bbHint { 0% { opacity: 0; transform: translateY(24px); } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
+  /* the end of a round */
+  #bbEnd { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: 50%; transform: translateY(-55%); width: min(320px, calc(100vw - 40px)); box-sizing: border-box; padding: 16px 20px 18px; border-radius: 22px;
+    text-align: center; pointer-events: none; background: rgba(19, 29, 40, 0.9); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7); animation: uiIn 0.3s var(--u-ease); }
+  #bbEndT { font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--u-mute); }
+  #bbEndS { font: 800 60px/1 var(--font); letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  #bbStars { display: flex; justify-content: center; gap: 6px; margin: 2px 0 8px; }
+  #bbStars svg { width: 34px; height: 34px; fill: none; stroke: rgba(255, 244, 222, 0.4); stroke-width: 1.6; stroke-linejoin: round; }
+  #bbStars svg.on { fill: var(--u-gold); stroke: var(--u-gold2); animation: bbStar 0.45s var(--u-ease) both; }
+  #bbStars svg.on:nth-child(2) { animation-delay: 0.15s; } #bbStars svg.on:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bbStar { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } to { transform: none; } }
+  #bbEndL { font: 600 14px/1.45 var(--font); color: var(--u-ink); }
+  #bbEndB { font: 600 13px/1.4 var(--font); color: var(--u-selink); margin-top: 4px; }
+  @media (max-height: 500px) { #bbEnd { transform: translateY(-62%); padding: 10px 16px 12px; } #bbEndS { font-size: 44px; margin: 2px 0; } #bbStars { margin: 0 0 4px; } #bbStars svg { width: 26px; height: 26px; } }
+  #bbConf i { position: fixed; z-index: 13; top: -16px; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; transform: rotate(var(--r)); animation-name: bbFall; animation-timing-function: linear; animation-fill-mode: forwards; }
+  @keyframes bbFall { to { transform: translate(var(--dx), 112vh) rotate(var(--r2)); } }
+  @media (hover: hover) and (pointer: fine) { #bbHud, #bbQuit { -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); } }
+  @media (max-width: 700px), (max-height: 500px) {
+    #bbHud { left: calc(12px + var(--u-sl)); right: auto; margin: 0; max-width: calc(100vw - 24px - 168px); padding: 7px 13px 8px; text-align: left; }
+    #bbScore { justify-content: flex-start; gap: 10px; font-size: 16px; } #bbPts b { font-size: 21px; }
+    #bbMsg { top: calc(104px + var(--u-st)); font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #bbBtn, #bbBar button, #bbClock, #bbHint, #bbEnd, #bbStars svg { animation: none !important; transition: none !important; } #bbPops span.bbGo { animation-duration: 0.01s; } }
+  /* the bottom bar gets a fifth tile (Basketball): on a phone "Walk as a student" takes its own row above the four games; wider screens use the short names */
+  @media (max-width: 599px) {
+    #views .uiActs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #uiDock #views #walkBtn { grid-column: 1 / -1; flex-direction: row; justify-content: center; height: 48px; gap: 9px; padding: 0 14px; font-size: 15px; text-align: left; }
+    #uiDock #views #walkBtn .uiLg { display: inline; } #uiDock #views #walkBtn .uiSm { display: none; }
+    #uiDock #views #walkBtn .uiI { width: 24px; height: 24px; }
+    #views .uiActs .uiAct:not(#walkBtn) { height: 58px; }
+  }
+  @media (min-width: 600px) { #views .uiActs .uiAct:not(#walkBtn) .uiLg { display: none; } #views .uiActs .uiAct:not(#walkBtn) .uiSm { display: inline; } }
+  @media (max-height: 500px) and (min-width: 600px) { #uiDock #views .uiActs .uiAct { width: 64px; } #uiDock #views .uiActs #walkBtn { width: 72px; } }
+  @media (min-width: 600px) and (max-width: 1023px) and (min-height: 501px) {
+    #views .uiActs { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 6px; }
+    #uiDock #views .uiActs .uiAct:not(#walkBtn) { flex-direction: column; justify-content: center; gap: 4px; height: 54px; padding: 5px 4px; font-size: 12.5px; line-height: 1.05; }
+    #uiDock #views .uiActs #walkBtn { height: 54px; }
+  }
+  @media (min-width: 600px) and (max-width: 759px) and (min-height: 501px) { #uiDock #views .uiActs #walkBtn .uiLg { display: none; } #uiDock #views .uiActs #walkBtn .uiSm { display: inline; } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -605,6 +696,7 @@
   <div id="views">
     <div class="uiActs" role="group" aria-label="Things to do">
       <button type="button" id="walkBtn" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-walk"/></svg><span class="uiLg">Walk as a student</span><span class="uiSm" aria-hidden="true">Walk</span></button>
+      <button type="button" id="bbDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#bb-i-ball"/></svg><span class="uiLg">Play basketball</span><span class="uiSm" aria-hidden="true">Basketball</span></button>
       <button type="button" id="bgDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span class="uiLg">Play badminton</span><span class="uiSm" aria-hidden="true">Badminton</span></button>
       <button type="button" id="vbDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span class="uiLg">Play volleyball</span><span class="uiSm" aria-hidden="true">Volleyball</span></button>
       <button type="button" data-view="dance" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-music"/></svg><span class="uiLg">Dance class</span><span class="uiSm" aria-hidden="true">Dance</span></button>
@@ -654,6 +746,16 @@
 <div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
 <button type="button" id="sndBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn it off" title="Turn sound off">🔊</button>
 <button type="button" id="dcBtn" hidden>Join the dance</button>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="bb-i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2M3.4 12h17.2M6.3 5.7c2.2 1.7 3.4 3.8 3.4 6.3s-1.2 4.6-3.4 6.3M17.7 5.7c-2.2 1.7-3.4 3.8-3.4 6.3s1.2 4.6 3.4 6.3"/></symbol><symbol id="bb-i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></symbol></svg>
+<button type="button" id="bbBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#bb-i-ball"/></svg><span>Play basketball</span></button>
+<div id="bbHud" hidden role="status"><div id="bbScore"><span id="bbPts"><b>0</b>pts</span><span id="bbClock">1:00</span></div><div id="bbSub"></div></div>
+<div id="bbMsg" hidden></div>
+<div id="bbPops" aria-hidden="true"><span></span><span></span><span></span></div>
+<div id="bbPull" hidden aria-hidden="true"></div>
+<div id="bbHint" hidden aria-hidden="true"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-up"/></svg><span>Drag up</span></div>
+<div id="bbEnd" hidden role="status"><div id="bbEndT">Time!</div><div id="bbEndS">0</div><div id="bbStars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg></div><div id="bbEndL"></div><div id="bbEndB"></div></div>
+<div id="bbBar" hidden><button type="button" id="bbQuit"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-exit"/></svg><span>Leave game</span></button><button type="button" id="bbPad" aria-label="Shoot: drag up from here and let go"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#bb-i-ball"/></svg><span>Shoot</span></button><button type="button" id="bbAgain" hidden>Play again</button></div>
+<div id="bbConf" aria-hidden="true"></div>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -2338,7 +2440,7 @@
       else { camera.position.sub(P).multiplyScalar(s).add(P); controls.target.sub(P).multiplyScalar(s).add(P); }
       if (camera.position.y < 0.5) camera.position.y = 0.5; if (controls.target.y < 0) controls.target.y = 0;
     }, { capture: true, passive: false });
-    function onDouble(cx, cy) { if (drawing() || (NAV.bg && NAV.bg.on)) return; if (NAV.vb && NAV.vb.on) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
+    function onDouble(cx, cy) { if (drawing() || (NAV.bg && NAV.bg.on)) return; if (NAV.vb && NAV.vb.on) return; if (NAV.bb && NAV.bb.on) return; const h = pickAt(cx, cy); if (!h) return; if (walk.on) teleport(h); else flyTo(h.point); }
     renderer.domElement.addEventListener('dblclick', e => { e.preventDefault(); onDouble(e.clientX, e.clientY); });
     let tap = { t: 0, x: 0, y: 0 }, down = null, touches = 0;
     renderer.domElement.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; touches++; down = touches === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
@@ -2352,6 +2454,7 @@
       const k = e.key.toLowerCase();
       if (NAV.bg && NAV.bg.on && (k === ' ' || k === 'enter')) { e.preventDefault(); if (!e.repeat) NAV.bg.swing(); return; }
       if (NAV.vb && NAV.vb.on && NAV.vb.key(k, e)) return;
+      if (NAV.bb && NAV.bb.on && NAV.bb.key(k, e)) return;
       if (k === 'escape' && walk.on) { stopWalk(); return; }
       if (k === ' ' && walk.on) { e.preventDefault(); walk.jump = true; return; }
       if (!KEYS.includes(k)) return;
@@ -2471,7 +2574,7 @@
       showToast(coarse ? 'Move with the circle at the bottom left. Drag the picture to look around. Double-tap a place, or tap the map, to go there.' : 'You are the student with the red bag. Walk with W A S D or the arrow keys, drag to look around, double-click a place to go there.', 7000);
     }
     function stopWalk(silent) {
-      if (!walk.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true); if (NAV.vb && NAV.vb.on) NAV.vb.end(true); $('vbBtn').hidden = true; $('bgBtn').hidden = true; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
+      if (!walk.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true); if (NAV.vb && NAV.vb.on) NAV.vb.end(true); if (NAV.bb && NAV.bb.on) NAV.bb.end(true); $('vbBtn').hidden = true; $('bgBtn').hidden = true; walk.on = false; avatar.visible = false; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
       controls.minDistance = 2; controls.maxDistance = 380; controls.maxPolarAngle = Math.PI * 0.495; controls.enablePan = true; controls.enabled = !drawing();
       document.body.classList.remove('walking'); $('walkBar').hidden = true; $('joy').hidden = true; $('placeChip').hidden = true;
       if (!silent) { const t = new THREE.Vector3(walk.pos.x, walk.pos.y + 1, walk.pos.z), off = camera.position.clone().sub(controls.target); off.setLength(28); if (off.y < 12) off.y = 12;
@@ -3290,6 +3393,11 @@
             m.connect(md); md.connect(o.frequency); o.connect(lp); lp.connect(g); g.connect(fxb);
             g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.042, t + 0.02); g.gain.setValueAtTime(0.042, t + 0.3); g.gain.linearRampToValueAtTime(0, t + 0.36); o.start(t); m.start(t); o.stop(t + 0.4); m.stop(t + 0.4); },
           shutter: t => { for (const [d, f] of [[0, 3200], [0.075, 1900]]) { const s = noise(t + d, 0.06), bp = flt('bandpass', f, 1.2), g = ctx.createGain(); env(g.gain, t + d, 0.45, 0.001, 0.012); s.connect(bp); bp.connect(g); g.connect(fxb); } },
+          bounce: (t, o) => { const k = o && o.k !== undefined ? o.k : 1, b = osc('sine', 150, t), g = ctx.createGain(); b.frequency.exponentialRampToValueAtTime(62, t + 0.09); env(g.gain, t, 0.3 * k, 0.003, 0.045); b.connect(g); g.connect(fxb); b.start(t); b.stop(t + 0.32);
+            const s = noise(t, 0.06), lp = flt('lowpass', 900, 0.7), g2 = ctx.createGain(); env(g2.gain, t, 0.1 * k, 0.002, 0.012); s.connect(lp); lp.connect(g2); g2.connect(fxb); },
+          rim: (t, o) => { const k = o && o.k !== undefined ? o.k : 1; for (const [f, a, d] of [[620, 0.05, 0.12], [1490, 0.032, 0.07], [2310, 0.018, 0.04]]) { const r = osc('triangle', f * rr(0.98, 1.02), t), g = ctx.createGain(); env(g.gain, t, a * k, 0.001, d); r.connect(g); g.connect(fxb); r.start(t); r.stop(t + d * 6); }
+            const s = noise(t, 0.05), bp = flt('bandpass', 3200, 1.4), g3 = ctx.createGain(); env(g3.gain, t, 0.07 * k, 0.001, 0.006); s.connect(bp); bp.connect(g3); g3.connect(fxb); },
+          swish: t => { const s = noise(t, 0.4), hp2 = flt('highpass', 1800, 0.7), bp = flt('bandpass', 4200, 0.8), g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.04); g.gain.setTargetAtTime(0, t + 0.06, 0.07); s.connect(hp2); hp2.connect(bp); bp.connect(g); g.connect(fxb); },
           click: t => { const o = osc('sine', 1600, t), g = ctx.createGain(); env(g.gain, t, 0.055, 0.002, 0.012); o.connect(g); g.connect(fxb); o.start(t); o.stop(t + 0.1); }
         };
         return { tick, FX, music, E };
@@ -4101,7 +4209,7 @@
         { box: box3(SK.x - 2, SK.x + 2, SK.z - 1.3, SK.z + 1.3, 2.2), c: new THREE.Vector3(SK.x, 1, SK.z), figs: [SKA, SKB, SKJ], step: skStep, on: true, acc: 0, seen: true, d: 0, extra: rope }];
       const PTC = ACT[1].c, FR = new THREE.Frustum(), PM = new THREE.Matrix4();
       // a ball game and PT belong to the day; at Diwali night only the water cooler stays busy
-      const wanted = (k, night, eve) => k === 0 ? !night : k === 1 ? !night && !eve : k === 3 ? !night : true;
+      const wanted = (k, night, eve) => k === 0 ? !night || !!(NAV.bb && NAV.bb.on) : k === 1 ? !night && !eve : k === 3 ? !night : true;
       // walkers of the first round (and the older wanderers) whose zone is now used: those on the court walk beside it,
       // the others keep the largest part of their zone that is clear of the court and its watchers, the PT class and the skipping rope
       { const N1 = [48 + CL, 62 + CL, 1.4, 4 + CH - 2.2], S1 = [48 + CL, 68 + CL, 18 + CH + 2.4, 20.2 + CW], strips = [N1, S1].filter(r => r[3] - r[2] > 1.0), n = { v: 0 };
@@ -5023,8 +5131,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           const u = ss(uOpen[i]); e4.set(a.g.rotation.x * 0, a.g.rotation.y, 0); q4.setFromEuler(e4); m4.compose(p, q4, s4.setScalar(a.g.scale.x));
           m5.makeTranslation(LOC.x, LOC.y, LOC.z); m4.multiply(m5); m5.makeScale(Math.max(0.001, u), u > 0 ? 1 : 0.001, Math.max(0.001, u)); m4.multiply(m5); umb.setMatrixAt(i, m4); }
         // the visitor, when walking in the open (not in a game, not dancing)
-        const j = NU - 1, me = want && walk.on && avatar.visible && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on) && !(NAV.dance && NAV.dance.on) && !underRoof(walk.pos.x, walk.avY, walk.pos.z);
-        const game = (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on) || (NAV.dance && NAV.dance.on), wasMe = uOpen[j];
+        const j = NU - 1, me = want && walk.on && avatar.visible && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on) && !(NAV.dance && NAV.dance.on) && !(NAV.bb && NAV.bb.on) && !underRoof(walk.pos.x, walk.avY, walk.pos.z);
+        const game = (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on) || (NAV.dance && NAV.dance.on) || (NAV.bb && NAV.bb.on), wasMe = uOpen[j];
         uOpen[j] = game ? 0 : clamp(uOpen[j] + (me ? dt / 0.9 : -dt / 0.5), 0, 1); if (wasMe > 0 && uOpen[j] <= 0 && AV.arms && AV.arms[1] && !game) AV.arms[1].rotation.z = 0;
         if (uOpen[j] > 0) { const u = ss(uOpen[j]); any = true; avatar.updateMatrixWorld(); m4.copy(avatar.matrixWorld); m5.makeTranslation(LOCA.x, LOCA.y, LOCA.z); m4.multiply(m5); m5.makeScale(u, 1, u); m4.multiply(m5); umb.setMatrixAt(j, m4);
           if (walk.on && AV.arms && AV.arms[1]) { const r = AV.arms[1].rotation; r.x = lerp(r.x, -1.1, u); r.z = 0.15 * u; } }
@@ -5361,12 +5469,501 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       };
       NAV.hooks.push(tick);
     }
+    { // ===== Basketball (job bb): a shooting game on the courtyard basketball court. You are the student with the red bag. =====
+      // Drag up and let go to shoot: up = power, sideways = aim; a dotted guide shows the start of the arc. 60 seconds.
+      // The spot moves round the court every two shots; three in a row puts you on fire (double points); in the last 30 seconds a defender comes out on threes.
+      // The six students of the court's own game (window.__lv2) become your rebounder, your passer, the defender and two watchers, and go back to their game after.
+      // Places use the court's own expressions: court x 48 + CL .. 70 + CL, z 4 + CH .. 18 + CH; the west ring at x 47.3 + CL + 0.45, y 3.05, z 11 + CH.
+      try {
+        const V3 = THREE.Vector3, clamp = THREE.MathUtils.clamp, rr = (a, b) => a + Math.random() * (b - a), turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+        const cv = renderer.domElement, RMq = matchMedia('(prefers-reduced-motion: reduce)'), sfx = (n, o) => { try { if (NAV.sfx) NAV.sfx(n, o); } catch (e) {} };
+        const CT = { x0: 48 + CL, x1: 70 + CL, z0: 4 + CH, z1: 18 + CH, cz: 11 + CH, y: 0.03 };
+        const HP = { x: 47.3 + CL + 0.45, y: 3.05, z: 11 + CH, R: 0.23, tube: 0.02 };                 // the ring you shoot at (west; it faces +x)
+        const HE = { x: 70.7 + CL - 0.45, y: 3.05, z: 11 + CH };                                       // the east ring (only its net is used)
+        const BD = { x: 47.3 + CL + 0.15, y0: 2.9, y1: 4.0, z0: 10.1 + CH, z1: 11.9 + CH };            // front face of the west backboard
+        const RB = 0.12, GRAV = 9.8, ANG = 52 * Math.PI / 180, ARC = 6.75, GY = CT.y + RB, ROUND = 60, PER = 2, STARS = [15, 40, 70];
+        // shooting spots: ax = metres out from the baseline (x = 48 + CL), lz = metres across (+ = the shooter's left); 3 points outside the painted arc (6.75 m)
+        const SP = [{ n: 'Free throw', ax: 5.8, lz: 0 }, { n: 'Left side', ax: 3.9, lz: 3.7 }, { n: 'Left corner', ax: 1.7, lz: 6.6 }, { n: 'Left wing', ax: 5.2, lz: 5.2 },
+          { n: 'Top of the arc', ax: 7.3, lz: 0 }, { n: 'Right wing', ax: 5.2, lz: -5.2 }, { n: 'Right corner', ax: 1.7, lz: -6.6 }, { n: 'Deep three', ax: 9.3, lz: -1.4 }, { n: 'Right side', ax: 3.9, lz: -3.7 }];
+        for (const s of SP) { s.x = CT.x0 + s.ax; s.z = CT.cz + s.lz; s.pts = Math.hypot(s.ax, s.lz) > ARC ? 3 : 2; }
+        const B = { on: false, phase: 'idle', t: ROUND, score: 0, best: 0, streak: 0, fire: false, shots: 0, makes: 0, swish: 0, spot: 0, n: 0, moveT: 0, introT: 0, started: false, slow: 1, slowT: 0, msgT: 0, endT: 0,
+          defOn: false, defSeen: false, newBest: false, lastSec: -1, sinceRel: 9, fov: 50, clk: 0, tall: null, shk: 0, sent: false, buzzT: 0, hintOff: false, last: null, tipTap: 0 };
+        try { B.best = Number(localStorage.getItem('kbic-basketball-best')) || 0; } catch (e) {}
+        const ME = { x: 0, z: 0, tx: 0, tz: 0, y0: 0, yaw: 0, ph: 0, ball: null, aim: 0, jt: 0, jy: 0, ft: 0, run: false, catchT: 0, wait: 0 };
+        const AIM = { on: false, id: null, sx: 0, sy: 0, x: 0, y: 0, k: 0, a: 0, key: false, kt: 0, ka: 0, moved: false, cancel: false };
+        const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; m.castShadow = false; }); return o; };
+
+        // ---------- the six students of the court's game (lv2): blue are your team, orange the other ----------
+        const L2 = window.__lv2, A0 = L2 && L2.ACT && L2.ACT[0], AMB = A0 && A0.step;
+        const TEAM_OK = !!(L2 && L2.BB && L2.B && L2.BB.P && L2.BB.P.length === 6 && L2.BB.T && L2.BB.T[0].length === 3 && L2.BB.T[1].length === 3 && A0 && typeof AMB === 'function');
+        const W = {}, WL = [];
+        if (TEAM_OK) { const T = L2.BB.T, mk = (f, role, team) => { const w = { f, role, team, tx: f.x, tz: f.z, vx: 0, vz: 0, ph: rr(0, 6), act: '', at: 0, jt: -1, jd: 0.5, jh: 0.3, lx: NaN, lz: 0, ball: null, sp: 4.4, c: 0 }; W[role] = w; WL.push(w); };
+          mk(T[1][0], 'reb', 1); mk(T[1][1], 'feed', 1); mk(T[1][2], 'fanB', 1); mk(T[0][0], 'def', 0); mk(T[0][1], 'rebO', 0); mk(T[0][2], 'fanO', 0); }
+        const team = () => TEAM_OK && studentsG.visible && A0.on && !RMq.matches;
+        const HO = { taken: false, wait: 0, prevMode: '' };
+        const noStep = () => {};
+        const standStep = dt => { for (let i = 0; i < WL.length; i++) { const w = WL[i]; w.tx = w.f.x; w.tz = w.f.z; w.act = ''; w.ball = null; w.lx = walk.pos.x; w.lz = walk.pos.z; poseF(w, dt); } };
+        function takeOver() {
+          if (!TEAM_OK) return; HO.taken = true; HO.wait = 0; A0.step = noStep; if (A0.extra) A0.extra.visible = false; L2.BB.hold = false;
+          for (const w of WL) { w.vx = w.vz = 0; w.tx = w.f.x; w.tz = w.f.z; w.act = ''; w.at = 0; w.ball = null; w.jt = -1; w.lx = NaN; w.f.bz = 0; w.f.y = CT.y; }
+        }
+        // after the game: stand and look for a moment, then a fresh start of their own game (orange brings the ball up), with no jumps in position
+        const SPOT2 = [[6.6, 0], [5.0, -4.0], [5.0, 4.0], [1.0, -5.4], [1.0, 5.4], [2.6, -2.3], [2.6, 2.3]];
+        function giveBack() { if (!TEAM_OK || !HO.taken) return; HO.taken = false; A0.step = standStep; HO.wait = 1.8; }
+        function resumeAmbient() {
+          const BBs = L2.BB, Bs = L2.B, P = BBs.P; let h = BBs.T[0][0], bd = 1e9; const mx = (CT.x0 + CT.x1) / 2;
+          for (const p of BBs.T[0]) { const d = Math.abs(p.x - mx); if (d < bd) { bd = d; h = p; } }
+          for (const p of P) { p.pose = 'run'; p.pt = 0; p.jump = 0; p.jt = -1; p.vx = p.vz = 0; p.chase = false; p.fx = NaN; p.tx = p.x; p.tz = p.z; p.bz = 0; p.y = CT.y; }
+          BBs.off = 0; BBs.h = h; h.pose = 'hold'; Bs.mode = 'held'; Bs.kind = ''; BBs.recv = BBs.passer = BBs.shooter = null; BBs.passes = 0; BBs.hold = false; BBs.wait = 0; BBs.chase = 0;
+          const Ha = { x: 70.7 + CL - 0.45, z: CT.cz, f: -1 }; let n = 1; const ord = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5);
+          for (const p of BBs.T[0]) { const k = p === h ? 0 : ord[n++]; p.spot = k; p.tx = Ha.x + Ha.f * SPOT2[k][0]; p.tz = clamp(Ha.z + SPOT2[k][1], CT.z0 + 0.6, CT.z1 - 0.6); }
+          BBs.ph = 'bring'; BBs.t = 0; BBs.dur = 6; A0.step = AMB; if (A0.extra) A0.extra.visible = A0.on;
+        }
+
+        // ---------- meshes: two balls with soft shadows, the dotted guide, the fire glow and trail, the spot ring, the nets ----------
+        const ballTex = tex(canvas(256, 128, (g, w, h) => { g.fillStyle = '#d9672a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(90,30,0,0.16)'; for (let i = 0; i < 900; i++) g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+          g.strokeStyle = '#25160c'; g.lineWidth = 3.2; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); for (const x of [w / 4, 3 * w / 4]) { g.moveTo(x, 0); g.lineTo(x, h); }
+          for (const s of [-1, 1]) { g.moveTo(0, h / 2 + s * h * 0.3); for (let x = 0; x <= w; x += 4) g.lineTo(x, h / 2 + s * h * 0.3 * Math.cos(x / w * Math.PI * 4)); } g.stroke(); }));
+        const ballGeo = new THREE.SphereGeometry(RB, 18, 12), ballMat = mat(0xffffff, { map: ballTex, roughness: 0.72 });
+        const shGeo = new THREE.CircleGeometry(0.15, 18), shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false });
+        const BALLS = [0, 1].map(i => { const m = new THREE.Mesh(ballGeo, ballMat), s = new THREE.Mesh(shGeo, shMat); s.rotation.x = -Math.PI / 2; s.renderOrder = 2; m.visible = s.visible = false; scene.add(m); scene.add(s); flag(m); flag(s);
+          return { i, m, s, p: new V3(), v: new V3(), st: 'off', who: null, f: { p0: new V3(), p1: new V3(), T: 1, h: 0.3, t: 0, to: null }, rim: 0, board: false, made: false, pts: 2, fire: false, con: false, buzz: false, t: 0, ax: new V3(1, 0, 0), w: 0, q: new THREE.Quaternion(), air: 0, hitT: 0 }; });
+        const glowTex = tex(canvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,230,140,1)'); gr.addColorStop(0.35, 'rgba(255,150,40,0.65)'); gr.addColorStop(1, 'rgba(255,90,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(0.85); glow.visible = false; glow.renderOrder = 6; scene.add(glow); flag(glow);
+        const TN = 10, trP = new Float32Array(TN * 3), trG = new THREE.BufferGeometry(); trG.setAttribute('position', new THREE.BufferAttribute(trP, 3));
+        const trail = new THREE.Points(trG, new THREE.PointsMaterial({ map: glowTex, size: 0.34, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffa040 })); trail.frustumCulled = false; trail.visible = false; trail.renderOrder = 5; scene.add(trail); flag(trail);
+        const dotTex = tex(canvas(32, 32, (g, w, h) => { g.fillStyle = 'rgba(20,28,38,0.55)'; g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 10, 0, Math.PI * 2); g.fill(); }));
+        const GN = 16, gP = new Float32Array(GN * 3), gG = new THREE.BufferGeometry(); gG.setAttribute('position', new THREE.BufferAttribute(gP, 3));
+        const gMat = new THREE.PointsMaterial({ map: dotTex, size: 10, sizeAttenuation: false, transparent: true, depthWrite: false, depthTest: false, color: 0xffffff });
+        const guide = new THREE.Points(gG, gMat); guide.frustumCulled = false; guide.visible = false; guide.renderOrder = 7; scene.add(guide); flag(guide);
+        const ringM = new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+        const spotRing = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.48, 40), ringM); spotRing.rotation.x = -Math.PI / 2; spotRing.visible = false; spotRing.renderOrder = 3; scene.add(spotRing); flag(spotRing);
+        const defM = new THREE.MeshBasicMaterial({ color: 0xe5372b, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
+        const defRing = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 32), defM); defRing.rotation.x = -Math.PI / 2; defRing.visible = false; defRing.renderOrder = 3; scene.add(defRing); flag(defRing);
+        // the nets: a white cord mesh under both rings (they read much better than the bare ring), and they jump when the ball goes through
+        const netTex = tex(canvas(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke(); }), 7, 2);
+        const netGeo = new THREE.CylinderGeometry(0.215, 0.13, 0.42, 16, 3, true); netGeo.translate(0, -0.21, 0);
+        const netMat = mat(0xf2f2f2, { map: netTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 });
+        const NETS = [HP, HE].map(H => { const m = new THREE.Mesh(netGeo, netMat); m.position.set(H.x, H.y - 0.012, H.z); scene.add(m); flag(m); return { m, amp: 0, t: 0 }; });
+        const kick = (n, a) => { n.amp = Math.max(n.amp * Math.exp(-n.t * 3.2), a); n.t = 0; };
+
+        // ---------- the interface ----------
+        const hudEl = $('bbHud'), ptsEl = $('bbPts'), clockEl = $('bbClock'), subEl = $('bbSub'), msgEl = $('bbMsg'), barEl = $('bbBar'), padEl = $('bbPad'), againEl = $('bbAgain'), endEl = $('bbEnd'), pullEl = $('bbPull'), hintEl = $('bbHint'), btnEl = $('bbBtn'), confEl = $('bbConf');
+        const pops = [...$('bbPops').children].map(el => { el.textContent = ''; const tn = document.createTextNode(''), sm = document.createElement('small'); el.appendChild(tn); el.appendChild(sm); return { el, tn, sm }; }); let popI = 0;
+        const fmt = t => { const s = Math.max(0, Math.ceil(t - 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+        const hud = () => { ptsEl.firstChild.textContent = String(B.score); const s = SP[B.spot];
+          subEl.textContent = B.fire ? '\u{1F525} On fire: double points' : s.n + ' · ' + s.pts + ' pts · Best ' + B.best; subEl.classList.toggle('bbFire', B.fire); };
+        const say = (t, sec, sub) => { msgEl.textContent = t; if (sub) { const s = document.createElement('small'); s.textContent = sub; msgEl.appendChild(s); } msgEl.hidden = !t; B.msgT = sec || 0; };
+        const TP = new V3();
+        const pop = (main, sub) => { const P = pops[popI++ % pops.length]; TP.set(HP.x, HP.y + 0.75, HP.z).project(camera);
+          const x = clamp((TP.x + 1) / 2 * innerWidth, 70, innerWidth - 70), y = clamp((1 - TP.y) / 2 * innerHeight, 120, innerHeight - 160);
+          P.tn.nodeValue = main; P.sm.textContent = sub || ''; P.sm.hidden = !sub; P.el.style.left = x + 'px'; P.el.style.top = y + 'px'; P.el.classList.remove('bbGo'); void P.el.offsetWidth; P.el.classList.add('bbGo'); };
+        const refH = () => clamp(innerHeight * 0.42, 150, 330), refW = () => clamp(innerWidth * 0.45, 150, 360);
+
+        // ---------- shooting: the release point, the launch speed from the drag, a gentle pull towards the ring, the contest ----------
+        const LP = new V3(), LV = new V3(), HAND = new V3();
+        const meHand = out => { const a = ME.aim, s = Math.sin(ME.yaw), c = Math.cos(ME.yaw), fw = 0.42 - 0.2 * a; return out.set(ME.x + s * fw, ME.y0 + ME.jy + AV.body.position.y + 1.12 + 0.88 * a, ME.z + c * fw); };
+        const tCross = (py, vy) => { const d = vy * vy - 2 * GRAV * (HP.y - py); return d < 0 ? -1 : (vy + Math.sqrt(d)) / GRAV; };
+        // fills LP (release point) and LV (velocity); returns the error left at the ring (metres), or -1 if the ball never gets up there
+        function launch(k, a, contest) {
+          let ux = HP.x - ME.x, uz = HP.z - ME.z; const L = Math.hypot(ux, uz) || 1; ux /= L; uz /= L;
+          LP.set(ME.x + ux * 0.22, ME.y0 + 2.36, ME.z + uz * 0.22);
+          const ta = Math.tan(a), rx = -uz, rz = ux; let dx = ux + rx * ta, dz = uz + rz * ta; const dl = Math.hypot(dx, dz); dx /= dl; dz /= dl;
+          const v = 5.2 + 5.2 * clamp(k, 0, 1.25), vh = v * Math.cos(ANG); LV.set(dx * vh, v * Math.sin(ANG), dz * vh);
+          const tc = tCross(LP.y, LV.y); if (tc < 0) return -1;
+          const ex = LP.x + LV.x * tc - HP.x, ez = LP.z + LV.z * tc - HP.z, e = Math.hypot(ex, ez);
+          const A = B.shots < 2 ? 0.86 : (SP[B.spot].ax > 8 ? 0.66 : 0.8) + (B.fire ? 0.1 : 0), f = 1 - A * Math.exp(-(e / 0.6) * (e / 0.6));
+          LV.x += ex * (f - 1) / tc; LV.z += ez * (f - 1) / tc; let out = e * f;
+          if (contest) { const ang = rr(0, Math.PI * 2), m = rr(0.28, 0.52); LV.x += Math.cos(ang) * m / tc; LV.z += Math.sin(ang) * m / tc; out = m; }
+          return out;
+        }
+        // the drag (or Space) that would hit the middle of the ring from here, for tests
+        const ideal = () => { let ux = HP.x - ME.x, uz = HP.z - ME.z; const D = Math.hypot(ux, uz) - 0.22, h = HP.y - (ME.y0 + 2.36), c = Math.cos(ANG);
+          const v = Math.sqrt(GRAV * D * D / (2 * c * c * (D * Math.tan(ANG) - h))); return (v - 5.2) / 5.2; };
+        function shoot(k, a) {
+          const b = ME.ball; if (!b || B.phase !== 'play') return;
+          const con = !!(W.def && B.defOn && W.def.c > 0.5);
+          const err = launch(k, a, con); ME.ball = null; ME.ft = 0.75; ME.jt = 0.52; B.sinceRel = 0; B.last = b;
+          b.st = 'shot'; b.who = null; b.p.copy(LP); b.v.copy(LV); b.rim = 0; b.board = false; b.made = false; b.pts = SP[B.spot].pts; b.fire = B.fire; b.con = con; b.buzz = false; b.t = 0; b.air = err;
+          b.ax.set(-LV.z, 0, LV.x).normalize(); b.w = 9;
+          B.shots++; B.n++; if (B.n >= PER) B.moveT = 0.45;
+          if (!B.hintOff) { B.hintOff = true; hintEl.hidden = true; if (B.msgT === 0 || B.shots === 1) say('', 0); }
+          if (W.def && B.defOn) { const d = W.def; d.jt = 0; d.jd = 0.55; d.jh = 0.45; d.act = 'block'; d.at = 0.7; }
+        }
+        // ---------- the ball: passes fly on a simple arc; shots and loose balls fall with gravity, bounce on the rim, the board and the floor ----------
+        const holdPos = (w, out) => { const f = w.f, s = f.s || 1; return out.set(f.x + Math.sin(f.yaw) * 0.37 * s, f.y + 1.02 * s, f.z + Math.cos(f.yaw) * 0.37 * s); };
+        function pass(b, to) {
+          const f = b.f; f.p0.copy(b.p); if (to === 'me') { const a0 = ME.aim; ME.aim = 0; meHand(f.p1); ME.aim = a0; } else holdPos(to, f.p1);
+          const d = f.p0.distanceTo(f.p1); f.T = 0.26 + d / 11; f.h = 0.12 + d * 0.035; f.t = 0; f.to = to; b.st = 'pass'; b.who = null; b.ax.set(f.p1.z - f.p0.z, 0, f.p0.x - f.p1.x).normalize(); b.w = 7;
+          if (to !== 'me' && to.ball === null) to.inc = b;
+        }
+        const toMe = () => { for (const b of BALLS) if (b.st === 'pass' && b.f.to === 'me') return true; return false; };
+        const QS = new THREE.Quaternion();
+        function made(b) {
+          b.made = true; b.v.x *= 0.25; b.v.z *= 0.25; b.v.y = Math.min(b.v.y, -1.6);
+          const sw = b.rim === 0 && !b.board, bank = b.board, base = b.pts + (sw ? 1 : 0), mult = b.fire ? 2 : 1, bonus = b.buzz ? 3 : 0, pts = base * mult + bonus;
+          B.score += pts; B.makes++; if (sw) B.swish++; B.streak++;
+          kick(NETS[0], sw ? 1 : 0.7); sfx('swish');
+          let sub = sw ? 'Swish +1' : bank ? 'Bank shot' : b.rim > 1 ? 'Rolled in' : '';
+          if (b.fire) sub = (sub ? sub + ' · ' : '') + 'x2';
+          pop('+' + pts, sub);
+          if (b.buzz) { say('BUZZER BEATER!', 2.4, '+3 bonus'); sfx('win'); B.slowT = Math.min(B.slowT, 0.5); }
+          else if (!B.fire && B.streak >= 3 && B.phase === 'play') { B.fire = true; say('ON FIRE!', 1.4, 'Double points until you miss'); sfx('point'); }
+          else if (sw && b.pts === 3 && B.msgT <= 0) say('SWISH!', 0.9);
+          react(true); hud();
+        }
+        function missed(b) {
+          if (b.made || b.st !== 'shot') return; b.st = 'loose'; b.t = 0;
+          B.streak = 0; if (B.fire) { B.fire = false; say('Fire out', 0.9); } else if (b.buzz) say('Time!', 1.6, 'So close'); else if (b.con) say('Contested!', 1.1, 'Shoot before his hands go up');
+          else if (b.rim >= 2) say('So close!', 0.8); else if (b.rim === 0 && !b.board && b.air > 0.7 && B.msgT <= 0) say('Air ball!', 0.8);
+          if (b.buzz) B.slowT = Math.min(B.slowT, 0.3);
+          react(false); hud();
+        }
+        function phys(b, dt) {
+          const n = 4, h = dt / n;
+          for (let i = 0; i < n; i++) {
+            const py = b.p.y; b.v.y -= GRAV * h; b.p.x += b.v.x * h; b.p.y += b.v.y * h; b.p.z += b.v.z * h;
+            // the ring: the nearest point of its circle, a tube of 2 cm round it
+            const dx = b.p.x - HP.x, dz = b.p.z - HP.z, L = Math.hypot(dx, dz);
+            if (L > 1e-5 && L < HP.R + 0.2 && Math.abs(b.p.y - HP.y) < 0.2) {
+              const qx = HP.x + dx / L * HP.R, qz = HP.z + dz / L * HP.R, wx = b.p.x - qx, wy = b.p.y - HP.y, wz = b.p.z - qz, dd = Math.hypot(wx, wy, wz), m = RB + HP.tube;
+              if (dd < m && dd > 1e-6) { const nx = wx / dd, ny = wy / dd, nz = wz / dd; b.p.set(qx + nx * m, HP.y + ny * m, qz + nz * m);
+                const vn = b.v.x * nx + b.v.y * ny + b.v.z * nz;
+                if (vn < 0) { b.v.x -= 1.5 * vn * nx; b.v.y -= 1.5 * vn * ny; b.v.z -= 1.5 * vn * nz; b.v.multiplyScalar(0.94);
+                  if (-vn > 0.45 && b.hitT <= 0) { b.hitT = 0.06; if (b.st === 'shot') b.rim++; sfx('rim', { k: clamp(-vn / 4, 0.3, 1) }); if (!RMq.matches) B.shk = Math.max(B.shk, 0.025); } } } }
+            // the front of the backboard
+            if (b.v.x < 0 && b.p.x - RB < BD.x && b.p.x > BD.x - 0.2 && b.p.y > BD.y0 - RB * 0.6 && b.p.y < BD.y1 + RB * 0.6 && b.p.z > BD.z0 - RB * 0.6 && b.p.z < BD.z1 + RB * 0.6) {
+              b.p.x = BD.x + RB; b.v.x = -b.v.x * 0.6; b.v.y *= 0.9; b.v.z *= 0.9; if (b.st === 'shot') b.board = true; if (b.hitT <= 0) { b.hitT = 0.06; sfx('bounce', { k: 0.55 }); } }
+            // through the ring, going down
+            if (b.st === 'shot' && !b.made && py > HP.y && b.p.y <= HP.y && b.v.y < 0 && Math.hypot(b.p.x - HP.x, b.p.z - HP.z) < HP.R - 0.03) made(b);
+            // the floor
+            if (b.p.y < GY) { b.p.y = GY;
+              if (b.v.y < -0.9) { if (b.v.y < -1.6) sfx('bounce', { k: clamp(-b.v.y / 7, 0.25, 1) }); b.v.y = -b.v.y * 0.62; b.v.x *= 0.86; b.v.z *= 0.86; }
+              else { b.v.y = 0; const fr = Math.max(0, 1 - h * 1.8); b.v.x *= fr; b.v.z *= fr; }
+              if (b.st === 'shot') missed(b); }
+          }
+          b.hitT -= dt;
+          // the people round the court stop a ball that rolls away
+          if ((b.p.x < CT.x0 - 2.2 && b.v.x < 0) || (b.p.x > CT.x1 + 0.6 && b.v.x > 0)) b.v.x *= -0.4;
+          if ((b.p.z < CT.z0 - 0.9 && b.v.z < 0) || (b.p.z > CT.z1 + 0.9 && b.v.z > 0)) b.v.z *= -0.4;
+          if (b.st === 'shot' && !b.made && b.v.y < 0 && b.p.y < HP.y - 0.45) missed(b);
+          if (b.st === 'shot' && b.made) { b.st = 'loose'; b.t = 0; }
+          if (b.st === 'shot' && b.t > 6) missed(b);
+          const sp = Math.hypot(b.v.x, b.v.z); b.w = b.p.y <= GY + 0.01 ? sp / RB : b.w; if (b.p.y <= GY + 0.01 && sp > 0.05) b.ax.set(b.v.z, 0, -b.v.x).normalize();
+        }
+
+        // ---------- the students: walk, look, hold, pass, cheer, hold their heads ----------
+        function poseF(w, dt) {
+          const f = w.f, dx = w.tx - f.x, dz = w.tz - f.z, d = Math.hypot(dx, dz);
+          let wx = 0, wz = 0; if (d > 0.05) { const sp = Math.min(w.sp, d * 3); wx = dx / d * sp; wz = dz / d * sp; }
+          const k = Math.min(1, dt * 6); w.vx += (wx - w.vx) * k; w.vz += (wz - w.vz) * k; f.x += w.vx * dt; f.z += w.vz * dt;
+          const sp = Math.hypot(w.vx, w.vz); w.ph += sp * dt * 3.0;
+          let ty = f.yaw; if (w.lx === w.lx && sp < 2.0) ty = Math.atan2(w.lx - f.x, w.lz - f.z); else if (sp > 0.3) ty = Math.atan2(w.vx, w.vz);
+          f.yaw += turn(f.yaw, ty) * Math.min(1, dt * 9);
+          if (w.at > 0 && (w.at -= dt) <= 0) { w.at = 0; w.act = ''; }
+          if (w.act === 'cheer' && w.jt < 0 && sp < 0.6) { w.jt = 0; w.jd = 0.45; w.jh = 0.28; }
+          let y = 0; if (w.jt >= 0) { w.jt += dt; y = w.jh * Math.sin(Math.PI * Math.min(1, w.jt / w.jd)); if (w.jt > w.jd) w.jt = -1; }
+          const sw = Math.sin(w.ph) * Math.min(0.95, sp * 0.27), L = f.lg, A = f.am;
+          L[0] = sw; L[1] = 0; L[2] = -sw; L[3] = 0; A[0] = -sw * 0.8; A[1] = -0.07; A[2] = sw * 0.8; A[3] = 0.07; f.bx = Math.min(0.2, sp * 0.045); f.bz = 0;
+          if (y > 0.04) { L[0] = 0.4; L[2] = -0.25; }
+          if (w.ball) { A[0] = A[2] = -1.15; A[1] = 0.28; A[3] = -0.28; }
+          else if (w.act === 'pass') { A[0] = A[2] = -1.5; A[1] = 0.12; A[3] = -0.12; }
+          else if (w.act === 'cheer' || w.act === 'block') { A[0] = A[2] = -2.95; A[1] = -0.3; A[3] = 0.3; }
+          else if (w.act === 'sad') { A[0] = A[2] = -2.55; A[1] = 0.5; A[3] = -0.5; f.bx = 0.3; }
+          else if (w.act === 'reach') { A[0] = A[2] = -2.6; A[1] = -0.1; A[3] = 0.1; }
+          else if (w.role === 'def' && w.c > 0) { const a = -0.35 - 2.6 * w.c; A[0] = -0.35 - 1.3 * w.c; A[1] = -0.7 + 0.5 * w.c; A[2] = a; A[3] = 0.25; f.bx = 0.12; L[1] = -0.12; L[3] = 0.12; }
+          f.y = CT.y + y;
+        }
+        const act = (w, a, sec) => { if (w && !w.ball) { w.act = a; w.at = sec; } };
+        function react(make) {
+          if (!team()) return;
+          for (const w of WL) { if (w.ball || w.inc) continue;
+            if (w.team === 1) act(w, make ? 'cheer' : 'sad', make ? 1.1 : 1.2);
+            else if (w.role !== 'rebO' && w.role !== 'def') act(w, make ? 'sad' : '', 1.0); }
+        }
+        // where everyone stands for the spot you shoot from
+        const PT = { feed: new V3(), defG: new V3(), defS: new V3(), reb: new V3(), rebO: new V3(), fanB: new V3(), fanO: new V3() };
+        function placeTeam() {
+          const s = SP[B.spot]; let ux = HP.x - s.x, uz = HP.z - s.z; const L = Math.hypot(ux, uz); ux /= L; uz /= L; const sd = s.lz > 0.1 ? 1 : s.lz < -0.1 ? -1 : 1, px = -uz * sd, pz = ux * sd;
+          const cx = (x, m) => clamp(x, CT.x0 + m, CT.x1 - m), cz = (z, m) => clamp(z, CT.z0 + m, CT.z1 - m);
+          PT.feed.set(cx(s.x + ux * 2.6 + px * 1.35, 0.4), 0, cz(s.z + uz * 2.6 + pz * 1.35, 0.4));
+          PT.defG.set(s.x + ux * 1.7 - px * 1.0, 0, s.z + uz * 1.7 - pz * 1.0);
+          PT.defS.set(HP.x + 2.2, 0, CT.cz + (s.lz > 0 ? -3.4 : 3.4));
+          PT.reb.set(HP.x + 1.55, 0, HP.z - sd * 1.0); PT.rebO.set(HP.x + 2.7, 0, HP.z - sd * 2.3);
+          PT.fanB.set(CT.x0 - 1.3, 0, CT.z1 - 1.2); PT.fanO.set(CT.x0 - 1.3, 0, CT.z0 + 1.2);
+        }
+        function updTeam(dt) {
+          const on = team();
+          if (!on) { // nobody to pass: a loose ball comes back to you by itself (and balls held by hidden students drop)
+            for (const b of BALLS) { if (b.st === 'hold' && b.who !== 'me') { b.st = 'loose'; b.v.set(0, 0, 0); b.who = null; b.t = 1; }
+              if (b.st === 'loose' && (b.t > 0.7 && b.p.y < 1.6 || b.t > 1.6) && needBall()) pass(b, 'me'); }
+            for (const w of WL) { w.ball = null; w.inc = null; } return;
+          }
+          const s = SP[B.spot], R = W.reb, F = W.feed, D = W.def, RO = W.rebO;
+          // feeder: beside you, a little towards the ring; passes when you are ready
+          F.tx = PT.feed.x; F.tz = PT.feed.z; F.lx = ME.x; F.lz = ME.z;
+          F.sp = Math.hypot(F.tx - F.f.x, F.tz - F.f.z) > 2 ? 5.6 : 4.4;
+          if (F.ball && needBall() && (Math.hypot(F.tx - F.f.x, F.tz - F.f.z) < 1.2 || ME.wait > 0.6) && (B.sinceRel > 0.5 || !B.started)) { const b = F.ball; F.ball = null; F.act = 'pass'; F.at = 0.35; pass(b, 'me'); }
+          // rebounder: chases a loose ball, picks it up, gives it to the feeder (or to you)
+          let tgt = null, bd = 1e9; for (const b of BALLS) if (b.st === 'loose' && b.t > 0.15) { const d = Math.hypot(b.p.x - R.f.x, b.p.z - R.f.z); if (d < bd) { bd = d; tgt = b; } }
+          if (!R.ball && !R.inc && tgt) { R.tx = clamp(tgt.p.x + tgt.v.x * 0.25, CT.x0 - 2.4, CT.x1 + 0.8); R.tz = clamp(tgt.p.z + tgt.v.z * 0.25, CT.z0 - 1.0, CT.z1 + 1.0); R.sp = 5.2; R.lx = NaN;
+            if (bd < 0.6 && tgt.p.y < 1.9) { tgt.st = 'hold'; tgt.who = R; R.ball = tgt; if (tgt.p.y > 1.3) { R.jt = 0; R.jd = 0.45; R.jh = 0.3; } } }
+          else if (!R.ball) { R.tx = PT.reb.x; R.tz = PT.reb.z; R.sp = 4.2; R.lx = ME.x; R.lz = ME.z; }
+          else { R.tx = PT.reb.x; R.tz = PT.reb.z; R.sp = 3.6; R.lx = F.f.x; R.lz = F.f.z;
+            if (!F.ball && !F.inc && Math.hypot(R.tx - R.f.x, R.tz - R.f.z) < 2.5) { const b = R.ball; R.ball = null; R.act = 'pass'; R.at = 0.35; if (needBall() && B.sinceRel > 0.5) pass(b, 'me'); else pass(b, F); } }
+          if (ME.wait > 1.6 && needBall()) { if (R.ball) { const b = R.ball; R.ball = null; R.act = 'pass'; R.at = 0.35; pass(b, 'me'); } else if (tgt && !F.inc) pass(tgt, 'me'); }
+          // a ball nobody could reach (rare): somebody off the court throws it back
+          for (const b of BALLS) if (b.st === 'loose' && b.t > 5 && !F.ball && !F.inc) pass(b, F);
+          // the other rebounder goes for the ball too, a step slower
+          if (tgt && !R.ball) { RO.tx = clamp(tgt.p.x + 0.5, CT.x0 - 1.5, CT.x1); RO.tz = clamp(tgt.p.z + (tgt.p.z > R.f.z ? 0.6 : -0.6), CT.z0 - 0.5, CT.z1 + 0.5); RO.sp = 4.3; RO.lx = NaN; if (bd < 1.2 && tgt.p.y > 1.2) { RO.act = 'reach'; RO.at = 0.3; } }
+          else { RO.tx = PT.rebO.x; RO.tz = PT.rebO.z; RO.sp = 3.8; RO.lx = ME.x; RO.lz = ME.z; }
+          // defender: in the last 30 seconds he guards your threes; his hands go up if you take too long after the catch
+          if (B.defOn && !ME.run && B.phase === 'play') { D.tx = PT.defG.x; D.tz = PT.defG.z; D.sp = 5.4; D.lx = ME.x; D.lz = ME.z; D.c = ME.ball && !ME.run ? clamp((ME.catchT - 0.75) / 0.3, 0, 1) : 0; }
+          else { D.tx = PT.defS.x; D.tz = PT.defS.z; D.sp = 4.0; D.lx = ME.x; D.lz = ME.z; D.c = 0; }
+          W.fanB.tx = PT.fanB.x; W.fanB.tz = PT.fanB.z; W.fanB.lx = HP.x; W.fanB.lz = HP.z; W.fanO.tx = PT.fanO.x; W.fanO.tz = PT.fanO.z; W.fanO.lx = HP.x; W.fanO.lz = HP.z;
+          for (const w of WL) { if (w.inc && w.inc.st !== 'pass') w.inc = null; poseF(w, dt); }
+          // keep a little room between people (you included)
+          for (let i = 0; i < WL.length; i++) { const a = WL[i].f;
+            for (let j = i + 1; j < WL.length; j++) { const c = WL[j].f, dx = c.x - a.x, dz = c.z - a.z, d2 = dx * dx + dz * dz; if (d2 < 0.36 && d2 > 1e-6) { const d = Math.sqrt(d2), m = (0.6 - d) / 2; a.x -= dx / d * m; a.z -= dz / d * m; c.x += dx / d * m; c.z += dz / d * m; } }
+            const dx = a.x - ME.x, dz = a.z - ME.z, d2 = dx * dx + dz * dz; if (d2 < 0.42 && d2 > 1e-6) { const d = Math.sqrt(d2); a.x = ME.x + dx / d * 0.65; a.z = ME.z + dz / d * 0.65; } }
+          defRing.visible = D.c > 0.5 && B.defOn; if (defRing.visible) defRing.position.set(D.f.x, CT.y + 0.02, D.f.z);
+        }
+        const needBall = () => !ME.ball && !toMe() && !ME.run && B.moveT <= 0 && (B.phase === 'play' || (B.phase === 'intro' && B.introT <= 0));
+
+        // ---------- your student ----------
+        function poseMe(dt) {
+          const dx = ME.tx - ME.x, dz = ME.tz - ME.z, d = Math.hypot(dx, dz), st = Math.min(d, 7.0 * dt);
+          if (d > 0.01) { ME.x += dx / d * st; ME.z += dz / d * st; ME.ph += st * 3.4; } ME.run = d > 0.06;
+          const aimA = AIM.on && ME.ball ? (AIM.key ? AIM.ka : AIM.a) : 0, ty = ME.run && d > 0.5 ? Math.atan2(dx, dz) : Math.atan2(HP.x - ME.x, HP.z - ME.z) - aimA;
+          ME.yaw += turn(ME.yaw, ty) * Math.min(1, dt * 12);
+          ME.jy = 0; if (ME.jt > 0) { ME.jt = Math.max(0, ME.jt - dt); ME.jy = Math.sin(Math.PI * (1 - ME.jt / 0.52)) * 0.3; }
+          const want = ME.ball && AIM.on ? 1 : 0; ME.aim += (want - ME.aim) * Math.min(1, dt * 14); if (ME.ball) ME.catchT += dt;
+          const sw = ME.run ? Math.sin(ME.ph) * 0.7 : 0, air = ME.jy > 0.03, la = AV.arms[0].rotation, ra = AV.arms[1].rotation;
+          AV.legs[0].rotation.x = air ? 0.3 : sw; AV.legs[1].rotation.x = air ? -0.12 : -sw; AV.legs[0].rotation.z = AV.legs[1].rotation.z = 0;
+          if (ME.ball) { const a = -1.0 - 1.65 * ME.aim; la.x = ra.x = a; la.z = 0.34 - 0.1 * ME.aim; ra.z = -la.z; }
+          else if (ME.ft > 0) { ME.ft -= dt; la.x = -2.45; ra.x = -2.95; la.z = 0.2; ra.z = -0.12; }
+          else { la.x = -sw * 0.8; ra.x = sw * 0.8; la.z = ra.z = 0; }
+          la.y = ra.y = 0;
+          AV.body.position.y = air ? 0 : -0.06 * ME.aim; AV.body.rotation.set(ME.run ? 0.12 : 0, 0, 0);
+          avatar.position.set(ME.x, ME.y0 + ME.jy, ME.z); avatar.rotation.y = ME.yaw; avatar.visible = true; AV.marker.visible = false;
+          walk.pos.set(ME.x, ME.y0, ME.z); walk.avY = ME.y0;
+        }
+
+        // ---------- the camera: behind and a little above you, the ring in the upper part of the picture ----------
+        const camP = new V3(), camT = new V3(), cP = new V3(), cT = new V3();
+        function frameAt(x, z, oP, oT) {
+          const tall = innerWidth < innerHeight; let ux = HP.x - x, uz = HP.z - z; const D = Math.hypot(ux, uz) || 1; ux /= D; uz /= D; const px = -uz, pz = ux;
+          const back = tall ? 5.0 : 6.5, up = tall ? 2.55 : 2.45, sd = tall ? 0.5 : 0.9;
+          oP.set(x - ux * back + px * sd, ME.y0 + up, z - uz * back + pz * sd); oT.set(x + ux * D * 0.7, ME.y0 + (tall ? 2.6 : 2.2), z + uz * D * 0.7);
+        }
+        function camStep(dt) {
+          const tall = innerWidth < innerHeight; if (tall !== B.tall) { B.tall = tall; camera.fov = tall ? 42 : 32; camera.updateProjectionMatrix(); }
+          frameAt(ME.x, ME.z, cP, cT);
+          const lb = B.last; if (lb && lb.st === 'shot' && lb.t > 0.15) { const k = Math.min(1, (lb.t - 0.15) * 2) * (tall ? 0.16 : 0.3); cT.x += (lb.p.x - cT.x) * k; cT.y += (lb.p.y - cT.y) * k; cT.z += (lb.p.z - cT.z) * k; }
+          const k = 1 - Math.exp(-dt * 5); camP.lerp(cP, k); camT.lerp(cT, k);
+          if (anim) return;
+          camera.position.copy(camP); controls.target.copy(camT);
+          if (B.shk > 0.0005) { camera.position.x += (Math.random() - 0.5) * B.shk; camera.position.y += (Math.random() - 0.5) * B.shk; B.shk *= Math.exp(-dt * 12); }
+        }
+
+        // ---------- the round ----------
+        function resetBalls() {
+          for (const b of BALLS) { b.st = 'off'; b.who = null; b.made = false; b.m.visible = b.s.visible = false; b.v.set(0, 0, 0); }
+          ME.ball = null; for (const w of WL) { w.ball = null; w.inc = null; }
+          const b0 = BALLS[0], b1 = BALLS[1];
+          if (team()) { b0.st = 'hold'; b0.who = W.feed; W.feed.ball = b0; holdPos(W.feed, b0.p); b1.st = 'hold'; b1.who = W.reb; W.reb.ball = b1; holdPos(W.reb, b1.p); }
+          else { b0.st = 'loose'; b0.t = 1; b0.p.set(SP[0].x - 1.2, GY, SP[0].z + 1.0); b1.st = 'loose'; b1.t = 1; b1.p.set(HP.x + 1.2, GY, HP.z + 0.8); }
+          for (const b of BALLS) b.m.visible = b.s.visible = true;
+        }
+        function resetRound() {
+          Object.assign(B, { phase: 'intro', t: ROUND, score: 0, streak: 0, fire: false, shots: 0, makes: 0, swish: 0, spot: 0, n: 0, moveT: 0, introT: 1.4, started: false, slow: 1, slowT: 0, endT: 0, defOn: false, defSeen: false, newBest: false, lastSec: -1, sinceRel: 9, sent: false, buzzT: 0, last: null });
+          ME.tx = SP[0].x; ME.tz = SP[0].z; ME.ball = null; ME.aim = 0; ME.ft = 0; ME.jt = 0; ME.catchT = 0; AIM.on = false; pullEl.hidden = true;
+          placeTeam(); resetBalls(); hud(); clockEl.textContent = fmt(ROUND); clockEl.classList.remove('bbLow');
+          endEl.hidden = true; againEl.hidden = true; padEl.hidden = false; spotRing.visible = true; hintEl.hidden = B.hintOff;
+          say('Get ready!', 0, coarse ? 'Drag up and let go to shoot' : 'Drag up with the mouse and let go, or hold Space');
+        }
+        function nextSpot() { B.spot = (B.spot + 1) % SP.length; B.n = 0; ME.tx = SP[B.spot].x; ME.tz = SP[B.spot].z; placeTeam(); hud(); }
+        function buzzer() {
+          B.t = 0; B.phase = 'buzz'; B.buzzT = 0; sfx('whistle'); clockEl.textContent = fmt(0);
+          if (AIM.on) { AIM.on = false; pullEl.hidden = true; }
+          let air = false; for (const b of BALLS) if (b.st === 'shot' && !b.made) { b.buzz = true; air = true; }
+          if (air) { if (!RMq.matches) { B.slow = 0.32; B.slowT = 1.8; } say('', 0); } else say('Time!', 1.4);
+        }
+        function over() {
+          B.phase = 'over'; B.endT = 0.8; B.slow = 1; B.slowT = 0; AIM.on = false; pullEl.hidden = true; guide.visible = false; hintEl.hidden = true; spotRing.visible = false; defRing.visible = false;
+          B.newBest = B.score > B.best; if (B.newBest) { B.best = B.score; try { localStorage.setItem('kbic-basketball-best', String(B.best)); } catch (e) {} }
+          const stars = STARS.filter(s => B.score >= s).length; [...$('bbStars').children].forEach((el, i) => el.classList.toggle('on', i < stars));
+          $('bbEndT').textContent = B.newBest && B.score > 0 ? 'New best!' : 'Time!'; $('bbEndS').textContent = String(B.score);
+          $('bbEndL').textContent = B.makes + ' of ' + B.shots + ' in' + (B.swish ? ' · ' + B.swish + (B.swish === 1 ? ' swish' : ' swishes') : '');
+          $('bbEndB').textContent = B.newBest && B.score > 0 ? 'Your best score so far' : 'Best ' + B.best + (stars < 3 ? ' · ' + STARS[stars] + ' for ' + (stars + 1) + (stars ? ' stars' : ' star') : '');
+          say('', 0); endEl.hidden = false; padEl.hidden = true; againEl.hidden = false; hud();
+          if (B.newBest && B.score > 0) { sfx('win'); confetti(); } else sfx('point');
+          if (team()) for (const w of WL) if (w.team === 1 && !w.ball) act(w, stars >= 1 ? 'cheer' : 'sad', 2.2);
+          if (!B.sent) { B.sent = true; try { gtag('event', 'basketball_end', { score: B.score, best: B.best, shots: B.shots, makes: B.makes, finished: 1 }); } catch (e) {} }
+        }
+        function confetti() {
+          if (RMq.matches) return; confEl.textContent = ''; const C = ['#f2c200', '#ffd640', '#e5372b', '#2f86d6', '#35d04f', '#f08a1c', '#ffffff'];
+          for (let i = 0; i < 44; i++) { const el = document.createElement('i'); const s = el.style; s.left = rr(2, 98) + 'vw'; s.background = C[i % C.length]; s.setProperty('--dx', rr(-18, 18) + 'vw'); s.setProperty('--r', rr(0, 360) + 'deg'); s.setProperty('--r2', rr(360, 1080) + 'deg');
+            s.animationDuration = rr(1.8, 3.2) + 's'; s.animationDelay = rr(0, 0.6) + 's'; confEl.appendChild(el); }
+          clearTimeout(confetti.t); confetti.t = setTimeout(() => { confEl.textContent = ''; }, 4200);
+        }
+        function again() { if (!B.on) return; resetRound(); sfx('click'); }
+
+        // ---------- start and end, one game at a time ----------
+        function start() {
+          if (B.on) return;
+          if (NAV.bg && NAV.bg.on) NAV.bg.end(true); if (NAV.vb && NAV.vb.on) NAV.vb.end(true); if (NAV.dance && NAV.dance.on) NAV.dance.stop();
+          if (!walk.on) startWalk(); if (!walk.on) return;
+          B.on = true; document.body.classList.add('bb'); hudEl.hidden = false; barEl.hidden = false; btnEl.hidden = true;
+          B.ta = cv.style.touchAction; cv.style.touchAction = 'none';   // a drag on the picture must not scroll or zoom the page
+          B.fov = camera.fov; takeOver();
+          ME.y0 = groundAt(SP[0].x, SP[0].z, 2.2);
+          const onCourt = walk.pos.x > CT.x0 - 3 && walk.pos.x < CT.x1 + 3 && walk.pos.z > CT.z0 - 3 && walk.pos.z < CT.z1 + 3 && walk.pos.y < 1;
+          if (onCourt) { ME.x = walk.pos.x; ME.z = walk.pos.z; } else { ME.x = SP[0].x + 1.5; ME.z = SP[0].z; }
+          ME.yaw = Math.atan2(HP.x - ME.x, HP.z - ME.z);
+          keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = ''; walk.vy = 0; walk.grounded = true; walk.jump = false;
+          AV.body.position.set(0, 0, 0); AV.body.rotation.set(0, 0, 0);
+          resetRound(); poseMe(0);
+          if (TEAM_OK) for (const w of WL) { const tgt = w.role === 'feed' ? PT.feed : w.role === 'reb' ? PT.reb : w.role === 'rebO' ? PT.rebO : w.role === 'def' ? PT.defS : w.role === 'fanB' ? PT.fanB : PT.fanO;
+            if (Math.hypot(w.f.x - tgt.x, w.f.z - tgt.z) > 6) { w.f.x = tgt.x; w.f.z = tgt.z; } }
+          for (const b of BALLS) if (b.st === 'hold' && b.who !== 'me') holdPos(b.who, b.p);
+          controls.enabled = false; frameAt(SP[0].x, SP[0].z, camP, camT); B.tall = innerWidth < innerHeight; camera.fov = B.tall ? 42 : 32; camera.updateProjectionMatrix();
+          anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { p: camP.clone(), t: camT.clone() }, t0: performance.now(), dur: 1100, arc: 0 };
+          try { gtag('event', 'basketball_start'); } catch (e) {}
+        }
+        function end(fromStop) {
+          if (!B.on) return; const played = B.started && !B.sent; B.on = false; B.phase = 'idle';
+          document.body.classList.remove('bb'); cv.style.touchAction = B.ta || ''; hudEl.hidden = barEl.hidden = endEl.hidden = true; say('', 0); AIM.on = false; pullEl.hidden = true; hintEl.hidden = true; confEl.textContent = '';
+          for (const b of BALLS) { b.st = 'off'; b.m.visible = b.s.visible = false; } guide.visible = glow.visible = trail.visible = spotRing.visible = defRing.visible = false; ME.ball = null;
+          AV.body.position.set(0, 0, 0); AV.body.rotation.set(0, 0, 0); for (const a of AV.arms) a.rotation.set(0, 0, 0); for (const l of AV.legs) l.rotation.set(0, 0, 0);
+          camera.fov = B.fov; camera.updateProjectionMatrix(); controls.enabled = !drawing(); keys.clear();
+          walk.pos.set(ME.x, ME.y0, ME.z); walk.avY = ME.y0; walk.vy = 0; walk.grounded = true; walk.yaw = ME.yaw; walk.place = ''; walk.placeT = 0; avatar.position.set(ME.x, ME.y0, ME.z); avatar.rotation.y = ME.yaw;
+          giveBack();
+          if (played) { B.sent = true; try { gtag('event', 'basketball_end', { score: B.score, best: B.best, shots: B.shots, makes: B.makes, finished: 0 }); } catch (e) {} }
+          if (!fromStop) { walk.camDist = 6.6; const head = new THREE.Vector3(ME.x, ME.y0 + EYE, ME.z); anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: head.clone().add(new THREE.Vector3(-Math.sin(ME.yaw) * 6.2, 2.0, -Math.cos(ME.yaw) * 6.2)) }, t0: performance.now(), dur: 800, arc: 0 }; }
+        }
+
+        // ---------- every frame while you play ----------
+        function step(dtR) {
+          if (B.slowT > 0 && (B.slowT -= dtR) <= 0) B.slow = 1;
+          const dt = dtR * B.slow; B.clk = (B.clk + dtR) % 1000;
+          if (B.msgT > 0 && (B.msgT -= dtR) <= 0) { B.msgT = 0; say('', 0); }
+          B.sinceRel += dt; B.endT = Math.max(0, B.endT - dtR);
+          if (B.phase === 'intro') { B.introT -= dtR; }
+          else if (B.phase === 'play' && B.started) {
+            B.t -= dt; const sec = Math.ceil(B.t - 1e-6);
+            if (sec !== B.lastSec) { B.lastSec = sec; clockEl.textContent = fmt(B.t); const low = sec <= 10; if (clockEl.classList.contains('bbLow') !== low) clockEl.classList.toggle('bbLow', low); if (low && sec > 0) sfx('click'); if (sec === 10) say('10 seconds!', 1.0); }
+            if (B.t <= 0) buzzer();
+          } else if (B.phase === 'buzz') { let air = false; for (const b of BALLS) if (b.st === 'shot') air = true; if (!air) { B.buzzT += dtR; if (B.buzzT > 1.0) over(); } }
+          if (B.moveT > 0 && (B.moveT -= dt) <= 0) { B.moveT = 0; if (B.phase === 'play') nextSpot(); }
+          B.defOn = !!W.def && team() && B.phase === 'play' && B.t <= 30 && SP[B.spot].pts === 3;
+          if (B.defOn && !B.defSeen) { B.defSeen = true; say('Here comes a defender!', 2.2, 'Shoot before his hands go up'); }
+          // keyboard: hold Space, the power goes up and down; let go to shoot
+          if (AIM.on && AIM.key) { AIM.kt += dtR; const u = (AIM.kt / 1.5) % 2; AIM.k = 0.3 + 0.9 * (u < 1 ? u : 2 - u); }
+          poseMe(dt); ME.wait = B.phase === 'play' && !ME.ball && !ME.run && B.moveT <= 0 && !toMe() ? ME.wait + dt : 0;
+          // balls
+          for (const b of BALLS) {
+            if (b.st === 'off') continue; b.t += dt;
+            if (b.st === 'hold') { if (b.who === 'me') meHand(b.p); else holdPos(b.who, b.p); }
+            else if (b.st === 'pass') { const f = b.f; f.t += dt; const u = Math.min(1, f.t / f.T); b.p.lerpVectors(f.p0, f.p1, u); b.p.y += 4 * f.h * u * (1 - u);
+              if (u >= 1) { if (f.to === 'me') { b.st = 'hold'; b.who = 'me'; ME.ball = b; ME.catchT = 0; if (B.phase === 'intro') { B.phase = 'play'; B.started = true; sfx('whistle'); if (!B.hintOff) hintEl.hidden = false; say('', 0); if (!B.hintOff) say('Drag up and let go', 0, coarse ? 'Up = power, sideways = aim' : 'Up = power, sideways = aim. Or hold Space'); } }
+                else { const w = f.to; w.inc = null; if (w.ball) { b.st = 'loose'; b.v.set(0, 0, 0); b.t = 1; } else { b.st = 'hold'; b.who = w; w.ball = b; } } } }
+            else phys(b, dt);
+            if (b.st !== 'hold' && b.st !== 'off') { QS.setFromAxisAngle(b.ax, b.w * dt); b.m.quaternion.premultiply(QS); }
+            b.m.position.copy(b.p); b.s.position.set(b.p.x, CT.y + 0.012, b.p.z); const hs = clamp(1 - (b.p.y - GY) * 0.18, 0.35, 1); b.s.scale.setScalar(hs); shMat.opacity = 0.3;
+          }
+          updTeam(dt);
+          // the guide while you aim
+          const showG = AIM.on && ME.ball && B.phase === 'play' && (AIM.key || AIM.moved);
+          if (showG) {
+            const err = launch(AIM.key ? AIM.k : AIM.k, AIM.key ? AIM.ka : AIM.a, false); let tc = tCross(LP.y, LV.y); if (tc < 0) tc = 2 * LV.y / GRAV;
+            const frac = B.shots < 2 ? 0.92 : B.fire ? 0.72 : SP[B.spot].ax > 8 ? 0.4 : 0.52;
+            for (let i = 0; i < GN; i++) { const t = tc * frac * (i + 1) / GN; gP[i * 3] = LP.x + LV.x * t; gP[i * 3 + 1] = LP.y + LV.y * t - 0.5 * GRAV * t * t; gP[i * 3 + 2] = LP.z + LV.z * t; }
+            gG.attributes.position.needsUpdate = true; const good = B.shots < 2 && err >= 0 && err < 0.1; gMat.color.setHex(good ? 0x6ee07f : 0xffffff);
+          }
+          if (guide.visible !== !!showG) guide.visible = !!showG;
+          // fire: a glow round the ball in your hands or in the air, and a short trail
+          const fb = B.fire ? (ME.ball || (B.last && B.last.st === 'shot' ? B.last : null)) : null;
+          glow.visible = !!fb; if (fb) { glow.position.copy(fb.p); glow.scale.setScalar(0.75 + 0.12 * Math.sin(B.clk * 12)); }
+          trail.visible = !!(fb && fb.st === 'shot'); if (trail.visible) { for (let i = TN - 1; i > 0; i--) { trP[i * 3] = trP[i * 3 - 3]; trP[i * 3 + 1] = trP[i * 3 - 2]; trP[i * 3 + 2] = trP[i * 3 - 1]; } trP[0] = fb.p.x; trP[1] = fb.p.y; trP[2] = fb.p.z; trG.attributes.position.needsUpdate = true; }
+          else if (fb) { for (let i = 0; i < TN; i++) { trP[i * 3] = fb.p.x; trP[i * 3 + 1] = fb.p.y; trP[i * 3 + 2] = fb.p.z; } }
+          // the spot ring: gold for three points, white for two
+          { const s = SP[B.spot]; spotRing.position.set(s.x, CT.y + 0.015, s.z); ringM.color.setHex(s.pts === 3 ? 0xffd400 : 0xffffff); const pu = 1 + 0.06 * Math.sin(B.clk * 6); spotRing.scale.set(pu, pu, pu); }
+          camStep(dt);
+          // the Principal watches the court's ball: show her yours
+          if (TEAM_OK) { const lb = ME.ball || B.last || BALLS[0]; L2.B.x = lb.p.x; L2.B.y = lb.p.y; L2.B.z = lb.p.z; if (A0.extra && A0.extra.visible) A0.extra.visible = false; }
+        }
+
+        // ---------- input: drag (touch or mouse), the gold pad, Space ----------
+        const aimStart = (e, el) => {
+          if (!B.on || AIM.on || B.phase === 'over' || B.phase === 'idle' || B.phase === 'buzz') return;
+          AIM.on = true; AIM.key = false; AIM.id = e.pointerId; AIM.sx = AIM.x = e.clientX; AIM.sy = AIM.y = e.clientY; AIM.k = 0; AIM.a = 0; AIM.moved = false; try { el.setPointerCapture(e.pointerId); } catch (er) {}
+          pullEl.style.left = AIM.sx + 'px'; pullEl.style.top = AIM.sy + 'px'; pullEl.style.width = '0px'; pullEl.hidden = false; padEl.classList.add('bbDown');
+        };
+        const aimMove = e => { if (!AIM.on || AIM.key || e.pointerId !== AIM.id) return; AIM.x = e.clientX; AIM.y = e.clientY; const dx = AIM.x - AIM.sx, dy = AIM.sy - AIM.y, L = Math.hypot(dx, dy);
+          if (L > 10) AIM.moved = true; AIM.k = dy / refH(); AIM.a = clamp(dx / refW(), -1, 1) * 0.24;
+          pullEl.style.width = L.toFixed(1) + 'px'; pullEl.style.transform = 'rotate(' + Math.atan2(-dy, dx).toFixed(3) + 'rad)'; };
+        const aimEnd = (e, cancel) => {
+          if (!AIM.on || AIM.key || e.pointerId !== AIM.id) return; aimMove(e); AIM.on = false; pullEl.hidden = true; padEl.classList.remove('bbDown');
+          if (cancel || !B.on || B.phase !== 'play') return;
+          const dx = AIM.x - AIM.sx, dy = AIM.sy - AIM.y;
+          if (Math.hypot(dx, dy) < 22) { if (ME.ball) say('Drag up, then let go', 1.3); return; }
+          if (!ME.ball) { say('Wait for the ball', 0.8); return; }
+          if (AIM.k < 0.18) { say('Drag further up', 1.0); return; }
+          shoot(AIM.k, AIM.a);
+        };
+        cv.addEventListener('pointerdown', e => { if (B.on && e.isPrimary !== false && !e.button) aimStart(e, cv); });
+        padEl.addEventListener('pointerdown', e => { e.preventDefault(); if (!e.button) aimStart(e, padEl); });
+        addEventListener('pointermove', aimMove, { passive: true });
+        addEventListener('pointerup', e => aimEnd(e, false));
+        addEventListener('pointercancel', e => aimEnd(e, true));
+        padEl.addEventListener('click', e => { e.preventDefault(); });
+        addEventListener('keyup', e => { if (!B.on || !AIM.on || !AIM.key) return; const k = e.key.toLowerCase(); if (k !== ' ' && k !== 'enter') return; AIM.on = false;
+          if (B.phase === 'play' && ME.ball) shoot(AIM.k, AIM.ka); });
+        function key(k, e) {
+          if (!B.on) return false;
+          if (k === ' ' || k === 'enter') { e.preventDefault(); if (e.repeat) return true;
+            if (B.phase === 'over') { if (B.endT <= 0) again(); return true; }
+            if (!AIM.on && B.phase === 'play') { AIM.on = true; AIM.key = true; AIM.kt = 0; AIM.ka = 0; AIM.k = 0.3; AIM.id = null; } return true; }
+          if (k === 'arrowleft' || k === 'a' || k === 'arrowright' || k === 'd') { e.preventDefault(); if (AIM.on && AIM.key) AIM.ka = clamp(AIM.ka + (k === 'arrowleft' || k === 'a' ? -0.015 : 0.015), -0.24, 0.24); return true; }
+          if (k === 'arrowup' || k === 'arrowdown' || k === 'w' || k === 's') { e.preventDefault(); return true; }
+          return false;
+        }
+        $('bbQuit').addEventListener('click', () => end(false));
+        againEl.addEventListener('click', () => { if (B.on && B.phase === 'over') again(); });
+        btnEl.addEventListener('click', start); $('bbDock').addEventListener('click', start);
+        // only one game at a time: badminton, volleyball or the dance ends basketball first
+        const stopMe = () => { if (B.on) end(true); };
+        for (const id of ['bgBtn', 'bgDock', 'vbBtn', 'vbDock', 'dcBtn']) { const el = $(id); if (el) el.addEventListener('click', stopMe, true); }
+        { const dt0 = document.querySelector('#views [data-view="dance"]'); if (dt0) dt0.addEventListener('click', stopMe, true); }
+        if (NAV.bg) { const s0 = NAV.bg.start; NAV.bg.start = () => { stopMe(); s0(); }; }
+        if (NAV.vb) { const s1 = NAV.vb.start; NAV.vb.start = () => { stopMe(); s1(); }; }
+        if (NAV.dance && NAV.dance.join) { const j0 = NAV.dance.join; NAV.dance.join = () => { stopMe(); j0(); }; }
+
+        // ---------- always: the "Play basketball" button on the court, the nets, giving the students back ----------
+        let btnShow = false;
+        NAV.hooks.push(dt => {
+          const show = walk.on && !B.on && walk.place === 'Basketball court' && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on) && !(NAV.dance && NAV.dance.on);
+          if (show !== btnShow) { btnShow = show; btnEl.hidden = !show; }
+          if (B.on && (!walk.on || (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on))) end(true);
+          for (let i = 0; i < 2; i++) { const n = NETS[i]; if (n.amp <= 0) continue; n.t += dt; const e = n.amp * Math.exp(-n.t * 3.2);
+            if (e < 0.003) { n.amp = 0; n.m.scale.set(1, 1, 1); n.m.rotation.z = 0; continue; }
+            n.m.scale.set(1 - 0.16 * e, 1 + 0.42 * e * (0.55 + 0.45 * Math.cos(n.t * 15)), 1 - 0.16 * e); n.m.rotation.z = 0.07 * e * Math.sin(n.t * 11); }
+          if (TEAM_OK) {
+            if (!B.on) { const m = L2.B.mode; if (m !== HO.prevMode) { if (HO.prevMode === 'fly' && m === 'loose' && L2.B.kind === 'make') kick(L2.B.ex < (HP.x + HE.x) / 2 ? NETS[0] : NETS[1], 0.75); HO.prevMode = m; } }
+            if (HO.wait > 0 && !B.on && (HO.wait -= dt) <= 0) { HO.wait = 0; resumeAmbient(); }
+          }
+        });
+        NAV.bb = { get on() { return B.on; }, start, end, step, key, again, shoot, B, ME, AIM, BALLS, SP, W, ideal, refH, refW, team, get state() { return { on: B.on, phase: B.phase, t: B.t, score: B.score, best: B.best, shots: B.shots, makes: B.makes, streak: B.streak, fire: B.fire, spot: B.spot, hasBall: !!ME.ball, run: ME.run, defOn: B.defOn, swish: B.swish, team: team(), amb: TEAM_OK ? A0.step === AMB : null }; } };
+      } catch (e) { try { console.warn('bb', e); } catch (er) {} }
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
     NAV.pre = (dt, now) => {
       if (NAV.bg && NAV.bg.on) NAV.bg.step(dt);
       else if (NAV.vb && NAV.vb.on) NAV.vb.step(dt);
+      else if (NAV.bb && NAV.bb.on) NAV.bb.step(dt);
       else if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
       else glide(dt);
       wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
@@ -5374,7 +5971,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       for (const h of NAV.hooks) h(dt, now);
     };
     NAV.post = () => {
-      if (walk.on && !anim && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on)) {
+      if (walk.on && !anim && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on) && !(NAV.bb && NAV.bb.on)) {
         const t = controls.target, dir = V1.copy(camera.position).sub(t), d = dir.length(); walk.camDist = d;
         if (d > 0.4) { dir.divideScalar(d); const hit = cast(t, dir, d, occ); if (hit) camera.position.copy(t).addScaledVector(dir, Math.max(0.3, hit.distance - 0.3)); }
         if (camera.position.y < walk.avY + 0.2) camera.position.y = walk.avY + 0.2;
