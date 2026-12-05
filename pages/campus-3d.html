@@ -7037,7 +7037,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const S = 0.88, HIPX = 0.085 * S, HIPY = 0.84 * S, TH = 0.39 * S, SHN = 0.375 * S, ANK = 0.075 * S, SHX = 0.165 * S, SHY = 1.365 * S, UA = 0.28 * S, FA = 0.235 * S, GRIP = FA + 0.06 * S;
       const NECK = (1.4 - 0.84) * S;                       // neck base above the hip pivot (body part space): the head scales about it
       // ---------- region codes (one float per vertex): what colour a vertex takes from the student ----------
-      const R = { BORDER2: 39, BORDER: 32, BANGLE: 33, PEN: 34, MOUST: 35, REG: 36, TILAK: 37, THREAD: 38, BELT: 29, SHIRTLO: 30, BUCKLE: 31, PLAIT1: 24, RIB1: 25, BOB: 26, BAG: 27, BAGD: 28, FIX: 0, SHIRT: 1, TRIM: 2, SKIN: 3, HAIR: 4, PANTS: 5, STRIPE: 6, PLAIT: 7, RIBBON: 8, SOCK: 9, SHOE: 10, SOLE: 11, ARM: 12, TIE: 13, VEST: 14, VESTP: 15, KURTA: 16, SAREE: 17, BUN: 18, GLASS: 19, BADGE: 20, LANY: 21, CARD: 22, COLLAR: 23 };
+      const R = { SLEEVE: 40, ZIP: 41, WHISTLE: 42, HOOD: 43, BEARD: 44, VNECK: 45, SHSTRIPE: 46, BORDER2: 39, BORDER: 32, BANGLE: 33, PEN: 34, MOUST: 35, REG: 36, TILAK: 37, THREAD: 38, BELT: 29, SHIRTLO: 30, BUCKLE: 31, PLAIT1: 24, RIB1: 25, BOB: 26, BAG: 27, BAGD: 28, FIX: 0, SHIRT: 1, TRIM: 2, SKIN: 3, HAIR: 4, PANTS: 5, STRIPE: 6, PLAIT: 7, RIBBON: 8, SOCK: 9, SHOE: 10, SOLE: 11, ARM: 12, TIE: 13, VEST: 14, VESTP: 15, KURTA: 16, SAREE: 17, BUN: 18, GLASS: 19, BADGE: 20, LANY: 21, CARD: 22, COLLAR: 23 };
       // ---------- geometry helpers ----------
       const lathe = (rows, seg, cx = 0, cz = 0, disp) => { const pos = [], idx = [];
         for (const r of rows) { const a0 = r[3] === undefined ? -PI : r[3], a1 = r[4] === undefined ? PI : r[4];
@@ -7084,6 +7084,18 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         a(lathe([[1.448, 0.052, 0.052, 0.36, TAU - 0.36], [1.42, 0.072, 0.072, 0.36, TAU - 0.36], [1.388, 0.112, 0.098, 0.36, TAU - 0.36]], 10, 0, -0.003), R.COLLAR, 1);
         for (const s of [-1, 1]) a(at(new THREE.BoxGeometry(0.05, 0.04, 0.006), s * 0.034, 1.392, torsoZ(s * 0.034, 1.392) + 0.006, -0.55, 0, s * 0.55), R.COLLAR, 1.04);
         a(onTorso([[1.385, 0.008, 0], [1.335, 0.008, 0]], 0.002), R.COLLAR, 0.9);
+        { // V-neck band: round at the back and the sides, dipping to a point in front; 16 steps round the neck
+          const pos = [], idx = [], n = 24, vy = th => 1.418 - 0.072 * Math.pow(Math.max(0, Math.cos(th)), 6);
+          for (let i = 0; i <= n; i++) { const th = -PI + TAU * i / n; for (const dy of [0.004, -0.016]) { const y = vy(th) + dy * (1 - 0.3 * Math.max(0, Math.cos(th))), p = prof(TORSO, y); pos.push(Math.sin(th) * (p[0] + 0.004), y, Math.cos(th) * (p[1] + 0.005)); } }
+          for (let i = 0; i < n; i++) { const a0 = 2 * i; idx.push(a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2); }
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); a(g, R.VNECK, 1); }
+        for (const s of [-1, 1]) for (const dy of [0, 0.028]) a(onTorso([[1.372 - dy, 0.005, s * 0.95], [1.335 - dy, 0.005, s * 1.25]], 0.004), R.SHSTRIPE, 1);
+        // PTIs: the zip of the track jacket, a whistle on a cord (man), a hood (woman), a short beard (man)
+        a(onTorso([[1.395, 0.005, 0], [1.2, 0.005, 0], [1.0, 0.005, 0], [0.83, 0.005, 0]], 0.004), R.ZIP, 1);
+        a(at(new THREE.CylinderGeometry(0.009, 0.009, 0.032, 6, 1), 0.0, 1.205, torsoZ(0, 1.205) + 0.014, 0, 0, PI / 2), R.WHISTLE, 1);
+        a(at(new THREE.TorusGeometry(0.075, 0.028, 4, 10, PI * 1.2), 0, 1.415, -0.035, PI / 2 + 0.25, 0, PI * 0.4, 1, 1.25, 1), R.HOOD, 1);
+        { const rows = []; for (const [y, e] of [[1.522, 0.0], [1.506, 0.004], [1.485, 0.005], [1.466, 0.005], [1.452, 0.002]]) { const p = prof(HEAD, y); rows.push([y, p[0] + e, p[1] + e + 0.001, -1.45, 1.45]); }
+          a(lathe(rows, 8, 0, HZ, chin), R.BEARD, 1); }
         // formal: tie (knot and blade); girls' formal: a navy vest with maroon piping and a kurta to the knees
         a(rbox(0.026, 0.024, 0.016, 0.006, 0, 1.392, torsoZ(0, 1.392) + 0.012, 1), R.TIE, 1);
         a(onTorso([[1.38, 0.011, 0], [1.33, 0.015, 0], [1.25, 0.019, 0], [1.16, 0.022, 0], [1.1, 0.023, 0], [1.085, 0.012, 0], [1.078, 0.001, 0]], 0.007), R.TIE, 1);
@@ -7098,7 +7110,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             rows.unshift([y, p[0] + 0.016, p[1] + 0.02, c - 0.3, c + 0.72]); edge.unshift([y, p[0] + 0.017, p[1] + 0.021, c - 0.62, c - 0.3]); grey.unshift([y, p[0] + 0.0175, p[1] + 0.0215, c - 0.74, c - 0.62]); }
           a(lathe(rows, 6), R.SAREE, 1.05); a(lathe(edge, 2), R.BORDER2, 1.05); a(lathe(grey, 1), R.BORDER, 1.05); }
         a(rbox(0.09, 0.36, 0.03, 0.012, 0.118, 1.19, -0.108, 1), R.SAREE, 0.9); a(rbox(0.092, 0.07, 0.032, 0.012, 0.118, 1.02, -0.108, 1), R.BORDER2, 0.9); a(rbox(0.093, 0.02, 0.033, 0.006, 0.118, 0.985, -0.108, 1), R.BORDER, 0.9);
-        a(rbox(0.035, 0.26, 0.2, 0.008, 0.19, 1.02, 0.07, 1), R.REG, 1);
+        a(rbox(0.035, 0.26, 0.2, 0.008, 0.252, 0.72, 0.03, 1), R.REG, 1);
         a(at(new THREE.CylinderGeometry(0.0045, 0.0045, 0.06, 5, 1), 0.075, 1.27, torsoZ(0.075, 1.27) + 0.006), R.PEN, 1);
         a(at(rbox(0.05, 0.009, 0.014, 0.004, 0, 1.531, headZ(0, 1.531) - 0.001, 1), 0, 0, 0), R.MOUST, 1);
         a(rbox(0.007, 0.026, 0.006, 0.002, 0, 1.612, headZ(0, 1.612) + 0.001, 1), R.TILAK, 1);
@@ -7142,8 +7154,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         return B.done(0, 0.84, 0); }
       // ===== near limbs =====
       function nearUArm() { const B = builder(), a = B.add, y = 1.365;
-        a(at(sph(0.046, 7, 4), 0, y - 0.01, 0, 0, 0, 0, 1, 0.9, 0.95), R.SHIRT, 1);
-        a(lathe([[y - 0.012, 0.047, 0.046], [1.25, 0.048, 0.046], [1.215, 0.05, 0.048]], 8), R.SHIRT, 1);
+        a(at(sph(0.046, 7, 4), 0, y - 0.01, 0, 0, 0, 0, 1, 0.9, 0.95), R.SLEEVE, 1);
+        a(lathe([[y - 0.012, 0.047, 0.046], [1.25, 0.048, 0.046], [1.215, 0.05, 0.048]], 8), R.SLEEVE, 1);
         a(lathe([[1.218, 0.0515, 0.0495], [1.192, 0.0515, 0.0495], [1.188, 0.044, 0.043]], 8), R.TRIM, 1);
         a(lathe([[1.24, 0.041, 0.042], [1.16, 0.04, 0.041], [1.1, 0.037, 0.038], [1.085, 0.035, 0.036]], 7), R.ARM, 1);
         a(at(sph(0.035, 6, 4), 0, 1.085, 0), R.ARM, 1);
@@ -7193,7 +7205,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         a(new THREE.BoxGeometry(0.26, 0.33, 0.12).translate(0, 1.15, -0.165), R.BAG, 1);
         return B.done(0, 0.84, 0); }
       function farArm() { const B = builder(), a = B.add, y = 1.365;
-        a(lathe([[y + 0.04, 0.0, 0.0], [y + 0.01, 0.045, 0.045], [1.23, 0.048, 0.046]], 4), R.SHIRT, 1);
+        a(lathe([[y + 0.04, 0.0, 0.0], [y + 0.01, 0.045, 0.045], [1.23, 0.048, 0.046]], 4), R.SLEEVE, 1);
         a(lathe([[1.23, 0.049, 0.047], [1.2, 0.047, 0.045]], 4), R.TRIM, 1);
         a(lathe([[1.2, 0.04, 0.04], [0.88, 0.03, 0.03]], 4), R.ARM, 1);
         a(lathe([[0.88, 0.03, 0.032], [0.76, 0.022, 0.03], [0.74, 0.0, 0.0]], 3), R.SKIN, 1);
@@ -7218,15 +7230,21 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         else if (hsK == 17.0) hsShow = hsBit(hsF, 16.0);
         else if (hsK == 18.0) hsShow = hsBit(hsF, 16.0) * (1.0 - hsBit(hsF, 256.0));
         else if (hsK == 19.0) hsShow = hsBit(hsF, 128.0);
-        else if (hsK == 20.0) hsShow = 1.0 - hsBit(hsF, 64.0);
-        else if (hsK == 21.0 || hsK == 22.0) hsShow = 1.0 - hsBit(hsF, 16.0);
+        else if (hsK == 20.0) hsShow = (1.0 - hsBit(hsF, 64.0)) * (1.0 - hsBit(hsF, 65536.0));
+        else if (hsK == 41.0) hsShow = hsBit(hsF, 65536.0);
+        else if (hsK == 42.0) hsShow = hsBit(hsF, 131072.0);
+        else if (hsK == 43.0) hsShow = hsBit(hsF, 262144.0);
+        else if (hsK == 44.0) hsShow = hsBit(hsF, 1048576.0);
+        else if (hsK == 45.0 || hsK == 46.0) hsShow = (1.0 - hsBit(hsF, 32.0)) * (1.0 - hsBit(hsF, 64.0)) * (1.0 - hsBit(hsF, 65536.0));
+        else if (hsK == 21.0) hsShow = 1.0 - hsBit(hsF, 16.0);
+        else if (hsK == 22.0) hsShow = (1.0 - hsBit(hsF, 16.0)) * (1.0 - hsBit(hsF, 131072.0));
         else if (hsK == 32.0 || hsK == 33.0 || hsK == 39.0) hsShow = hsBit(hsF, 16.0);
         else if (hsK == 34.0) hsShow = hsBit(hsF, 64.0) * (1.0 - hsBit(hsF, 16.0));
         else if (hsK == 35.0) hsShow = hsBit(hsF, 2048.0);
         else if (hsK == 36.0) hsShow = hsBit(hsF, 4096.0);
         else if (hsK == 37.0) hsShow = hsBit(hsF, 16384.0);
         else if (hsK == 38.0) hsShow = hsBit(hsF, 32768.0);
-        else if (hsK == 23.0) hsShow = 1.0 - hsBit(hsF, 16.0);
+        else if (hsK == 23.0) hsShow = (1.0 - hsBit(hsF, 16.0)) * (1.0 - (1.0 - hsBit(hsF, 32.0)) * (1.0 - hsBit(hsF, 64.0)) * (1.0 - hsBit(hsF, 65536.0)));
         else if (hsK >= 29.0 && hsK <= 31.0) { float fo = hsBit(hsF, 32.0) * (1.0 - hsBit(hsF, 8.0)), te = hsBit(hsF, 64.0); hsShow = hsK == 30.0 ? 1.0 - max(fo, te) : max(fo, te * (1.0 - hsBit(hsF, 16.0))); }
         else if (hsK == 24.0) hsShow = hsBit(hsF, 256.0);
         else if (hsK == 25.0) hsShow = hsBit(hsF, 256.0) * (1.0 - hsBit(hsF, 64.0));
@@ -7242,23 +7260,30 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const COLOR = `
         vColor = color;
         { float formal = hsBit(hsF, 32.0), teach = hsBit(hsF, 64.0); vec3 rc = vec3(1.0);
+          float jack = hsBit(hsF, 65536.0);
           if (hsK == 1.0 || hsK == 16.0 || hsK == 30.0) rc = iA.rgb;
+          else if (hsK == 40.0) rc = jack > 0.5 ? iB.rgb : iA.rgb;
+          else if (hsK == 41.0) rc = vec3(0.03);
+          else if (hsK == 42.0) rc = vec3(0.55, 0.56, 0.58);
+          else if (hsK == 43.0) rc = iA.rgb * 0.85;
+          else if (hsK == 44.0) rc = iE.rgb;
+          else if (hsK == 45.0 || hsK == 46.0) rc = iB.rgb;
           else if (hsK == 2.0 || hsK == 23.0) rc = iB.rgb;
           else if (hsK == 3.0) rc = iD.rgb;
           else if (hsK == 4.0 || hsK == 7.0 || hsK == 18.0 || hsK == 24.0 || hsK == 26.0) rc = iE.rgb;
           else if (hsK == 5.0) rc = hsBit(hsF, 16.0) > 0.5 ? iB.rgb : iC.rgb;
-          else if (hsK == 6.0) rc = (formal + teach > 0.5) ? iC.rgb : iA.rgb;
+          else if (hsK == 6.0) rc = (formal + teach + jack > 0.5) ? iC.rgb : iA.rgb;
           else if (hsK == 8.0 || hsK == 25.0) rc = formal > 0.5 ? vec3(0.86) : iA.rgb;
           else if (hsK == 9.0) rc = teach > 0.5 ? vec3(0.012) : formal > 0.5 ? iC.rgb : vec3(0.82);
           else if (hsK == 10.0) rc = (formal + teach > 0.5) ? vec3(0.008) : vec3(0.72, 0.73, 0.76);
           else if (hsK == 11.0) rc = (formal + teach > 0.5) ? vec3(0.02) : vec3(0.9);
-          else if (hsK == 12.0) rc = (formal + teach > 0.5 && hsBit(hsF, 16.0) < 0.5) ? iA.rgb : iD.rgb;
+          else if (hsK == 12.0) rc = jack > 0.5 ? iB.rgb : (formal + teach > 0.5 && hsBit(hsF, 16.0) < 0.5) ? iA.rgb : iD.rgb;
           else if (hsK == 13.0 || hsK == 14.0) rc = vec3(0.012, 0.016, 0.06);
           else if (hsK == 15.0) rc = vec3(0.22, 0.012, 0.03);
           else if (hsK == 17.0) rc = iB.rgb;
           else if (hsK == 19.0) rc = vec3(0.01);
           else if (hsK == 20.0) rc = vec3(0.6, 0.03, 0.03);
-          else if (hsK == 21.0) rc = teach > 0.5 ? vec3(0.06, 0.04, 0.32) : formal > 0.5 ? vec3(0.03, 0.2, 0.06) : vec3(0.015, 0.02, 0.08);
+          else if (hsK == 21.0) rc = hsBit(hsF, 131072.0) > 0.5 ? vec3(0.01) : teach + jack > 0.5 ? vec3(0.06, 0.04, 0.32) : formal > 0.5 ? vec3(0.03, 0.2, 0.06) : vec3(0.015, 0.02, 0.08);
           else if (hsK == 32.0) rc = iC.rgb;
           else if (hsK == 39.0) rc = vec3(0.16, 0.15, 0.16);
           else if (hsK == 33.0) rc = vec3(0.62, 0.42, 0.08);
@@ -7312,7 +7337,12 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         if (!k) id.house = HOUSES[(houseTurn++) % 4];                       // an even mix of the four houses
         for (const n of ['age', 'girl', 'dress', 'house', 'bag', 'hair', 'glasses']) if (o[n] !== undefined) id[n] = o[n];
         id.teacher = o.teacher || null;
-        if (id.teacher) { id.girl = id.teacher === 'woman'; id.age = 'adult'; id.dress = 'teacher'; id.bag = 'none';
+        if (id.teacher === 'pti-man' || id.teacher === 'pti-woman') { id.girl = id.teacher === 'pti-woman'; id.age = 'adult'; id.dress = 'pti'; id.bag = 'none'; id.glasses = false;
+          // the PT teachers in sportswear: he in a white track jacket with sky-blue sleeves, black track pants, a whistle on a cord, a short beard;
+          // she in a navy hooded track jacket, light grey track pants, an ID card on a purple lanyard, her hair tied back
+          if (id.girl) { id.shirt = 0x1f2b55; id.trim = 0x1a2449; id.pants = 0xb5b7ba; id.hair = 'plait'; id.clasp = true; }
+          else { id.shirt = 0xf3f5f7; id.trim = 0x3a98d8; id.pants = 0x151518; id.moustache = true; id.beard = true; id.crop = true; } }
+        else if (id.teacher) { id.girl = id.teacher === 'woman'; id.age = 'adult'; id.dress = 'teacher'; id.bag = 'none';
           // women: a saree with a contrasting border, a blouse, the pallu over the left shoulder, hair tied back; men: a pale formal shirt tucked into dark trousers, a belt
           const SAR = [0xb3b4b1, 0x7a1e2a, 0x7a1e2a];   // the women's staff saree: silver grey with a maroon and grey border, a maroon blouse
           const MEN = [0x5c7cb6, 0x161719];   // the men's staff uniform: a steel-blue shirt, black trousers
@@ -7320,7 +7350,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           else { id.shirt = o.shirt != null ? o.shirt : MEN[0]; id.pants = o.pants != null ? o.pants : MEN[1]; id.moustache = o.moustache != null ? o.moustache : r() < 0.5;
             const hr = r(); id.bald = o.bald != null ? o.bald : hr < 0.25; id.crop = hr >= 0.25 && hr < 0.55; id.tilak = o.tilak != null ? o.tilak : r() < 0.18; id.thread = o.thread != null ? o.thread : r() < 0.3; id.clasp = true; } }
         id.cls = typeof id.age === 'string' ? (AGE[id.age] ? id.age : 'middle') : clsOf(+id.age || 12);
-        if (id.dress !== 'formal' && id.dress !== 'teacher') id.dress = 'house';
+        if (id.dress !== 'formal' && id.dress !== 'teacher' && id.dress !== 'pti') id.dress = 'house';
         if (!HOUSE[id.house]) id.house = HOUSES[seed % 4];
         id.skin = typeof id.skin === 'number' && id.skin > 64 ? id.skin : SKINS[seed % SKINS.length];
         id.hairC = typeof id.hairColor === 'number' ? id.hairColor : HAIRC[seed % 4]; if (id.teacher && r() < 0.3) id.hairC = 0x3b3633;
@@ -7333,11 +7363,13 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         id.bagOn = !!id.bag && id.bag !== 'none' && id.cls !== 'nursery'; id.bagC = BAGS.indexOf(id.bagColor); if (id.bagC < 0) id.bagC = seed % BAGS.length;
         id.height = AGE[id.cls].m * (id.hk || (0.96 + r() * 0.08)) - (id.girl && id.cls === 'senior' ? 0.04 : 0) - (id.girl && id.cls === 'adult' ? 0.1 : 0);
         if (!id.teacher) { id.shirt = o.shirt; id.pants = o.pants; id.saree = o.saree; }
+        if (id.dress === 'pti') id.glasses = false;
         return id; }
       // per-instance values: iA = shirt + flags, iB = trim (or saree) + head size, iC = trousers + build, iD = skin + hair volume, iE = hair + bag colour
       // flags: 1 two plaits, 2 tie, 4 vest, 8 kurta, 16 saree and bun, 32 formal, 64 teacher, 128 glasses, 256 one plait / pony, 512 bob, 1024 bag, 2048 moustache, 4096 register
       function lookOf(id) { const L = new Float32Array(20); let shirt, trim, pants, f = 0;
-        if (id.dress === 'teacher') { shirt = id.shirt != null ? id.shirt : 0xe9e9e4; pants = id.pants != null ? id.pants : 0x4b4f55; trim = id.saree != null ? id.saree : shirt; f |= 64; if (id.teacher === 'woman') f |= 16; if (id.tplait) f |= 256; if (id.moustache) f |= 2048; if (id.register) f |= 4096; if (id.bald) f |= 8192; if (id.tilak) f |= 16384; if (id.thread) f |= 32768; }
+        if (id.dress === 'pti') { shirt = id.shirt; trim = id.trim; pants = id.pants; f |= 65536; if (id.girl) f |= 256 | 262144; else f |= 131072 | 1048576 | 2048; }
+        else if (id.dress === 'teacher') { shirt = id.shirt != null ? id.shirt : 0xe9e9e4; pants = id.pants != null ? id.pants : 0x4b4f55; trim = id.saree != null ? id.saree : shirt; f |= 64; if (id.teacher === 'woman') f |= 16; if (id.tplait) f |= 256; if (id.moustache) f |= 2048; if (id.register) f |= 4096; if (id.bald) f |= 8192; if (id.tilak) f |= 16384; if (id.thread) f |= 32768; }
         else { if (id.dress === 'formal') { shirt = FORMAL_SHIRT; trim = FORMAL_SHIRT; pants = FORMAL_PANTS; f |= 32; f |= id.kurta ? 4 | 8 : 2; }
           else { shirt = HOUSE[id.house]; trim = NAVY; pants = TRACK; }
           if (id.girl) f |= id.hair === 'plaits' ? 1 : id.hair === 'bob' ? 512 : 256;
@@ -7362,7 +7394,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const cg = g => { const c = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color', 'hk']) c.setAttribute(k, g.attributes[k]); c.setIndex(g.index); c.boundingSphere = g.boundingSphere; return c; };
       // shadows: every student casts the shadow of the simple body. The far meshes also hold the near students at the end of their list:
       // the sun's shadow pass draws them all, the picture draws only the far ones (count set just before and after drawing)
-      const farSet = (cap, mat, parent, shadow) => [slots(cg(GEO.fB), cap, [0], mat, parent, shadow), slots(cg(GEO.fA), cap * 2, [5, 6], mat, parent, shadow), slots(cg(GEO.fL), cap * 2, [1, 2], mat, parent, shadow)];
+      const farSet = (cap, mat, parent, shadow) => [slots(cg(GEO.fB), cap, [0], mat, parent, shadow), slots(cg(GEO.fA), cap * 2, [9, 10], mat, parent, shadow), slots(cg(GEO.fL), cap * 2, [1, 2], mat, parent, shadow)];
       function pool(cap, capNear, mat, parent, withFar, withShadow) {
         const near = [slots(cg(GEO.nB), capNear, [0], mat, parent, false), slots(cg(GEO.nU), capNear * 2, [5, 6], mat, parent, false), slots(cg(GEO.nF), capNear * 2, [7, 8], mat, parent, false),
           slots(cg(GEO.nT[0]), capNear, [1], mat, parent, false), slots(cg(GEO.nT[1]), capNear, [2], mat, parent, false), slots(cg(GEO.nS[0]), capNear, [3], mat, parent, false), slots(cg(GEO.nS[1]), capNear, [4], mat, parent, false)];
@@ -7379,7 +7411,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), M3 = new THREE.Matrix4(), MB = new THREE.Matrix4(), MP = new THREE.Matrix4(), DOWN = new THREE.Vector3(0, -1, 0), XA = new THREE.Vector3(1, 0, 0);
       let uid = 0;
       function fig(src, kind, id, o) {
-        const f = Object.assign({ uid: uid++, src, kind, id, L: lookOf(id), M: new Float32Array(144), W: new THREE.Matrix4(), P: new THREE.Matrix4(), T: new THREE.Matrix4(), k: 0.72 / HIPY,
+        const f = Object.assign({ uid: uid++, src, kind, id, L: lookOf(id), M: new Float32Array(176), W: new THREE.Matrix4(), P: new THREE.Matrix4(), T: new THREE.Matrix4(), k: 0.72 / HIPY,
           q: Array.from({ length: 8 }, () => new THREE.Quaternion()), kn: [0.06, 0.06], pl: [0, 0], near: false, stat: false, ok: false, st: -1, skip: 0, key: '', vis: () => true }, o);
         HS.figs.push(f); return f; }
       // matrices from the pose: body = W P T, thighs/shins from the pelvis, arms from the torso
@@ -7389,7 +7421,10 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           M1.makeRotationFromQuaternion(f.q[i]); M1.setPosition(s * HIPX, 0, 0); M2.multiplyMatrices(MP, M1); M2.toArray(M, (1 + i) * 16);
           M1.makeRotationFromQuaternion(f.q[2 + i]); M1.setPosition(0, -TH, 0); M3.multiplyMatrices(M2, M1); M3.toArray(M, (3 + i) * 16);
           M1.makeRotationFromQuaternion(f.q[4 + i]); M1.setPosition(s * SHX, SHY - HIPY, 0); M2.multiplyMatrices(MB, M1); M2.toArray(M, (5 + i) * 16);
-          M1.makeRotationFromQuaternion(f.q[6 + i]); M1.setPosition(0, -UA, 0); M3.multiplyMatrices(M2, M1); M3.toArray(M, (7 + i) * 16); } }
+          M1.makeRotationFromQuaternion(f.q[6 + i]); M1.setPosition(0, -UA, 0); M3.multiplyMatrices(M2, M1); M3.toArray(M, (7 + i) * 16);
+          V.set(0, -FGRIP, 0).applyQuaternion(f.q[6 + i]); V.y -= UA; const hl = V.length(); V.divideScalar(hl || 1); Q2.setFromUnitVectors(DOWN, V);
+          M1.makeRotationFromQuaternion(Q2); M1.scale(V.set(1, hl / FGRIP0, 1)); M3.multiplyMatrices(M2, M1); M3.toArray(M, (9 + i) * 16); } }
+      const FGRIP = 0.235 * S + 0.04 * S, FGRIP0 = (1.365 - 0.79) * S;   // hand centre below the elbow; the far arm's hand centre below the shoulder
       // two-bone arm: from my shoulder to the hand point the old figure meant (so rackets, balls and handles stay in the hands)
       function armTo(f, i, hx, hy, hz, qRig, minBend) { const s = i ? 1 : -1;
         V.set(hx - s * SHX, hy - (SHY - HIPY), hz); let d = V.length(); if (d < 1e-4) { V.set(0, -1, 0); d = 1e-4; } V.divideScalar(d);
@@ -7397,6 +7432,14 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         const L1 = UA, L2 = GRIP, cmax = Math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * Math.cos(minBend)), dc = clamp(d, Math.abs(L1 - L2) + 0.02, cmax);
         const e = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - dc * dc) / (2 * L1 * L2), -1, 1)), ph = Math.acos(clamp((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc), -1, 1));
         f.q[4 + i].copy(Q).multiply(QX.setFromAxisAngle(XA, ph)); f.q[6 + i].setFromAxisAngle(XA, -e); }
+      // an arm given by the direction of the upper arm (u, unit) and a point the forearm reaches towards (h), both in the torso frame:
+      // the elbow bends in the plane of the two, so the upper arm can hang by the side while the hand comes to the front
+      const QA = new THREE.Quaternion(), QB = new THREE.Quaternion(), PX = new THREE.Vector3(), PY = new THREE.Vector3(), PZ = new THREE.Vector3(), PE = new THREE.Vector3(), PM = new THREE.Matrix4();
+      function armPole(f, i, ux, uy, uz, hx, hy, hz) { const s = i ? 1 : -1;
+        PY.set(-ux, -uy, -uz).normalize(); PE.set(s * SHX, SHY - HIPY, 0).addScaledVector(PY, -UA);
+        PZ.set(hx, hy, hz).sub(PE).normalize(); const c = clamp(-PZ.dot(PY), -1, 1); PZ.addScaledVector(PY, c);
+        if (PZ.lengthSq() < 1e-8) PZ.set(0, 0, 1); PZ.normalize(); PX.crossVectors(PY, PZ);
+        PM.makeBasis(PX, PY, PZ); f.q[4 + i].setFromRotationMatrix(PM); f.q[6 + i].setFromAxisAngle(XA, -Math.acos(c)); }
       // a leg turned by qRig; the knee bends while the leg swings forward (from how fast the hip angle changes)
       function legSwing(f, i, rx, qRig, dt) { const w = dt > 0 ? (rx - f.pl[i]) / dt : 0; f.pl[i] = rx;
         const tgt = 0.06 + clamp(-w * 0.2, 0, 1.25) + 0.12 * ss((rx - 0.2) / 0.3); f.kn[i] += (tgt - f.kn[i]) * Math.min(1, dt * 16);
@@ -7455,11 +7498,13 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const TR0 = (window.__lvPeople && window.__lvPeople.AG || []).filter(a => a.kind === 'jump').map(a => a.g.position), nearNursery = (x, z) => TR0.some(q => Math.hypot(q.x - x, q.z - z) < 14);
       const zone = (x, y, z) => y > 4 ? 'up' : y > 1.2 ? 'up' : (Math.hypot(x - 10, z - 17.5) < 3.2 && y < 0.2) ? 'circle' : y > 0.3 && y < 0.6 ? 'stage' : 'ground';
       let tIdx = 0;
+      const CTC = window.__lv2 && window.__lv2.ACT && window.__lv2.ACT[0] && window.__lv2.ACT[0].c, tPos = statics.filter(g => TEACH.has(g.children[4].material.color.getHex())).map(g => g.position);
+      const ptiW = CTC && tPos.length ? tPos.reduce((a, b) => (Math.hypot(b.x - CTC.x, b.z - CTC.z) < Math.hypot(a.x - CTC.x, a.z - CTC.z) ? b : a)) : null;
       statics.forEach((g, n) => {
         const c = g.children, sit = Math.abs(c[0].rotation.x - PI / 2) < 0.01, top = c[4].material.color.getHex(), teacher = TEACH.has(top);
         const p = g.position, zn = zone(p.x, p.y, p.z), seed = hash('person:' + n), r = prng(seed ^ 0x9e3779b9);
         let opt = {};
-        if (teacher) opt = { teacher: tIdx++ % 2 === 0 ? 'woman' : 'man' };
+        if (teacher) opt = { teacher: p === ptiW && Math.hypot(p.x - CTC.x, p.z - CTC.z) < 25 ? 'pti-woman' : tIdx++ % 2 === 0 ? 'woman' : 'man' };
         // ages by place: a younger class sits in the circle on the grass, little ones near the nursery play area, mostly middle and senior students elsewhere
         else { const k0 = identity(seed, {}), c0 = k0.cls; houseTurn--;
           opt.age = zn === 'circle' ? 'primary' : nearNursery(p.x, p.z) ? (c0 === 'nursery' || c0 === 'primary' ? c0 : 'primary') : zn === 'up' || zn === 'stage' ? (c0 === 'senior' ? 'senior' : 'middle') : (c0 === 'nursery' || c0 === 'primary' ? (r() < 0.3 ? 'primary' : 'middle') : c0); }
@@ -7478,8 +7523,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, ax = c[5 + i].rotation.x; QR.setFromAxisAngle(XA, ax < -2 ? ax : ax * 0.7);
               V3.set(0, -0.5, 0).applyQuaternion(QR); V3.x += s * 0.2; V3.y += 1.2 - 0.72; V3.divideScalar(0.974); armTo(f, i, V3.x, V3.y + (HIPY - f.P.elements[13]), V3.z, QR, ax < -2 ? 0.3 : 0.16); }
             // the men teachers stand with their hands clasped in front; a woman teacher may hold the register at her left hip
-            if (f.id.clasp) for (let i = 0; i < 2; i++) armTo(f, i, (i ? 1 : -1) * 0.028, 0.07, 0.14, ZQ, 0.3);
-            if (f.id.register) armTo(f, 1, 0.168, 0.075, 0.078, ZQ, 0.3); }
+            if (f.id.clasp) for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; armPole(f, i, s * 0.06, -1, 0.1, -s * 0.01, 0.115 - i * 0.012, 0.125); }
+            if (f.id.register) armPole(f, 1, 0.13, -1, 0.02, 0.21, -0.3, 0.03); }
           compose(f); f.px = p.x; f.py = p.y; f.pz = p.z; f.ry = g.rotation.y; f.ok = true; };
       });
       // the merged copies made at load (same materials as the person() parts)
@@ -7508,12 +7553,12 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         L2.F.forEach((d, i) => {
           let o = { age: ageOfScale(d.s) };
           if (BB.has(d)) o = { house: d.team ? 'blue' : 'red', dress: 'house', age: 'senior', bag: 'none' };
-          else if (d === PTf[0]) o = { teacher: 'man' };
+          else if (d === PTf[0]) o = { teacher: 'pti-man' };
           else if (PTf.includes(d)) o = { age: 'middle', dress: 'house', house: HOUSES[PTf.indexOf(d) % 4], bag: 'none' };
           else if (SKf.has(d)) o = { girl: true, age: 'primary', bag: 'none' };
           const wk = L2.WK && L2.WK.find(a => a.f === d);
           const gaitOf = BB.has(d) ? () => (!d.jump && d.pose !== 'shoot' && d.pose !== 'reb' && !(d.pose === 'def' && d.vx * d.vx + d.vz * d.vz < 6.76) ? 1 : 0) : wk ? () => (wk.st === 'go' ? 2 : 1) : null;
-          const f = fig('lv2', 'lv2', identity(hash('lv2:' + i), o), { d, k: 0.72 / HIPY });
+          const f = fig('lv2', 'lv2', identity(hash('lv2:' + i), o), { d, k: 0.72 / HIPY, whistle: d === PTf[0] });
           f.vis = () => studentsG.visible && !d.hide;
           f.read = dt => { const k = f.k; Q.setFromAxisAngle(V.set(0, 1, 0), d.yaw); f.W.compose(V2.set(d.x, d.y, d.z), Q, V3.set(d.s * k, d.s * k, d.s * k));
             f.P.makeTranslation(0, HIPY, 0); EU.set(d.bx, 0, d.bz); f.T.makeRotationFromEuler(EU);
@@ -7522,6 +7567,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             else { if (f.G) f.G.px = f.W.elements[12], f.G.pz = f.W.elements[14]; for (let i2 = 0; i2 < 2; i2++) { EU.set(d.lg[2 * i2], 0, d.lg[2 * i2 + 1]); QR.setFromEuler(EU); legSwing(f, i2, d.lg[2 * i2], QR, dt); } drop = plant(f, 0.14); }
             if (gm < 2) for (let i2 = 0; i2 < 2; i2++) { const s = i2 ? 1 : -1; EU.set(d.am[2 * i2], 0, d.am[2 * i2 + 1]); QR.setFromEuler(EU); V3.set(0, -0.5, 0).applyQuaternion(QR); V3.x += s * 0.23; V3.y += 0.48; V3.divideScalar(k);
               armTo(f, i2, V3.x, V3.y + drop, V3.z, QR, 0.14); }
+            if (f.whistle) { const pt = L2.pt, w = pt && pt.seg % 2 === 0 ? clamp(-d.am[2] / 2.25, 0, 1) : 0;
+              if (w > 0.01) { QA.copy(f.q[5]); QB.copy(f.q[7]); armPole(f, 1, 0.5, -0.45, 0.55, 0.02, 0.59, 0.13); f.q[5].copy(QA.slerp(f.q[5], w)); f.q[7].copy(QB.slerp(f.q[7], w)); } }
             compose(f); };
         });
         for (const o of studentsG.children) if (o.isInstancedMesh && o.material && o.material.customProgramCacheKey && o.material.customProgramCacheKey() === 'lv-people') hideMesh(o);
