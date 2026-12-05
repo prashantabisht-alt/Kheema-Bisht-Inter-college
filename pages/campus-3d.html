@@ -24,6 +24,7 @@
 </script>
 <title>3D Campus Tour | Kheema Bisht S.M. Inter College</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- tour-perf-1 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&family=Inter:wght@400;600;700&display=swap">
 <style>
   
@@ -7646,7 +7647,12 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
     };
     { const seen = new Set();
       scene.traverse(o => { if (!o.material) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (seen.has(m) || !m.color || m.isMeshBasicMaterial || m.isSpriteMaterial || m.vertexColors) return; seen.add(m); m.color.convertSRGBToLinear(); }); }); }
-    makeMap();
+    if (mapBox.clientWidth > 0) makeMap(); else { // tour-perf-1: the mini-map is not on screen (hidden by CSS or closed): render it when it first gets a size, before it is painted
+      let mapMade = false, mapRO = null; const mapOnce = () => { if (!mapMade && mapBox.clientWidth > 0) { mapMade = true; if (mapRO) mapRO.disconnect(); makeMap(); } };
+      if (window.ResizeObserver) { mapRO = new ResizeObserver(mapOnce); mapRO.observe(mapBox); }
+      $('mapToggle').addEventListener('click', () => requestAnimationFrame(mapOnce));
+      NAV.makeMap = () => { mapMade = true; if (mapRO) mapRO.disconnect(); makeMap(); };
+    }
   }
   { const ld = document.getElementById('loading'); ld.classList.add('done'); setTimeout(() => { ld.style.display = 'none'; }, 700);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = VIEWS.campus, t = new THREE.Vector3(...v.target), p = new THREE.Vector3(...v.pos), far = t.clone().add(p.clone().sub(t).multiplyScalar(1.45)); far.y += 18;
