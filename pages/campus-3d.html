@@ -748,16 +748,16 @@
   #uiDock.ugD, html:not(.ugDay) #uiDock:not(.ugL) { --g-fill: rgba(14, 20, 28, 0.58); }
   html:not(.ugDay) #walkBar, html:not(.ugDay) #placeChip, html:not(.ugDay) #funChip, html:not(.ugDay) #funStop { --g-fill: rgba(14, 20, 28, 0.62); --g-tile: rgba(255, 255, 255, 0.05); }   /* over the moving ground: always smoke, a bit deeper */
   html.ugDay, .ugL {
-    --g-fill: rgba(255, 255, 255, 0.28); --g-tile: rgba(255, 255, 255, 0.3); --g-tile2: rgba(255, 255, 255, 0.48); --g-sheet: rgba(255, 255, 255, 0.55); --g-trough: rgba(120, 128, 140, 0.18);
+    --g-fill: rgba(255, 255, 255, 0.14); --g-tile: rgba(255, 255, 255, 0.2); --g-tile2: rgba(255, 255, 255, 0.36); --g-sheet: rgba(255, 255, 255, 0.4); --g-trough: rgba(120, 128, 140, 0.18);
     --g-ink: #0b1622; --g-mute: rgba(11, 22, 34, 0.8); --g-rim: rgba(255, 255, 255, 0.8); --g-edge: rgba(255, 255, 255, 0.5); --g-glow: rgba(255, 255, 255, 0.16);
     --g-tsh: 0 1px 0 rgba(255, 255, 255, 0.4); --g-shadow: 0 12px 32px -12px rgba(10, 22, 38, 0.42), 0 2px 6px -2px rgba(10, 22, 38, 0.16);
     --g-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.12) 100%);
-    --g-blur: blur(18px) saturate(1.45) brightness(1.12); --g-blur-s: blur(14px) saturate(1.45) brightness(1.12);
+    --g-blur: blur(18px) saturate(1.5) brightness(1.02); --g-blur-s: blur(14px) saturate(1.5) brightness(1.02);
     --g-sel: rgba(246, 200, 20, 0.9); --g-selink: #231900; --g-selring: inset 0 0 0 1px rgba(255, 236, 160, 0.9); --g-red: rgba(226, 64, 48, 0.88);
   }
   @media (pointer: coarse) { :root, html.ugDark, .ugD { --g-blur: blur(14px) saturate(1.4) brightness(0.78); --g-blur-s: blur(12px) saturate(1.4) brightness(0.78); } html.ugDay, .ugL { --g-blur: blur(14px) saturate(1.45) brightness(1.1); --g-blur-s: blur(12px) saturate(1.45) brightness(1.1); } }
   /* fallbacks: lite = no blur on the big panels (frosted, more opaque); no backdrop-filter support or "reduce transparency" = no blur anywhere, near-solid */
-  html.ugLite, html.ugLite .ugD { --g-blur: none; --g-fill: rgba(20, 28, 38, 0.84); --g-sheet: rgba(20, 28, 38, 0.92); }
+  html.ugLite, html.ugLite .ugD { --g-blur: blur(9px) saturate(1.35) brightness(0.8); --g-blur-s: blur(8px) saturate(1.35) brightness(0.8); --g-fill: rgba(14, 20, 28, 0.56); --g-sheet: rgba(14, 20, 28, 0.7); }
   html.ugLite.ugDay, html.ugLite .ugL { --g-blur: none; --g-fill: rgba(240, 244, 248, 0.84); --g-sheet: rgba(240, 244, 248, 0.92); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root, html.ugDark, #phSheet, #loading, .ugD { --g-blur: none; --g-blur-s: none; --g-fill: rgba(20, 28, 38, 0.86); --g-sheet: rgba(20, 28, 38, 0.94); }
@@ -3597,11 +3597,11 @@
         // In lite mode (no sampling) the page tone follows the scene: clear by day, smoke at evening, Diwali night and in rain (html.ugDay).
         const gDayScene = () => { const t = document.querySelector('[data-time].on'), w = document.querySelector('[data-weather].on');
           return !((t && t.dataset.time !== 'day') || (w && w.dataset.weather === 'rain')); };
-        const gTone = () => { const day = gH.classList.contains('ugLite') && gDayScene(); if (gH.classList.contains('ugDay') !== day) gH.classList.toggle('ugDay', day);
+        const gTone = () => { const day = false; if (gH.classList.contains('ugDay') !== day) gH.classList.toggle('ugDay', day);
           const dark = !gDayScene(); if (gH.classList.contains('ugDark') !== dark) gH.classList.toggle('ugDark', dark); };
         // the cheap mode: no blur on the big panels (frosted, more opaque). The verdict is remembered for 7 days.
         // Test hook: window.__ugNoAuto = true stops the automatic switch (probe and watchdog), window.__ugNoSample = true stops the sampler.
-        const GK = 'kbic-ui-lite', gLite = why => { if (gH.classList.contains('ugLite')) return; gH.classList.add('ugLite'); gTone(); try { localStorage.setItem(GK, why + ':' + Date.now()); } catch (e) {} };
+        const GK = 'kbic-ui-lite2', gLite = why => { if (gH.classList.contains('ugLite')) return; gH.classList.add('ugLite'); gTone(); try { localStorage.setItem(GK, why + ':' + Date.now()); } catch (e) {} };
         let gKnown = null; try { gKnown = localStorage.getItem(GK); } catch (e) {}
         if (gKnown) { const at = +(gKnown.split(':')[1] || 0); if (at && Date.now() - at > 7 * 864e5) gKnown = null; else gKnown = gKnown.split(':')[0]; }
         if (gKnown && gKnown !== 'ok') gH.classList.add('ugLite');
@@ -3617,7 +3617,7 @@
           let buf = new Uint8Array(4096), pend = null;
           const set = (e, t) => { if (tone.get(e) === t) return; tone.set(e, t); e.classList.toggle('ugD', t === 'd'); e.classList.toggle('ugL', t === 'l'); };
           const decide = (e, v) => { if (!v.length) return; v.sort((a, b) => a - b); const lo = v[Math.floor(v.length * 0.2)]; los.set(e, lo);
-            if (lo < 0.55) { brt.set(e, 0); set(e, 'd'); } else if (lo > 0.68 || tone.get(e) === 'l') { const n = (brt.get(e) || 0) + 1; brt.set(e, n); if (n >= 3) set(e, 'l'); } else brt.set(e, 0); };
+            if (lo < 0.55) { brt.set(e, 0); set(e, 'd'); } else if (lo > 9 && tone.get(e) === 'l') { const n = (brt.get(e) || 0) + 1; brt.set(e, n); if (n >= 3) set(e, 'l'); } else brt.set(e, 0); };
           // rows to read: two thin rows across each visible panel (at 30% and 70% of its height), in drawing-buffer pixels
           const rows = () => { const k = cv.width / Math.max(1, cv.clientWidth), out = []; let off = 0;
             if (!cv.clientWidth || Math.abs(cv.clientWidth - innerWidth) > 2 || Math.abs(cv.width - Math.round(cv.clientWidth * renderer.getPixelRatio())) > 2) return null;
@@ -4456,7 +4456,7 @@
           const sc = G.me + G.opp; if (sc !== sSc) { if (sc > sSc && G.on) sfx(G.phase === 'over' && G.me > G.opp ? 'win' : 'point'); sSc = sc; } }
       });
       // for tests and for making preview files: the same engine rendered offline
-      NAV.snd = { get ctx() { return S.ctx; }, get master() { return S.master; }, get muted() { return muted; }, get live() { return S.live; }, get mode() { return S.mode; }, fx: S.fx, get notes() { return S.eng ? S.eng.E.notes : 0; }, setMuted,
+      NAV.snd = { get ctx() { return S.ctx; }, get master() { return S.master; }, get muted() { return muted; }, get live() { return S.live; }, get mode() { return S.mode; }, get music() { return S.eng ? S.eng.music : null; }, fx: S.fx, get notes() { return S.eng ? S.eng.E.notes : 0; }, setMuted,
         render(mode, sec, seed, list) { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, oc = new OC(2, Math.round(sr * sec), sr), m = oc.createGain();
           m.connect(oc.destination); m.gain.setValueAtTime(0, 0); m.gain.linearRampToValueAtTime(VOL, 1.5); const e = sndEngine(oc, m, seed || 7); e.E.log = [];
           if (list) list.forEach(([n, t]) => e.FX[n] && e.FX[n](t)); else e.tick(0, sec, mode);
@@ -4792,7 +4792,7 @@
       flag(dReal); flag(dRefl); flag(skel);
 
       // ---- the routine: 4 moves x 8 counts at 104 beats a minute = 18.5 s, then it loops
-      const BEAT = 60 / 104, COUNTS = 32, LOOP = BEAT * COUNTS, PA = new Float32Array(18), PB = new Float32Array(18), TAU = Math.PI * 2;
+      const BEAT = 60 / 95.3, COUNTS = 32, LOOP = BEAT * COUNTS, PA = new Float32Array(18), PB = new Float32Array(18), TAU = Math.PI * 2;
       const ease = t => t * t * (3 - 2 * t);
       // pose: 0 sideways shift, 1 knee dip, 2 turn, 3 sway, 4 shoulder twist, 5 lean, 6-9 legs (fwd, out) right/left, 10-17 arms (fwd, out, elbow fwd, elbow in) right/left
       function move(m, k, o) {
@@ -8064,7 +8064,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             // the men teachers stand with their hands clasped in front; a woman teacher may hold the register at her left hip
             if (f.id.clasp) for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; armPole(f, i, s * 0.06, -1, 0.1, -s * 0.01, 0.115 - i * 0.012, 0.125); }
             if (f.id.register) armPole(f, 1, 0.13, -1, 0.02, 0.21, -0.3, 0.03); }
-          compose(f); f.px = p.x; f.py = p.y; f.pz = p.z; f.ry = g.rotation.y; f.ok = true; };
+          if (HS.alive) HS.alive(f, sit, armTo, armPole); compose(f); f.px = p.x; f.py = p.y; f.pz = p.z; f.ry = g.rotation.y; f.ok = true; };
       });
       // the merged copies made at load (same materials as the person() parts)
       for (const o of studentsG.children) if (o.isMesh && !o.isInstancedMesh && personMats.has(o.material)) hideMesh(o);
@@ -8175,7 +8175,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         let outside = false, nNear = 0, shown = 0; const P = MAIN; CAND.length = 0;
         // who is shown, and how tall on screen (the standing ones are always drawn; the moving ones only on screen, posed first)
         for (const f of STAT) { f.on = f.vis(); if (!f.on) continue;
-          const p = f.g.position; if (!f.ok || p.x !== f.px || p.y !== f.py || p.z !== f.pz || f.g.rotation.y !== f.ry) { f.read(0); sDirty = true; }
+          const p = f.g.position; if (!f.ok || f.live || p.x !== f.px || p.y !== f.py || p.z !== f.pz || f.g.rotation.y !== f.ry) { f.read(0); sDirty = true; }
           const m = f.M, dx = m[12] - CP.x, dy = m[13] + 0.8 - CP.y, dz = m[14] - CP.z; f.size = f.sc * pxK / Math.max(0.3, Math.sqrt(dx * dx + dy * dy + dz * dz)); shown++;
           f.want = !farOnly && f.size >= (f.wantP ? PX_OUT : PX_IN); if (f.want) CAND.push(f); }
         for (const f of DYN) { f.on = false; if (!f.vis()) continue;
@@ -8447,6 +8447,399 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           if (vis !== T.shown) { T.shown = vis; el.style.visibility = vis ? 'visible' : 'hidden'; } });
         C.talk = T; C.talkPlaces = PLC;
       }
+    }
+    {
+      // Dance class music: the owner's chosen track (Pixabay Content License) plays from the studio speaker.
+      // It goes through the tour's own AudioContext and master gain, so the sound button, tab hiding and the first-tap rule all apply.
+      // The file (3.2 MB) is fetched only when the visitor comes within about 60 m of the studio or asks for the Dance class.
+      // Measured offline: 95.3 beats a minute, first beat at 0.531 s; the dancers' routine runs at that tempo and follows the track's clock.
+      const SRC = '../assets/audio/dance-bollywood-1.m4a', OFF = 0.531, FAR = 35, ARM = 60;
+      const M = { el: null, ctx: null, src: null, lp: null, g: null, pan: null, armed: false, want: false, level: 0, duck: 1, err: 0, quiet: 0 };
+      const SPK = new THREE.Vector3(), V = new THREE.Vector3(), FW = new THREE.Vector3(); let acc = 0;
+      const arm = () => { if (M.armed) return; M.armed = true; if (M.el) { M.el.preload = 'auto'; M.el.src = SRC; } };
+      // one hidden <audio> element, no controls, nothing to download from the page
+      M.el = document.createElement('audio'); M.el.preload = 'none'; M.el.loop = true; M.el.setAttribute('aria-hidden', 'true'); M.el.style.display = 'none'; document.body.appendChild(M.el);
+      document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-view="dance"], #dcBtn'); if (b) arm(); }, true);
+      function wire(ctx, master) {   // (re)build the little graph: element -> low-pass -> panner -> gain -> tour master
+        try { M.src = ctx.createMediaElementSource(M.el); } catch (e) { M.src = null; return false; }
+        M.lp = ctx.createBiquadFilter(); M.lp.type = 'lowpass'; M.lp.frequency.value = 18000; M.lp.Q.value = 0.5;
+        M.pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null; M.g = ctx.createGain(); M.g.gain.value = 0;
+        M.src.connect(M.lp); if (M.pan) { M.lp.connect(M.pan); M.pan.connect(M.g); } else M.lp.connect(M.g); M.g.connect(master); M.ctx = ctx; return true;
+      }
+      const fresh = () => { const el = document.createElement('audio'); el.preload = M.armed ? 'auto' : 'none'; el.loop = true; el.setAttribute('aria-hidden', 'true'); el.style.display = 'none'; if (M.armed) el.src = SRC; M.el.remove(); M.el = el; document.body.appendChild(el); };
+      const setP = (p, v, tc) => { const t = M.ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, tc); };
+      NAV.danceMusic = { get playing() { return !!(M.el && !M.el.paused); }, get level() { return M.level; }, get armed() { return M.armed; }, get el() { return M.el; } };
+      NAV.hooks.push(dt => {
+        const DN = NAV.dance, h = window.__home; if (!DN || !DN.MIR || !h) return;
+        const F = DN.MIR.F; SPK.copy(DN.MIR.O).addScaledVector(F, -0.6); SPK.x += -F.z * -3.75; SPK.z += F.x * -3.75; SPK.y = 1.2;
+        const cp = camera.position, dCam = cp.distanceTo(SPK), dWalk = walk.on ? V.set(walk.pos.x, walk.pos.y + 1.5, walk.pos.z).distanceTo(SPK) : 1e9, d = Math.min(dCam, dWalk);
+        if (d < ARM) arm();
+        const inside = (x, y, z) => x > h.FX - 0.3 && x < h.BX && z > h.Z0 && z < h.Z3 && y < 3.4;
+        const inS = (walk.on && inside(walk.pos.x, walk.pos.y, walk.pos.z)) || inside(cp.x, cp.y, cp.z);
+        const s = NAV.snd, ok = !!(s && s.ctx && s.master && s.live && !s.muted && s.ctx.state === 'running' && !document.hidden);
+        // loudness: clear inside, fading to nothing at 35 m; louder still when the visitor dances; silent when the class is hidden
+        let target = 0;
+        if (ok && studentsG.visible) target = DN.on ? 0.42 : inS ? 0.32 : 0.3 * Math.pow(Math.max(0, 1 - d / FAR), 2);
+        M.want = target > 0.002;
+        if (M.want && M.armed && ok) {
+          if (M.ctx !== s.ctx) { if (M.ctx) fresh(); if (!wire(s.ctx, s.master)) return; }
+          if (M.el.paused) { const p = M.el.play(); if (p && p.catch) p.catch(() => {}); }
+        }
+        M.level += (target - M.level) * Math.min(1, dt * 3);
+        if ((acc -= dt) <= 0 && M.ctx && M.ctx === (s && s.ctx) && M.ctx.state !== 'closed') { acc = 0.1;
+          setP(M.g.gain, target, 0.35);
+          const cut = DN.on || inS ? 18000 : Math.max(650, 4200 - d * 100); setP(M.lp.frequency, cut, 0.25);
+          if (M.pan) { const r = V.set(SPK.x - cp.x, 0, SPK.z - cp.z); camera.getWorldDirection(FW); const side = (FW.x * r.z - FW.z * r.x) / Math.max(1, r.length()); setP(M.pan.pan, THREE.MathUtils.clamp(-side * 0.7, -0.7, 0.7) * (inS ? 0.5 : 1), 0.2); }
+          // the tour's own music steps back while the dance music is heard
+          const duck = 1 - 0.8 * Math.min(1, M.level / 0.3), mus = s && s.music;
+          if (mus && mus.gain && Math.abs(duck - M.duck) > 0.03 && !(NAV.bg && NAV.bg.on)) { M.duck = duck; setP(mus.gain, duck, 0.3); }
+        }
+        // pause the file when it is not heard for a while (saves battery), and when the tab is hidden
+        if (M.el && !M.el.paused && (document.hidden || !ok || (!M.want && M.level < 0.003))) { if ((M.quiet += dt) > 1.5 || document.hidden || !ok) { M.el.pause(); M.quiet = 0; } } else M.quiet = 0;
+        // keep the dancers on the track's beat (gently; jumps only after a seek or the loop)
+        if (M.el && !M.el.paused && M.el.readyState >= 2) { const tt = M.el.currentTime - OFF, e = tt - DN.t; if (Math.abs(e) > 0.5) DN.t = tt; else DN.t += e * Math.min(1, dt * 2); }
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && M.el && !M.el.paused) M.el.pause(); });
+    }
+    // Job alive (6 Dec): every standing and sitting student of person() does something. They are drawn by the house-dress block (NAV.hs):
+    // this block adds a pose on top of their still pose (HS.alive, called from their read) and marks them to be read again (f.live):
+    // every frame when near and on screen, every 2nd / 3rd / 5th frame farther away, never when off screen. Small groups chat
+    // (heads to the speaker, hands, a laugh), the ones by the railing lean and point at the games, the circle on the grass talks,
+    // reads and eats, single students read, drink, tie a shoelace, stretch, wave; everyone breathes and shifts weight.
+    // Nobody changes place (the walker's collision keeps the places from load), only turns.
+    {
+      const AHS = NAV.hs;
+      if (AHS && AHS.figs && !AHS.dead) {
+        const AL = { n: 0, ms: 0, due: 0, err: null, groups: 0, T: 0, fr: 0 };
+        const A_TEACH = new Set([0xe8b04a, 0xb03060, 0xe9e9e9]);
+        const aH = n => { n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); n = Math.imul(n ^ (n >>> 16), 0x45d9f3b); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+        const aCl = (v, a, b) => (v < a ? a : v > b ? b : v), aSS = u => { u = u < 0 ? 0 : u > 1 ? 1 : u; return u * u * (3 - 2 * u); };
+        const aWrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+        const AF = AHS.figs.filter(f => f.stat && f.g && f.g.isGroup && f.g.children.length === 9);
+        const AS = [];
+        AF.forEach((f, i) => { const g = f.g, top = g.children[4] && g.children[4].material && g.children[4].material.color ? g.children[4].material.color.getHex() : 0;
+          const al = { f, g, i, s: Math.floor(aH(i * 7919 + 13) * 1e9), sit: !!f.sit, teacher: A_TEACH.has(top), kind: 'single', grp: null, gi: 0, ty: 0, by: 0, t: 0, wv: -99, near: false, prop: 0, role: '', fresh: false };
+          al.r = k => aH(al.s + k * 101); al.ph = al.r(1) * 6.28; al.rate = 0.8 + al.r(2) * 0.4; f.al = al; AS.push(al); });
+        // ---------- roles ----------
+        const bbx = 58 + CL, bbz = 11 + CH, bgx = 32, bgz = 15.7 + BZ, A_RAILN = 21.91 + CW;
+        for (const a of AS) { const p = a.g.position;
+          if (a.teacher) { a.kind = 'teacher'; continue; }
+          if (a.sit) continue;
+          if (Math.abs(p.x - bbx) < 13 && Math.abs(Math.abs(p.z - bbz) - 8.2) < 0.8 && p.y < 0.3) { a.kind = 'watch'; a.lk = { x: bbx, z: bbz }; a.cheer = a.r(3) < 0.5; continue; }
+          if (Math.abs(p.x - 27.8) < 0.3 && Math.abs(p.z - bgz) < 4.5 && p.y < 0.3) { a.kind = 'watch'; a.lk = { x: bgx, z: bgz }; a.bad = true; continue; }
+          if (p.y > 3) { const toC = p.z < 10 ? 1 : -1, railZ = p.z < 10 ? -0.1 : A_RAILN;   // old building: railing at z -0.1; new building: measured
+            if (Math.abs(railZ - p.z) < 1.7) { a.kind = 'rail'; a.g.rotation.y = (toC > 0 ? 0 : Math.PI) + (a.r(4) - 0.5) * 0.4; a.rd = Math.abs(railZ - p.z); a.point = a.r(5) < 0.45; } } }
+        // the sitting students: one circle on the grass (and any other sitter): readers, one eats from a tiffin box, the rest talk
+        const sitters = AS.filter(a => a.sit && !a.teacher);
+        if (sitters.length) { const G = { m: sitters, s: 7771, per: 3.6, sit: true }; sitters.forEach((a, k) => { a.kind = 'sitc'; a.grp = G; a.gi = k; a.role = k === 2 ? 'read' : k === 6 ? 'eat' : k === 8 ? 'read' : ''; }); AL.groups++; }
+        // the standing groups: students who already stand near each other (same floor, 2.6 m) chat in twos to fours and turn to each other
+        const free = AS.filter(a => a.kind === 'single');
+        for (const a of free) { if (a.grp) continue; const p = a.g.position;
+          const cand = free.filter(b => b !== a && !b.grp && Math.abs(b.g.position.y - p.y) < 0.3 && Math.hypot(b.g.position.x - p.x, b.g.position.z - p.z) < 2.6)
+            .sort((u, v) => Math.hypot(u.g.position.x - p.x, u.g.position.z - p.z) - Math.hypot(v.g.position.x - p.x, v.g.position.z - p.z)).slice(0, 3);
+          if (!cand.length) continue; const m = [a, ...cand], G = { m, s: a.s ^ 0x5bd1e995, per: 3 + aH(a.s) * 2 }; let cx = 0, cz = 0; for (const b of m) { cx += b.g.position.x; cz += b.g.position.z; } cx /= m.length; cz /= m.length;
+          m.forEach((b, k) => { b.kind = 'chat'; b.grp = G; b.gi = k; const q = b.g.position; b.g.rotation.y = Math.atan2(cx - q.x, cz - q.z) + (b.r(6) - 0.5) * 0.3; }); AL.groups++; }
+        // the single students: a few hold a book or a water bottle now and then
+        // ---------- props: one instanced mesh each (book, tiffin box, water bottle), at the hands ----------
+        const aStd = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7 }, o || {}));
+        const PR = {};
+        const mkProp = (key, geo, mt, cap) => { const m = new THREE.InstancedMesh(geo, mt, Math.max(1, cap)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false;
+          m.userData.keep = true; m.userData.noHit = true; m.name = 'alive-' + key; const Z = new THREE.Matrix4().makeScale(0, 0, 0); for (let k = 0; k < cap; k++) m.setMatrixAt(k, Z); studentsG.add(m); PR[key] = { m, n: 0 }; return m; };
+        const holders = { book: [], tiffin: [], bottle: [] };
+        for (const a of AS) { if (a.teacher || a.kind === 'watch') continue;
+          if (a.kind === 'single' || a.role === 'read' || (a.kind === 'chat' && a.r(7) < 0.25)) holders.book.push(a);
+          if (a.role === 'eat') holders.tiffin.push(a);
+          if (a.kind === 'single' || (a.kind === 'rail' && a.r(8) < 0.3)) holders.bottle.push(a); }
+        const bookGeo = new THREE.BoxGeometry(0.22, 0.035, 0.16); bookGeo.translate(0, 0, 0);
+        mkProp('book', bookGeo, aStd(0x8a2a1c), holders.book.length); mkProp('tiffin', new THREE.CylinderGeometry(0.075, 0.075, 0.12, 10), aStd(0xc9ced3, { metalness: 0.6, roughness: 0.35 }), holders.tiffin.length);
+        const btGeo = new THREE.CylinderGeometry(0.028, 0.031, 0.16, 8); mkProp('bottle', btGeo, aStd(0x2aa4c8, { roughness: 0.4 }), holders.bottle.length);
+        for (const k in holders) holders[k].forEach((a, j) => { a['p_' + k] = j; a['on_' + k] = false; });
+        // ---------- the pose on top of the still pose (called from the read of a static figure, before its matrices are made) ----------
+        const aEU = new THREE.Euler(0, 0, 0, 'YXZ'), aQ = new THREE.Quaternion(), aQ2 = new THREE.Quaternion(), aXA = new THREE.Vector3(1, 0, 0), aZQ = new THREE.Quaternion(), aMR = new THREE.Matrix4(), aDN = new THREE.Vector3(0, -1, 0), aV = new THREE.Vector3();
+        const HT = [new THREE.Vector3(), new THREE.Vector3()], HB = [0.16, 0.16];
+        const aSpeaker = (G, T) => { const slot = Math.floor(T / G.per); return { sp: Math.floor(aH(G.s + slot * 31) * G.m.length), u: T / G.per - slot, laugh: aH(G.s + slot * 53) < (lightsG.visible ? 0.15 : 0.35) ? Math.floor(aH(G.s + slot * 71) * G.m.length) : -1 }; };
+        const ACT_DAY = ['idle', 'book', 'bottle', 'lace', 'look', 'stretch', 'wave', 'book', 'idle', 'bottle'], ACT_NIGHT = ['idle', 'look', 'bottle', 'idle', 'look', 'wave'];
+        const aActivity = (a, T) => { if (AL.force && AL.force[a.i]) return { act: AL.force[a.i], u: (T * 0.1) % 1, per: 10 }; const per = 7 + a.r(9) * 4, x = T + a.r(10) * per, slot = Math.floor(x / per), u = x / per - slot, L = lightsG.visible ? ACT_NIGHT : ACT_DAY;
+          return { act: L[Math.floor(aH(a.s + slot * 17) * L.length)], u, per }; };
+        const env = (u, a, b) => aSS(u / a) * aSS((1 - u) / b);
+        const yawTo = (a, x, z) => aWrap(Math.atan2(x - a.g.position.x, z - a.g.position.z) - a.g.rotation.y);
+        AHS.alive = (f, sit, armTo, armPole) => { const a = f.al; if (!a) return;
+          try {
+            const T = AL.T, dtf = aCl(T - a.t, 0, 0.5); a.t = T; a.fresh = true; const nf = lightsG.visible ? 0.65 : 1, s0 = a.ph, rt = a.rate;
+            const breath = Math.sin(T * 1.7 * rt + s0), wsh = Math.sin(T * 0.21 * rt + s0 * 1.3), wsh2 = Math.sin(T * 0.13 + s0 * 2.1);
+            let tx = 0.012 * breath, ty = 0.22 * Math.sin(T * 0.29 * rt + s0 * 0.7) * (0.5 + 0.5 * wsh2), tz = 0.025 * wsh, py = 0.004 * breath, lean = 0, armsOwn = !a.teacher, legsOwn = !sit && !a.teacher;
+            let knee = [0.04 + 0.12 * Math.max(0, wsh), 0.04 + 0.12 * Math.max(0, -wsh)], hip = [0, 0], drop = 0.008 * Math.abs(wsh), px = 0.012 * wsh, pz = 0;
+            const st = sit ? 1 : 0;
+            for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HB[i] = 0.16; if (sit) HT[i].set(s * 0.2, -0.12 + 0.02 * breath, 0.3); else HT[i].set(s * 0.19 + 0.01 * s * wsh, -0.02 + 0.006 * breath, 0.05); }
+            let yawT = ty, body = 0;
+            // the visitor walking near: turn to look, a small wave when they first come close
+            const W = NAV.walking && NAV.walking() ? walk.pos : null; let seesV = false;
+            if (W && Math.abs(W.y - a.g.position.y) < 1.6) { const d = Math.hypot(W.x - a.g.position.x, W.z - a.g.position.z);
+              if (d < 4.5) { seesV = true; const ang = yawTo(a, W.x, W.z); if (Math.abs(ang) < 2.3) { yawT = aCl(ang * 0.6, -0.75, 0.75); body = aCl(ang - yawT, -0.6, 0.6) * (sit ? 0.3 : 1); }
+                if (d < 3.2 && T - a.wv > 12 && !a.teacher && (a.kind !== 'chat' || a.r(11) < 0.5)) a.wv = T; }
+              else if (d > 6) a.wv = Math.min(a.wv, T - 6); }
+            const k = a.kind;
+            if (!seesV && (k === 'chat' || k === 'sitc')) { const G = a.grp, S = aSpeaker(G, T + (G.sit ? 0 : 0)), sp = G.m[S.sp];
+              if (sp === a) { const g1 = env(S.u, 0.12, 0.15) * nf, hnd = a.r(12) < 0.5 ? 1 : 0;
+                // the speaker: hands move while talking, a small nod
+                for (let i = 0; i < 2; i++) { if (i !== hnd && a.r(13 + Math.floor(T / 2)) < 0.5) continue; const s = i ? 1 : -1, gx = s * 0.13 + 0.05 * Math.sin(T * 2.3 + i * 2 + s0), gy = (sit ? 0.1 : 0.18) + 0.07 * Math.sin(T * 3.1 + i + s0), gz = 0.26 + 0.05 * Math.sin(T * 2.7 + i * 3);
+                  HT[i].lerp(aV.set(gx, gy, gz), g1); }
+                tx += 0.03 * Math.sin(T * 4.2 + s0) * g1; yawT = 0.25 * Math.sin(T * 0.7 + s0); }
+              else { yawT = aCl(yawTo(a, sp.g.position.x, sp.g.position.z) * 0.75, -0.65, 0.65); if (Math.abs(yawTo(a, sp.g.position.x, sp.g.position.z)) > 2.4) yawT = 0.4 * Math.sin(T * 0.4 + s0); }
+              if (S.laugh >= 0 && G.m[S.laugh] === a) { const l = env(S.u, 0.05, 0.4) * nf; tx += (0.06 * Math.abs(Math.sin(T * 13)) - 0.08) * l; py += 0.01 * Math.abs(Math.sin(T * 13)) * l;
+                for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(s * 0.08, sit ? 0.0 : 0.1, 0.17), l * 0.8); } }
+              // the circle: a reader and one with a tiffin box
+              if (a.role === 'read') { lean = 0.3; yawT *= 0.3; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].set(s * 0.1, -0.02, 0.3); HB[i] = 0.3; } if (Math.sin(T * 0.5 + s0) > 0.97) HT[1].x -= 0.12; }
+              if (a.role === 'eat') { const e = Math.max(0, Math.sin(T * 0.9 + s0)), up = aSS((e - 0.5) * 3); HT[0].set(-0.05, -0.04, 0.28); HB[0] = 0.3; HT[1].lerp(aV.set(0.03, 0.55, 0.17), up); HT[1].lerp(aV.set(0.02, -0.02, 0.3), (1 - up) * 0.8); lean = 0.12 * (1 - up); } }
+            else if (k === 'rail') { lean = 0.32 + 0.04 * Math.sin(T * 0.3 + s0); yawT = aCl(0.4 * Math.sin(T * 0.17 + s0), -0.5, 0.5); const rh = 0.17 - 0.12 * a.rd;
+              if (a.rd < 0.8) for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].set(s * 0.17, rh, 0.3 + 0.1 * (1 - a.rd)); HB[i] = 0.5; } else lean = 0.08 + 0.03 * Math.sin(T * 0.3 + s0);
+              if (a.point) { const pc = (T * 0.11 + a.r(14)) % 1, e = env(pc < 0.25 ? pc / 0.25 : 0, 0.15, 0.25) * nf; if (e > 0) { lean -= 0.12 * e; HT[1].lerp(aV.set(0.2, 0.62, 0.62), e); HB[1] = 0.02 + 0.14 * (1 - e); } } }
+            else if (k === 'watch') { const ball = window.__lv2 && window.__lv2.B; let lx = a.lk.x, lz = a.lk.z;
+              if (a.bad) { const P2 = window.__bgStatics; if (P2 && P2[0]) { const o = Math.sin(T * 1.9 + s0 * 0.2) > 0 ? P2[0].position : P2[1].position; lx = o.x; lz = o.z; } }
+              else if (ball && typeof ball.x === 'number') { lx = ball.x; lz = ball.z; }
+              yawT = aCl(yawTo(a, lx, lz), -0.8, 0.8); body = 0;
+              const c1 = (T * 0.09 + a.r(15)) % 1, cheer = env(c1 < 0.12 ? c1 / 0.12 : 0, 0.2, 0.3) * nf, c2 = (T * 0.07 + a.r(16)) % 1, clap = env(c2 < 0.15 ? c2 / 0.15 : 0, 0.15, 0.15) * nf;
+              if (a.cheer || a.g.children[6].rotation.x < -2) { const up = Math.max(cheer, a.g.children[6].rotation.x < -2 ? 0.6 + 0.4 * Math.sin(T * 2 + s0) : 0);
+                if (up > 0) for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(s * (0.25 + 0.06 * Math.sin(T * 5 + i)), 0.88, 0.1), up); } }
+              if (clap > 0) for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(s * (0.035 + 0.05 * Math.abs(Math.sin(T * 9))), 0.24, 0.27), clap); } }
+            else if (k === 'single' && !seesV) { const A = aActivity(a, T), u = A.u, e = env(u, 0.1, 0.12) * (A.act === 'lace' ? 1 : nf);
+              if (A.act === 'book' && a.p_book !== undefined) { lean = 0.22 * e; yawT *= 1 - e; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(s * 0.1, 0.27, 0.27), e); } HB[0] = HB[1] = 0.3; if (Math.sin(T * 0.8 + s0) > 0.96) HT[1].x -= 0.1 * e; }
+              else if (A.act === 'bottle' && a.p_bottle !== undefined) { const dr = env(aCl((u - 0.25) / 0.5, 0, 1), 0.25, 0.25); HT[1].lerp(aV.set(0.17, 0.08, 0.17), e); HT[1].lerp(aV.set(0.03, 0.58, 0.16), dr); HB[1] = 0.3; tx -= 0.1 * dr; }
+              else if (A.act === 'lace') { const kd = env(u, 0.18, 0.18); yawT *= 1 - kd; drop += 0.33 * kd; lean = 0.55 * kd; hip = [0.1 * kd, -1.35 * kd]; knee = [knee[0] + (1.55 - knee[0]) * kd, knee[1] + (1.4 - knee[1]) * kd]; pz -= 0.02 * kd;
+                for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(0.06 + s * 0.06 + 0.02 * Math.sin(T * 7 + i * 2), -0.12, 0.36), kd); HB[i] = 0.2; } }
+              else if (A.act === 'stretch') { const sp = env(aCl((u - 0.2) / 0.5, 0, 1), 0.3, 0.3); tx -= 0.12 * sp; for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; HT[i].lerp(aV.set(s * 0.1, 0.95, 0.02), sp); HB[i] = 0.05; } }
+              else if (A.act === 'wave') { const wv = env(aCl((u - 0.3) / 0.35, 0, 1), 0.2, 0.2); yawT = (a.r(17) - 0.5) * 1.2 * e; HT[1].lerp(aV.set(0.3 + 0.08 * Math.sin(T * 9), 0.82, 0.1), wv); HB[1] = 0.25; }
+              else if (A.act === 'look') { yawT = 0.7 * Math.sin(T * 0.5 + s0) * e; }
+              a.act = A.act; a.ae = e; }
+            if (k === 'single' && seesV) a.act = 'idle';
+            // the visitor's wave (the right hand up, a few shakes)
+            const wvt = T - a.wv; if (wvt < 2.2 && !a.teacher) { const wv = env(wvt / 2.2, 0.2, 0.25); HT[1].lerp(aV.set(0.28 + 0.07 * Math.sin(T * 10), sit ? 0.55 : 0.8, 0.12), wv); HB[1] = 0.25; }
+            // smooth turning (the head and torso first, the whole body a little)
+            const kq = Math.min(1, dtf * 3.5); a.ty += (yawT - a.ty) * kq; a.by += (body - a.by) * Math.min(1, dtf * 2);
+            if (Math.abs(a.by) > 1e-3) f.W.multiply(aMR.makeRotationY(a.by));
+            aEU.set((sit ? 0.1 : 0) + tx + lean, a.ty, tz * (sit ? 0.3 : 1)); f.T.makeRotationFromEuler(aEU);
+            if (legsOwn) { f.P.makeTranslation(px, f.P.elements[13] > 0.5 ? 0.739 - drop + py : f.P.elements[13] + py, pz);
+              f.P.elements[13] = 0.88 * 0.84 - drop + py;
+              for (let i = 0; i < 2; i++) { f.q[i].setFromAxisAngle(aXA, hip[i] - knee[i] * 0.45); f.q[2 + i].setFromAxisAngle(aXA, knee[i]); } }
+            else f.P.elements[13] += py;
+            if (armsOwn) for (let i = 0; i < 2; i++) armTo(f, i, HT[i].x, HT[i].y, HT[i].z, aZQ, HB[i]);
+          } catch (e) { AL.err = String(e && e.stack || e); AHS.alive = null; console.warn('alive', e); }
+        };
+        // ---------- every frame: who is read again this frame (near and on screen every frame, farther less often) and where the props are ----------
+        const aFR = new THREE.Frustum(), aPM = new THREE.Matrix4(), aSP = new THREE.Sphere(), aCP = new THREE.Vector3(), aM4 = new THREE.Matrix4(), aM5 = new THREE.Matrix4(), aZ = new THREE.Matrix4().makeScale(0, 0, 0);
+        const aP = new THREE.Vector3(), aP2 = new THREE.Vector3(), aQB = new THREE.Quaternion(), aSc = new THREE.Vector3(), aQT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.6), aQT2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.35);
+        const FG = 0.88 * (0.235 + 0.04);
+        const handW = (f, i, out) => { aM4.fromArray(f.M, (7 + i) * 16); return out.set(0, -FG, 0).applyMatrix4(aM4); };
+        const setP = (key, a, on, mk) => { const P = PR[key], j = a['p_' + key]; if (j === undefined) return; if (!on) { if (a['on_' + key]) { P.m.setMatrixAt(j, aZ); P.dirty = true; a['on_' + key] = false; } return; } mk(aM5); P.m.setMatrixAt(j, aM5); P.dirty = true; a['on_' + key] = true; };
+        const bodyQ = f => { aM4.fromArray(f.M, 0); aM4.decompose(aP2, aQB, aSc); return aQB; };
+        NAV.hooks.push((dt) => {
+          if (!AHS.alive) return; const t0 = performance.now(); AL.T += dt; AL.fr++;
+          camera.updateMatrixWorld(); aPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); aFR.setFromProjectionMatrix(aPM); aCP.setFromMatrixPosition(camera.matrixWorld);
+          let due = 0; const on = studentsG.visible;
+          for (const a of AS) { const f = a.f; f.live = false; if (!on) continue; const p = a.g.position; aSP.center.set(p.x, p.y + 0.8, p.z); aSP.radius = 1.4;
+            if (!aFR.intersectsSphere(aSP)) continue; const d = aSP.center.distanceTo(aCP), m = d < 18 ? 1 : d < 40 ? 2 : d < 80 ? 3 : 5;
+            if (m === 1 || (AL.fr + a.i) % m === 0) { f.live = true; due++; } }
+          AL.due = due;
+          // the props of the students read in the last frame
+          for (const a of AS) { if (!a.fresh) continue; a.fresh = false; const f = a.f;
+            if (a.p_book !== undefined) setP('book', a, a.role === 'read' || (a.act === 'book' && a.ae > 0.25) || (a.kind === 'chat' && a.r(7) < 0.25 && a.gi !== aSpeaker(a.grp, AL.T).sp && false), M => {
+              if (a.sit) { const q = bodyQ(f); aP.set(0, 0.09, 0.27).multiply(aSc).applyQuaternion(q).add(aP2); aQB.multiply(aQT2); M.compose(aP, aQB, aSc); }
+              else { handW(f, 0, aP); handW(f, 1, aV); aP.add(aV).multiplyScalar(0.5); const q = bodyQ(f); aQB.multiply(aQT); aP.y += 0.02; M.compose(aP, aQB, aSc); } });
+            if (a.p_tiffin !== undefined) setP('tiffin', a, true, M => { const q = bodyQ(f); aP.set(-0.02, 0.06, 0.3).multiply(aSc).applyQuaternion(q).add(aP2); M.compose(aP, q, aSc); });
+            if (a.p_bottle !== undefined) setP('bottle', a, a.act === 'bottle' && a.ae > 0.2, M => { aM4.fromArray(f.M, 8 * 16); aM5.makeTranslation(0, -FG - 0.03, 0.02); M.multiplyMatrices(aM4, aM5); }); }
+          for (const k in PR) if (PR[k].dirty) { PR[k].m.instanceMatrix.needsUpdate = true; PR[k].dirty = false; }
+          AL.ms += (performance.now() - t0 - AL.ms) * 0.05; });
+        AL.n = AS.length; window.__alive = AL; AL.AS = AS; AL.PR = PR;
+      }
+    }
+    { // ===== School soundscape (job snd2): far children's chatter and the ambient games, spatial and quiet =====
+      // Everything is made with Web Audio (no files, no network) and goes into the tour's own master gain (NAV.snd.master),
+      // so the sound button (mute), a hidden tab (the context is suspended) and the music's fade-in all apply here too.
+      // The chatter is built only when children are near and taken down after a few silent seconds (overview and roofs: no nodes at all).
+      const SS_VOL = 1.0, SS_MUR = false;                                      // overall trim; SS_MUR = false keeps only the game sounds
+      const ssR0 = (a, b) => a + Math.random() * (b - a);
+      // ---------- the engine: works on any (Offline)AudioContext, so the live sound and the offline preview use the same code ----------
+      const schoolEngine = (ctx, out, seed) => {
+        let rs = (seed || 11) >>> 0;
+        const R = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        const rr = (a, b) => a + R() * (b - a), sr = ctx.sampleRate, cl = f => Math.min(f, sr * 0.45);
+        const gn = (v, dst) => { const g = ctx.createGain(); g.gain.value = v; if (dst) g.connect(dst); return g; };
+        const flt = (type, f, Q, gain) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = cl(f); b.Q.value = Q; if (gain !== undefined) b.gain.value = gain; return b; };
+        const pan = (v, dst) => { if (!ctx.createStereoPanner) return dst; const p = ctx.createStereoPanner(); p.pan.value = v; p.connect(dst); return p; };
+        const env = (p, t, peak, att, tau) => { p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + att); p.setTargetAtTime(0, t + att, tau); };
+        const osc = (w, f, t) => { const o = ctx.createOscillator(); if (typeof w === 'string') o.type = w; else o.setPeriodicWave(w); o.frequency.setValueAtTime(cl(f), t); return o; };
+        // white noise (consonants, impacts) and a smooth random drift (pitch jitter, ~25 Hz wide), 2 s each
+        const nb = ctx.createBuffer(1, sr * 2, sr); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1; }
+        const jb = ctx.createBuffer(1, sr * 2, sr); { const d = jb.getChannelData(0), a = 1 - Math.exp(-2 * Math.PI * 25 / sr); let y1 = 0, y2 = 0, m = 0;
+          for (let i = 0; i < d.length; i++) { y1 += a * (R() * 2 - 1 - y1); y2 += a * (y1 - y2); d[i] = y2; m = Math.max(m, Math.abs(y2)); } for (let i = 0; i < d.length; i++) d[i] /= m || 1; }
+        const src = (buf, t, dur) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(t, R() * 1.8); if (dur) s.stop(t + dur); return s; };
+        // glottal source: harmonics near 1/n^2 (about -12 dB per octave), so the formant filters never buzz like a sawtooth
+        const GW = (() => { const n = 40, re = new Float32Array(n), im = new Float32Array(n); for (let k = 1; k < n; k++) im[k] = 1 / (k * k); return ctx.createPeriodicWave(re, im); })();
+        const bus = gn(SS_VOL, out);
+        // children's vowels: F1, F2, F3 (Hz): uh, ah, eh, ee, oo
+        const VW = [[650, 1950, 3200], [950, 1600, 3200], [750, 2450, 3400], [420, 2950, 3700], [430, 1150, 3000]];
+        // short open-courtyard reverb: sparse early reflections 18-55 ms, then a damped tail (RT60 ~0.55 s) low-passed near 2.4 kHz
+        const courtIR = () => { const L = Math.round(sr * 0.75), b = ctx.createBuffer(2, L, sr), aL = 1 - Math.exp(-2 * Math.PI * 2400 / sr), tau = sr * 0.55 / 6.9;
+          for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let y = 0;
+            for (let i = 0; i < L; i++) { y += aL * (R() * 2 - 1 - y); d[i] = i < sr * 0.05 ? 0 : 0.5 * y * Math.exp(-(i - sr * 0.05) / tau) * Math.min(1, (i - sr * 0.05) / (sr * 0.01)); }
+            for (let k = 0; k < 6; k++) { const i = Math.round(sr * rr(0.018, 0.055)); d[i] += rr(0.25, 0.55) * (R() < 0.5 ? -1 : 1); } }
+          return b; };
+        // ---------- the chatter: 7 talkers (4 a little closer, 3 farther), each a glottal pulse through 3 formant filters ----------
+        let BED = null;
+        const bedMake = t => {
+          // summed chatter: high-pass 240 Hz, a small dip at 300-500 Hz (room for the music), low-pass 3.4 kHz, then 40% courtyard reverb
+          const mG = gn(0), hp = flt('highpass', 240, 0.7), dip = flt('peaking', 400, 1.0, -3.5), lp = flt('lowpass', 3400, 0.6), mP = pan(0, bus);
+          const conv = ctx.createConvolver(); conv.buffer = courtIR(); const wet = gn(0.4, mP), dry = gn(0.6, mP);
+          mG.connect(hp); hp.connect(dip); dip.connect(lp); lp.connect(dry); lp.connect(conv); conv.connect(wet);
+          const bn = src(nb, t, 0), bG = gn(0.09); bn.connect(bG);          // breath under the vowels, about -20 dB of the voice
+          const nodes = [mG, hp, dip, lp, mP, conv, wet, dry, bn, bG], vs = [];
+          for (let k = 0; k < 7; k++) { const near = k < 4, f0 = rr(250, 340);
+            const o = osc(GW, f0, t), js = src(jb, t, 0), jg = gn(f0 * 0.015), f1 = flt('bandpass', 650, rr(6, 9)), f2 = flt('bandpass', 1950, rr(10, 15)), f3 = flt('bandpass', 3200, rr(12, 16));
+            const g2 = gn(4), g3 = gn(6), eG = gn(0), sp = pan(near ? rr(-0.6, 0.6) : rr(-0.35, 0.35), mG);
+            js.connect(jg); jg.connect(o.frequency); o.connect(f1); o.connect(f2); o.connect(f3); bG.connect(f1); bG.connect(f2);
+            f1.connect(eG); f2.connect(g2); g2.connect(eG); f3.connect(g3); g3.connect(eG); eG.connect(sp); o.start(t);
+            vs.push({ o, f1, f2, f3, eG, sp, f0, amp: near ? rr(0.85, 1) : rr(0.3, 0.45), next: t + rr(0.1, 2.5), ex: 0 });
+            nodes.push(o, js, jg, f1, f2, f3, g2, g3, eG); if (sp !== mG) nodes.push(sp); }
+          BED = { mG, mP, nodes, vs }; return BED;
+        };
+        const bedKill = () => { if (!BED) return; for (const n of BED.nodes) { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } BED = null; };
+        // a consonant puff (20-45 ms of noise at 2.5-4.5 kHz) at the start of some syllables
+        const puff = (t, a, dst) => { const s = src(nb, t, 0.08), bp = flt('bandpass', rr(2500, 4500), 1.6), g = ctx.createGain(); env(g.gain, t, a, 0.004, rr(0.006, 0.012)); s.connect(bp); bp.connect(g); g.connect(dst); };
+        // one phrase: 3-8 syllables at 4-5.5 per second; pitch starts mid, rises 15-25% on one stressed syllable, falls at the end
+        const phrase = (v, t, ex) => {
+          const n = ex ? 2 + Math.floor(R() * 2) : 3 + Math.floor(R() * 6), st = Math.floor(R() * Math.max(1, n - 1)), per = 1 / rr(4, 5.5), f0 = v.f0 * (ex ? 1.22 : 1);
+          let tt = t, w = VW[Math.floor(R() * 5)];
+          for (let i = 0; i < n; i++) {
+            const d = per * rr(0.85, 1.15), last = i === n - 1, up = ex ? 1 + 0.12 * i : i === st ? rr(1.15, 1.25) : last ? rr(0.8, 0.85) : 1 - 0.03 * i / n;
+            w = VW[Math.floor(R() * 5)]; const a = v.amp * (i === st ? 1 : rr(0.6, 0.85)) * (ex ? 0.9 : 1);
+            v.o.frequency.setTargetAtTime(cl(f0 * up), tt, 0.03);
+            v.f1.frequency.setTargetAtTime(cl(w[0]), tt, 0.015); v.f2.frequency.setTargetAtTime(cl(w[1]), tt, 0.015); v.f3.frequency.setTargetAtTime(cl(w[2]), tt, 0.015);
+            v.eG.gain.setTargetAtTime(a, tt, 0.009);                                           // ~25 ms soft attack
+            v.eG.gain.setTargetAtTime(last ? 0 : a * 0.3, tt + d - 0.055, last ? 0.022 : 0.015);  // 40-70 ms release, joined syllables
+            if (R() < 0.35) puff(tt, a * 0.25, v.sp);
+            tt += d;
+          }
+          return tt;
+        };
+        // calm: 1 = day (busy), lower = evening, Diwali night. It sets how many children talk and how long they pause.
+        const bedRun = (now, until, calm) => {
+          if (!BED) return; const nOn = Math.max(2, Math.round(7 * calm));
+          for (let k = 0; k < BED.vs.length; k++) { const v = BED.vs[k]; if (v.next < now) v.next = now + rr(0.05, 0.6);
+            while (v.next < until) { if (k >= nOn) { v.next += 1.0; continue; }
+              const end = phrase(v, v.next, false); v.end = end; v.next = end + rr(0.5, 1.8) / Math.max(0.4, calm); } }
+        };
+        const bedSet = (t, lvl, p, cut) => { if (!BED) return; BED.mG.gain.setTargetAtTime(lvl * MUR_K, t, 0.35); if (BED.mP.pan) BED.mP.pan.setTargetAtTime(p, t, 0.35); };
+        // a lively moment: 2-3 children start a short rising call together, deep in the courtyard reverb (no solo laugh)
+        const swell = t => { if (!BED) return; const vs = BED.vs.filter(v => (v.end || 0) < t && v.next > t + 0.5).slice(0, 2 + Math.floor(R() * 2));
+          for (const v of vs) { const t1 = t + rr(0, 0.12); const end = phrase(v, Math.max(t1, ctx.currentTime + 0.01), true); v.next = Math.max(v.next, end + rr(0.6, 1.4)); } };
+        const MUR_K = 0.032, EV_K = 1.4;
+        // ---------- short sounds: start time, amplitude, pan, low-pass cut (distance); all through a 165 Hz high-pass ----------
+        const tail = (a, p, c) => { const g = gn(a * EV_K), hp = flt('highpass', 165, 0.7), lp = flt('lowpass', c, 0.6); g.connect(hp); hp.connect(lp); lp.connect(pan(p, bus)); return g; };
+        const ping = (g, type, f0, f1, glide, t, v, tau) => { const o = osc(type, f0, t), e = ctx.createGain(); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(cl(f1), t + glide); env(e.gain, t, v, 0.001, tau); o.connect(e); e.connect(g); o.start(t); o.stop(t + 0.002 + tau * 7); };
+        const burst = (g, t, f, Q, v, tau, type) => { const s = src(nb, t, tau * 8 + 0.02), b = flt(type || 'bandpass', f, Q), e = ctx.createGain(); env(e.gain, t, v, 0.001, tau); s.connect(b); b.connect(e); e.connect(g); return b; };
+        const rimHit = (g, t, k) => { for (const [f, v, tau] of [[480, 0.11, 0.09], [1140, 0.08, 0.075], [1890, 0.05, 0.035], [2760, 0.035, 0.028], [3920, 0.025, 0.022]]) ping(g, 'sine', f * rr(0.99, 1.01), f * rr(0.99, 1.01), 0.01, t, v * k, tau); burst(g, t, 3500, 1, 0.35 * k, 0.003); };
+        const EV = {
+          // basketball: concrete slap + the hollow rubber ring (310 -> 195 Hz, and a mode near 460 Hz) + a quiet ground thump
+          bounce: (t, a, p, c) => { const g = tail(a * rr(0.7, 1), p, c); burst(g, t, rr(1400, 2800), 1.2, 0.7, 0.003);
+            ping(g, 'triangle', 310, 195, 0.03, t, 0.32, 0.045); ping(g, 'sine', rr(440, 480), rr(430, 470), 0.03, t, 0.13, 0.022); ping(g, 'sine', 110, 65, 0.04, t, 0.12, 0.025); },
+          // rim: backboard thump + 5 inharmonic iron partials + a click, then a small second rattle
+          rim: (t, a, p, c) => { const g = tail(a, p, c); burst(g, t, 230, 1.5, 0.6, 0.015); rimHit(g, t, 1); rimHit(g, t + rr(0.15, 0.22), 0.32); },
+          // net: a downward-sweeping noise band 3.8 -> 1.4 kHz and a soft nylon snap
+          swish: (t, a, p, c) => { const g = tail(a, p, c), s = src(nb, t, 0.4), b = flt('bandpass', 3800, 2.5), e = ctx.createGain(); b.frequency.setValueAtTime(cl(3800), t); b.frequency.exponentialRampToValueAtTime(1400, t + 0.17);
+            e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(0.9, t + 0.015); e.gain.setTargetAtTime(0, t + 0.05, 0.05); s.connect(b); b.connect(e); e.connect(g); ping(g, 'triangle', 780, 700, 0.02, t, 0.12, 0.008); },
+          // shuttle: a crisp cork tick + a short string-bed ring (520 and 1080 Hz, 5% drop)
+          pock: (t, a, p, c) => { const g = tail(a, p, c); burst(g, t, rr(2200, 4500), 1.5, 0.9, 0.0018); ping(g, 'sine', 520, 494, 0.03, t, 0.11, 0.012); ping(g, 'sine', 1080, 1026, 0.03, t, 0.07, 0.01); },
+          slap: (t, a, p, c) => { const g = tail(a, p, c); burst(g, t, 1300, 1.0, 0.9, 0.006); ping(g, 'triangle', 260, 170, 0.03, t, 0.2, 0.03); },
+          thud: (t, a, p, c) => { const g = tail(a, p, c); burst(g, t, 1800, 1.2, 0.5, 0.003); ping(g, 'triangle', 240, 160, 0.03, t, 0.22, 0.035); },
+          tick: (t, a, p, c) => { const g = tail(a, p, c); burst(g, t, 2600, 0.8, 0.9, 0.004, 'highpass'); },
+          boing: (t, a, p, c) => { const g = tail(a, p, c); ping(g, 'sine', 180, 260, 0.16, t, 0.2, 0.08); ping(g, 'triangle', 520, 700, 0.12, t, 0.03, 0.05); },
+          swell: t => swell(t)
+        };
+        return { bus, bedMake, bedKill, bedRun, bedSet, EV, get bed() { return BED; } };
+      };
+
+      // ---------- live: where the listener is, how many children are near, and what the ambient games do ----------
+      const ssV = new THREE.Vector3(), SP = { a: 0, p: 0, c: 0 };
+      // spatial helper: amplitude (1 at <= ref m, then 1/d, faded out to 0 at max m), pan from the camera's right, and a darker sound far away
+      const ssL = () => (NAV.walking() ? walk.pos : camera.position);
+      const ssAt = (x, y, z, ref, max) => {
+        const L = ssL(), dx = x - L.x, dy = (y - L.y) * 1.6, dz = z - L.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d >= max) { SP.a = 0; return SP; }
+        const u = Math.max(0, Math.min(1, (max - d) / (max * 0.3))), e = camera.matrixWorld.elements, h = Math.hypot(dx, dz) || 1;
+        SP.a = Math.min(1, ref / Math.max(d, 0.5)) * u * u * (3 - 2 * u);
+        SP.p = Math.max(-0.85, Math.min(0.85, (dx * e[0] + dz * e[2]) / h * 0.8 * Math.min(1, h / 2)));
+        SP.c = 6000 / (1 + d / 9); return SP;
+      };
+      const SSt = { eng: null, ctx: null, lvl: 0, pan: 0, cut: 1800, idle: 0, acc: 0, vox: ssR0(6, 14), log: null, bedLog: null, ms: 0, prof: false, calm: 1,
+        dk: null, bmode: '', bvy: 0, bft: 0, bkind: '', bfT: 0, vfT: 0, vst: '', rope: 0, kids: null, kidK: null };
+      const ssOK = () => { const s = NAV.snd; return !!(s && s.ctx && s.master && s.live && !s.muted && s.ctx.state === 'running'); };
+      // one short sound at a world position (ambient games: only within max metres); logged for the offline preview
+      const ssEv = (name, x, y, z, amp, ref, max) => {
+        if (!studentsG.visible) return; const P = ssAt(x, y, z, ref, max); if (P.a < 0.004) return;
+        const a = 0.7 * amp * P.a * (1 - 0.4 * (NAV.weather ? NAV.weather.rain || 0 : 0));
+        if (SSt.log) SSt.log.push([name, SSt.t, a, P.p, P.c]);
+        if (!SSt.eng || !ssOK()) return; const ctx = SSt.ctx; try { SSt.eng.EV[name](ctx.currentTime + 0.01, a, P.p, P.c); } catch (e) {}
+      };
+      const ssCrowd = () => { // the murmur level from the children near the listener (moving students plus the busy places)
+        const LP = window.__lvPeople, L2 = window.__lv2, L = ssL(), e = camera.matrixWorld.elements; let w = 0, px = 0;
+        const add = (x, z, k) => { const dx = x - L.x, dz = z - L.z, h2 = dx * dx + dz * dz, dy = Math.max(0, L.y - 1.2) * 1.6, q = k / (1 + (h2 + dy * dy) / 36); w += q; const h = Math.sqrt(h2) || 1; px += q * (dx * e[0] + dz * e[2]) / h; };
+        if (LP && LP.moving) for (const a of LP.moving) if (a.g) add(a.g.position.x, a.g.position.z, 1);
+        if (L2 && L2.ACT) for (const A of L2.ACT) if (A.on) add(A.c.x, A.c.z, A.figs ? A.figs.length * 0.8 : 3);
+        if (L2 && L2.BB && L2.BB.P) add(L2.ACT[0].c.x, L2.ACT[0].c.z, 2);   // the watchers round the court
+        return { w, p: w > 1e-4 ? px / w : 0 };
+      };
+      NAV.hooks.push(dt => {
+        const t0 = SSt.prof ? performance.now() : 0; SSt.t = (SSt.t || 0) + dt;
+        const s = NAV.snd; if (SSt.ctx && (!s || s.ctx !== SSt.ctx || SSt.ctx.state === 'closed')) { SSt.ctx = null; SSt.eng = null; }
+        const ok = ssOK(), stu = studentsG.visible;
+        if (ok && !SSt.eng) { SSt.ctx = s.ctx; try { SSt.eng = schoolEngine(s.ctx, s.master, (Math.random() * 1e9) | 0); } catch (e) { SSt.eng = null; } }
+        // ---- the murmur, every 0.25 s ----
+        if ((SSt.acc -= dt) <= 0) { SSt.acc = 0.25;
+          const m = s ? s.mode : 'day', rain = NAV.weather ? NAV.weather.rain || 0 : 0, bgOn = !!(NAV.bg && NAV.bg.on);
+          SSt.calm = (m === 'night' ? 0.35 : m === 'evening' ? 0.6 : 1) * (1 - 0.5 * rain);
+          const C = stu ? ssCrowd() : { w: 0, p: 0 };
+          let lvl = (1 - Math.exp(-C.w / 5)) * (m === 'night' ? 0.4 : m === 'evening' ? 0.7 : 1) * (1 - 0.6 * rain) * (bgOn ? 0.75 : 1);
+          if (NAV.walking() && walk.pos.y > 7.5) lvl *= 0.35;                          // on a roof the walls and edge block most of it
+          SSt.lvl = lvl; SSt.pan = Math.max(-0.7, Math.min(0.7, C.p * 0.8)); SSt.cut = 900 + 1500 * Math.min(1, C.w / 8);
+          if (SSt.bedLog) SSt.bedLog.push([SSt.t, lvl, SSt.pan, SSt.cut, SSt.calm]);
+          if (SSt.eng && ok) { const E = SSt.eng, now = s.ctx.currentTime;
+            if (SS_MUR && lvl > 0.01 && !E.bed) { E.bedMake(now); SSt.idle = 0; }
+            if (E.bed) { E.bedSet(now, lvl, SSt.pan, SSt.cut); E.bedRun(now, now + 0.6, SSt.calm);
+              if (lvl < 0.004) { if ((SSt.idle += 0.25) > 3) E.bedKill(); } else SSt.idle = 0; } }
+          else if (SSt.eng && SSt.eng.bed && !ok && (!s || s.muted)) { SSt.eng.bedKill(); }
+          // now and then 2-3 children call out together, deep in the courtyard reverb (part of the chatter, so it needs the chatter)
+          if ((SSt.vox -= 0.25) <= 0) { SSt.vox = ssR0(14, 32) / Math.max(0.3, SSt.calm);
+            if (SS_MUR && lvl > 0.08) { if (SSt.log) SSt.log.push(['swell', SSt.t, 1, 0, 0]); if (SSt.eng && ok && SSt.eng.bed) try { SSt.eng.EV.swell(s.ctx.currentTime + 0.05); } catch (e) {} } }
+        }
+        // ---- the ambient games (read only; nothing here changes them) ----
+        if (stu) {
+          const L2 = window.__lv2, B = L2 && L2.B, BB = L2 && L2.BB, own = !!(NAV.bb && NAV.bb.on);
+          if (B && BB && L2.ACT && L2.ACT[0] && L2.ACT[0].on && !own) {
+            const h = BB.h; if (h && h.pose === 'dribble' && B.mode === 'held') { const k = Math.floor(B.dph + 0.5); if (SSt.dk !== null && k !== SSt.dk) ssEv('bounce', B.x, 0.1, B.z, 0.45, 4, 25); SSt.dk = k; } else SSt.dk = null;
+            if (B.mode === 'loose' && SSt.bvy < -0.9 && B.vy > 0) ssEv('bounce', B.x, 0.1, B.z, 0.5 * Math.min(1, -SSt.bvy / 5), 4, 25);
+            if (SSt.bmode === 'fly' && B.mode === 'loose') { if (SSt.bkind === 'make') { ssEv('swish', B.x, B.y, B.z, 0.35, 4, 25); if (Math.random() < 0.35) ssEv('rim', B.x, B.y, B.z, 0.3, 4, 25); } else ssEv('rim', B.x, B.y, B.z, 0.55, 4, 25); }
+            SSt.bmode = B.mode; SSt.bkind = B.kind; SSt.bvy = B.vy;
+            const RA = L2.ACT[3], rope = RA && RA.extra; if (rope && RA.on) { const th = rope.rotation.x % (Math.PI * 2); if (th < SSt.rope - 3) ssEv('tick', RA.c.x, 0.1, RA.c.z, 0.22, 3, 18); SSt.rope = th; }
+          }
+          const L3 = window.__lv3;
+          if (L3 && L3.BF && !(NAV.bg && NAV.bg.on)) { const f = L3.BF; if (f.t < SSt.bfT - 0.02 && f.kind === 'shot') ssEv('pock', f.p0.x, f.p0.y, f.p0.z, 0.4, 4, 25); SSt.bfT = f.t; }
+          if (L3 && L3.VF && L3.VB && !(NAV.vb && NAV.vb.on)) { const f = L3.VF;
+            if (f.t < SSt.vfT - 0.02 && f.kind !== 'roll' && f.kind !== 'throw') ssEv('slap', f.p0.x, f.p0.y, f.p0.z, f.kind === 'hit' || f.kind === 'kill' ? 0.6 : f.kind === 'set' ? 0.3 : 0.45, 4, 25);
+            if (L3.VB.st === 'dead' && SSt.vst !== 'dead') ssEv('thud', f.p0.x, 0.1, f.p0.z, 0.45, 4, 25);
+            SSt.vfT = f.t; SSt.vst = L3.VB.st; }
+          if (!SSt.kids) { const LP = window.__lvPeople; SSt.kids = LP && LP.AG ? LP.AG.filter(a => a.kind === 'jump') : []; SSt.kidK = SSt.kids.map(a => Math.floor(a.jt || 0)); }
+          for (let i = 0; i < SSt.kids.length; i++) { const a = SSt.kids[i], k = Math.floor(a.jt || 0); if (k !== SSt.kidK[i]) { SSt.kidK[i] = k; ssEv('boing', a.g.position.x, 0.6, a.g.position.z, 0.3, 3, 22); } }
+        }
+        if (SSt.prof) SSt.ms += performance.now() - t0;
+      });
+      // for tests and the preview files: the same engine rendered offline from a recorded bed and event log
+      NAV.school = { st: SSt, engine: schoolEngine,
+        render(sec, bedLog, evLog, seed, parts) { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, oc = new OC(2, Math.round(sr * sec), sr), m = oc.createGain();
+          const P = parts || { bed: SS_MUR, ev: true }; m.gain.value = 0.6; m.connect(oc.destination); const E = schoolEngine(oc, m, seed || 5);
+          if (P.bed) { E.bedMake(0); for (let t = 0; t < sec; t += 0.25) { let b = bedLog[0]; for (const x of bedLog) if (x[0] - bedLog[0][0] <= t) b = x;
+              for (const [n, u] of evLog) if (n === 'swell' && u >= t && u < t + 0.25 && u < sec - 1.5) E.EV.swell(u); E.bedSet(t, b[1], b[2], b[3]); E.bedRun(t, t + 0.6, b[4]); } }
+          if (P.ev) for (const [n, t, a, p, c] of evLog) if (n !== 'swell' && t < sec - 0.5 && E.EV[n]) E.EV[n](t, a, p, c);
+          return oc.startRendering(); } };
     }
     //@slot-js
     let clockT = 0;
