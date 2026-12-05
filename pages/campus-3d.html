@@ -1145,38 +1145,39 @@
   for (const [x, z] of [[SR.x1 + 0.2, SR.z2 - 0.2], [SR.x2 - 0.2, SR.z2 - 0.2], [SR.x1 + 0.2, SR.z1 + 0.2], [SR.x2 - 0.2, SR.z1 + 0.2]])
     for (const d of [-0.07, 0.07]) cyl(x + d, SR.y2 + 0.22, z, 0.016, 0.7, M.steel, building, 5);
   // ---------- Inner staircase of the old building (st, from the owner's photo and drawing, 5 Dec 2026) ----------
-  // One long flight inside the upper verandah, against the classroom wall, rises toward the gate end to a landing just
-  // below the roof slab under the stair room; a short flight then turns toward the back and comes up through the roof
-  // slab into the stair room. The stair room's door on its back wall (owner's mark) opens onto the roof.
+  // One long flight inside the upper verandah, along its FRONT (against the railing, just behind the pillars; owner, 5 Dec:
+  // "touched to railing, not wall"), rises toward the gate end to a landing below the roof slab under the stair room;
+  // a short flight then turns toward the back, crosses above the verandah ceiling and comes up through the roof slab into
+  // the stair room, whose door on its back wall (owner's mark) opens onto the roof. The verandah walk passes behind the flight.
   // Everything is written from SR, so it stays under the stair room when CL / SC change.
   {
-    const r = (ROOF - F2) / 30, T = 0.3, xL1 = SR.x1 + 1.5, xL2 = SR.x1 + 2.8, z1 = -VER - 0.02, z2 = -1.5;
+    const r = (ROOF - F2) / 30, T = 0.3, xL1 = SR.x1 + 1.5, xL2 = SR.x1 + 2.8, z1 = -1.74, z2 = -0.52, zW = SR.z2 - 0.2, iF = 18;
     const S = { r, T, xL1, xL2, xF: xL2 + 24 * T, z1, z2, yL: F2 + 25 * r, zS: z1 - 4 * T, hx1: SR.x1 + 1.45, hx2: SR.x1 + 2.85, hxE: SR.x1 + 5.85, cxE: SR.x1 + 8.3, dx1: SR.x1 + 1.55, dx2: SR.x1 + 2.75, nz1: -2.3, nz2: -1.2, yD: ROOF + 2.25, sx: STAIR_X, xe: XE };
     window.__stStairs = { old: S };
     const tr = mat(0xa9a59c, { roughness: 0.95 }), rg = mat(0xb4b0a7, { roughness: 0.95 }), so = mat(0x93918b, { roughness: 1 }), red = mat(0x9c3b31);
-    // openings: roof slab over the flight's top and the short flight; verandah ceiling over the upper half; a notch in the wall for the short flight
-    building.remove(stRoofSlab); stCutBox(XS, XE, ROOF - 0.35, ROOF, -DEPTH, 0.0, M.grey, [[S.hx1, S.hxE, -VER - 0.05, -1.45], [S.hx1, S.hx2, S.zS, -VER - 0.05]]);
-    building.remove(stBandCeil); stCutBox(XS, XE, BAND, BAND + 0.04, -VER, 0, M.white, [[S.hx1, S.cxE, -VER, -1.45]]);
-    boxAt(S.hx1, S.cxE, BAND, ROOF - 0.35, -1.47, -1.43, M.wall); boxAt(S.cxE - 0.04, S.cxE, BAND, ROOF - 0.35, -VER, -1.45, M.wall); boxAt(S.hx1 - 0.04, S.hx1, BAND, ROOF - 0.35, -VER, -1.45, M.wall);
-    building.remove(stUpWall); stBoxMinus(XS, XE, F2, ROOF - 0.35, -DEPTH, -VER - 0.05, M.wall, [S.hx1, S.hx2, 7.55, ROOF - 0.35, S.zS, -VER - 0.05]);
-    // the classroom wall behind the low part of the flight: no door there (the flight covers it); a window stays where it clears the flight
-    { const plain = {}, tx = win => plain[win] || (plain[win] = mat(0xffffff, { map: tex(canvas(1024, 800, (g, w, h) => {
-        g.fillStyle = '#9c4234'; g.fillRect(0, 0, w, h); g.fillStyle = '#a3b8cb'; g.fillRect(0, 0, w, 80); g.fillStyle = '#7d3327'; g.fillRect(0, h - 40, w, 40);
-        if (win) grillWin(g, 560, 322, 360, 278, { frame: '#d5dbe0', glass: '#2d373f' }); ceilShade(g, w, h); })) }));
-      const yN = x => x >= S.xF ? F2 : F2 + r + (S.xF - x) / T * r;
-      for (const p of stUpBays) { const bx = p.position.x - BAY / 2; if (bx + BAY <= S.xL2 + 1.2 || bx >= S.xF) continue; p.material = tx(yN(bx + 2.19) < 4.9); } }
-    // the long flight: grey treads, red side, darker underside
+    // openings: the verandah ceiling over the flight's upper half; the roof slab behind the stair room's front wall and over
+    // the short flight; a notch in the classroom wall where the short flight ends; small walls close the space above the ceiling
+    building.remove(stRoofSlab); stCutBox(XS, XE, ROOF - 0.35, ROOF, -DEPTH, 0.0, M.grey, [[S.hx1, S.hxE, z1, zW], [S.hx1, S.hx2, S.zS, z1]]);
+    building.remove(stBandCeil); stCutBox(XS, XE, BAND, BAND + 0.04, -VER, 0, M.white, [[S.hx1, S.cxE, z1, z2]]);
+    const cav = (a, b, c, d) => boxAt(a, b, BAND + 0.04, ROOF - 0.35, c, d, M.wall);
+    cav(S.hx1, S.cxE, z2, z2 + 0.04); cav(S.hx1 - 0.04, S.hx1, z1, z2); cav(S.cxE - 0.04, S.cxE, z1, z2);
+    cav(S.hx1, xL1, z1 - 0.04, z1); cav(xL2, S.cxE, z1 - 0.04, z1); cav(xL1 - 0.04, xL1, -VER - 0.05, z1); cav(xL2, xL2 + 0.04, -VER - 0.05, z1);
+    building.remove(stUpWall); stBoxMinus(XS, XE, F2, ROOF - 0.35, -DEPTH, -VER - 0.05, M.wall, [S.hx1, S.hx2, 7.3, ROOF - 0.35, S.zS, -VER - 0.05]);
+    // the long flight: grey treads, red side, lighter underside
     const SL = [rg, rg, tr, so, red, rg];
     for (let i = 1; i < 25; i++) { const a = S.xF - i * T; boxAt(a, a + T, F2 + (i - 1) * r - 0.01, F2 + i * r, z1, z2, SL); }
     stWaist([S.xF, F2], [xL2, F2 + 24 * r], 0.2, [z1, z2], [rg, rg, rg, so, red, rg], building, false);
-    boxAt(xL1, xL2, S.yL - 0.22, S.yL, z1, z2, [rg, rg, tr, so, red, rg]);
-    for (let j = 1; j < 5; j++) boxAt(xL1, xL2, 7.55, S.yL + j * r, z1 - j * T, z1 - (j - 1) * T, [rg, rg, tr, so, rg, rg]);
-    // a thin dark railing on the open side of the flight and the landing, and round the opening in the stair room floor
-    const zr = z2 + 0.03, rail = (a, b, h) => { railPanel(a, b, h, pipeRailM); bar([a[0], a[1] + h, a[2]], [b[0], b[1] + h, b[2]], 0.025, M.rail); };
-    rail([S.xF, F2 + r, zr], [xL2, S.yL, zr], 0.9); rail([xL2, S.yL, zr], [xL1, S.yL, zr], 0.9);
+    boxAt(xL1, xL2, S.yL - 0.22, S.yL, z1, zW, [rg, rg, tr, so, red, rg]);
+    // where the flight rises behind the stair room's front wall, that wall comes down onto the steps (above the ceiling, hidden from the courtyard)
+    for (let i = iF; i < 25; i++) { const a = S.xF - i * T; boxAt(a, a + T, F2 + i * r, ROOF - 0.35, zW, z2, M.wall); }
+    boxAt(xL1, xL2, S.yL - 0.22, ROOF - 0.35, zW, z2, M.wall);
+    for (let j = 1; j < 5; j++) boxAt(xL1, xL2, 7.3, S.yL + j * r, z1 - j * T, z1 - (j - 1) * T, [rg, rg, tr, so, rg, rg]);
+    // a thin dark railing on the open (classroom) side of the flight, and round the opening in the stair room floor
+    const zr = z1 - 0.03, rail = (a, b, h) => { railPanel(a, b, h, pipeRailM); bar([a[0], a[1] + h, a[2]], [b[0], b[1] + h, b[2]], 0.025, M.rail); };
+    rail([S.xF, F2 + r, zr], [xL2, S.yL, zr], 0.9);
     boxAt(S.xF - 0.04, S.xF + 0.04, F2, F2 + r + 0.93, zr - 0.04, zr + 0.04, M.rail);
-    rail([S.hx1 - 0.03, ROOF, S.zS], [S.hx1 - 0.03, ROOF, -1.45], 0.95); rail([S.hx2 + 0.03, ROOF, S.zS], [S.hx2 + 0.03, ROOF, -VER - 0.08], 0.95);
-    rail([S.hx2 + 0.03, ROOF, -VER - 0.08], [S.hxE + 0.03, ROOF, -VER - 0.08], 0.95); rail([S.hxE + 0.03, ROOF, -VER - 0.08], [S.hxE + 0.03, ROOF, -1.12], 0.95);
+    rail([S.hx1 - 0.03, ROOF, S.zS], [S.hx1 - 0.03, ROOF, zW - 0.02], 0.95); rail([S.hx2 + 0.03, ROOF, S.zS], [S.hx2 + 0.03, ROOF, z1 - 0.03], 0.95);
+    rail([S.hx2 + 0.03, ROOF, z1 - 0.03], [S.hxE + 0.03, ROOF, z1 - 0.03], 0.95); rail([S.hxE + 0.03, ROOF, z1 - 0.03], [S.hxE + 0.03, ROOF, zW - 0.02], 0.95);
     // the stair room is a hollow room now: four walls, a roof slab, the door on its back wall (owner's mark) and an opening on the gate-end side
     building.remove(stSRBox); const srM = stSRBox.material, t = 0.2;
     boxAt(SR.x1, SR.x2, ROOF, SR.y2, SR.z2 - t, SR.z2, srM);
@@ -1421,42 +1422,44 @@
     planeAt((NX1 + NX2) / 2, (PL + NR) / 2, NZB + 0.02, NX2 - NX1, NR - PL, mat(0xffffff, { map: nbBack }), 0, NG);
     boxAt(NX1, NX2, F2 - 0.42, F2 - 0.3, NZB, NZB + 0.55, band, NG).rotation.x = 0.16;
     for (const x of [NX1 - 0.01, NX2 + 0.01]) planeAt(x, (PL + NR) / 2, (NZF + NV + NZB) / 2, NZB - NZF - NV, NR - PL, mat(0xffffff, { map: tex(canvas(256, 256, (g, w, h) => { g.fillStyle = '#9fb4c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#e2b400'; g.fillRect(0, h * 0.47, w, 8); g.fillStyle = '#ffffff'; g.fillRect(90, 40, 76, 60); g.fillRect(90, 170, 76, 60); })), side: THREE.DoubleSide }), x < 0 ? -Math.PI / 2 : Math.PI / 2, NG);
-    // ---------- New building staircase (st, from the owner's photo and sketch, 5 Dec 2026) ----------
-    // A stair hall in the bay in front of the back tower (the tank / stair room), open to both verandahs. Two dog-legs stacked
-    // in the same bay: from each floor a flight goes up toward the back (home-end half), a landing, and a flight comes back
-    // toward the front (gate-end half) to the next floor. The top one comes out on the roof through a door in a small
-    // stair room ("mumty") over the hall, joined to the tower. Built in this group's own units (lifted by NB_LIFT, scaled
-    // by NB_SY), so every step is a normal step for the walker.
+    // ---------- New building staircase (st, from the owner's photo, sketch and his corrections, 5 Dec 2026) ----------
+    // A stair hall in the bay in front of the back tower (the tank / stair room), open to both verandahs. From the 1st floor a
+    // flight goes up toward the back on the gate-end half (on the RIGHT as seen from the courtyard), a landing, and a flight
+    // comes back on the home-end half to the 2nd floor. From the 2nd floor four steps and a walkway on the gate-end half lead
+    // back into the tower, where one flight climbs to the roof; the tower's door toward the courtyard opens onto the roof.
+    // Built in this group's own units (lifted by NB_LIFT, scaled by NB_SY), so every step is a normal step for the walker.
     {
       const TSx = 3.93 * Math.round((26 - NX1) / (66.74 - NX1) * NBL / 3.93), iH = Math.round((23.2 + TSx - NX1) / 3.93);   // TSx: the tower's shift, the same expression as TS in the cycle-parking block
-      const hx1 = NX1 + iH * 3.93 + 0.22, hx2 = NX1 + (iH + 1) * 3.93 - 0.22, xm = (hx1 + hx2) / 2, hz1 = NZF + NV + 0.05, hz2 = 31, T = 0.28, TOPl = NR + 2.5 / NB_SY;
+      const hx1 = NX1 + iH * 3.93 + 0.22, hx2 = NX1 + (iH + 1) * 3.93 - 0.22, xm = (hx1 + hx2) / 2, hz1 = NZF + NV + 0.05, hz2 = 31, T = 0.28;
+      const LA = [hx1, xm - 0.1], LB = [xm + 0.1, hx2], f1 = PL + 0.02, r1 = (F2 - f1) / 20, r2 = (NR - F2) / 20, yW = F2 + 5 * r2, zT = hz2 + 0.2 + 14 * T;
       const W = y => NB_LIFT + y * NB_SY;
-      window.__stStairs = Object.assign(window.__stStairs || {}, { nb: { x1: hx1, x2: hx2, z1: hz1 + CW, z2: hz2 + CW, y1: W(PL + 0.02), y3: W(NR), bay: iH } });
+      window.__stStairs = Object.assign(window.__stStairs || {}, { nb: { x1: 23.2 + TSx, x2: 28.8 + TSx, z1: hz1 + CW, z2: 38.4 + CW, y1: W(f1), y3: W(NR), bay: iH, lane: LA, xm, yW: W(yW), zT: zT + CW, zf: hz2 + CW } });
       NG.remove(stNbWall, stNbF2, stNbRoof);
-      stBoxMinus(NX1, NX2, PL, NR - 0.35, NZF + NV + 0.05, NZB, wallC, [hx1, hx2, PL, NR - 0.35, hz1, hz2], NG);
-      for (const [y1, y2] of [[F2 - 0.3, F2], [NR - 0.35, NR]]) stCutBox(NX1, NX2, y1, y2, NZF - 0.3, NZB + 0.15, M.grey, [[hx1, hx2, hz1, hz2]], NG);
+      const blk = (a, b, c, d) => boxAt(a, b, PL, NR - 0.35, c, d, wallC, NG);
+      blk(NX1, hx1, NZF + NV + 0.05, NZB); blk(hx2, NX2, NZF + NV + 0.05, NZB);
+      stBoxMinus(hx1, hx2, PL, NR - 0.35, hz2, NZB, wallC, [LA[0], LA[1], yW - 0.3, NR - 0.35, hz2, zT], NG);
+      stCutBox(NX1, NX2, F2 - 0.3, F2, NZF - 0.3, NZB + 0.15, M.grey, [[hx1, hx2, hz1, hz2]], NG);
+      stCutBox(NX1, NX2, NR - 0.35, NR, NZF - 0.3, NZB + 0.15, M.grey, [[LA[0], LA[1], hz2 + 0.2, zT]], NG);
       for (const p of stNbBays) if (Math.abs(p.position.x - (NX1 + iH * 3.93 + 1.965)) < 0.1) NG.remove(p);
-      const cream = mat(0xece4d0), dado = mat(0x7a2c2a), tr = mat(0xa9a59c, { roughness: 0.95 }), rg = mat(0xb4b0a7, { roughness: 0.95 }), so = mat(0x93918b, { roughness: 1 }), SM = [rg, rg, tr, so, rg, rg];
-      for (const [x, ry] of [[hx1 + 0.01, Math.PI / 2], [hx2 - 0.01, -Math.PI / 2]]) for (const y0 of [PL, F2]) { planeAt(x, (y0 + (y0 === PL ? F2 : NR - 0.35)) / 2, (hz1 + hz2) / 2, hz2 - hz1, (y0 === PL ? F2 : NR - 0.35) - y0, cream, ry, NG); planeAt(x + (ry > 0 ? 0.005 : -0.005), y0 + 0.6, (hz1 + hz2) / 2, hz2 - hz1, 1.2, dado, ry, NG); }
-      planeAt((hx1 + hx2) / 2, (PL + TOPl) / 2, hz2 - 0.01, hx2 - hx1, TOPl - PL, cream, Math.PI, NG);
+      const cream = mat(0xece4d0), dado = mat(0x7a2c2a), tr = mat(0xa9a59c, { roughness: 0.95 }), rg = mat(0xb4b0a7, { roughness: 0.95 }), so = mat(0x93918b, { roughness: 1 }), SM = [rg, rg, tr, so, rg, rg], WM = [rg, rg, rg, so, rg, rg];
+      for (const [x, ry] of [[hx1 + 0.01, Math.PI / 2], [hx2 - 0.01, -Math.PI / 2]]) for (const [y0, y1] of [[PL, F2], [F2, NR - 0.35]]) { planeAt(x, (y0 + y1) / 2, (hz1 + hz2) / 2, hz2 - hz1, y1 - y0, cream, ry, NG); planeAt(x + (ry > 0 ? 0.005 : -0.005), y0 + 0.6, (hz1 + hz2) / 2, hz2 - hz1, 1.2, dado, ry, NG); }
+      planeAt((LB[0] + hx2) / 2, (PL + NR - 0.35) / 2, hz2 - 0.01, hx2 - LB[0], NR - 0.35 - PL, cream, Math.PI, NG);
+      planeAt((hx1 + LB[0]) / 2, (PL + yW - 0.3) / 2, hz2 - 0.01, LB[0] - hx1, yW - 0.3 - PL, cream, Math.PI, NG);
       const rail = (a, b, h) => { railPanel(a, b, h, pipeRailM, NG); bar([a[0], a[1] + h, a[2]], [b[0], b[1] + h, b[2]], 0.03, M.steel, NG); };
-      for (const [y0, y1] of [[PL + 0.02, F2], [F2, NR]]) {
-        const r = (y1 - y0) / 20, yL = y0 + 10 * r;
-        for (let k = 1; k < 10; k++) boxAt(xm + 0.1, hx2, y0 + (k - 1) * r - 0.01, y0 + k * r, hz1 + (k - 1) * T, hz1 + k * T, SM, NG);   // up toward the back
-        boxAt(hx1, hx2, yL - 0.25, yL, hz1 + 9 * T, hz2, SM, NG);                                                                       // landing
-        for (let k = 1; k < 10; k++) boxAt(hx1, xm - 0.1, yL + (k - 1) * r - 0.01, yL + k * r, hz1 + (9 - k) * T, hz1 + (10 - k) * T, SM, NG);   // back to the front
-        stWaist([hz1, y0], [hz1 + 9 * T, y0 + 9 * r], 0.2, [xm + 0.1, hx2], [rg, rg, rg, so, rg, rg], NG, true);
-        stWaist([hz1 + 9 * T, yL], [hz1, y1 - r], 0.2, [hx1, xm - 0.1], [rg, rg, rg, so, rg, rg], NG, true);
-        rail([xm + 0.06, y0 + r, hz1], [xm + 0.06, yL, hz1 + 9 * T], 1.1); rail([xm - 0.06, yL + r, hz1 + 9 * T], [xm - 0.06, y1, hz1], 1.1);
-        boxAt(xm - 0.05, xm + 0.05, y0, y0 + r + 1.15, hz1 - 0.05, hz1 + 0.05, M.steel, NG);
-      }
-      // the small stair room over the hall, joined to the tower; its door faces the courtyard where the top flight arrives
-      const cw = mat(0x9fb4c8), yD = NR + 2.4, d1 = hx1 + 0.08, d2 = xm - 0.12, cz = hz1 - 0.15;
-      boxAt(hx1 - 0.22, hx1, NR, TOPl, cz, hz2, cw, NG); boxAt(hx2, hx2 + 0.22, NR, TOPl, cz, hz2, cw, NG);
-      boxAt(hx1, d1, NR, TOPl, cz, hz1, cw, NG); boxAt(d2, hx2, NR, TOPl, cz, hz1, cw, NG); boxAt(d1, d2, yD, TOPl, cz, hz1, cw, NG);
-      boxAt(hx1 - 0.22, hx2 + 0.22, TOPl - 0.18, TOPl, cz, hz2, M.grey, NG);
-      boxAt(hx1 - 0.35, hx2 + 0.35, TOPl, TOPl + 0.26, cz - 0.25, hz2, M.yellow, NG);
-      planeAt(d1 + 0.02, NR + 1.2, cz - 0.55, 1.1, 2.4, mat(0x3c5a66, { side: THREE.DoubleSide }), Math.PI / 2, NG).userData.noHit = true;
+      // 1st floor -> 2nd floor
+      const yL = f1 + 10 * r1;
+      for (let k = 1; k < 10; k++) boxAt(LA[0], LA[1], f1 + (k - 1) * r1 - 0.01, f1 + k * r1, hz1 + (k - 1) * T, hz1 + k * T, SM, NG);
+      boxAt(hx1, hx2, yL - 0.25, yL, hz1 + 9 * T, hz2, SM, NG);
+      for (let k = 1; k < 10; k++) boxAt(LB[0], LB[1], yL + (k - 1) * r1 - 0.01, yL + k * r1, hz1 + (9 - k) * T, hz1 + (10 - k) * T, SM, NG);
+      stWaist([hz1, f1], [hz1 + 9 * T, f1 + 9 * r1], 0.2, LA, WM, NG, true);
+      stWaist([hz1 + 9 * T, yL], [hz1, F2 - r1], 0.2, LB, WM, NG, true);
+      rail([xm - 0.06, f1 + r1, hz1], [xm - 0.06, yL, hz1 + 9 * T], 1.1); rail([xm + 0.06, yL + r1, hz1 + 9 * T], [xm + 0.06, F2, hz1], 1.1);
+      // 2nd floor -> four steps and a walkway into the tower (the flight to the roof is in the tower, see the cycle-parking block)
+      for (let k = 1; k < 5; k++) boxAt(LA[0], LA[1], F2 + (k - 1) * r2 - 0.01, F2 + k * r2, hz1 + (k - 1) * T, hz1 + k * T, SM, NG);
+      stWaist([hz1, F2], [hz1 + 4 * T, F2 + 4 * r2], 0.2, LA, WM, NG, true);
+      boxAt(LA[0], LA[1], yW - 0.3, yW, hz1 + 4 * T, hz2 + 0.2, SM, NG);
+      rail([xm - 0.06, F2 + r2, hz1], [xm - 0.06, yW, hz1 + 4 * T], 1.1); rail([xm - 0.06, yW, hz1 + 4 * T], [xm - 0.06, yW, hz2], 1.1);
+      for (const y of [f1, F2]) boxAt(xm - 0.05, xm + 0.05, y, y + r1 + 1.15, hz1 - 0.05, hz1 + 0.05, M.steel, NG);
       for (const x of [NX1, NX2 - 0.2]) boxAt(x, x + 0.2, NR + 0.6, NR + 0.7, NZF, NZB, band, NG);   // a coping on the side parapets, as on the back one: the roof is reachable on foot now
     }
     for (const xc of [-1.6, 1.7, 5.0]) {
@@ -1615,16 +1618,35 @@
       frame.instanceColor.needsUpdate = true; wheel.castShadow = frame.castShadow = true; H.add(wheel, frame, seat);
       for (const z of [26.2 + CW, 33.6 + CW]) boxAt(NX1 + 0.6, NX2 - 0.6, 0.02, 0.12, z - 0.7, z - 0.62, mat(0x9aa3a8), H); }
     const TX1 = 23.2 + TS, TX2 = 28.8 + TS, TZ1 = 31 + CW, TZ2 = 38.4 + CW, TOP = W(NR) + 2.5;
-    boxAt(TX1, TX2, 0, TOP, TZ1, TZ2, wallC, H);
+    const stTower = boxAt(TX1, TX2, 0, TOP, TZ1, TZ2, wallC, H);
     for (const y of [W(PL), W(F2), W(NR)]) boxAt(TX1 - 0.1, TX2 + 0.1, y - 0.18, y, TZ2 - 0.2, TZ2 + 0.15, M.yellow, H);
     boxAt(TX1 - 0.25, TX2 + 0.25, TOP, TOP + 0.22, TZ1 - 0.25, TZ2 + 0.25, M.yellow, H);
     const sqWin = mat(0x2b3a44);
     for (let k = 0; k < 6; k++) { const y = 1.2 + k * 1.6, x = TS + (k % 2 ? 24.6 : 27.4); planeAt(x, y, TZ2 + 0.01, 0.55, 0.55, sqWin, 0, H); }
     planeAt(TX1 - 0.01, 1.1, TZ2 - 1.3, 1.1, 2.1, mat(0x3c5a66), -Math.PI / 2, H);
-    planeAt((TX1 + TX2) / 2, W(NR) + 1.05, TZ1 - 0.01, 1.1, 2.0, mat(0x3c5a66), Math.PI, H);
+    const stTowerDoor = planeAt((TX1 + TX2) / 2, W(NR) + 1.05, TZ1 - 0.01, 1.1, 2.0, mat(0x3c5a66), Math.PI, H);
     for (let k = 0; k < 6; k++) boxAt(TX1 + 0.4 + k * 0.33, TX1 + 0.75 + k * 0.33, 0, 0.18 * (k + 1), TZ2 - 2.4, TZ2 - 0.4, mat(0xb9b2a5), H);
     cyl(26 + TS, TOP + 0.22, TZ1 + 1.6, 0.75, 1.5, mat(0x1d1d1d), H, 20);
     window.__nbTower = { TX1, TX2, TZ1, TZ2, TOP };
+    { // st: the tower is the stair room. Solid below the roof except the stair lane; one flight inside climbs from the
+      //     new building's walkway to the roof; the door in its front wall (owner's mark, the home-end part) opens onto the roof.
+      const n = window.__stStairs && window.__stStairs.nb;
+      if (n) {
+        H.remove(stTower, stTowerDoor);
+        const L1 = n.lane[0], L2 = n.lane[1], yW = n.yW, zT = n.zT, yR = W(NR), t = 0.2, r = (W(NR) - W(F2)) / 20, Tt = 0.28, z0 = TZ1 + 0.2, d1 = n.xm + 0.4, d2 = n.xm + 1.5, yD = yR + 2.1;
+        const tr = mat(0xa9a59c, { roughness: 0.95 }), rg = mat(0xb4b0a7, { roughness: 0.95 }), so = mat(0x93918b, { roughness: 1 }), SM = [rg, rg, tr, so, rg, rg];
+        stBoxMinus(TX1, TX2, 0, yR, TZ1, TZ2, wallC, [L1, L2, yW - 0.25, yR, TZ1, zT], H);
+        boxAt(TX1, TX2, yR, TOP, TZ2 - t, TZ2, wallC, H); boxAt(TX1, TX1 + t, yR, TOP, TZ1 + t, TZ2 - t, wallC, H); boxAt(TX2 - t, TX2, yR, TOP, TZ1 + t, TZ2 - t, wallC, H);
+        boxAt(TX1, d1, yR, TOP, TZ1, TZ1 + t, wallC, H); boxAt(d2, TX2, yR, TOP, TZ1, TZ1 + t, wallC, H); boxAt(d1, d2, yD, TOP, TZ1, TZ1 + t, wallC, H);
+        boxAt(TX1, TX2, TOP - 0.18, TOP, TZ1, TZ2, M.grey, H);
+        for (let k = 1; k < 15; k++) boxAt(L1, L2, yW - 0.25, yW + k * r, z0 + (k - 1) * Tt, z0 + k * Tt, SM, H);
+        railPanel([L2 + 0.04, yW + r, z0], [L2 + 0.04, yR, zT], 0.95, pipeRailM, H); railPanel([L2 + 0.04, yR, z0], [L2 + 0.04, yR, zT], 0.95, pipeRailM, H);
+        bar([L2 + 0.04, yW + r + 0.97, z0], [L2 + 0.04, yR + 0.97, zT], 0.03, M.steel, H); bar([L2 + 0.04, yR + 0.97, z0], [L2 + 0.04, yR + 0.97, zT], 0.03, M.steel, H);
+        const fr = mat(0x2c3640), z = TZ1 - 0.03;
+        boxAt(d1 - 0.08, d1, yR, yD, z - 0.03, z + 0.06, fr, H); boxAt(d2, d2 + 0.08, yR, yD, z - 0.03, z + 0.06, fr, H); boxAt(d1 - 0.08, d2 + 0.08, yD, yD + 0.08, z - 0.03, z + 0.06, fr, H);
+        const al = Math.PI * 0.17; planeAt(d2 + 0.55 * Math.cos(al), yR + 1.03, TZ1 - 0.04 - 0.55 * Math.sin(al), 1.1, 2.05, mat(0x3c5a66, { side: THREE.DoubleSide }), al, H).userData.noHit = true;   // the door stands open against the wall
+      }
+    }
     { const stM = mat(0xa9a79f, { roughness: 0.95 }), postB = mat(0x1f1f1f), capO = mat(0xe8632a), top = W(PL + 0.02), n = 15, rise = top / n, tread = 0.28, z1 = NZF + 0.3, z2 = NZF + NV - 0.25, xBot = NX2 + (n - 1) * tread;
       for (let j = 1; j < n; j++) boxAt(xBot - j * tread, xBot - (j - 1) * tread, 0, j * rise, z1, z2, stM, H);
       for (const z of [z1 + 0.06, z2 - 0.06]) { railPanel([xBot, rise, z], [NX2, top, z], 0.95, pipeRailM, H);
@@ -2693,9 +2715,9 @@
     function placeName(x, y, z) {
       const h = window.__home, inR = (x1, x2, z1, z2) => x > x1 && x < x2 && z > z1 && z < z2;
       { const S = window.__stStairs || {}, o = S.old, n = S.nb;   // st: the inner staircases
-        if (o && y > F2 + 0.05 && y < ROOF - 0.04 && (inR(o.hx1, o.xF + 0.1, -VER - 0.1, -1.45) || inR(o.hx1, o.hx2, o.zS - 0.05, -VER))) return 'Stairs to the roof';
+        if (o && y > F2 + 0.05 && y < ROOF - 0.04 && (inR(o.hx1, o.xF + 0.1, o.z1 - 0.1, o.z2 + 0.1) || inR(o.hx1, o.hx2, o.zS - 0.05, o.z1))) return 'Stairs to the roof';
         if (o && y > ROOF - 0.04 && y < SR.y2 - 0.2 && inR(SR.x1, SR.x2, SR.z1, SR.z2)) return 'Stair room';
-        if (n && y > n.y1 + 0.05 && y < n.y3 + 0.3 && inR(n.x1, n.x2, n.z1, n.z2)) return 'New building staircase'; }
+        if (n && y > n.y1 + 0.05 && y < n.y3 + 0.3 && inR(n.x1, n.x2, n.z1, n.z2) && (z > n.zf || y < n.y3 - 0.2)) return 'New building staircase'; }
       if (inR(0, 71 + CL, -14.2, 0.3)) { if (y > 8) return state.after && x < 42.5 + SC ? 'New 3rd floor' : 'Old building roof'; if (y > 3.5) return 'Old building, 2nd floor'; if (y > 0.3) return 'Old building, 1st floor'; }
       if (inR(-3.8, -1.1, 17.3 + CW, 21.8 + CW) && y > 0.1) return 'Office stairs';
       if (inR(26 + SC, 38 + SC, 0, 5.4) && y > 0.1) return 'Front staircase';
@@ -6524,12 +6546,12 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         };
       } catch (e) { try { console.warn('fun', e); } catch (er) {} }
     }
-    { // st: nobody stands or walks inside the old building's inner staircase (the upper-verandah walkers keep to the front of it)
+    { // st: nobody stands or walks inside the old building's inner staircase (the upper-verandah walkers pass behind it, along the classrooms)
       const S = window.__stStairs && window.__stStairs.old;
       if (S) {
-        const X1 = S.hx1 - 0.35, X2 = S.xF + 0.45, ZF = -1.22, inside = (x, y, z) => Math.abs(y - F2) < 0.35 && x > X1 && x < X2 && z < ZF;
-        for (const o of studentsG.children) if (o.isGroup && inside(o.position.x, o.position.y, o.position.z)) o.position.z = ZF;
-        NAV.hooks.push(() => { for (const w of wanderers) { const p = w.g.position; if (!inside(p.x, p.y, p.z) && !inside(w.tx, p.y, w.tz)) continue; if (p.z < ZF && p.x > X1 && p.x < X2) p.z = ZF; if (w.tz < ZF && w.tx > X1 && w.tx < X2) w.tz = ZF; } });
+        const X1 = S.hx1 - 0.35, X2 = S.xF + 0.45, ZB = S.z1 - 0.2, ZTO = S.z1 - 0.46, inside = (x, y, z) => Math.abs(y - F2) < 0.35 && x > X1 && x < X2 && z > ZB && z < 0.2;
+        for (const o of studentsG.children) if (o.isGroup && inside(o.position.x, o.position.y, o.position.z)) o.position.z = ZTO;
+        NAV.hooks.push(() => { for (const w of wanderers) { const p = w.g.position; if (inside(p.x, p.y, p.z)) p.z = ZTO; if (inside(w.tx, p.y, w.tz)) w.tz = ZTO; } });
       }
     }
     //@slot-js
