@@ -450,7 +450,7 @@
     else if (kind === 'b') { g.fillStyle = '#a9bed1'; g.fillRect(0, 96, w, h - 122); g.fillStyle = '#ffffff'; g.fillRect(214, 120, 64, 80); g.fillStyle = '#a3332b'; g.fillRect(220, 126, 52, 68); g.fillStyle = '#e7c19c'; g.beginPath(); g.ellipse(246, 152, 11, 14, 0, 0, 7); g.fill(); }
     else { g.fillStyle = '#a9bed1'; g.fillRect(0, 96, w, h - 122); g.fillStyle = '#ffffff'; g.fillRect(180, 130, 150, 90); g.fillStyle = '#2e7d32'; g.fillRect(188, 138, 134, 74); }
   }));
-  for (const [x1, x2, kinds, cover] of [[0.36, XS - 0.18, ['gate'], false], [XS + 0.18, XS + BAY - 0.18, ['a'], false], [22.18, 29.82, ['b', 'c'], true], [54.18, 57.82, ['h1'], false], [58.18, 61.82, ['h2'], false], [62.18, 65.82, ['h3'], false]]) {
+  for (const [x1, x2, kinds, cover] of [[0.36, XS - 0.18, ['gate'], false], [XS + 0.18, XS + BAY - 0.18, ['a'], false], [54.18, 57.82, ['h1'], false], [58.18, 61.82, ['h2'], false], [62.18, 65.82, ['h3'], false]]) {
     boxAt(x1, x2, PL, F2 - 0.68, cover ? -0.16 : -0.3, cover ? 0.08 : -0.02, M.wallLight);
     const n = kinds.length, w = (x2 - x1) / n;
     kinds.forEach((k, i) => planeAt(x1 + w * (i + 0.5), (PL + F2 - 0.68) / 2, cover ? 0.085 : -0.015, w, F2 - 0.68 - PL, mat(0xffffff, { map: flushTex(k) })));
@@ -1316,8 +1316,8 @@
       for (const [x, z] of [[-4.2, 0.8], [-5.3, 10.4], [-3.6, -1.0], [-5.0, 11.9]]) for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5 + Math.random() * 0.5, 0), i % 3 ? green : (i % 2 ? pink : pink2)); m.position.set(x + (Math.random() - 0.5) * 1.6, 0.6 + Math.random() * 3.4, z + (Math.random() - 0.5) * 1.6); m.castShadow = true; D.add(m); } }
     for (const z of [-0.8, 12]) { const b = grp(-8.8, z, 0); boxAt(-0.25, 0.25, 0.45, 0.52, -1, 1, M.white, b); boxAt(-0.25, -0.18, 0.52, 0.95, -1, 1, M.white, b); for (const zz of [-0.85, 0.85]) boxAt(-0.2, 0.2, 0, 0.45, zz - 0.06, zz + 0.06, mat(0x9aa3a8), b); }
     { cyl(-2, 0, -17, 0.12, 11, mat(0x8d969b), D, 10); boxAt(-2.6, -1.4, 10.8, 11.3, -17.5, -16.5, mat(0x555555), D); const lamp = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.45), new THREE.MeshBasicMaterial({ color: 0xfff6d5, side: THREE.DoubleSide })); lamp.rotation.x = Math.PI / 2; lamp.position.set(-2, 10.78, -17); D.add(lamp); }
-    { const poles = []; for (let z = -50; z <= 50; z += 25) { const x = -17.5 - 4 * (z - 8.5) / 59; cyl(x, 0, z, 0.12, 8.5, mat(0xbdbdbd), D, 8); boxAt(x - 0.08, x + 0.08, 7.8, 7.95, z - 0.8, z + 0.8, mat(0x777777), D); poles.push([x, z]); }
-      for (let i = 1; i < poles.length; i++) for (const dz of [-0.7, 0, 0.7]) { const [ax, az] = poles[i - 1], [bx, bz] = poles[i]; bar([ax, 7.95, az + dz], [bx, 7.95, bz + dz], 0.012, mat(0x222222), D); } }
+    { const poles = []; for (let z = -50; z <= 50; z += 25) { const x = -17.9; cyl(x, 0, z, 0.12, 8.5, mat(0xbdbdbd), D, 8); boxAt(x - 0.08, x + 0.08, 7.8, 7.95, z - 0.8, z + 0.8, mat(0x777777), D); poles.push([x, z]); }
+      for (let i = 1; i < poles.length; i++) for (const dz of [-0.7, 0, 0.7]) { const [ax, az] = poles[i - 1], [bx, bz] = poles[i]; { const wm = mat(0x222222), mx = (ax + bx) / 2, mz = (az + bz) / 2 + dz; bar([ax, 7.95, az + dz], [mx, 7.6, mz], 0.012, wm, D); bar([mx, 7.6, mz], [bx, 7.95, bz + dz], 0.012, wm, D); } } }
     { const h = window.__home; for (let z = h.Z0; z < h.Z3; z += 2.5) { if (z > h.Z1 - 0.5 && z < h.Z2 + 0.5) continue; cyl(h.FX - 1.0, 3.85, z, 0.18, 0.3, potM[Math.floor(Math.random() * 4)], D, 8); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), shrubM[0]); l.position.set(h.FX - 1.0, 4.4, z); D.add(l); }
       boxAt(h.FX + 6, h.FX + 7, 5.2, 5.8, h.Z3 + 0.01, h.Z3 + 0.3, mat(0xf2f2f2), D);
       const mb = grp(h.FX + 2, h.Z0 + 8.3, 0); boxAt(-0.9, 0.9, 0.35, 0.8, -0.15, 0.15, mat(0x1d1d1d), mb); for (const x of [-0.7, 0.7]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 6, 16), mat(0x111111)); w.position.set(x, 0.32, 0); mb.add(w); } }
