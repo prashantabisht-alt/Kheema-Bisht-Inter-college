@@ -5100,6 +5100,264 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       sync();
       window.__wx = NAV.weather;
     }
+    {
+      // Living campus, third round (lv3): while nobody plays, the badminton court and the volleyball ground show a relaxed game.
+      // Badminton: the two students already standing on the court (window.__bgStatics) get hip and shoulder joints and a racket each.
+      // Volleyball: the six students of the ground (window.__vbStatics, already jointed by the volleyball block) play both sides with window.__vbBall.
+      // When the visitor starts a real game, everything goes back to the state the game expects before it runs (see handOver), and comes back after it ends.
+      // Places are the games' own: badminton court x 29.2..34.8, z 9.8 + BZ..21.6 + BZ, net 15.7 + BZ; volleyball net z -10, court x 75.5 + CL..84.5 + CL, z -19..-1.
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, V3 = THREE.Vector3;
+      const rr = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+      const TV = new V3(), TW = new V3();
+      // ---------- players: a jointed student, moved and posed like the volleyball block's moveP ----------
+      const rigPerson = g => { // the same joints the volleyball block gives its six students (hips at 0.72, shoulders at 1.21)
+        const c = g.children.slice(), legs = [], arms = []; if (c.length !== 9) return null;
+        for (const k of [0, 1]) { const s = k ? 1 : -1, l = c[k * 2], sh = c[k * 2 + 1], p = new THREE.Group(); p.position.set(s * 0.08, 0.72, 0); l.position.set(0, -0.36, 0); l.rotation.set(0, 0, 0); sh.position.set(0, -0.69, 0.03); p.add(l); p.add(sh); g.add(p); legs.push(p); }
+        for (const k of [0, 1]) { const s = k ? 1 : -1, a = c[5 + k], p = new THREE.Group(); p.position.set(s * 0.23, 1.21, 0); a.position.set(0, -0.25, 0); a.rotation.set(0, 0, 0); p.add(a); g.add(p); arms.push(p); }
+        return { legs, arms }; };
+      const findRig = g => { const p = g.children.filter(o => o.isGroup && !o.isMesh);
+        return p.length === 4 && Math.abs(p[0].position.y - 0.72) < 0.01 && Math.abs(p[2].position.y - 1.21) < 0.01 ? { legs: [p[0], p[1]], arms: [p[2], p[3]] } : null; };
+      const mkPl = (g, r, face) => ({ g, legs: r.legs, arms: r.arms, rest: { x: g.position.x, y: g.position.y, z: g.position.z, r: g.rotation.y }, x: g.position.x, z: g.position.z, y0: g.position.y,
+        tx: g.position.x, tz: g.position.z, face, yaw: g.rotation.y, sp: 4.2, ph: rr(0, 6), act: '', at: 0, jt: 0, jd: 0.7, jh: 0.5, lx: NaN, lz: 0, sw: 0, hiY: 2, rk: 0 });
+      const act = (P, a, sec) => { P.act = a; P.at = sec; };
+      const jump = (P, d, h) => { if (P.jt <= 0) { P.jt = P.jd = d; P.jh = h; } };
+      // racket = arm index 1 (as in the badminton block); 'rk' = 1 for a badminton player
+      const movePl = (P, dt) => {
+        const dx = P.tx - P.x, dz = P.tz - P.z, d = Math.hypot(dx, dz), st = Math.min(d, P.sp * dt);
+        if (d > 0.01) { P.x += dx / d * st; P.z += dz / d * st; P.ph += st * 3.2; }
+        let y = 0; if (P.jt > 0) { P.jt = Math.max(0, P.jt - dt); y = Math.sin(Math.PI * (1 - P.jt / P.jd)) * P.jh; }
+        if (P.at > 0 && (P.at -= dt) <= 0) { P.at = 0; P.act = ''; }
+        if (P.act === 'cheer' && P.jt <= 0) jump(P, 0.5, 0.3);
+        // long runs face the way they go; short steps are side steps facing the net; a visitor on the court is looked at
+        let ty = P.face; if (P.lx === P.lx) ty = Math.atan2(P.lx - P.x, P.lz - P.z); else if (d > 1.4) ty = Math.atan2(dx, dz);
+        P.yaw += turn(P.yaw, ty) * Math.min(1, dt * 7);
+        const run = d > 0.05 ? Math.sin(P.ph) * 0.7 : 0, air = y > 0.05;
+        P.legs[0].rotation.x = air ? 0.45 : run; P.legs[1].rotation.x = air ? -0.35 : -run;
+        let a0 = -run * 0.6, a1 = run * 0.6;
+        if (P.act === 'bump' || P.act === 'pick') a0 = a1 = -1.05;
+        else if (P.act === 'set' || P.act === 'block' || P.act === 'cheer' || P.act === 'hold') a0 = a1 = -2.9;
+        else if (P.act === 'wind') { a0 = -2.0; a1 = -3.05; }
+        else if (P.act === 'spike') { a0 = -1.3; a1 = -3.05 + (1 - P.at / 0.35) * 2.5; }
+        else if (P.act === 'catch') a0 = a1 = -1.4;
+        if (P.rk) { // badminton: the racket arm is held up, and swings through when hitting (the badminton block's pose())
+          const k = P.sw > 0 ? Math.sin(Math.min(1, (0.42 - Math.min(0.42, P.sw)) / 0.2) * Math.PI) : 0; P.sw = Math.max(0, P.sw - dt);
+          a1 = P.act === 'cheer' ? -2.9 : P.act === 'rest' ? -0.25 : !(P.sw > 0 || P.inc) ? -1.45 : P.hiY > 1.5 ? -2.35 + k * 1.75 : -0.55 - k * 1.1;
+          if (P.act === 'pick') a0 = -1.05; else if (P.act === 'hold' || P.act === 'catch') a0 = -1.2; else if (P.act !== 'cheer') a0 = -run * 0.6; }
+        P.arms[0].rotation.x = a0; P.arms[1].rotation.x = a1;
+        P.g.position.set(P.x, P.y0 + y, P.z); P.g.rotation.y = P.yaw; };
+      const hand = (P, k, out) => { P.g.updateMatrixWorld(true); return P.arms[k].localToWorld(out.set(0, -0.56, 0.06)); };
+      const restore = P => { P.g.position.set(P.rest.x, P.rest.y, P.rest.z); P.g.rotation.set(0, P.rest.r, 0); for (const o of [...P.legs, ...P.arms]) o.rotation.set(0, 0, 0);
+        P.x = P.tx = P.rest.x; P.z = P.tz = P.rest.z; P.yaw = P.rest.r; P.act = ''; P.at = P.jt = 0; P.sw = 0; P.lx = NaN; P.inc = false; };
+      // the visitor walking on a court
+      const onRect = (x0, x1, z0, z1) => walk.on && walk.pos.y < 1 && walk.pos.x > x0 && walk.pos.x < x1 && walk.pos.z > z0 && walk.pos.z < z1;
+
+      // ================= badminton =================
+      const BGC = { cx: 32, net: 15.7 + BZ, x0: 29.4, x1: 34.6, z0: 10.2 + BZ, z1: 21.2 + BZ, UH: 0.84, gy: 0.03 };
+      const bgS = window.__bgStatics || [];
+      const BGR = bgS.length === 2 ? bgS.map(rigPerson) : [];
+      const BG = { ok: !!(BGR.length === 2 && BGR[0] && BGR[1]), st: 'serve', t: 0, server: 0, rally: 0, fl: null, holder: -1, game: false, look: false, off: false, wasOff: null, d: 0 };
+      if (BG.ok) {
+        BG.P = bgS.map((g, i) => Object.assign(mkPl(g, BGR[i], i ? Math.PI : 0), { rk: 1, side: i ? 1 : -1, sp: 4.6 }));   // side -1: stage side (z < net)
+        // rackets: one merged mesh each (handle, frame and strings), in the hand of arm 1
+        const col = new THREE.Color(), parts = [[new THREE.CylinderGeometry(0.016, 0.016, 0.3, 8).translate(0, -0.66, 0), 0x222222], [new THREE.TorusGeometry(0.12, 0.013, 6, 18).scale(1, 1.2, 1).translate(0, -0.95, 0), 0xc9302c],
+          [new THREE.CircleGeometry(0.112, 16).scale(1, 1.2, 1).translate(0, -0.95, 0), 0xdedede], [new THREE.CircleGeometry(0.112, 16).rotateY(Math.PI).scale(1, 1.2, 1).translate(0, -0.95, 0), 0xdedede]];
+        const P = [], N = [], C = []; for (const [g0, hex] of parts) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal; col.set(hex).convertSRGBToLinear();
+          for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); C.push(col.r, col.g, col.b); } }
+        const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); rg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); rg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+        const rm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0, envMapIntensity: 0.22 });
+        for (const p of BG.P) { const r = new THREE.Mesh(rg, rm); r.userData.keep = true; r.userData.noHit = true; r.castShadow = false; p.arms[1].add(r); }
+        // the shuttle (the badminton block's shape: white skirt, yellow cork), one mesh
+        const sk = new THREE.ConeGeometry(0.1, 0.2, 10, 1, true).rotateX(Math.PI / 2).translate(0, 0, -0.08), ck = new THREE.SphereGeometry(0.05, 10, 8).translate(0, 0, 0.03), SP = [], SC2 = [];
+        for (const [g0, hex] of [[sk, 0xffffff], [ck, 0xf2c200]]) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position; col.set(hex); for (let i = 0; i < p.count; i++) { SP.push(p.getX(i), p.getY(i), p.getZ(i)); SC2.push(col.r, col.g, col.b); } }
+        const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(SP, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(SC2, 3));
+        BG.sh = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })); BG.sh.scale.setScalar(1.35); BG.sh.visible = false; BG.sh.userData.keep = true; BG.sh.userData.noHit = true; studentsG.add(BG.sh);
+      }
+      const bgAt = (f, u, out) => { const s = 1 - Math.pow(1 - u, 1.5); return out.set(f.p0.x + (f.p1.x - f.p0.x) * s, f.p0.y + (f.p1.y - f.p0.y) * u + 4 * f.h * u * (1 - u), f.p0.z + (f.p1.z - f.p0.z) * s); };
+      const BF = { p0: new V3(), p1: new V3(), T: 1, h: 1, t: 0, to: -1, miss: false, kind: '', hit: new V3() };
+      const bgHomeZ = P => BGC.net + P.side * 3.6;
+      // a shot from player i (at the point 'from') to the other player
+      const bgShot = (i, from, serve) => { const A = BG.P[i], R = BG.P[1 - i], f = BF; f.p0.copy(from); f.t = 0; f.to = 1 - i; f.kind = 'shot';
+        const r = Math.random(), sd = R.side; let z, h, T;
+        if (serve) { z = BGC.net + sd * rr(3.2, 5.0); h = rr(2.4, 2.9); T = rr(1.7, 2.0); }
+        else if (r < 0.5) { z = BGC.net + sd * rr(3.6, 5.3); h = rr(3.1, 3.6); T = rr(1.7, 2.0); }     // clear to the back
+        else if (r < 0.8) { z = BGC.net + sd * rr(1.0, 2.0); h = rr(1.5, 1.8); T = rr(1.4, 1.6); }     // drop near the net
+        else { z = BGC.net + sd * rr(2.4, 3.6); h = rr(1.1, 1.4); T = rr(1.1, 1.3); }                // drive
+        f.p1.set(BGC.cx + rr(-2.2, 2.2), BGC.gy, z); f.h = h; f.T = T;
+        f.miss = !serve && Math.random() < Math.min(0.45, 0.07 + 0.015 * BG.rally); BG.rally++;
+        bgAt(f, BGC.UH, f.hit); R.hiY = f.hit.y; R.inc = true; A.inc = false;
+        // stand so the racket (arm 1, on the player's left, held forward) meets the shuttle
+        R.tx = clamp(f.hit.x - Math.cos(R.face) * 0.27 + (f.miss ? (Math.random() < 0.5 ? -1.1 : 1.1) : 0), BGC.x0, BGC.x1);
+        R.tz = clamp(f.hit.z + sd * 0.32, R.side < 0 ? BGC.z0 : BGC.net + 0.9, R.side < 0 ? BGC.net - 0.9 : BGC.z1);
+        A.tx = clamp(BGC.cx + (A.x - BGC.cx) * 0.4, BGC.x0, BGC.x1); A.tz = bgHomeZ(A);
+        BG.fl = f; BG.holder = -1; BG.st = 'play'; BG.sh.visible = true; };
+      const bgHeld = i => { BG.holder = i; BG.fl = null; };
+      const bgStep = dt => {
+        const P = BG.P, f = BF; BG.t += dt;
+        const look = onRect(29.2, 34.8, 9.8 + BZ, 21.6 + BZ);
+        for (const p of P) { p.lx = look ? walk.pos.x : NaN; p.lz = walk.pos.z; }
+        if (look && !BG.look) { BG.look = true; if (BG.fl) f.miss = true; }               // no new hits while the visitor is on the court
+        else if (!look && BG.look) { BG.look = false; BG.t = 0; }
+        switch (BG.st) {
+          case 'serve': { const S = P[BG.server]; S.tx = BGC.cx + (S.side < 0 ? 0.5 : -0.5); S.tz = BGC.net + S.side * 2.3; if (P[1 - BG.server].act !== 'cheer') { const R = P[1 - BG.server]; R.tx = BGC.cx; R.tz = bgHomeZ(R); }
+            bgHeld(BG.server); S.act = 'hold'; S.at = 1; BG.sh.visible = true;
+            if (!BG.look && BG.t > 1.6 && Math.hypot(S.tx - S.x, S.tz - S.z) < 0.1) { S.act = ''; S.sw = 0.42; S.hiY = 1.0; hand(S, 0, TV); BG.rally = 0; bgShot(BG.server, TV, true); }
+            break; }
+          case 'play': { f.t += dt; const u = Math.min(1, f.t / f.T); bgAt(f, u, TV); bgAt(f, Math.min(1, u + 0.02), TW); BG.sh.position.copy(TV); if (TW.distanceToSquared(TV) > 1e-8) BG.sh.lookAt(TW);
+            const R = P[f.to];
+            if (!f.miss && f.t >= BGC.UH * f.T) { R.sw = 0.42; bgShot(f.to, TV, false); }
+            else if (u >= 1) { BG.st = 'dead'; BG.t = 0; P[0].inc = P[1].inc = false; BG.sh.position.set(TV.x, 0.06, TV.z); const W = P[1 - f.to]; if (!BG.look) act(W, 'cheer', 1.0); BG.server = 1 - f.to; }
+            break; }
+          case 'dead': { // the one who missed picks the shuttle up and lobs it to the winner, who serves
+            if (BG.look || BG.t < 1.2) break; const L = P[1 - BG.server], s = BG.sh.position;
+            L.tx = clamp(s.x - Math.cos(L.yaw) * 0.1, BGC.x0, BGC.x1); L.tz = clamp(s.z - L.side * 0.45, L.side < 0 ? BGC.z0 : BGC.net + 0.5, L.side < 0 ? BGC.net - 0.5 : BGC.z1);
+            if (Math.hypot(L.tx - L.x, L.tz - L.z) < 0.08) { act(L, 'pick', 0.5); BG.st = 'pick'; BG.t = 0; }
+            break; }
+          case 'pick': { const L = P[1 - BG.server]; if (BG.t > 0.3) bgHeld(1 - BG.server);
+            if (BG.t > 0.9) { const W = P[BG.server]; hand(L, 0, TV); f.p0.copy(TV); f.p1.set(W.x, 1.15, W.z - W.side * 0.3); f.T = 1.5; f.h = 1.6; f.t = 0; f.to = BG.server; f.kind = 'toss'; BG.fl = f; BG.holder = -1; L.sw = 0.42; L.hiY = 1.0; BG.st = 'toss'; act(W, 'catch', 1.6); }
+            break; }
+          case 'toss': { f.t += dt; const u = Math.min(1, f.t / f.T); bgAt(f, u, TV); BG.sh.position.copy(TV); P[1 - BG.server].tx = BGC.cx; P[1 - BG.server].tz = bgHomeZ(P[1 - BG.server]);
+            if (u >= 1) { BG.st = 'serve'; BG.t = 0; } break; }
+        }
+        if (BG.holder >= 0) { hand(P[BG.holder], 0, TV); BG.sh.position.copy(TV); BG.sh.rotation.set(-Math.PI / 2, 0, 0); }
+        for (const p of P) { p.x = clamp(p.x, BGC.x0, BGC.x1); movePl(p, dt); }
+      };
+      const bgRest = () => { for (const p of BG.P) { restore(p); p.act = 'rest'; p.at = 0; movePl(p, 0); } BG.sh.visible = false; BG.fl = null; BG.holder = -1; };
+      const bgReady = () => { for (const p of BG.P) { p.act = ''; p.sw = 0; } BG.st = 'serve'; BG.t = 0; BG.sh.visible = false; };
+
+      // ================= volleyball =================
+      const vbS = (window.__vbStatics || []).slice(0, 6), vbBall = window.__vbBall;
+      const VBR = vbS.length === 6 ? vbS.map(findRig) : [];
+      const VB = { ok: VBR.length === 6 && VBR.every(Boolean) && !!vbBall, st: 'serve', t: 0, sv: 1, rally: 0, holder: null, look: false, game: false, touch: 0, side: 1, d: 0 };
+      const NZ = -10, VX = 80 + CL, VY = 0.11;
+      const VF = { p0: new V3(), p1: new V3(), T: 1, h: 1, t: 0, kind: '', to: null, side: 1, jumper: null };
+      if (VB.ok) {
+        VB.P = vbS.map((g, i) => Object.assign(mkPl(g, VBR[i], i < 3 ? Math.PI : 0), { side: i < 3 ? 1 : -1, sp: 4.5 }));   // side 1: z > net (towards the buses road side), 0..2; side -1: 3..5
+        // roles per side: back = passer and server, the front two set and hit
+        VB.S = { 1: { back: VB.P[1], fr: [VB.P[0], VB.P[2]] }, '-1': { back: VB.P[4], fr: [VB.P[3], VB.P[5]] } };
+        VB.ballRest = vbBall.position.clone();
+      }
+      const team = s => VB.S[s];
+      const vbAt = (u, out) => out.set(VF.p0.x + (VF.p1.x - VF.p0.x) * u, VF.p0.y + (VF.p1.y - VF.p0.y) * u + 4 * VF.h * u * (1 - u), VF.p0.z + (VF.p1.z - VF.p0.z) * u);
+      const vbFly = (tx, ty, tz, T, h, kind, to, side, jumper) => { if (ty < 0.2) { tx = clamp(tx, 75.4 + CL, 84.6 + CL); tz = clamp(tz, -18.8, -1.2); } VF.p0.copy(vbBall.position); VF.p1.set(tx, ty, tz); VF.T = T; VF.h = h; VF.t = 0; VF.kind = kind; VF.to = to; VF.side = side; VF.jumper = jumper || null; VB.holder = null; VB.st = 'fly'; };
+      const homeAll = () => { for (const p of VB.P) { p.tx = p.rest.x; p.tz = p.rest.z; } };
+      // the ball goes over the net to side s: the back player (or a front one) runs under it
+      const vbOver = (from, s, T, h) => { const tm = team(s), R = Math.random() < 0.7 ? tm.back : tm.fr[Math.random() < 0.5 ? 0 : 1];
+        const x = rr(76.8 + CL, 83.2 + CL), z = NZ + s * (R === tm.back ? rr(4.2, 6.4) : rr(2.6, 3.6));
+        R.tx = x; R.tz = z + s * 0.42; vbFly(x, 0.72, z, T, h, 'pass', R, s); };
+      const vbDead = (x, z) => { x = clamp(x, 75.4 + CL, 84.6 + CL); z = clamp(z, -18.8, -1.2); VB.st = 'dead'; VB.t = 0; VB.holder = null; VF.p0.copy(vbBall.position); VF.p1.set(x, VY, z); VF.T = 0.55; VF.h = 0.32; VF.t = 0; VF.kind = 'roll'; };
+      const vbStep = dt => {
+        const P = VB.P, b = vbBall.position; VB.t += dt;
+        const look = onRect(70.5 + CL, 97.8 + CL, -20.8, 0.5);
+        for (const p of P) { p.lx = look ? walk.pos.x : NaN; p.lz = walk.pos.z; }
+        if (look !== VB.look) { VB.look = look; VB.t = 0; }
+        switch (VB.st) {
+          case 'serve': { const S = team(VB.sv).back; S.tx = S.rest.x; S.tz = NZ + VB.sv * 8.6; VB.holder = S; S.act = 'hold'; S.at = 1;
+            if (!look && VB.t > 1.8 && Math.hypot(S.tx - S.x, S.tz - S.z) < 0.1) { act(S, 'spike', 0.35); VB.rally = 0; VB.holder = null; vbOver(b, -VB.sv, rr(1.8, 2.1), rr(2.4, 2.8)); S.tx = S.rest.x; S.tz = S.rest.z; }
+            break; }
+          case 'fly': { VF.t += dt; const u = Math.min(1, VF.t / VF.T); vbAt(u, b); vbBall.rotation.x += dt * 6;
+            if (VF.jumper && VF.jumper.jt <= 0 && VF.t >= VF.T - 0.38 && VF.t < VF.T) { jump(VF.jumper, 0.76, 0.7); act(VF.jumper, 'wind', 0.38); }
+            if (u < 1) break;
+            const s = VF.side, tm = team(s), R = VF.to;
+            if (look) { vbDead(b.x + rr(-0.6, 0.6), b.z + s * 0.7); break; }                                           // the visitor walked in: the ball just drops
+            if (VF.kind === 'pass') { act(R, 'bump', 0.45); VB.rally++;
+              if (Math.random() < 0.06) { VB.sv = -s; vbFly(clamp(b.x + rr(-3, 3), 74.5 + CL, 85.5 + CL), VY, NZ + s * rr(9.2, 10.2), 1.2, 1.6, 'out', null, s); break; }  // a bad pass flies out
+              const St = tm.fr[0] === R ? tm.fr[1] : tm.fr[Math.random() < 0.5 ? 0 : 1]; const x = VX + rr(-0.6, 0.6); St.tx = x; St.tz = NZ + s * 1.95; vbFly(x, 1.85, NZ + s * 1.55, rr(1.3, 1.5), 2.0, 'set', St, s); }
+            else if (VF.kind === 'set') { act(R, 'set', 0.5); const H = tm.fr[0] === R ? tm.fr[1] : tm.fr[0], x = rr(78.4 + CL, 81.6 + CL); H.tx = x; H.tz = NZ + s * 0.9;
+              // the other team's front player nearest the hitter comes up to block
+              const o = team(-s), B = Math.abs(o.fr[0].x - x) < Math.abs(o.fr[1].x - x) ? o.fr[0] : o.fr[1]; B.tx = x; B.tz = NZ - s * 0.75;
+              vbFly(x + 0.15, 2.95, NZ + s * 0.55, rr(1.1, 1.25), 1.3, 'hit', H, s, H); }
+            else if (VF.kind === 'hit') { act(R, 'spike', 0.35); const o = team(-s), B = Math.abs(o.fr[0].x - b.x) < Math.abs(o.fr[1].x - b.x) ? o.fr[0] : o.fr[1]; jump(B, 0.62, 0.55); act(B, 'block', 0.62);
+              R.tx = R.rest.x; R.tz = NZ + s * 2.2; const end = Math.random() < Math.min(0.5, 0.16 + 0.03 * VB.rally), w = Math.random();
+              if (!end) vbOver(b, -s, rr(1.05, 1.3), rr(0.9, 1.2));
+              else if (w < 0.45) { const x = rr(76.6 + CL, 83.4 + CL), z = NZ - s * rr(3, 8.5); vbFly(x, VY, z, 0.8, 0.5, 'kill', null, -s); VB.sv = s; }       // lands in their court: point
+              else if (w < 0.75) { vbFly(b.x + rr(-1, 1) + (Math.random() < 0.5 ? -6 : 6), VY, NZ - s * rr(5, 9), 1.0, 0.9, 'out', null, -s); VB.sv = -s; }  // out wide: their point
+              else { vbFly(b.x, 2.45, NZ + s * 0.08, 0.28, 0, 'net', null, s); VB.sv = -s; } }                                                    // into the net
+            else if (VF.kind === 'net') { vbFly(b.x + rr(-0.3, 0.3), VY, NZ + s * 0.7, 0.4, 0.05, 'out', null, s); }
+            else if (VF.kind === 'kill' || VF.kind === 'out') { T2.set(VF.p1.x - VF.p0.x, 0, VF.p1.z - VF.p0.z); if (T2.lengthSq() > 1e-6) T2.setLength(0.9);
+              const W = team(VB.sv); for (const p of [W.back, ...W.fr]) if (Math.random() < 0.6) act(p, 'cheer', 1.3); homeAll(); vbDead(b.x + T2.x, b.z + T2.z); }
+            else if (VF.kind === 'throw') { VB.holder = R; act(R, 'hold', 1); VB.st = 'serve'; VB.t = 0; }
+            break; }
+          case 'dead': { // the ball hops and rolls, then the nearest player fetches it and throws it to the next server
+            if (VF.t < VF.T) { VF.t += dt; vbAt(Math.min(1, VF.t / VF.T), b); if (b.y < VY) b.y = VY; vbBall.rotation.x += dt * 5; }
+            if (look || VB.t < 1.6) break;
+            let F = null, bd = 1e9; for (const p of P) { const d = Math.hypot(p.x - b.x, p.z - b.z); if (d < bd) { bd = d; F = p; } }
+            VB.fetch = F; F.tx = clamp(b.x, 75.6 + CL, 84.4 + CL); F.tz = clamp(b.z + F.side * 0.45, -19.2, -0.8); VB.st = 'fetch'; VB.t = 0; break; }
+          case 'fetch': { const F = VB.fetch, d = Math.hypot(F.tx - F.x, F.tz - F.z);
+            if (VB.t > 6 || d < 0.08) { if (!VB.holder) { act(F, 'pick', 0.5); VB.holder = F; VB.t = 0; } }
+            if (VB.holder === F && VB.t > 0.7 && !look) { const S = team(VB.sv).back, sx = S.rest.x, sz = NZ + VB.sv * 8.6; S.tx = sx; S.tz = sz; act(F, 'set', 0.45);
+              hand(F, 0, TV); vbBall.position.copy(TV); vbFly(sx, 2.0, sz - VB.sv * 0.35, 1.5, Math.sign(F.side) !== Math.sign(VB.sv) ? 2.6 : 1.6, 'throw', S, VB.sv); act(S, 'catch', 1.5); F.tx = F.rest.x; F.tz = F.rest.z; }
+            break; }
+        }
+        if (VB.holder) { const p = VB.holder; p.g.updateMatrixWorld(true); TV.set(0, p.act === 'pick' ? 0.45 : 2.0, p.act === 'pick' ? 0.42 : 0.12); p.g.localToWorld(TV); b.copy(TV); }
+        for (const p of P) { p.x = clamp(p.x, 75.2 + CL, 84.8 + CL); p.z = p.side > 0 ? clamp(p.z, NZ + 0.5, -0.4) : clamp(p.z, -19.2, NZ - 0.5); movePl(p, dt); }
+      };
+      const T2 = new V3();
+      const vbRest = night => { for (const p of VB.P) { restore(p); movePl(p, 0); } VB.holder = null; VB.st = 'off';
+        if (night) vbBall.position.set(VB.P[1].rest.x + 0.55, VY, VB.P[1].rest.z - 0.35); else vbBall.position.copy(VB.ballRest); };
+      const vbReady = () => { VB.sv = VB.sv || 1; homeAll(); VB.holder = team(VB.sv).back; VB.st = 'serve'; VB.t = 0; };
+
+      // ================= hand-over to the real games =================
+      // Called before a real game starts (capture listeners on its buttons, wrappers on NAV.bg.start / NAV.vb.start) and, as a safety net,
+      // from the frame hook when a game is found running. It puts every shared object back exactly as it was when the page loaded.
+      const handOver = which => {
+        if (which === 'bg' && BG.ok && !BG.game) { BG.game = true; bgRest(); }
+        if (which === 'vb' && VB.ok && !VB.game) { VB.game = true; for (const p of VB.P) restore(p); VB.holder = null; VB.st = 'off'; vbBall.position.copy(VB.ballRest); vbBall.visible = true; }
+      };
+      for (const [id, w] of [['bgBtn', 'bg'], ['bgDock', 'bg'], ['vbBtn', 'vb'], ['vbDock', 'vb']]) { const el = $(id); if (el) el.addEventListener('click', () => handOver(w), true); }
+      if (NAV.bg) { const s0 = NAV.bg.start; NAV.bg.start = () => { handOver('bg'); s0(); }; }
+      if (NAV.vb) { const s1 = NAV.vb.start; NAV.vb.start = () => { handOver('vb'); s1(); }; }
+
+      // ================= when and how often =================
+      if (BG.ok) { BG.c = new V3(32, 1, 15.7 + BZ); BG.box = new THREE.Box3(new V3(29, 0, 9.6 + BZ), new V3(35, 4, 21.8 + BZ)); bgReady(); }
+      if (VB.ok) { VB.c = new V3(80 + CL, 1, -10); VB.box = new THREE.Box3(new V3(74 + CL, 0, -20), new V3(86 + CL, 5, 0)); vbReady(); }
+      const FR = new THREE.Frustum(), PM = new THREE.Matrix4();
+      let modeT = 0, night = false, first = true, pauseBG = 0, pauseVB = 0;
+      const L3 = window.__lv3 = { BG, VB, BF, VF, handOver, ms: 0, prof: false };
+      // reduced motion: one still moment of each game
+      const stillBG = () => { const [A, Bp] = BG.P; A.x = A.tx = 31.0; A.z = A.tz = BGC.net - 3.0; A.hiY = 2; A.sw = 0.3; Bp.x = Bp.tx = 33.0; Bp.z = Bp.tz = BGC.net + 3.4; Bp.hiY = 2; movePl(A, 0); movePl(Bp, 0);
+        BG.sh.visible = true; BG.sh.position.set(31.9, 2.9, BGC.net - 0.6); BG.sh.lookAt(32.2, 2.8, BGC.net + 1); };
+      const stillVB = () => { const tm = team(1), St = tm.fr[0], H = tm.fr[1]; St.x = St.tx = VX - 0.3; St.z = St.tz = NZ + 1.95; act(St, 'set', 1e9); H.x = H.tx = VX + 1.4; H.z = H.tz = NZ + 1.0; act(H, 'wind', 1e9); H.jt = H.jd = 0.76; H.jh = 0.7;
+        for (const p of VB.P) movePl(p, 0); H.jt = 0.38; movePl(H, 0); vbBall.position.set(VX + 0.4, 3.1, NZ + 1.3); };
+      const tick = dt => {
+        const t0 = L3.prof ? performance.now() : 0;
+        const bgOn = !!(NAV.bg && NAV.bg.on), vbOn = !!(NAV.vb && NAV.vb.on);
+        if (bgOn) handOver('bg'); if (vbOn) handOver('vb');
+        if ((modeT -= dt) <= 0 || first) { modeT = 0.3; night = lightsG.visible; }
+        const show = studentsG.visible;
+        // the volleyball is not under studentsG: hide it with the students (the game hides it itself while it runs)
+        if (VB.ok && !vbOn) vbBall.visible = show;
+        if (!show) { first = false; return; }
+        camera.updateMatrixWorld(); PM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); FR.setFromProjectionMatrix(PM);
+        // ---- badminton
+        if (BG.ok) {
+          if (bgOn) { pauseBG = 2.0; }
+          else {
+            if (BG.game) { BG.game = false; bgRest(); BG.wasOff = null; }                       // the game just ended: stand still for a moment, then play again
+            const off = night || RM;
+            if (off !== BG.wasOff) { BG.wasOff = off; if (off) { bgRest(); if (RM && !night) stillBG(); } else bgReady(); }
+            for (const g of bgS) g.visible = true;
+            if (!off && (pauseBG -= dt) <= 0) { const d = camera.position.distanceTo(BG.c); BG.acc = (BG.acc || 0) + dt;
+              if (d < 90 || BG.acc >= 0.05) { bgStep(Math.min(BG.acc, 0.1)); BG.acc = 0; } }
+            else if (!off) for (const p of BG.P) { p.lx = NaN; movePl(p, 0); }
+          }
+        }
+        // ---- volleyball
+        if (VB.ok) {
+          if (vbOn) { pauseVB = 2.0; }
+          else {
+            if (VB.game) { VB.game = false; VB.wasOff = null; }
+            const off = night || RM;
+            if (off !== VB.wasOff) { VB.wasOff = off; if (off) { vbRest(night); if (RM && !night) stillVB(); } else vbReady(); }
+            if (!off && (pauseVB -= dt) <= 0) { const d = camera.position.distanceTo(VB.c); VB.acc = (VB.acc || 0) + dt;
+              if (d < 90 || VB.acc >= 0.05) { vbStep(Math.min(VB.acc, 0.1)); VB.acc = 0; } }
+            else if (!off && VB.holder) { const p = VB.holder; p.g.updateMatrixWorld(true); TV.set(0, 2.0, 0.12); p.g.localToWorld(TV); vbBall.position.copy(TV); }
+          }
+        }
+        first = false;
+        if (L3.prof) L3.ms += (performance.now() - t0 - L3.ms) * 0.05;
+      };
+      NAV.hooks.push(tick);
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
