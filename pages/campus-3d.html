@@ -203,6 +203,13 @@
   #phClose { background: transparent; color: #c9d4de; }
   #phRow button:focus-visible { outline: 3px solid #f2c200; outline-offset: 2px; }
   #phHint { font: 400 12px/1.4 var(--font); color: #b9c6d2; text-align: center; max-width: 420px; margin: 0; }
+  #sndBtn { position: fixed; z-index: 30; top: calc(54px + env(safe-area-inset-top, 0px)); right: 12px; width: 42px; height: 42px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #1f2937; color: #fff; font: 18px/1 system-ui, sans-serif; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #sndBtn.off { background: rgba(31,41,55,0.62); }
+  #sndBtn:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; }
+  #sndBtn[hidden] { display: none !important; }
+  #sndBtn.pulse { animation: sndPulse 1.3s ease-out 2; }
+  @keyframes sndPulse { from { box-shadow: 0 0 0 0 rgba(242,194,0,0.85), 0 4px 14px rgba(0,0,0,0.25); } to { box-shadow: 0 0 0 16px rgba(242,194,0,0), 0 4px 14px rgba(0,0,0,0.25); } }
+  @media (prefers-reduced-motion: reduce) { #sndBtn.pulse { animation: none; } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -265,6 +272,7 @@
 <button type="button" id="phBtn" aria-label="Take a photo of this view"><span class="phIc" aria-hidden="true">📷</span><span>Photo</span></button>
 <div id="phFlash" hidden></div>
 <div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
+<button type="button" id="sndBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn it off" title="Turn sound off">🔊</button>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -2334,7 +2342,7 @@
       // one flight at a time: a parabola from p0 to p1 in T seconds with extra height h. 'need' = the touch you must time at the end.
       const F = { p0: new THREE.Vector3(), p1: new THREE.Vector3(), T: 1, h: 1, t: 0, need: '', W: 0, end: null, jumper: null, jh: 1 };
       const at = (u, out) => out.set(F.p0.x + (F.p1.x - F.p0.x) * u, F.p0.y + (F.p1.y - F.p0.y) * u + 4 * F.h * u * (1 - u), F.p0.z + (F.p1.z - F.p0.z) * u);
-      function fly(to, T, h, need, W, end, jumper, jh) { F.p0.copy(B); F.p1.copy(to); F.T = T; F.h = h; F.t = 0; F.need = need || ''; F.W = W || 0; F.end = end || null; F.jumper = jumper || null; F.jh = jh || 1; V.fl = F; V.need = F.need; V.left = T; V.W = F.W; }
+      function fly(to, T, h, need, W, end, jumper, jh) { if (T > 0.6 && V.phase === 'play') { try { NAV.sfx && NAV.sfx('hit'); } catch (e) {} } F.p0.copy(B); F.p1.copy(to); F.T = T; F.h = h; F.t = 0; F.need = need || ''; F.W = W || 0; F.end = end || null; F.jumper = jumper || null; F.jh = jh || 1; V.fl = F; V.need = F.need; V.left = T; V.W = F.W; }
       const speed = () => 1 + 0.06 * Math.min(V.rally, 8);
       const $s = () => $('vbSteps').children;
       V.marks = ['', '', ''];
@@ -2366,7 +2374,7 @@
         ME.tx = ME.hx; ME.tz = ME.hz; if (P1) { P1.tx = 80; P1.tz = -8.1; }
       }
       function serve() {
-        V.phase = 'play'; V.rally = 0; ball.visible = true; say(''); steps(-1);
+        V.phase = 'play'; V.rally = 0; ball.visible = true; try { NAV.sfx && NAV.sfx('whistle'); } catch (e) {} say(''); steps(-1);
         if (V.serveUs && P0) { B.set(P0.x, 2.0, P0.z - 0.35); act(P0, 'set', 0.45); const x = rnd(78.2, 82.2), z = rnd(-14.6, -16.2); if (Q0) { Q0.tx = x; Q0.tz = z; }
           T1.set(x, 0.72, z + 0.42); fly(T1, 1.5, 2.6, '', 0, theirDig); P0.tx = P0.hx; P0.tz = P0.hz; }
         else { const sx = Q0 ? Q0.x : 80; B.set(sx, 2.0, (Q0 ? Q0.z : -18) + 0.35); act(Q0, 'set', 0.45); incoming(1.55, 2.6); if (Q0) { Q0.tx = Q0.hx; Q0.tz = Q0.hz; } }
@@ -2374,11 +2382,11 @@
       function point(mine, why) {
         V.need = ''; ring.visible = false; lanes.forEach(l => { l.visible = false; });
         if (mine) { V.me++; V.streak++; if (V.streak > V.best) { V.best = V.streak; try { localStorage.setItem('kbic-volleyball-best', String(V.best)); } catch (e) {} } } else { V.opp++; V.streak = 0; }
-        V.serveUs = mine; V.why = (mine ? '+ ' : '- ') + why; V.log.push(V.why); hud(); steps(-1);
+        try { NAV.sfx && NAV.sfx('point'); } catch (e) {} V.serveUs = mine; V.why = (mine ? '+ ' : '- ') + why; V.log.push(V.why); hud(); steps(-1);
         // the dead ball hops once and rolls a little
         T2.set(F.p1.x - F.p0.x, 0, F.p1.z - F.p0.z); if (T2.lengthSq() > 1e-6) T2.setLength(0.9); T1.set(B.x + T2.x, YB, B.z + T2.z); fly(T1, 0.55, 0.32);
         if (V.me >= WIN || V.opp >= WIN) {
-          const won = V.me > V.opp; V.phase = 'over'; V.overT = 0.9; home(); $('vbAgain').hidden = false; $('vbSteps').hidden = true;
+          const won = V.me > V.opp; V.phase = 'over'; V.overT = 0.9; if (won) { try { NAV.sfx && NAV.sfx('win'); } catch (e) {} } home(); $('vbAgain').hidden = false; $('vbSteps').hidden = true;
           say(won ? 'You won ' + V.me + ' – ' + V.opp + '! 🏆' : 'They won ' + V.opp + ' – ' + V.me + '.', 0, won ? 'Your team played well.' : 'Tap to try again.');
           for (const P of (won ? [P0, P1, ME] : [Q0, Q1, Q2])) act(P, 'cheer', 2.6);
           try { gtag('event', 'volleyball_match_end', { won: won ? 1 : 0, best_streak: V.best }); } catch (e) {}
@@ -2637,6 +2645,293 @@
       $('phClose').addEventListener('click', phClose);
       phSheet.addEventListener('click', e => { if (e.target === phSheet) phClose(); });
       NAV.photo = { take: () => phBtn.click(), close: phClose };
+    }
+    { // ===== Sound (job snd): soft music, ambient sounds and small game sounds, all made with Web Audio (no files) =====
+      const SK = 'kbic-sound', VOL = 0.6, AC = window.AudioContext || window.webkitAudioContext, sb = $('sndBtn'), SA = 293.66; // SA = Sa (tonic) = D4
+      let muted = false; try { muted = localStorage.getItem(SK) === 'off'; } catch (e) {}
+      const q = p => { if (p && p.catch) p.catch(() => {}); };
+      // The engine works on any (Offline)AudioContext, so the live sound and the offline preview use the same code.
+      const sndEngine = (ctx, out, seed) => {
+        let rs = seed >>> 0;
+        const R = () => { rs = (rs + 0x6D2B79F5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        const pick = a => a[Math.floor(R() * a.length)], rr = (a, b) => a + R() * (b - a), E = { notes: 0, log: null };
+        const sr = ctx.sampleRate, nyq = sr * 0.45, cl = f => Math.min(f, nyq);
+        const gn = (v, dst) => { const g = ctx.createGain(); g.gain.value = v; if (dst) g.connect(dst); return g; };
+        const flt = (type, f, Q, gain) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = cl(f); b.Q.value = Q; if (gain !== undefined) b.gain.value = gain; return b; };
+        // phone-speaker master chain for music and ambience (event SFX bypass it via fxb to keep their top end)
+        const hp = flt('highpass', 90, 0.7), warm = flt('peaking', 420, 0.75, 1.6), dip = flt('peaking', 3000, 1.1, -2.8), mlp = flt('lowpass', 5000, 0.65);
+        hp.connect(warm); warm.connect(dip); dip.connect(mlp); mlp.connect(out);
+        const music = gn(1, hp), amb = gn(1, hp), fxb = gn(1, out);
+        // dark diffuse stereo reverb (RT60 ~2 s, wet band 250 Hz to 1.7 kHz baked into the seeded IR, 20 ms pre-delay)
+        const irLen = Math.round(sr * 2.2), ir = ctx.createBuffer(2, irLen, sr);
+        const aLP = 1 - Math.exp(-2 * Math.PI * Math.min(1700, sr * 0.42) / sr), aHP = Math.exp(-2 * Math.PI * Math.min(250, sr * 0.2) / sr);
+        const tauS = sr * (2.0 / 6.908), rise = Math.round(sr * 0.015);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = ir.getChannelData(ch); let lp1 = 0, lp2 = 0, hp1 = 0, p1 = 0, hp2 = 0, p2 = 0;
+          for (let i = 0; i < irLen; i++) {
+            const w = R() * 2 - 1;
+            lp1 += aLP * (w - lp1); lp2 += aLP * (lp1 - lp2);
+            hp1 = aHP * (hp1 + lp2 - p1); p1 = lp2; hp2 = aHP * (hp2 + hp1 - p2); p2 = hp1;
+            d[i] = hp2 * (i < rise ? i / rise : 1) * Math.exp(-i / tauS);
+          }
+        }
+        const preDelay = ctx.createDelay(0.1), conv = ctx.createConvolver(), rvWet = gn(0.26, music);
+        preDelay.delayTime.value = 0.02; conv.buffer = ir; preDelay.connect(conv); conv.connect(rvWet);
+        // shared drone low-pass bus (audible body in 250-600 Hz, gently rolled off above ~1.1 kHz)
+        const dLp = flt('lowpass', 1100, 0.7), dRv = gn(0.55, preDelay);
+        dLp.connect(music); dLp.connect(dRv);
+        // drone wave: strong 2nd and 3rd harmonics so low Sa carries warm 250-600 Hz body on small phone speakers
+        const pw = a => ctx.createPeriodicWave(new Float32Array(a.length), new Float32Array(a));
+        const WD = pw([0, 0.55, 1, 0.72, 0.36, 0.04, 0.07, 0.02, 0.02]);
+        // white noise buffer (for crisp FX and narrow-band crickets) and pink noise buffer (for warm breath and breeze)
+        const nb = ctx.createBuffer(1, sr, sr); { const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1; }
+        const pb = ctx.createBuffer(1, sr * 2, sr); { const d = pb.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < d.length; i++) { const w = R() * 2 - 1; b0 = 0.99765 * b0 + w * 0.099046; b1 = 0.963 * b1 + w * 0.2965164; b2 = 0.57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.14; } }
+        const pan = (v, dst) => { if (!ctx.createStereoPanner) return dst; const p = ctx.createStereoPanner(); p.pan.value = v; p.connect(dst); return p; };
+        const env = (p, t, peak, att, tau) => { p.setValueAtTime(0, t); p.linearRampToValueAtTime(peak, t + att); p.setTargetAtTime(0, t + att, tau); };
+        const osc = (w, f, t) => { const o = ctx.createOscillator(); if (typeof w === 'string') o.type = w; else o.setPeriodicWave(w); o.frequency.setValueAtTime(f, t); return o; };
+        const noise = (t, dur) => { const s = ctx.createBufferSource(); s.buffer = nb; s.loop = true; s.start(t, R() * 0.9); s.stop(t + dur); return s; };
+        const pnoise = (t, dur) => { const s = ctx.createBufferSource(); s.buffer = pb; s.loop = true; s.start(t, R() * 1.8); s.stop(t + dur); return s; };
+        // warm lead voice: triangle + soft detuned saw through a closing low-pass, optional breath, meend glide, and delayed vibrato
+        const note = (f, t, amp, tau, from, dst, P, longNote) => {
+          const isFx = !!dst, f0 = from || f;
+          const att = isFx ? 0.015 : (longNote ? rr(P.attL[0], P.attL[1]) : rr(P.att[0], P.att[1]));
+          const cut0 = isFx ? 2200 : Math.min(P.cut0, f * P.cm0), cut1 = isFx ? 900 : Math.max(P.cut1, f * P.cm1);
+          const o1 = osc('triangle', f0, t), o2 = osc('sawtooth', f0 * 1.0012, t), g2 = gn(isFx ? 0.24 : 0.28);
+          const lp = flt('lowpass', cut0, 0.7), g = ctx.createGain(), stopT = t + att + tau * 5.8;
+          if (from && from !== f) { const gd = isFx ? 0.06 : P.glide; o1.frequency.exponentialRampToValueAtTime(f, t + gd); o2.frequency.exponentialRampToValueAtTime(f * 1.0012, t + gd); }
+          lp.frequency.setValueAtTime(cl(cut0), t);
+          lp.frequency.exponentialRampToValueAtTime(cl(cut1), t + Math.min(1.0, att + tau * 0.85));
+          env(g.gain, t, amp, att, tau);
+          o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g);
+          g.connect(dst || music); if (!isFx) g.connect(preDelay);
+          if (!isFx && att >= 0.08) { // soft bamboo-flute breath whisper on breathy attacks
+            const bs = pnoise(t, att + 0.55), bf = flt('bandpass', Math.min(1750, f * 2.4), 1.8), bg = ctx.createGain();
+            env(bg.gain, t, amp * 0.14, att * 0.8, 0.16); bs.connect(bf); bf.connect(bg); bg.connect(lp);
+          }
+          if (!isFx && (longNote || tau >= 1.15)) { // gentle delayed vibrato on sustained notes
+            const vib = osc('sine', rr(4.1, 4.8), t), vg = ctx.createGain();
+            vg.gain.setValueAtTime(0, t); vg.gain.setValueAtTime(0, t + att + 0.28);
+            vg.gain.linearRampToValueAtTime(f * rr(0.0028, 0.0042), t + att + 0.9);
+            vib.connect(vg); vg.connect(o1.frequency); vg.connect(o2.frequency);
+            vib.start(t); vib.stop(stopT);
+          }
+          o1.start(t); o1.stop(stopT); o2.start(t); o2.stop(stopT); E.notes++;
+        };
+        // living Sa-Pa-Sa drone swell: slow rise, gentle detune, slow breathing, warm 250-600 Hz body
+        const pluck = (f, t, amp, tau, att) => {
+          const a = att || rr(1.5, 2.1), breath = 0.85 + 0.15 * Math.sin(t * 0.55);
+          const o = osc(WD, f * (1 + (R() - 0.5) * 0.003), t), g = ctx.createGain();
+          env(g.gain, t, amp * breath, a, tau); o.connect(g); g.connect(dLp);
+          o.start(t); o.stop(t + a + tau * 5.6);
+        };
+        // school bell (used only by FX.bell, never in the music)
+        const bell = (f, t, amp, dst, len) => {
+          for (const [r, a, d] of [[1, 1, 1.5], [2, 0.42, 1.0], [2.76, 0.24, 0.65], [5.4, 0.09, 0.3], [8.93, 0.025, 0.16]]) {
+            const o = osc('sine', f * r, t), g = ctx.createGain(); env(g.gain, t, amp * a, 0.005, d * len); o.connect(g); g.connect(dst); o.start(t); o.stop(t + 0.01 + d * len * 5.8);
+          }
+        };
+        // barely audible mountain breeze (warm filtered pink noise swell)
+        const breeze = t => {
+          const att = rr(2.2, 3.4), tau = rr(1.8, 2.6), dur = att + tau * 5;
+          const s = pnoise(t, dur), bp = flt('bandpass', rr(440, 700), 0.9), g = ctx.createGain();
+          env(g.gain, t, rr(0.018, 0.03), att, tau); s.connect(bp); bp.connect(g); g.connect(pan(rr(-0.55, 0.55), amb));
+        };
+        // rare distant hill-bird call: warm low-passed triangle + breathy air, heavily reverbed, never a sharp sine beep
+        const bird = t => {
+          const f0 = rr(1220, 1780), amp = rr(0.011, 0.016), o = osc('triangle', f0, t), lp = flt('lowpass', 2400, 0.7), g = ctx.createGain();
+          const dry = gn(0.55, pan(rr(-0.7, 0.7), amb)), wetSend = gn(1.1, preDelay);
+          let tt = t; g.gain.setValueAtTime(0, t); o.connect(lp); lp.connect(g); g.connect(dry); g.connect(wetSend);
+          if (R() < 0.55) { // soft distant two-note woodland call (cuckoo / koel-like)
+            o.frequency.setValueAtTime(f0 * 0.96, tt); o.frequency.exponentialRampToValueAtTime(f0, tt + 0.07); o.frequency.exponentialRampToValueAtTime(f0 * 0.94, tt + 0.24);
+            g.gain.linearRampToValueAtTime(amp, tt + 0.055); g.gain.linearRampToValueAtTime(0, tt + 0.25); tt += 0.44;
+            const f2 = f0 * rr(0.79, 0.85);
+            o.frequency.setValueAtTime(f2 * 1.02, tt); o.frequency.exponentialRampToValueAtTime(f2 * 0.95, tt + 0.3);
+            g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(amp * 0.85, tt + 0.06); g.gain.linearRampToValueAtTime(0, tt + 0.32); tt += 0.35;
+          } else { // gentle 2-to-3-note rounded warble
+            const n = 2 + Math.floor(R() * 2);
+            for (let k = 0; k < n; k++) {
+              const d = rr(0.14, 0.2), fk = f0 * (1 - k * 0.05);
+              o.frequency.setValueAtTime(fk * 0.94, tt); o.frequency.exponentialRampToValueAtTime(fk * 1.04, tt + d * 0.5); o.frequency.exponentialRampToValueAtTime(fk * 0.96, tt + d);
+              g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(amp * (1 - k * 0.12), tt + 0.04); g.gain.linearRampToValueAtTime(0, tt + d);
+              tt += d + rr(0.14, 0.22);
+            }
+          }
+          const bs = pnoise(t, tt - t + 0.05), bf = flt('bandpass', f0, 5), bg = gn(0.35);
+          bs.connect(bf); bf.connect(bg); bg.connect(lp);
+          o.start(t); o.stop(tt + 0.06);
+        };
+        // soft distant velvety cricket chorus: narrow-band filtered noise with smooth continuous undulation, no sharp ticks
+        const cricket = t => {
+          const waves = 3 + Math.floor(R() * 3), step = rr(0.65, 0.9), amp = rr(0.055, 0.08);
+          const total = 1.1 + waves * step + 1.4;
+          const s = noise(t, total + 0.08), bp = flt('bandpass', rr(3400, 3850), 22), g = ctx.createGain();
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp * 0.65, t + 1.1);
+          let tt = t + 1.1;
+          for (let k = 0; k < waves; k++) {
+            g.gain.linearRampToValueAtTime(amp, tt + step * 0.48);
+            g.gain.linearRampToValueAtTime(amp * 0.55, tt + step);
+            tt += step;
+          }
+          g.gain.linearRampToValueAtTime(0, tt + 1.35);
+          const pDst = pan(rr(-0.75, 0.75), amb);
+          s.connect(bp); bp.connect(g); g.connect(pDst); g.connect(gn(0.45, preDelay));
+        };
+        // kept as a silent no-op so no sudden noise pops disturb Diwali night
+        const pops = () => {};
+        const claps = (t, len) => {
+          const n = Math.floor(len * 12), s = noise(t, len + 0.4), bp = flt('bandpass', 1400, 0.9), g = ctx.createGain(); let tt = t;
+          g.gain.setValueAtTime(0, t); s.connect(bp); bp.connect(g); g.connect(fxb);
+          for (let k = 0; k < n; k++) { g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(0.45 * rr(0.5, 1) * (1 - 0.6 * k / n), tt + 0.002); g.gain.setTargetAtTime(0, tt + 0.002, 0.018); tt += rr(0.04, 0.13); }
+        };
+        // modes: day = warm Bhupali (294-740 Hz), evening = mellow Durga (294-587 Hz), night = lowest dark Bhupali lullaby (247-494 Hz)
+        const SM = {
+          day: { sc: [0, 2, 4, 7, 9], beat: 0.95, durs: [1, 1, 1.5, 1.5, 2], tau: 0.85, amp: 0.12, lo: 0, hi: 7, orn: 0.28, dr: 2.2, dCut: 1100, rest: [2.8, 5.0], att: [0.028, 0.044], attL: [0.09, 0.13], cut0: 1950, cut1: 820, cm0: 3.6, cm1: 1.9, glide: 0.075 },
+          evening: { sc: [0, 2, 5, 7, 9], beat: 1.08, durs: [1, 1.5, 1.5, 2, 2.2], tau: 1.0, amp: 0.112, lo: 0, hi: 6, orn: 0.32, dr: 2.4, dCut: 950, rest: [4.0, 6.2], att: [0.075, 0.115], attL: [0.11, 0.15], cut0: 1550, cut1: 680, cm0: 3.0, cm1: 1.7, glide: 0.085 },
+          night: { sc: [0, 2, 4, 7, 9], beat: 1.2, durs: [1, 1.5, 1.5, 2, 2.2], tau: 1.1, amp: 0.105, lo: 0, hi: 5, orn: 0.3, dr: 2.6, dCut: 850, rest: [4.6, 7.2], att: [0.09, 0.135], attL: [0.12, 0.165], cut0: 1250, cut1: 580, cm0: 2.7, cm1: 1.6, glide: 0.095 }
+        };
+        const fq = (i, sc) => { const o = Math.floor(i / 5); return SA * Math.pow(2, o + sc[i - o * 5] / 12); };
+        const M = { i: 2, next: null, ph: null, k: 0, motif: null, rep: 0, n: 0, prevF: 0 }, D = { next: null, k: 0, mode: null }, A = { next: null }, DRONE = [0.75, 1, 0.5, 1];
+        const newPhrase = P => {
+          M.n++;
+          if (M.i > P.hi) M.i = P.hi; if (M.i < P.lo) M.i = P.lo;
+          const wait = M.n === 1 ? 0 : rr(P.rest[0], P.rest[1]);
+          if (M.motif && M.rep < 1 && R() < 0.35) {
+            const inv = R() < 0.3; M.ph = M.motif.map(x => ({ s: inv ? -x.s : x.s, b: x.b }));
+            M.ph[Math.floor(R() * M.ph.length)].b = pick(P.durs);
+            const c = [-2, -1, 1, 2].filter(v => M.i + v >= P.lo && M.i + v <= P.hi && M.i + v !== M.p0);
+            if (c.length) M.i += pick(c); M.rep++;
+          } else {
+            const len = 3 + Math.floor(R() * 3); M.ph = [];
+            for (let k = 0; k < len; k++) M.ph.push({ s: pick([-2, -1, -1, -1, 1, 1, 1, 2]), b: pick(P.durs) });
+            M.motif = M.ph; M.rep = 0;
+          }
+          M.p0 = M.i; M.k = 0; return wait;
+        };
+        const melody = (until, mode) => {
+          while (M.next < until) {
+            const P = SM[mode] || SM.day;
+            if (!M.ph || M.k >= M.ph.length) { M.next += newPhrase(P); continue; }
+            const x = M.ph[M.k++], last = M.k === M.ph.length; let i = M.i + x.s, b = x.b;
+            if (i > P.hi) i = 2 * P.hi - i; if (i < P.lo) i = 2 * P.lo - i;
+            if (i > P.hi) i = P.hi; if (i < P.lo) i = P.lo;
+            if (last) { // resolve calmly to Sa or Pa within the mode register
+              const d = ((i % 5) + 5) % 5;
+              if (d === 1) i -= 1;
+              else if (d === 2) i += (i + 1 <= P.hi ? 1 : -2);
+              else if (d === 4) i += (i + 1 <= P.hi ? 1 : -1);
+            }
+            const f = fq(i, P.sc), t = M.next, amp = P.amp * rr(0.8, 1) * (M.k === 1 ? 1.05 : 1);
+            const from = M.prevF && i !== M.i && Math.abs(i - M.i) <= 2 && R() < P.orn ? M.prevF : 0;
+            note(f, t, amp, P.tau * (last ? 1.45 : 1), from, null, P, last || !!from);
+            if (E.log) E.log.push(i);
+            M.i = i; M.prevF = f;
+            M.next += last ? 0.9 : b * P.beat * rr(0.88, 1.14);
+          }
+        };
+        const ambient = (t, mode) => {
+          if (mode === 'night') { if (R() < 0.78) cricket(t); else breeze(t); return rr(3.6, 6.0); }
+          if (mode === 'evening') { if (R() < 0.72) cricket(t); else breeze(t); return rr(3.8, 6.4); }
+          if (R() < 0.58) breeze(t); else bird(t); return rr(5.5, 10.2);
+        };
+        const tick = (now, until, mode) => {
+          const P = SM[mode] || SM.day;
+          if (D.mode !== mode) { if (D.mode === null) dLp.frequency.setValueAtTime(cl(P.dCut), now); else dLp.frequency.setTargetAtTime(cl(P.dCut), now, 0.8); D.mode = mode; }
+          if (M.next === null || M.next < now) M.next = now + (M.next === null ? 1.8 : 0.05);
+          if (D.next === null) { // seed warm Sa-Pa-Sa bed immediately so it blooms with the opening fade-in
+            pluck(SA * 0.5, now + 0.02, 0.025, 1.25, 0.95);
+            pluck(SA, now + 0.02, 0.02, 1.2, 1.1);
+            D.next = now + 1.5;
+          } else if (D.next < now) D.next = now + 0.05;
+          if (A.next === null || A.next < now) A.next = now + (A.next === null ? 2.2 : 0.5);
+          melody(until, mode);
+          while (D.next < until) {
+            const r = DRONE[D.k++ % 4];
+            pluck(SA * r, D.next, r === 0.5 ? 0.025 : 0.02, 1.15);
+            D.next += P.dr * rr(0.92, 1.08);
+          }
+          while (A.next < until) A.next += ambient(A.next, mode);
+        };
+        const FX = {
+          step: (t, o) => { const s = noise(t, 0.15), bp = flt('bandpass', (o && o.hard ? 1100 : 520) * rr(0.85, 1.15), 1.1), g = ctx.createGain(); env(g.gain, t, (o && o.run ? 0.46 : 0.35) * rr(0.8, 1), 0.004, o && o.hard ? 0.022 : 0.03); s.connect(bp); bp.connect(g); g.connect(fxb); },
+          land: t => { const s = noise(t, 0.3), lp = flt('lowpass', 380, 0.8), g = ctx.createGain(); env(g.gain, t, 0.72, 0.004, 0.05); s.connect(lp); lp.connect(g); g.connect(fxb); },
+          hit: t => { const o = osc('triangle', 1150, t), g = ctx.createGain(); o.frequency.exponentialRampToValueAtTime(380, t + 0.04); env(g.gain, t, 0.15, 0.002, 0.03); o.connect(g); g.connect(fxb); o.start(t); o.stop(t + 0.25);
+            const s = noise(t, 0.08), hp2 = flt('highpass', 2500, 0.7), g2 = ctx.createGain(); env(g2.gain, t, 0.11, 0.001, 0.008); s.connect(hp2); hp2.connect(g2); g2.connect(fxb); },
+          point: t => { note(fq(2, SM.day.sc), t, 0.11, 0.28, 0, fxb); note(fq(3, SM.day.sc), t + 0.12, 0.12, 0.45, 0, fxb); },
+          win: t => { [0, 1, 2, 3, 5].forEach((i, k) => note(fq(i, SM.day.sc), t + k * 0.11, 0.11, k === 4 ? 0.85 : 0.28, 0, fxb)); claps(t + 0.15, 1.6); },
+          bell: t => { for (let k = 0; k < 3; k++) bell(740, t + k * 0.85, 0.045, fxb, 1); },
+          whistle: t => { const o = osc('sine', 2350, t), m = osc('sine', 27, t), md = gn(140), lp = flt('lowpass', 3200, 0.5), g = ctx.createGain();
+            m.connect(md); md.connect(o.frequency); o.connect(lp); lp.connect(g); g.connect(fxb);
+            g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.042, t + 0.02); g.gain.setValueAtTime(0.042, t + 0.3); g.gain.linearRampToValueAtTime(0, t + 0.36); o.start(t); m.start(t); o.stop(t + 0.4); m.stop(t + 0.4); },
+          shutter: t => { for (const [d, f] of [[0, 3200], [0.075, 1900]]) { const s = noise(t + d, 0.06), bp = flt('bandpass', f, 1.2), g = ctx.createGain(); env(g.gain, t + d, 0.45, 0.001, 0.012); s.connect(bp); bp.connect(g); g.connect(fxb); } },
+          click: t => { const o = osc('sine', 1600, t), g = ctx.createGain(); env(g.gain, t, 0.055, 0.002, 0.012); o.connect(g); g.connect(fxb); o.start(t); o.stop(t + 0.1); }
+        };
+        return { tick, FX, music, E };
+      };
+
+      const S = { dead: false, ctx: null, master: null, eng: null, live: false, mode: 'day', fx: {}, last: {}, starts: 0, st: 0 };
+      const ui = () => { if (!sb) return; sb.textContent = muted ? '🔇' : '🔊'; sb.classList.toggle('off', muted); sb.setAttribute('aria-pressed', String(!muted));
+        sb.setAttribute('aria-label', muted ? 'Sound is off. Tap to turn on music and sounds' : 'Sound is on. Tap to turn it off'); sb.title = muted ? 'Turn sound on' : 'Turn sound off'; };
+      const fadeTo = (v, len) => { const t = S.ctx.currentTime, p = S.master.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + len); };
+      function sndStart() { // only ever called from a user gesture (or tab coming back)
+        if (muted || !AC || document.hidden) return;
+        if (S.dead) return;
+        if (!S.ctx) { try { S.ctx = new AC(); S.master = S.ctx.createGain(); S.master.gain.value = 0; S.master.connect(S.ctx.destination); S.eng = sndEngine(S.ctx, S.master, (Math.random() * 1e9) | 0); } catch (e) { S.dead = true; if (sb) sb.hidden = true; return; } }
+        if (S.ctx.state !== 'running') q(S.ctx.resume());
+        if (!S.live) { S.live = true; clearTimeout(S.st); fadeTo(VOL, 1.5); if (++S.starts === 1 && sb) sb.classList.add('pulse'); }
+      }
+      function setMuted(m) {
+        muted = !!m; try { localStorage.setItem(SK, muted ? 'off' : 'on'); } catch (e) {} ui();
+        if (muted) { if (S.ctx && S.live) { S.live = false; fadeTo(0, 0.03); clearTimeout(S.st); S.st = setTimeout(() => { if (muted && S.ctx) q(S.ctx.suspend()); }, 90); } }
+        else sndStart();
+      }
+      const sfx = (name, o) => {
+        try { const f = S.eng && S.eng.FX[name]; if (!f || muted || !S.live || S.ctx.state !== 'running') return;
+          const t = S.ctx.currentTime; if (t - (S.last[name] || -1) < 0.04) return; S.last[name] = t; f(t + 0.005, o); S.fx[name] = (S.fx[name] || 0) + 1; } catch (e) {}
+      };
+      NAV.sfx = sfx;
+      const kick = e => {
+        if (muted || (S.live && S.ctx.state === 'running')) return;
+        if (e.target && e.target.closest && e.target.closest('#sndBtn')) return;
+        if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Escape' || e.key === 'Tab' || e.key === 'Shift')) return;
+        sndStart();
+      };
+      ['pointerup', 'touchend', 'mousedown', 'click', 'keydown'].forEach(n => addEventListener(n, kick, { capture: true, passive: true }));
+      document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) q(S.ctx.suspend()); else if (!muted && S.live) q(S.ctx.resume()); });
+      if (sb) { sb.hidden = !AC; ui(); sb.addEventListener('animationend', () => sb.classList.remove('pulse'));
+        sb.addEventListener('click', () => { setMuted(!muted); sb.blur(); try { gtag('event', 'sound_toggle', { on: muted ? 0 : 1 }); } catch (e) {} }); }
+      // per frame: keep the music scheduled ~0.6 s ahead, follow the time of day, and turn what happens in the tour into sounds
+      const O_SOFT = {}, O_HARD = { hard: 1 }, O_SOFT_RUN = { run: 1 }, O_HARD_RUN = { hard: 1, run: 1 };
+      let sAcc = 0, sMode = 0, sStep = 0, sGap = 0, sWas = false, sBell = 1e9, sBellIn = -1, sAir = 0, sFl = null, sSc = 0, sDuck = false;
+      NAV.hooks.push(dt => {
+        sGap += dt; sBell += dt;
+        const bg = NAV.bg, G = bg && bg.G, bgOn = !!(bg && bg.on), live = !S.dead && S.live && S.ctx.state === 'running';
+        if (live) try {
+          if ((sMode -= dt) <= 0) { sMode = 0.3; const b = document.querySelector('[data-time].on'); S.mode = lightsG.visible ? 'night' : (b && b.dataset.time === 'evening' ? 'evening' : 'day'); }
+          if ((sAcc -= dt) <= 0) { sAcc = 0.1; const now = S.ctx.currentTime; S.eng.tick(now, now + 0.6, S.mode); }
+          if (bgOn !== sDuck) { sDuck = bgOn; const p = S.eng.music.gain, t = S.ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(bgOn ? 0.45 : 1, t, 0.4); }
+        } catch (e) { S.dead = true; S.live = false; q(S.ctx.close()); if (sb) sb.hidden = true; } // never let sound stop the tour
+        else sBell = Math.min(sBell, 200);
+        // footsteps: one per half swing of the legs (the same phase that moves the student's legs)
+        const si = Math.floor(walk.phase / Math.PI);
+        if (si !== sStep && walk.on && walk.grounded && !anim && !bgOn && sGap > 0.12) { const run = sGap < 0.24, hard = walk.pos.y > 0.25; sfx('step', hard ? (run ? O_HARD_RUN : O_HARD) : (run ? O_SOFT_RUN : O_SOFT)); sGap = 0; }
+        sStep = si;
+        if (walk.on && !walk.grounded) sAir += dt; else { if (sAir > 0.25 && walk.on && !bgOn) sfx('land'); sAir = 0; }
+        // school bell: when walking starts (at most every 2 minutes) and every 5 minutes while walking
+        if (walk.on && !sWas && sBell > 120) sBellIn = 0.9;
+        if (sBellIn > 0 && (sBellIn -= dt) <= 0) { if (!bgOn) sfx('bell'); sBell = 0; }
+        if (walk.on && live && !bgOn && sBell > 300 && sBellIn <= 0) { sfx('bell'); sBell = 0; }
+        sWas = walk.on;
+        // badminton: a new shuttle flight = a hit (by you or the other student); a score change = a point; the match end = a win
+        if (G) { if (G.fl !== sFl) { if (G.fl && G.on) sfx('hit'); sFl = G.fl; }
+          const sc = G.me + G.opp; if (sc !== sSc) { if (sc > sSc && G.on) sfx(G.phase === 'over' && G.me > G.opp ? 'win' : 'point'); sSc = sc; } }
+      });
+      // for tests and for making preview files: the same engine rendered offline
+      NAV.snd = { get ctx() { return S.ctx; }, get master() { return S.master; }, get muted() { return muted; }, get live() { return S.live; }, get mode() { return S.mode; }, fx: S.fx, get notes() { return S.eng ? S.eng.E.notes : 0; }, setMuted,
+        render(mode, sec, seed, list) { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100, oc = new OC(2, Math.round(sr * sec), sr), m = oc.createGain();
+          m.connect(oc.destination); m.gain.setValueAtTime(0, 0); m.gain.linearRampToValueAtTime(VOL, 1.5); const e = sndEngine(oc, m, seed || 7); e.E.log = [];
+          if (list) list.forEach(([n, t]) => e.FX[n] && e.FX[n](t)); else e.tick(0, sec, mode);
+          return oc.startRendering().then(b => ({ b, log: e.E.log, notes: e.E.notes })); } };
     }
     //@slot-js
     let clockT = 0;
