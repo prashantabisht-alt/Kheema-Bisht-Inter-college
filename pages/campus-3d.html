@@ -2459,7 +2459,7 @@
     for (let i = 0; i < 7; i++) person(rnd(-3, 66 + NBL), Wn(F2), rnd(22.6 + CW, 24.4 + CW), rnd(0, Math.PI * 2), { walk: true });
     for (let i = 0; i < 5; i++) person(rnd(5, 45), 0, rnd(27 + CW, 32 + CW), rnd(0, Math.PI * 2), { walk: true });
     // lv2: the students at the water cooler are animated now (see the lv2 block)
-    person(-2, 0, 5, Math.PI / 2, { teacher: true }); person(32 + SC, 0.45, 6.6, Math.PI / 2, { teacher: true }); person(30 + SC, PL, -1.6, 0, { teacher: true }); person(46 + CL, 0, 18 + CH, Math.PI, { teacher: true });
+    person(-2, 0, 5, Math.PI / 2, { teacher: true }); person(31.2 + SC, 0.45, 9.3, 0.4, { teacher: true }); person(30 + SC, PL, -1.6, 0, { teacher: true }); person(46 + CL, 0, 18 + CH, Math.PI, { teacher: true });
   }
   document.getElementById('optStudents').addEventListener('change', e => { studentsG.visible = e.target.checked; });
   { const red = mat(0xc62828, { roughness: 0.4, metalness: 0.3 }), xr = 38.6 + SC;
@@ -6052,7 +6052,7 @@
         pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw;
         if (PRF.prof) { const d = performance.now() - t0; PRF.ms += (d - PRF.ms) * 0.05; PRF.buf[PRF.i++ % PRF.buf.length] = d; }
       });
-      NAV.principal = { group: pr, state: P, graph: { nodes: NL, edges: ED, KO, GAME, ready: () => ready, cost: VT }, places: PL_, poses: POSES, bones: BN, mesh: body, prof: PRF };
+      NAV.principal = { group: pr, state: P, graph: { nodes: NL, edges: ED, KO, GAME, ready: () => ready, cost: VT, route, segsOf, yOn }, places: PL_, poses: POSES, bones: BN, mesh: body, prof: PRF };
     }
     {
       // Weather (wx): Clear, Cloudy, Rain (monsoon) and Fog (winter morning), chosen by the visitor, on top of Day / Evening / Diwali night.
@@ -9237,7 +9237,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         // Jacky
         // Jacky walks along the Principal's own footsteps (a trail of her positions, stairs included), so he never jumps; now and then he stops to sniff, then trots to catch up
         const TR = [], TL = []; let tLen = 0;
-        const jk = { mode: 'follow', s: 0, lag: 1.4, sniff: 0, t: 8 + Math.random() * 10, by: J.position.y, init: false };
+        const jk = { mode: 'start', s: 0, lag: 1.4, sniff: 0, t: 8 + Math.random() * 10, by: J.position.y, segs: null, si: 0, d: 0, next: '', ft: 0, play: 0, lastPlay: -1e9, pa: 0 };
         const trailAt = (sv, out) => { if (!TR.length) return false; if (sv <= TL[0]) { out.copy(TR[0]); return true; } let i = TR.length - 1; while (i > 0 && TL[i - 1] > sv) i--;
           if (i === 0) { out.copy(TR[0]); return true; } const a = TR[i - 1], b = TR[i], u = (sv - TL[i - 1]) / Math.max(1e-6, TL[i] - TL[i - 1]); out.set(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u); return true; };
         const jT = new THREE.Vector3(), jA = new THREE.Vector3();
@@ -9247,7 +9247,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         const throwBall = () => { standJimmy(); const p = me(); const from = p ? new THREE.Vector3(p.x, 1.3, p.z) : new THREE.Vector3(JS.position.x + 1.2, 1.3, JS.position.z + 1.6);
           jm.sx = from.x; jm.sy = from.y; jm.sz = from.z; jm.bx = mHome.x + 0.5 + Math.random() * 5; jm.bz = mHome.z + 1.2 + Math.random() * 2.6; jm.bt = 0; jm.mode = 'chase'; ball.visible = true; ball.position.copy(from); happy(JS); woof(470, 2); };
         const tapDog = g => {
-          if (g === J) { happy(J); woof(250, 2); say('Jacky: Woof! Woof! I walk with Principal Ma’am 🐾  (Jimmy plays fetch on the grass)'); try { gtag('event', 'dog_pat', { dog: 'jacky' }); } catch (e) {} return; }
+          if (g === J) { happy(J); woof(250, 2); say(jk.mode === 'follow' ? 'Jacky: Woof! I am walking with Principal Ma’am 🐾' : jk.mode === 'play' ? 'Jacky and Jimmy are playing chase! 🐾🐾' : 'Jacky: Woof! Woof! 🐾  (tap Jimmy to play fetch)'); try { gtag('event', 'dog_pat', { dog: 'jacky' }); } catch (e) {} return; }
           try { gtag('event', 'dog_pat', { dog: 'jimmy' }); } catch (e) {}
           if (jm.mode === 'lie' || jm.mode === 'wait' || jm.mode === 'home') { throwBall(); say(jm.n ? 'Jimmy: again! again! 🎾' : 'You threw the ball. Fetch, Jimmy! 🎾'); }
           else { happy(JS); woof(470, 1); } };
@@ -9265,17 +9265,57 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           // ---- Jacky ----
           const pr = NAV.principal, P = pr && pr.state, pOk = P && isFinite(P.x) && (P.y || 0) < 0.3 && pr.group && pr.group.visible !== false;
           const far = (x, y, z, m) => camera.position.distanceTo(v3.set(x, y, z)) > m;
-          if (P && isFinite(P.x) && isFinite(P.z)) { const py = isFinite(P.y) ? P.y : 0, last = TR[TR.length - 1];
-            if (!jk.init) { const yw = isFinite(P.yaw) ? P.yaw : 0; TR.push(new THREE.Vector3(P.x - Math.sin(yw) * 1.4, py, P.z - Math.cos(yw) * 1.4)); TL.push(0); jk.init = true; jk.s = 0; }
-            const lp = TR[TR.length - 1], dd = Math.hypot(P.x - lp.x, P.z - lp.z) + Math.abs(py - lp.y);
-            if (dd > 0.12) { tLen += dd; TR.push(new THREE.Vector3(P.x, py, P.z)); TL.push(tLen); if (TR.length > 400) { const cut = TR.length - 300; TR.splice(0, cut); TL.splice(0, cut); if (jk.s < TL[0]) jk.s = TL[0]; } }
-            jk.t -= dt; if (jk.t <= 0) { if (jk.sniff > 0) { jk.sniff = 0; jk.t = 18 + Math.random() * 22; } else { jk.sniff = 1; jk.t = 3 + Math.random() * 4; } }
-            const want = Math.max(TL[0], tLen - (jk.sniff ? 6 : jk.lag)), gap = want - jk.s;
-            jk.v = (jk.v || 0) + ((jk.sniff ? 0 : Math.min(3.6, Math.max(0, gap) * 1.7)) - (jk.v || 0)) * Math.min(1, dt * 4); const sp = Math.max(0, Math.min(gap, jk.v * dt)); let moving = false;
-            if (sp > 0.0005) { jk.s += sp; moving = true; }
-            if (trailAt(jk.s, jT)) { J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02;
-              if (moving && trailAt(jk.s + 0.5, jA) && Math.hypot(jA.x - jT.x, jA.z - jT.z) > 0.05) face(J, jA.x, jA.z, dt, 6); else face(J, P.x, P.z, dt, 2.5); }
-            fx.get(J).run = moving && sp / dt > 0.25 ? 1 : 0; fx.get(J).spd = moving ? sp / dt : 0; }
+          // Jacky's day: follows Ma'am for a while (about a third of the time), walks home along the school's paths, rests near Jimmy (sometimes they play chase), then walks to wherever Ma'am is and follows again
+          const GR = pr && pr.graph, Jf = fx.get(J); Jf.run = 0; Jf.spd = 0;
+          const nodeNear = (x, y, z, md) => { let b = -1, bd = md; for (const n of GR.nodes) { if (Math.abs(n.y - y) > 0.35) continue; const dd = Math.hypot(n.x - x, n.z - z); if (dd < bd) { bd = dd; b = n.i; } } return b; };
+          const herNode = () => { const sg = P.segs && P.segs[P.gi]; if (P.mode === 'walk' && sg && sg.e && sg.from != null) return sg.from; const n = nodeNear(P.x, P.y || 0, P.z, 4); return n >= 0 ? n : P.node; };
+          const goRoute = (from, to, next) => { if (!GR || !GR.ready() || from < 0 || to < 0) return false; const path = from === to ? [] : GR.route(from, to); if (!path) return false; jk.segs = GR.segsOf(path); jk.si = 0; jk.d = 0; jk.next = next; jk.mode = 'route'; jk.at = to; return true; };
+          const startFollow = () => { TR.length = 0; TL.length = 0; tLen = 0; TR.push(new THREE.Vector3(J.position.x, jk.by - 0.02, J.position.z)); TL.push(0); jk.s = 0; jk.v = 0; jk.mode = 'follow'; jk.ft = 25 + Math.random() * 20; jk.sniff = 0; jk.t = 10 + Math.random() * 10; };
+          const home = GR && GR.nodes.find(n => n.n === 'g1');
+          const restAt = () => { jk.mode = 'rest'; jk.t = 40 + Math.random() * 35; };
+          if (GR && home && P && isFinite(P.x)) {
+            const py = isFinite(P.y) ? P.y : 0;
+            if (jk.mode === 'start') { J.position.set(home.x, home.y + 0.02, home.z); jk.by = home.y + 0.02; J.rotation.y = Math.atan2(mHome.x - home.x, mHome.z - home.z); jk.mode = 'rest'; jk.t = 6 + Math.random() * 8; }
+            else if (jk.mode === 'follow') {
+              const lp = TR[TR.length - 1], dd = Math.hypot(P.x - lp.x, P.z - lp.z) + Math.abs(py - lp.y);
+              if (dd > 0.12) { tLen += dd; TR.push(new THREE.Vector3(P.x, py, P.z)); TL.push(tLen); if (TR.length > 600) { const cut = TR.length - 450; TR.splice(0, cut); TL.splice(0, cut); if (jk.s < TL[0]) jk.s = TL[0]; } }
+              jk.t -= dt; if (jk.t <= 0) { if (jk.sniff > 0) { jk.sniff = 0; jk.t = 15 + Math.random() * 15; } else { jk.sniff = 1; jk.t = 3 + Math.random() * 3; } }
+              const want = Math.max(TL[0], tLen - (jk.sniff ? 6 : jk.lag)), gap = want - jk.s;
+              jk.v = (jk.v || 0) + ((jk.sniff ? 0 : Math.min(3.6, Math.max(0, gap) * 1.7)) - (jk.v || 0)) * Math.min(1, dt * 4); const sp = Math.max(0, Math.min(gap, jk.v * dt));
+              if (sp > 0.0005) jk.s += sp;
+              if (trailAt(jk.s, jT)) { J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02;
+                if (sp > 0.0005 && trailAt(jk.s + 0.5, jA) && Math.hypot(jA.x - jT.x, jA.z - jT.z) > 0.05) face(J, jA.x, jA.z, dt, 6); else face(J, P.x, P.z, dt, 2.5); }
+              if (sp / dt > 0.25) { Jf.run = 1; Jf.spd = sp / dt; }
+              jk.ft -= dt; if (jk.ft <= 0 && !jk.sniff) jk.mode = 'back'; }
+            else if (jk.mode === 'back') {   // retrace Ma'am's footsteps until a path crossing, then take the paths home
+              const n = nodeNear(J.position.x, jk.by - 0.02, J.position.z, 0.7);
+              if (n >= 0 && goRoute(n, home.i, 'rest')) { jk.lead = [GR.nodes[n].x, GR.nodes[n].z]; }
+              else { const sp = dt * 1.6; jk.s = Math.max(TL[0], jk.s - sp); if (trailAt(jk.s, jT)) { face(J, jT.x, jT.z, dt, 6); J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02; Jf.run = 1; Jf.spd = 1.6; }
+                if (jk.s <= TL[0] + 1e-3) { const m = nodeNear(J.position.x, jk.by - 0.02, J.position.z, 6); if (!(m >= 0 && goRoute(m, home.i, 'rest'))) startFollow(); } } }
+            else if (jk.mode === 'route') {   // walk the school's paths (stairs included)
+              if (jk.lead) { const [lx, lz] = jk.lead; face(J, lx, lz, dt, 8); if (step(J, lx, lz, dt * 1.7, 0.02)) jk.lead = null; Jf.run = 1; Jf.spd = 1.7; }
+              else { let sg = jk.segs[jk.si]; jk.d += dt * 1.9;
+                while (sg && jk.d >= sg.L) { jk.d -= sg.L; jk.si++; sg = jk.segs[jk.si]; }
+                if (sg) { J.position.x = sg.ax + sg.ux * jk.d; J.position.z = sg.az + sg.uz * jk.d; jk.by = GR.yOn(sg, jk.d) + 0.02; face(J, sg.bx, sg.bz, dt, 7); Jf.run = 1; Jf.spd = 1.9; }
+                else { const nd = GR.nodes[jk.at]; J.position.x = nd.x; J.position.z = nd.z; jk.by = nd.y + 0.02;
+                  if (jk.next === 'rest') restAt();
+                  else { const hs = P.segs && P.segs[P.gi], dH = Math.hypot(P.x - J.position.x, P.z - J.position.z);
+                    if ((Math.abs(py - nd.y) < 0.35 && dH < 3.5) || (P.mode === 'walk' && hs && hs.e && hs.from === jk.at)) startFollow();
+                    else if (!goRoute(jk.at, herNode(), 'seek')) { jk.mode = 'wait'; jk.t = 1.5; } } } } }
+            else if (jk.mode === 'wait') { jk.t -= dt; face(J, P.x, P.z, dt, 2); if (jk.t <= 0) { const n = nodeNear(J.position.x, jk.by - 0.02, J.position.z, 1.5); if (!(n >= 0 && goRoute(n, herNode(), 'seek'))) jk.t = 2; } }
+            else if (jk.mode === 'rest') { jk.t -= dt;
+              if (jm.mode === 'lie' && now - jk.lastPlay > 30000 && jk.t < 30 && jk.t > 10 && Math.random() < dt / 6) { jk.mode = 'play'; jk.play = 0; jk.lastPlay = now; standJimmy(); jm.mode = 'play'; woof(250, 2); setTimeout(() => woof(480, 2), 300); }
+              else { face(J, mHome.x, mHome.z, dt, 2); if (jk.t <= 0 && !goRoute(home.i, herNode(), 'seek')) jk.t = 3; } }
+            else if (jk.mode === 'play') {   // chase round and round on the grass, Jacky after Jimmy
+              jk.play += dt; const cx = (home.x + mHome.x) / 2, cz = (home.z + mHome.z) / 2, rr0 = 1.45, w = 1.7, th = jk.play * w, ease = Math.min(1, jk.play / 0.8);
+              const pos = (g, a) => { const tx = cx + Math.cos(a) * rr0, tz = cz + Math.sin(a) * rr0, nx = g.position.x + (tx - g.position.x) * (ease < 1 ? dt * 5 : 1), nz = g.position.z + (tz - g.position.z) * (ease < 1 ? dt * 5 : 1);
+                face(g, nx + (-Math.sin(a)) * 0.5, nz + Math.cos(a) * 0.5, dt, 10); g.position.x = nx; g.position.z = nz; const f = fx.get(g); f.run = 1; f.spd = rr0 * w; };
+              if (jm.mode !== 'play') { jk.mode = 'rest'; jk.t = 20; }
+              else { pos(J, th); pos(JS, th + 1.9); jk.by = 0.02;
+                if (Math.random() < dt / 1.4) happy(Math.random() < 0.5 ? J : JS);
+                if (jk.play > 9) { jm.mode = 'home'; jk.mode = 'toHome'; woof(480, 1); } } }
+            else if (jk.mode === 'toHome') { face(J, home.x, home.z, dt, 8); if (step(J, home.x, home.z, dt * 1.6, 0.02)) { restAt(); jk.t = 25 + Math.random() * 25; } else { Jf.run = 1; Jf.spd = 1.6; } }
+          }
           // ---- Jimmy ----
           if (jm.mode === 'chase') { jm.bt += dt; const T = 0.9, u = Math.min(1, jm.bt / T);
             if (u < 1) ball.position.set(jm.sx + (jm.bx - jm.sx) * u, jm.sy + (0.09 - jm.sy) * u + Math.sin(u * Math.PI) * 2.2, jm.sz + (jm.bz - jm.sz) * u); else ball.position.set(jm.bx, 0.09, jm.bz);
