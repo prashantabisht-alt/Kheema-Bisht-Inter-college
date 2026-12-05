@@ -659,7 +659,7 @@
     for (let i = 0; i < 16; i++) { const x = i < 8 ? SX1 + 0.9 + i * 0.45 : SX2 - 0.9 - (i - 8) * 0.55, z = SZ1 + 0.7 + (i % 3) * 0.8, r = 0.35 + (i % 4) * 0.07; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), gm[i % 2]); b.position.set(x, 0.45 + r * 0.8, z); b.castShadow = true; context.add(b);
       const f = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 4), fl[i % 3]); f.position.set(x + 0.1, 0.45 + r * 1.7, z + 0.15); context.add(f); } }
   const PODX = STAIR_X + 12.0, PODZ = 3.4;
-  for (const [dx, hgt, n] of [[-1.1, 0.55, '2'], [0, 0.8, '1'], [1.1, 0.4, '3']]) {
+  for (const [dx, hgt, n] of []) {
     const face = tex(canvas(128, 96, (g, w, h) => { g.fillStyle = '#f4f4f1'; g.fillRect(0, 0, w, h); g.fillStyle = '#b4473a'; g.fillRect(0, 0, w, 10); g.font = '700 60px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 6); }));
     boxAt(PODX + dx - 0.55, PODX + dx + 0.55, 0, hgt, PODZ - 0.5, PODZ + 0.5, [M.white, M.white, M.red, M.white, mat(0xffffff, { map: face }), M.white], context);
   }
@@ -1095,7 +1095,7 @@
     const ashoka = (x, z) => { cyl(x, 0, z, 0.08, 1, bark, campus, 6); const c = new THREE.Mesh(new THREE.ConeGeometry(0.7, 4.2, 8), leaf); c.position.set(x, 3, z); c.castShadow = true; campus.add(c); };
     const palm = (x, z, hgt = 9) => { cyl(x, 0, z, 0.16, hgt, mat(0x8a7a62), campus, 8); const frondM = mat(0x4f8a35, { side: THREE.DoubleSide }); for (let i = 0; i < 11; i++) { const a = i * Math.PI * 2 / 11 + Math.random() * 0.2; const pts = []; for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push(new THREE.Vector3(Math.cos(a) * 3.4 * t, 0.9 * t - 2.6 * t * t, Math.sin(a) * 3.4 * t)); } const curve = new THREE.CatmullRomCurve3(pts); const fr = new THREE.Mesh(new THREE.TubeGeometry(curve, 10, 0.05, 3, false), frondM); fr.position.set(x, hgt, z); campus.add(fr); for (let k = 1; k < 8; k++) { const p = curve.getPoint(k / 8); const lf = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 1.1 - k * 0.09), frondM); lf.position.set(x + p.x, hgt + p.y - 0.3, z + p.z); lf.rotation.y = -a; lf.rotation.z = 0.5; campus.add(lf); } } return; 
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, fr = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.05, 0.55), leaf); fr.position.set(x + Math.cos(a) * 1.5, hgt - 0.3, z + Math.sin(a) * 1.5); fr.rotation.set(0, -a, -0.35); fr.castShadow = true; campus.add(fr); } };
-    for (const [x, z, k] of [[12, 3.8, 0.5], [20, 3.6, 0.5], [44.5, 4.5, 0.45], [63, -12, 0.9], [60, 34, 1.0], [-6, 30, 0.8], [95, 33, 1.1], [64, -17.5, 0.8]]) tree(x, z, k);
+    for (const [x, z, k] of [[12, 7.6, 0.5], [20, 7.6, 0.5], [63, -12, 0.9], [60, 34, 1.0], [-6, 30, 0.8], [95, 33, 1.1], [64, -17.5, 0.8]]) tree(x, z, k);
     for (let x = 4; x < 68; x += 5) if (x > 10) ashoka(x, -19.8);
     for (let x = 102; x < 122; x += 4) ashoka(x, -45.5);
     for (const [x, z, h] of [[-2.5, 1, 9], [-5.9, 10.6, 8.5], [-0.3, 19.3, 9.5], [24, 21, 8.5]]) palm(x, z, h);
@@ -1691,7 +1691,7 @@
     { p: [(MK.x1 + MK.x2) / 2, ROOF + 0.4, -7], t: 'New 3rd floor goes here', cls: 'mark', g: 'mark' },
     { p: [46, SR.y2 + 1.7, -3.5], t: 'Stair room (blue box)' },
     { p: [STAIR_X, F2 + 1.6, 1.0], t: 'Front staircase' }, { p: [STAIR_X, 3.0, 6.3], t: 'Saraswati Maa murti', g: 'ctx' },
-    { p: [STAIR_X, 1.2, 7], t: 'Stage', g: 'ctx' }, { p: [STAIR_X + 12.0, 1.5, 3.4], t: 'Winners\' podium', g: 'ctx' },
+    { p: [STAIR_X, 1.2, 7], t: 'Stage', g: 'ctx' },
     { p: [58, ROOF + 2.6, -7.6], t: 'Solar panels (moved here)' },
     { p: [2, ROOF + 1.2, -7], t: 'Gate / road end' },
     { p: [69, ROOF + 1.4, -7], t: 'Home end' },
