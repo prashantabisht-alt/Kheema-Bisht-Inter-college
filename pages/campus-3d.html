@@ -4148,11 +4148,7 @@
       padd(new THREE.BoxGeometry(0.03, 0.006, 0.006), DARK, 0, 0.016, 0.114, head);
       const arms = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.set(sd * 0.265, 1.47, 0); padd(new THREE.BoxGeometry(0.105, 0.52, 0.115), BLAZER, 0, -0.26, 0, p); padd(new THREE.SphereGeometry(0.05, 10, 8), SKINM, 0, -0.56, 0, p); body.add(p); return p; });
       pr.traverse(o => { o.userData.keep = true; o.userData.noHit = true; if (o.isMesh) o.castShadow = true; });
-      // small name tag over her head
-      let tag = null;
-      try { const c = document.createElement('canvas'); c.width = 256; c.height = 72; const g = c.getContext('2d'); g.fillStyle = 'rgba(19,29,40,0.86)'; const rr = 30; g.beginPath(); g.moveTo(rr, 4); g.lineTo(256 - rr, 4); g.quadraticCurveTo(252, 4, 252, 36); g.quadraticCurveTo(252, 68, 256 - rr, 68); g.lineTo(rr, 68); g.quadraticCurveTo(4, 68, 4, 36); g.quadraticCurveTo(4, 4, rr, 4); g.fill();
-        g.fillStyle = '#f2c200'; g.font = '700 34px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Principal', 128, 38);
-        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); tag.scale.set(0.95, 0.27, 1); tag.position.set(0, 2.08, 0); tag.userData.keep = true; tag.userData.noHit = true; pr.add(tag); } catch (e) {}
+      const tag = null;
       // her round: [x, z, seconds to stand and watch, x and z of what she looks at]; walk-through points have 0 seconds
       const R = [
         [26.2, 14.5 + CH, 13, 19.5, 14.5 + CH],                 // the PT class on the grass
