@@ -217,6 +217,16 @@
   body.bg #dcBtn { display: none !important; }
   body.dcShow #toast { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 700px) { body.dcShow #toast { bottom: calc(212px + env(safe-area-inset-bottom, 0px)); } }
+  /* wx: weather fallback control (only made when the page has no [data-weather] buttons of its own) */
+  #wxPill { position: fixed; z-index: 19; left: calc(10px + env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 3px; padding: 4px;
+    border-radius: 999px; background: rgba(31,45,58,0.84); box-shadow: 0 6px 18px rgba(0,0,0,0.28); -webkit-tap-highlight-color: transparent; }
+  #wxPill .wxB { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+  #wxPill .wxB svg { width: 22px; height: 22px; display: block; }
+  #wxPill .wxB.on { background: #f2c200; color: #1f2d3a; }
+  #wxPill .wxB:focus-visible { outline: 2px solid #f2c200; outline-offset: 2px; }
+  @media (hover: hover) { #wxPill .wxB:not(.on):hover { background: rgba(255,255,255,0.14); } }
+  body.bg #wxPill, body.vb #wxPill, body.phOpen #wxPill { display: none !important; }
+  @media (max-height: 640px) { #wxPill { top: clamp(84px, calc(50% - 80px), calc(100% - 400px)); transform: none; } #wxPill .wxB { width: 36px; height: 36px; } #walkBar:not([hidden]) ~ #wxPill { display: none; } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -4187,6 +4197,473 @@
         pr.position.set(P.x, 0.02, P.z); pr.rotation.y = P.yaw;
       });
       NAV.principal = { group: pr, state: P, route: R };
+    }
+    {
+      // Weather (wx): Clear, Cloudy, Rain (monsoon) and Fog (winter morning), chosen by the visitor, on top of Day / Evening / Diwali night.
+      // Clear is the untouched scene: when every weather weight is back to 0 the hook calls setMode() once, puts back every value it changed
+      // and from then on returns at its first line. All moving parts (rain streaks, splashes, cloud layer, mist) are moved in vertex shaders.
+      // Contract for other blocks: NAV.weather = { modes, mode, set(id), onChange(fn), rain (0..1 eased), wet (0..1) }; controls are any [data-weather="<id>"].
+      const wxRM = matchMedia('(prefers-reduced-motion: reduce)').matches, wxPhone = coarse;
+      const WX_MODES = [{ id: 'clear', label: 'Clear' }, { id: 'cloudy', label: 'Cloudy' }, { id: 'rain', label: 'Rain' }, { id: 'fog', label: 'Fog' }];
+      const WX_IDS = WX_MODES.map(m => m.id), WX_KEY = 'kbic-weather', KINDS = ['cloudy', 'rain', 'fog'], DOMEK = ['cloudy', 'rain'];
+      const wxW = { cloudy: 0, rain: 0, fog: 0 }, wxE = { cloudy: 0, rain: 0, fog: 0 };       // linear weights and their smoothstep (what is used)
+      let wxTarget = 'clear', wxActive = false, wxWet = 0, wxT = 0, wxD = 120, wxCur = 'day', wxSkyKey = '', wxWetKey = -1, wxFlash = 0, wxFlashT = -1, wxFlashA = 1, wxNextFlash = 14;
+      let wxBowT = -1, wxBakedA = null, wxBakedR = null;
+      const wxListeners = [];
+      const ss = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x)), lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+
+      // ---------- low fog: one extra term in three.js's fog chunk (off when wxHF[0] = 0, so the clear scene is bit for bit the same) ----------
+      const WXHF = new Float32Array(4); WXHF[1] = 8; // x: density, y: scale height (m), z: ground height
+      { const C = THREE.ShaderChunk, MIX = 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );';
+        if (C.fog_fragment.indexOf(MIX) > 0 && C.fog_vertex.indexOf('mvPosition.z') > 0) {
+          C.fog_pars_vertex += '\n#ifdef USE_FOG\n\tvarying float vWxY;\n#endif';
+          C.fog_vertex += '\n#ifdef USE_FOG\n\tvWxY = dot( viewMatrix[ 1 ].xyz, mvPosition.xyz - viewMatrix[ 3 ].xyz );\n#endif';
+          C.fog_pars_fragment += '\n#ifdef USE_FOG\n\tvarying float vWxY;\n\tuniform vec4 wxHF;\n#endif';
+          C.fog_fragment = C.fog_fragment.replace(MIX, `if ( wxHF.x > 0.0 ) {
+		float wxYc = max( cameraPosition.y - wxHF.z, 0.0 ), wxYf = max( vWxY - wxHF.z, 0.0 ), wxDy = wxYf - wxYc;
+		float wxEc = exp( - wxYc / wxHF.y ), wxEf = exp( - wxYf / wxHF.y );
+		float wxI = abs( wxDy ) > 0.01 ? fogDepth * wxHF.y * ( wxEc - wxEf ) / wxDy : fogDepth * wxEc;
+		fogFactor = max( fogFactor, 1.0 - exp( - wxHF.x * wxI ) );
+	}
+	` + MIX);
+          for (const k in THREE.ShaderLib) { const u = THREE.ShaderLib[k].uniforms; if (u && u.fogColor) u.wxHF = { value: WXHF }; } // a typed array is shared, not copied, by UniformsUtils.clone
+        } }
+
+      // ---------- per weather, per time of day (colours are sRGB hex, as setMode uses them) ----------
+      const P = {
+        cloudy: { day: { si: 0.3, hi: 1.55, sc: 0xe8edf2, fog: 0xc8cfd6, cl: 1, ct: 0xd5dae0, rg: 0.85, dome: [0xf2f4f6, 0x9aa4ae, 0.92, 0.42], sky: ['#8f9dac', '#b9c3cc', '#d9dee2'] },
+          evening: { si: 0.4, hi: 1.4, sc: 0xf2c6a2, fog: 0xc7ae9c, cl: 0.95, ct: 0xc9b3a8, rg: 0.8, dome: [0xd9b8a4, 0x6e6470, 0.92, 0.42], sky: ['#4b5068', '#a28a80', '#d6b096'] },
+          night: { si: 0.6, hi: 1.0, sc: 0x8fa8ff, fog: 0x0a0f1d, cl: 0.12, ct: 0x9aa3b8, rg: 0.8, dome: [0x2a3044, 0x0e1220, 0.85, 0.42], sky: ['#04060d', '#0c1224', '#1b2236'] } },
+        rain: { day: { si: 0.12, hi: 0.72, sc: 0xc9d3de, fog: 0x8f99a3, cl: 1, ct: 0x8c949d, rg: 0.55, dome: [0x9ba4ad, 0x4d555e, 1, 0.3], sky: ['#59636e', '#7c8690', '#9da6ae'] },
+          evening: { si: 0.16, hi: 0.66, sc: 0xe39a6a, fog: 0x6b5d57, cl: 1, ct: 0x7a6a66, rg: 0.5, dome: [0xa27f6c, 0x2d2932, 1, 0.3], sky: ['#26283a', '#5d4b4e', '#94705f'] },
+          night: { si: 0.3, hi: 0.85, sc: 0x8fa8ff, fog: 0x080b15, cl: 0.1, ct: 0x5f667a, rg: 0.6, dome: [0x1d2233, 0x090c16, 0.95, 0.3], sky: ['#020309', '#080c19', '#141a2a'] } },
+        fog: { day: { si: 0.38, hi: 1.4, sc: 0xf4f1e8, fog: 0xd8dde1, cl: 0, ct: 0xffffff, rg: 0, dome: null, sky: ['#b4bec7', '#d3d9de', '#e2e6e9'] },
+          evening: { si: 0.45, hi: 1.3, sc: 0xf0c9a8, fog: 0xcfc0b5, cl: 0, ct: 0xffffff, rg: 0, dome: null, sky: ['#8f8e9c', '#cdb8aa', '#ddcdbf'] },
+          night: { si: 0.6, hi: 1.25, sc: 0x8fa8ff, fog: 0x161b27, cl: 0, ct: 0xffffff, rg: 0, dome: null, sky: ['#0a0e18', '#141a28', '#1c2231'] } } };
+      // fog distances, from the smoothed distance d between the camera and what it looks at (about 125 m in the whole-campus view, 5 m when walking)
+      const FOGD = { cloudy: [150, 0.2, 470, 0.4], rain: [12, 0.3, 110, 1.15], fog: [24, 0.35, 230, 1.4] };   // near = a + b d, far = c + e d
+      const HFD = { rain: 0.004, fog: 0.032 };        // low-fog density per weather (scale height 8 m)
+
+      // ---------- sky: the mode's own gradient blended with the weather gradient, drawn into one small canvas ----------
+      const skyCv = document.createElement('canvas'); skyCv.width = 2; skyCv.height = 256; const skyG = skyCv.getContext('2d'), skyID = skyG.createImageData(2, 256);
+      const skyTexW = new THREE.CanvasTexture(skyCv); skyTexW.encoding = THREE.sRGBEncoding;
+      const colCache = new Map();
+      const column = (key, make) => { let c = colCache.get(key); if (!c) { c = make(); colCache.set(key, c); } return c; };
+      const baseCol = m => column('base-' + m, () => { const im = SKIES[m] && SKIES[m].image; const g = im && im.getContext && im.getContext('2d'); return g ? g.getImageData(0, 0, 1, 256).data : null; });
+      const gradCol = (key, stops) => column(key, () => { const c = document.createElement('canvas'); c.width = 1; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+        gr.addColorStop(0, stops[0]); gr.addColorStop(0.55, stops[1]); gr.addColorStop(1, stops[2]); g.fillStyle = gr; g.fillRect(0, 0, 1, 256); return g.getImageData(0, 0, 1, 256).data; });
+      function drawSky(m) {
+        const b = baseCol(m); if (!b) return false; const d = skyID.data; let s = 0; for (const k of KINDS) s += wxE[k];
+        const cols = KINDS.map(k => gradCol(k + '-' + m, P[k][m].sky)), fl = wxFlash * (m === 'night' ? 55 : 70);
+        for (let y = 0; y < 256; y++) { const i = y * 4, o = y * 8; for (let ch = 0; ch < 3; ch++) { let v = b[i + ch] * (1 - s); for (let k = 0; k < 3; k++) v += wxE[KINDS[k]] * cols[k][i + ch]; v += fl * (1 - 0.5 * y / 256); v = v > 255 ? 255 : v; d[o + ch] = d[o + 4 + ch] = v; } d[o + 3] = d[o + 7] = 255; }
+        skyG.putImageData(skyID, 0, 0); skyTexW.needsUpdate = true; return true;
+      }
+
+      // ---------- materials that look wet in the rain (found now, while their colours are still the sRGB hex they were made with) ----------
+      const wetSet = new Map(); // material -> { k: colour factor, r: wet roughness (or -1), e: wet envMapIntensity }
+      { const addW = (m, k, r, e) => { if (m && m.isMeshStandardMaterial && !wetSet.has(m)) wetSet.set(m, { k, r, e }); };
+        const GROUND = [M.ground, dirtMat], ROOFS = [M.roof, roofMat], WALLS = [M.wall, M.wallLight, M.white, M.grey, M.yellow, M.red, M.maroon];
+        const roadHex = 0x6f685e, sig = m => [m.color.getHex(), m.map ? m.map.uuid : '', m.roughness, m.metalness].join('|'), want = new Map();
+        for (const m of GROUND) want.set(sig(m), [0.4, 0.5, 0.3]); for (const m of ROOFS) want.set(sig(m), [0.55, 0.42, 0.4]); for (const m of WALLS) want.set(sig(m), [0.74, -1, 0]);
+        scene.traverse(o => { if (!o.isMesh || !o.material || Array.isArray(o.material)) return; const m = o.material; if (!m.isMeshStandardMaterial || m.vertexColors) return;
+          const w = want.get(sig(m)); if (w) return addW(m, ...w);
+          if (m.color.getHex() === roadHex && !m.map) return addW(m, 0.45, 0.5, 0.3);
+          if (m.map === grassTex) return addW(m, 0.7, 0.62, 0.35);
+          if (m.map && m.map.image && m.map.image.width === 512 && m.map.image.height === 340) return addW(m, 0.7, 0.62, 0.35); }); }
+      let wetSnap = null;
+      function applyWet(w) {
+        if (!wetSnap) { wetSnap = new Map(); for (const m of wetSet.keys()) wetSnap.set(m, { c: m.color.clone(), r: m.roughness, e: m.envMapIntensity }); }
+        for (const [m, o] of wetSet) { const s = wetSnap.get(m); m.color.copy(s.c).multiplyScalar(1 - (1 - o.k) * w); if (o.r >= 0) m.roughness = lerp(s.r, o.r, w); if (o.e > 0) m.envMapIntensity = lerp(s.e, Math.max(s.e, o.e), w); }
+      }
+      function restoreWet() { if (!wetSnap) return; for (const [m, s] of wetSnap) { m.color.copy(s.c); m.roughness = s.r; m.envMapIntensity = s.e; } wetSnap = null; }
+
+      // ---------- height of the highest surface over the campus, from one top-down render (roofs stop the rain; splashes land on them) ----------
+      const HB = { x1: MAP.x1 - 4, x2: MAP.x2 + 4, z1: MAP.z1 - 4, z2: MAP.z2 + 4 }, HW = wxPhone ? 640 : 1024, HH = Math.round(HW * (HB.z2 - HB.z1) / (HB.x2 - HB.x1));
+      const vtx = !!renderer.capabilities.vertexTextures;
+      let hRT = null, hPix = null;
+      const hMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: `varying float vY;
+void main() { vec4 p = vec4( position, 1.0 );
+#ifdef USE_INSTANCING
+  p = instanceMatrix * p;
+#endif
+  vec4 w = modelMatrix * p; vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }`,
+        fragmentShader: 'varying float vY;\nvoid main() { float v = clamp( ( vY + 1.0 ) / 64.0, 0.0, 1.0 ) * 255.0; float r = floor( v ); gl_FragColor = vec4( r / 255.0, v - r, 0.0, 1.0 ); }' });
+      const hidden = [];
+      function bakeHeights() {
+        try {
+          if (!hRT) { hRT = new THREE.WebGLRenderTarget(HW, HH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, stencilBuffer: false, generateMipmaps: false }); hPix = new Uint8Array(HW * HH * 4); }
+          const hw = (HB.x2 - HB.x1) / 2, hh = (HB.z2 - HB.z1) / 2, oc = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 0.5, 80);
+          oc.up.set(0, 0, -1); oc.position.set(HB.x1 + hw, 62, HB.z1 + hh); oc.lookAt(HB.x1 + hw, 0, HB.z1 + hh); oc.updateMatrixWorld();
+          hidden.length = 0; const hide = o => { if (o && o.visible) { hidden.push(o); o.visible = false; } };
+          [studentsG, lightsG, avatar, ...sprites, ridgeMesh, wxRoot].forEach(hide); try { hide(birdMesh); } catch (e) {}
+          scene.traverse(o => { if (o.visible && (o.isPoints || o.isSprite)) hide(o); });
+          const bg = scene.background, ov = scene.overrideMaterial, au = renderer.shadowMap.autoUpdate, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+          scene.background = null; scene.overrideMaterial = hMat; renderer.shadowMap.autoUpdate = false; renderer.setClearColor(0x000000, 0);
+          try { renderer.setRenderTarget(hRT); renderer.clear(); renderer.render(scene, oc); renderer.readRenderTargetPixels(hRT, 0, 0, HW, HH, hPix); }
+          finally { renderer.setRenderTarget(null); scene.background = bg; scene.overrideMaterial = ov; renderer.shadowMap.autoUpdate = au; renderer.setClearColor(cc, ca); for (const o of hidden) o.visible = true; hidden.length = 0; }
+          U.uHM.value = hRT.texture; U.uHOn.value = vtx ? 1 : 0; return true;
+        } catch (e) { U.uHOn.value = 0; return false; }
+      }
+      // top surface at (x, z) in metres (-1 = no data)
+      function hAt(x, z) { if (!hPix) return -1; const u = (x - HB.x1) / (HB.x2 - HB.x1), v = 1 - (z - HB.z1) / (HB.z2 - HB.z1); if (u < 0 || v < 0 || u >= 1 || v >= 1) return -1;
+        const i = (Math.floor(v * HH) * HW + Math.floor(u * HW)) * 4; return (hPix[i] + hPix[i + 1] / 255) / 255 * 64 - 1; }
+      const underRoof = (x, y, z) => hAt(x, z) > y + 2.1;
+
+      // ---------- shared uniforms ----------
+      const lights = lightsG.children.filter(o => o.isPointLight).slice(0, 6);
+      const LP = [], LC = [], LR = []; for (let i = 0; i < 6; i++) { const l = lights[i]; LP.push(l ? l.position.clone() : new THREE.Vector3(0, -999, 0)); LC.push(l ? new THREE.Color(l.color.getHex()).multiplyScalar(Math.min(1.4, l.intensity * 0.55)) : new THREE.Color(0)); LR.push(l ? l.distance || 20 : 1); }
+      const U = { uT: { value: 0 }, uA: { value: 0 }, uPix: { value: 0.001 }, uNight: { value: 0 }, uHOn: { value: 0 }, uHM: { value: null },
+        uHB: { value: new THREE.Vector4(HB.x1, HB.z1, 1 / (HB.x2 - HB.x1), 1 / (HB.z2 - HB.z1)) }, uLP: { value: LP }, uLC: { value: LC }, uLR: { value: LR },
+        uCol: { value: new THREE.Color() }, uWind: { value: new THREE.Vector2(0.9, 1.3) }, uFall: { value: 9 } };
+      const fogU = () => ({ fogColor: { value: scene.fog.color }, fogNear: { value: 1 }, fogFar: { value: 2 }, wxHF: { value: WXHF } });
+      const H_GLSL = `uniform sampler2D uHM; uniform vec4 uHB; uniform float uHOn;
+float wxH( vec2 xz ) {
+#if WX_VTX == 0
+  return -1.0; }
+#else
+  if ( uHOn < 0.5 ) return -1.0; vec2 uv = ( xz - uHB.xy ) * uHB.zw; uv.y = 1.0 - uv.y;
+  if ( uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0 ) return -1.0; vec4 t = texture2D( uHM, uv ); return ( t.r * 255.0 + t.g ) / 255.0 * 64.0 - 1.0; }
+#endif
+uniform vec3 uLP[ 6 ]; uniform vec3 uLC[ 6 ]; uniform float uLR[ 6 ]; uniform float uNight;
+vec3 wxLit( vec3 p ) { vec3 c = vec3( 0.0 ); if ( uNight > 0.0 ) { for ( int i = 0; i < 6; i ++ ) { vec3 d = p - uLP[ i ]; c += uLC[ i ] / ( 1.0 + dot( d, d ) / ( uLR[ i ] * uLR[ i ] * 0.06 ) ); } } return c * uNight; }`;
+      const wxRoot = new THREE.Group(); wxRoot.userData.keep = true; wxRoot.userData.noHit = true; scene.add(wxRoot);
+      const keep = o => { o.userData.keep = true; o.userData.noHit = true; o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; o.visible = false; wxRoot.add(o); return o; };
+      const quads = (n, seed) => { const pos = new Float32Array(n * 12), sd = new Float32Array(n * 16), idx = new (n * 4 > 65535 ? Uint32Array : Uint16Array)(n * 6);
+        for (let i = 0; i < n; i++) { const s = seed(i); for (let c = 0; c < 4; c++) { const j = i * 4 + c; pos[j * 3] = c & 1 ? 1 : -1; pos[j * 3 + 1] = c & 2 ? 1 : 0; pos[j * 3 + 2] = s[4] || 0; sd.set(s.slice(0, 4), j * 4); }
+          idx.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 2, i * 4 + 1, i * 4 + 3], i * 6); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aS', new THREE.BufferAttribute(sd, 4)); g.setIndex(new THREE.BufferAttribute(idx, 1)); return g; };
+
+      // ---------- rain: thin camera-facing streaks in two boxes, one around the camera and one around what it looks at ----------
+      const NR = wxPhone ? 2200 : 4400;
+      const rainU = Object.assign({ uBN: { value: new THREE.Vector4() }, uBF: { value: new THREE.Vector4() }, uH: { value: new THREE.Vector2(16, 30) } }, U, fogU());
+      const rain = keep(new THREE.Mesh(quads(NR, i => [Math.random(), Math.random(), Math.random(), Math.random(), i % 5 < 3 ? 0 : 1]), new THREE.ShaderMaterial({
+        uniforms: rainU, defines: { WX_VTX: vtx ? 1 : 0 }, transparent: true, depthWrite: false, fog: true,
+        vertexShader: `uniform float uT, uA, uPix, uFall; uniform vec4 uBN, uBF; uniform vec2 uH, uWind; uniform vec3 uCol; uniform float fogNear, fogFar;
+attribute vec4 aS; varying vec2 vUv; varying float vA; varying vec3 vC;
+${H_GLSL}
+void main() {
+  bool far = position.z > 0.5; vec4 B = far ? uBF : uBN; float H = far ? uH.y : uH.x;
+  float sp = uFall * ( 0.8 + 0.4 * aS.w ); vec3 S = vec3( B.w, H, B.w ), o = B.xyz - S * 0.5;
+  vec3 p0 = vec3( aS.x * B.w + uWind.x * uT, aS.y * H - sp * uT, aS.z * B.w + uWind.y * uT );
+  vec3 P = o + mod( p0 - o, S );
+  vec3 q = abs( P - B.xyz ) / ( S * 0.5 ); float edge = 1.0 - smoothstep( 0.72, 1.0, max( max( q.x, q.z ), q.y ) );
+  vec3 dir = normalize( vec3( uWind.x, - sp, uWind.y ) ), toC = P - cameraPosition; float dist = length( toC );
+  float len = max( sp * ( far ? 0.05 : 0.042 ), uPix * dist * ( far ? 15.0 : 4.0 ) ), wid = max( far ? 0.014 : 0.019, uPix * dist * 1.25 );
+  vec3 side = normalize( cross( dir, toC ) + vec3( 1e-4, 0.0, 1e-4 ) ) * wid;
+  float hit = step( wxH( P.xz ), P.y ) * step( 0.0, P.y );
+  vec3 W = P + side * position.x * 0.5 - dir * len * position.y;
+  vec4 mv = viewMatrix * vec4( W, 1.0 ); float fogF = smoothstep( fogNear, fogFar, - mv.z );
+  vUv = position.xy; vA = uA * edge * hit * smoothstep( 0.6, 2.4, dist ) * ( far ? 0.75 : 1.0 ) * ( 1.0 - 0.7 * fogF );
+  vC = uCol + wxLit( P );
+  gl_Position = vA < 0.003 ? vec4( 2.0, 2.0, 2.0, 1.0 ) : projectionMatrix * mv; }`,
+        fragmentShader: `varying vec2 vUv; varying float vA; varying vec3 vC;
+void main() { float a = vA * ( 1.0 - vUv.x * vUv.x ) * pow( 1.0 - vUv.y, 0.8 ) * smoothstep( 0.0, 0.08, vUv.y + 0.02 ); gl_FragColor = vec4( vC, a ); }` })));
+      rain.renderOrder = 2;
+
+      // ---------- splashes: small rings that land on the ground, the courtyard and the roofs, in a disc around what the camera looks at ----------
+      const NS = wxPhone ? 280 : 560;
+      const splU = Object.assign({ uSC: { value: new THREE.Vector3() } }, U, { uA: { value: 0 } });
+      const splash = keep(new THREE.Mesh(quads(NS, () => [Math.random(), Math.random(), Math.random(), Math.random()]), new THREE.ShaderMaterial({
+        defines: { WX_VTX: vtx ? 1 : 0 }, uniforms: splU, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+        vertexShader: `uniform float uT, uA, uPix; uniform vec3 uSC; uniform vec3 uCol; attribute vec4 aS; varying vec2 vUv; varying float vA; varying vec3 vC;
+${H_GLSL}
+void main() {
+  float per = 0.42 + 0.5 * aS.w, ph = uT / per + aS.z * 7.0, k = floor( ph ), life = ph - k;
+  vec2 h = fract( sin( vec2( k * 12.9898 + aS.x * 78.233, k * 39.346 + aS.y * 11.135 ) ) * 43758.5453 ) * 2.0 - 1.0;
+  vec2 xz = uSC.xy + h * uSC.z; float y = max( wxH( xz ), 0.0 ) + 0.035;
+  float dist = length( vec3( xz.x, y, xz.y ) - cameraPosition ), r = max( 0.07, uPix * dist * 2.2 ) * ( 0.3 + 0.7 * life );
+  vec2 c = vec2( position.x, position.y * 2.0 - 1.0 );
+  vec3 W = vec3( xz.x + c.x * r, y, xz.y + c.y * r );
+  vUv = c; vA = uA * ( 1.0 - life ) * ( 1.0 - smoothstep( 0.6, 1.0, length( h ) ) ) * smoothstep( 0.4, 1.5, dist ); vC = uCol * 1.1 + 0.08 + wxLit( W );
+  gl_Position = vA < 0.003 ? vec4( 2.0, 2.0, 2.0, 1.0 ) : projectionMatrix * viewMatrix * vec4( W, 1.0 ); }`,
+        fragmentShader: `varying vec2 vUv; varying float vA; varying vec3 vC;
+void main() { float r = length( vUv ); float ring = smoothstep( 0.5, 0.8, r ) * ( 1.0 - smoothstep( 0.8, 1.0, r ) ) + 0.35 * ( 1.0 - smoothstep( 0.0, 0.3, r ) ); gl_FragColor = vec4( vC, vA * ring * 0.7 ); }` })));
+      splash.renderOrder = 1;
+
+      // ---------- puddles in the courtyard: dark water that mirrors the sky at low angles (no extra render pass) ----------
+      const puddle = (() => { const pos = [], uv = [], sd = [], idx = []; let n = 0;
+        const SX1p = 25.6 + SC - 0.8, SX2p = 39.0 + SC + 0.8;
+        for (let i = 0, tries = 0; i < 13 && tries < 200; tries++) { const x = rnd(27, 78), z = rnd(2.6, 29), a = rnd(0, Math.PI), w = rnd(1.4, 3.6), d = w * rnd(0.45, 0.8);
+          if (x > SX1p && x < SX2p && z > 4.6 && z < 11.6) continue; if (x > 26 && x < 38 && z > 16 && z < 31) continue;
+          const ca = Math.cos(a), sa = Math.sin(a), s = Math.random();
+          for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { pos.push(x + ca * u * w - sa * v * d, 0.014, z + sa * u * w + ca * v * d); uv.push(u, v); sd.push(s); }
+          idx.push(n, n + 2, n + 1, n + 1, n + 2, n + 3); n += 4; i++; }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('aSd', new THREE.Float32BufferAttribute(sd, 1)); g.setIndex(idx);
+        return keep(new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: Object.assign({ uSky: { value: new THREE.Color() }, uDark: { value: new THREE.Color() } }, U, fogU(), { uA: { value: 0 } }), transparent: true, depthWrite: false, fog: true,
+          polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+          vertexShader: `attribute float aSd; uniform float uNight; varying vec2 vUv; varying float vSd; varying vec3 vW;
+#include <fog_pars_vertex>
+void main() { vUv = uv; vSd = aSd; vec4 w = modelMatrix * vec4( position, 1.0 ); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
+#include <fog_vertex>
+}`,
+          fragmentShader: `uniform vec3 uSky, uDark; uniform float uA; varying vec2 vUv; varying float vSd; varying vec3 vW;
+uniform vec3 uLP[ 6 ]; uniform vec3 uLC[ 6 ]; uniform float uLR[ 6 ]; uniform float uNight;
+#include <fog_pars_fragment>
+void main() { float an = atan( vUv.y, vUv.x ), r = length( vUv ) + 0.1 * sin( an * 3.0 + vSd * 6.3 ) + 0.06 * sin( an * 5.0 + vSd * 2.1 ) + 0.04 * sin( vUv.x * 9.0 + vSd * 4.0 );
+  float m = 1.0 - smoothstep( 0.6, 0.86, r ); if ( m < 0.01 ) discard;
+  vec3 V = normalize( cameraPosition - vW ); float f = 0.05 + 0.95 * pow( 1.0 - clamp( V.y, 0.0, 1.0 ), 2.6 );
+  vec3 c = mix( uDark, uSky, f );
+  if ( uNight > 0.0 ) { for ( int i = 0; i < 6; i ++ ) { vec3 d = vW - uLP[ i ]; c += uLC[ i ] * uNight * 0.7 / ( 1.0 + dot( d, d ) / ( uLR[ i ] * uLR[ i ] * 0.05 ) ); } }
+  gl_FragColor = vec4( c, uA * m * ( 0.55 + 0.45 * f ) );
+#include <fog_fragment>
+}` }))); })();
+
+      // ---------- the cloud layer for Cloudy and Rain: one dome around the camera, clouds projected on a flat layer high up ----------
+      const cloudTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 90; i++) { const x = Math.random() * 256, y = Math.random() * 256, r = 14 + Math.random() * 46, a = 0.1 + Math.random() * 0.16;
+          for (const dx of [-256, 0, 256]) for (const dy of [-256, 0, 256]) { const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r); } }
+        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+      const domeU = { uTex: { value: cloudTex }, uA: { value: 0 }, uLight: { value: new THREE.Color() }, uDark: { value: new THREE.Color() }, uCov: { value: 0.4 }, uScroll: { value: new THREE.Vector2() }, uFlash: { value: 0 } };
+      const dome = keep(new THREE.Mesh(new THREE.SphereGeometry(520, 32, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.ShaderMaterial({ uniforms: domeU, side: THREE.BackSide, transparent: true, depthWrite: false,
+        vertexShader: 'varying vec3 vD;\nvoid main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }',
+        fragmentShader: `uniform sampler2D uTex; uniform float uA, uCov, uFlash; uniform vec3 uLight, uDark; uniform vec2 uScroll; varying vec3 vD;
+void main() { vec3 d = normalize( vD ); if ( d.y < 0.0 ) discard; vec2 p = d.xz / ( d.y + 0.1 ) * 0.42;
+  float n1 = texture2D( uTex, p * 0.5 + uScroll ).r, n2 = texture2D( uTex, p * 1.37 - uScroll * 1.6 + 0.31 ).r, n = n1 * 0.68 + n2 * 0.5;
+  float cov = smoothstep( uCov - 0.22, uCov + 0.3, n ), hz = smoothstep( 0.0, 0.16, d.y );
+  vec3 c = mix( uLight, uDark, smoothstep( 0.2, 1.0, n ) ) + uFlash * vec3( 0.55, 0.58, 0.66 ) * ( 0.4 + n );
+  gl_FragColor = vec4( c, uA * cov * hz ); }` })));
+      dome.renderOrder = -3;
+
+      // ---------- Fog: drifting mist puffs and a pale sun ----------
+      const NM = wxPhone ? 12 : 18;
+      const mistU = Object.assign({ uMC: { value: new THREE.Vector4() }, uTex: { value: cloudTex } }, U, fogU(), { uA: { value: 0 } });
+      const mist = keep(new THREE.Mesh(quads(NM, () => [Math.random(), Math.random(), Math.random(), Math.random()]), new THREE.ShaderMaterial({ uniforms: mistU, side: THREE.DoubleSide, transparent: true, depthWrite: false,
+        vertexShader: `uniform float uT, uA; uniform vec4 uMC; attribute vec4 aS; varying vec2 vUv; varying float vA; varying vec2 vT;
+void main() { float S = uMC.w; vec3 o = vec3( uMC.x - S * 0.5, 0.0, uMC.z - S * 0.5 );
+  vec2 p0 = vec2( aS.x * S + uT * 0.45, aS.z * S + uT * 0.3 ); vec2 xz = o.xz + mod( p0 - o.xz, vec2( S ) );
+  float sz = S * ( 0.16 + 0.14 * aS.w ), y = uMC.y + aS.y * sz * 0.35;
+  vec3 C = vec3( xz.x, y, xz.y ), toC = cameraPosition - C; float dist = length( toC ); vec3 f = toC / dist;
+  vec3 r = normalize( cross( vec3( 0.0, 1.0, 0.0 ), f ) + vec3( 1e-4, 0.0, 0.0 ) ), u = cross( f, r );
+  C.y = max( C.y, 0.15 + abs( u.y ) * 0.6 * sz );
+  vec2 c = vec2( position.x, position.y * 2.0 - 1.0 ); vec3 W = C + ( r * c.x + u * c.y * 0.6 ) * sz;
+  vec2 e = abs( xz - uMC.xz ) / ( S * 0.5 ); vUv = c; vT = c * 0.3 + aS.xy;
+  vA = uA * ( 1.0 - smoothstep( 0.6, 1.0, max( e.x, e.y ) ) ) * smoothstep( sz * 0.35, sz * 1.1, dist );
+  gl_Position = vA < 0.003 ? vec4( 2.0, 2.0, 2.0, 1.0 ) : projectionMatrix * viewMatrix * vec4( W, 1.0 ); }`,
+        fragmentShader: `uniform sampler2D uTex; uniform vec3 fogColor; varying vec2 vUv; varying float vA; varying vec2 vT;
+void main() { float r = length( vUv ), n = texture2D( uTex, vT ).r; gl_FragColor = vec4( fogColor, vA * ( 1.0 - smoothstep( 0.2, 1.0, r ) ) * ( 0.35 + 0.9 * n ) ); }` })));
+      mist.renderOrder = 3;
+      const sunDisc = keep(new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+        const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,250,1)'); gr.addColorStop(0.2, 'rgba(255,253,245,0.95)'); gr.addColorStop(0.27, 'rgba(255,250,240,0.35)'); gr.addColorStop(1, 'rgba(255,250,240,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return c; })()),
+        transparent: true, depthWrite: false, fog: false, opacity: 0 })));
+      sunDisc.renderOrder = -2;
+
+      // ---------- a rainbow for a while after rain gives way to clear sky (Day and Evening) ----------
+      const bow = (() => { const pos = [], sv = [], idx = [], N = 96;
+        for (let i = 0; i <= N; i++) { const f = i / N * Math.PI * 2; for (const [s, th] of [[0, 40.2], [1, 42.6]]) { const t = THREE.MathUtils.degToRad(th); pos.push(Math.sin(t) * Math.cos(f), Math.sin(t) * Math.sin(f), Math.cos(t)); sv.push(s); } if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(sv, 1)); g.setIndex(idx);
+        return keep(new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { uA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+          vertexShader: 'attribute float aR; varying float vR; varying float vY;\nvoid main() { vR = aR; vec4 w = modelMatrix * vec4( position, 1.0 ); vY = normalize( w.xyz - cameraPosition ).y; gl_Position = projectionMatrix * viewMatrix * w; }',
+          fragmentShader: `uniform float uA; varying float vR; varying float vY;
+void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 0.333 ), 1.0 ) * 6.0 - 3.0 ) - 1.0, 0.0, 1.0 ); c = mix( vec3( dot( c, vec3( 0.33 ) ) ), c, 0.85 );
+  gl_FragColor = vec4( c * uA * sin( 3.14159 * vR ) * smoothstep( 0.0, 0.12, vY ), 1.0 ); }` }))); })();
+      bow.renderOrder = -1; bow.scale.setScalar(470);
+
+      // ---------- umbrellas over the students walking in the open (one instanced draw call), and the visitor's own one ----------
+      const umbGeo = (() => { const parts = [new THREE.SphereGeometry(0.56, 12, 3, 0, Math.PI * 2, 0, 1.05), new THREE.CylinderGeometry(0.013, 0.013, 0.86, 5)];
+        parts[0].scale(1, 0.5, 1); parts[0].translate(0, -0.13, 0); parts[1].translate(0, -0.3, 0);
+        const P2 = [], N2 = []; for (const g0 of parts) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { P2.push(p.getX(i), p.getY(i), p.getZ(i)); N2.push(n.getX(i), n.getY(i), n.getZ(i)); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P2, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N2, 3)); return g; })();
+      const holders = wanderers.filter(a => a.kind !== 'run' && a.kind !== 'jump' && a.arms && a.arms[1] && a.g), NU = holders.length + 1;
+      const umb = keep(new THREE.InstancedMesh(umbGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0, envMapIntensity: 0.4, side: THREE.DoubleSide }), NU));
+      umb.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      { const UC = [0x141414, 0x141414, 0x1b1b1f, 0x111a33, 0x5a1620, 0x141414, 0x23324f, 0x0f3d2e, 0x141414, 0x6b2d6b], c = new THREE.Color();
+        for (let i = 0; i < NU; i++) { c.set(i === NU - 1 ? 0x1d3f7a : UC[i % UC.length]).convertSRGBToLinear(); umb.setColorAt(i, c); } }
+      const uOpen = new Float32Array(NU), LOC = new THREE.Vector3(0.2, 1.98, 0.3), LOCA = new THREE.Vector3(0.24, 2.18, 0.36);
+      const m4 = new THREE.Matrix4(), m5 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), v4 = new THREE.Vector3(), s4 = new THREE.Vector3(), e4 = new THREE.Euler(0, 0, 0, 'YXZ');
+      // raise the arm that holds the umbrella: this hook runs FIRST (after the walkers are moved, before the instanced students copy their arms)
+      NAV.hooks.unshift(() => { if (!umb.visible) return; for (let i = 0; i < holders.length; i++) { const u = uOpen[i]; if (u <= 0) continue; const a = holders[i].arms[1].rotation; a.x = lerp(a.x, -1.05, u); a.z = 0.18 * u; } });
+
+      // ---------- sound: soft rain and a far, low thunder roll, through the tour's own audio graph (mute and tab-hidden come free) ----------
+      const SND = { ctx: null, buf: null, g: null, hi: null, lo: null, srcs: [], idle: 0, mod: 0 };
+      function sndOK() { const s = NAV.snd; return !!(s && s.ctx && s.master && s.live && !s.muted && s.ctx.state === 'running'); }
+      function noiseBuf(ctx) { const n = Math.round(ctx.sampleRate * 3), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
+      // the rain graph, also used for an offline loudness check (NAV.weather._snd)
+      function rainGraph(ctx, out, buf) {
+        const g = ctx.createGain(); g.gain.value = 0; g.connect(out);
+        const mk = (type, f, q) => { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; };
+        const s1 = ctx.createBufferSource(), s2 = ctx.createBufferSource(); s1.buffer = s2.buffer = buf; s1.loop = s2.loop = true;
+        const hp = mk('highpass', 450, 0.5), lp = mk('lowpass', 3800, 0.4), hi = ctx.createGain(); hi.gain.value = 0.6; s1.connect(hp); hp.connect(lp); lp.connect(hi); hi.connect(g);
+        const lp2 = mk('lowpass', 620, 0.5), hp2 = mk('highpass', 90, 0.5), lo = ctx.createGain(); lo.gain.value = 0.9; s2.connect(hp2); hp2.connect(lp2); lp2.connect(lo); lo.connect(g);
+        s1.start(0, 0); s2.start(0, 1.37); return { g, hi, lo, srcs: [s1, s2] };
+      }
+      function thunder(ctx, out, buf, t0, amp) {
+        const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 150; lp.Q.value = 0.6;
+        const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 220; lp2.Q.value = 0.5; const g = ctx.createGain(); g.gain.value = 0;
+        s.connect(lp); lp.connect(lp2); lp2.connect(g); g.connect(out);
+        const p = g.gain; p.setValueAtTime(0, t0); p.linearRampToValueAtTime(amp * 0.7, t0 + 0.55); let t = t0 + 0.55;
+        for (let i = 0; i < 3; i++) { const dt = rnd(0.5, 0.9); p.linearRampToValueAtTime(amp * rnd(0.45, 1), t + dt); t += dt; }
+        p.setTargetAtTime(0, t, 0.9); s.start(t0, rnd(0, 2)); s.stop(t + 5); s.onended = () => { try { g.disconnect(); } catch (e) {} };
+      }
+      const RAIN_VOL = 0.075, THUNDER_VOL = 0.55;
+      function sndStep(dt, rainW) {
+        const s = NAV.snd; if (SND.ctx && (!s || s.ctx !== SND.ctx || SND.ctx.state === 'closed')) { SND.ctx = null; SND.g = null; SND.srcs = []; }
+        if (!sndOK()) return; const ctx = s.ctx, t = ctx.currentTime;
+        if (rainW > 0.001 && !SND.g) { if (SND.ctx !== ctx) { SND.ctx = ctx; SND.buf = noiseBuf(ctx); } Object.assign(SND, rainGraph(ctx, s.master, SND.buf)); SND.idle = 0; }
+        if (!SND.g) return;
+        SND.g.gain.setTargetAtTime(rainW * RAIN_VOL, t, 0.5);
+        if ((SND.mod -= dt) <= 0) { SND.mod = rnd(0.6, 1.2); SND.hi.gain.setTargetAtTime(rnd(0.5, 0.72), t, 0.8); SND.lo.gain.setTargetAtTime(rnd(0.75, 1.05), t, 1.0); }
+        if (rainW <= 0.001) { if ((SND.idle += dt) > 2.5) { for (const x of SND.srcs) { try { x.stop(); x.disconnect(); } catch (e) {} } try { SND.g.disconnect(); } catch (e) {} SND.g = null; SND.srcs = []; } } else SND.idle = 0;
+      }
+      function sndThunder(delay, amp) { if (!sndOK() || !SND.buf) return; const s = NAV.snd; try { thunder(s.ctx, s.master, SND.buf, s.ctx.currentTime + delay, amp * THUNDER_VOL * wxE.rain); } catch (e) {} }
+
+      // ---------- the state machine ----------
+      const tc = new THREE.Color(), tc2 = new THREE.Color(), hemiSnap = hemi ? { c: hemi.color.clone(), g: hemi.groundColor.clone() } : null;
+      let snap = null; // what is restored on Clear
+      function modeNow() { const p = sun.position; for (const m of ['day', 'evening', 'night']) { const s = MODES[m].sun; if (p.x === s[0] && p.y === s[1] && p.z === s[2]) return m; } return lightsG.visible ? 'night' : 'day'; }
+      function begin() {
+        wxActive = true; wxSkyKey = ''; wxWetKey = -1;
+        snap = { near: scene.fog.near, far: scene.fog.far, ridgeO: ridgeMesh ? ridgeMesh.material.opacity : 1, spr: sprites.map(s => s.material.color.clone()) };
+      }
+      function finish() {
+        wxActive = false; setMode(modeNow()); scene.fog.near = snap.near; scene.fog.far = snap.far; WXHF[0] = 0;
+        if (ridgeMesh) ridgeMesh.material.opacity = snap.ridgeO; sprites.forEach((s, i) => s.material.color.copy(snap.spr[i]));
+        if (hemi && hemiSnap) { hemi.color.copy(hemiSnap.c); hemi.groundColor.copy(hemiSnap.g); }
+        restoreWet(); for (const o of wxRoot.children) o.visible = false; wxRoot.visible = true;
+        for (let i = 0; i < NU; i++) { if (uOpen[i] > 0) { if (i < holders.length) holders[i].arms[1].rotation.z = 0; else if (AV.arms && AV.arms[1]) AV.arms[1].rotation.z = 0; } uOpen[i] = 0; } snap = null;
+      }
+      const blendHex = (key, m, base, out) => { let s = 0, r = 0, g = 0, b = 0; for (const k of KINDS) { const e = wxE[k]; if (e <= 0) continue; tc2.set(P[k][m][key]); r += e * tc2.r; g += e * tc2.g; b += e * tc2.b; s += e; }
+        tc2.set(base); out.setRGB(tc2.r * (1 - s) + r, tc2.g * (1 - s) + g, tc2.b * (1 - s) + b); return out; };
+      const blendNum = (key, m, base, mult) => { let v = base, s = 0; for (const k of KINDS) { const e = wxE[k]; if (e <= 0) continue; v += e * ((mult ? base * P[k][m][key] : P[k][m][key]) - base); } return v; };
+      const skyLast = new Float32Array(4), CAM_DIR = new THREE.Vector3(), SUND = new THREE.Vector3(), V0 = new THREE.Vector3();
+
+      function apply(dt) {
+        const m = wxCur, b = MODES[m], eR = wxE.rain, eC = wxE.cloudy, eF = wxE.fog, night = m === 'night';
+        // light, fog colour and distances
+        sun.intensity = blendNum('si', m, b.si, true); blendHex('sc', m, b.sc, sun.color);
+        if (hemi) { hemi.intensity = blendNum('hi', m, b.hi, true) + wxFlash * (night ? 0.5 : 0.6) * eR;
+          if (hemiSnap) { hemi.color.copy(hemiSnap.c).lerp(tc.set(0xc4ccd6), 0.6 * (eR + eC * 0.5)); hemi.groundColor.copy(hemiSnap.g).lerp(tc.set(0x6b6f66), 0.5 * eR); } }
+        blendHex('fog', m, b.fog, scene.fog.color);
+        let n = snap.near, f = snap.far; for (const k of KINDS) { const e = wxE[k]; if (e <= 0) continue; const q = FOGD[k]; n += e * (q[0] + q[1] * wxD - snap.near); f += e * (q[2] + q[3] * wxD - snap.far); }
+        scene.fog.near = n; scene.fog.far = f; WXHF[0] = eF * HFD.fog * lerp(1, 2.3, ss((wxD - 20) / 100)) + eR * HFD.rain; WXHF[1] = 8; WXHF[2] = 0;
+        // clouds, ridge
+        let co = b.cloud, cs = 0; for (const k of KINDS) { const e = wxE[k]; co += e * (P[k][m].cl - b.cloud); }
+        for (let i = 0; i < sprites.length; i++) { const sm = sprites[i].material; sm.opacity = Math.max(0, co); blendHex('ct', m, 0xffffff, sm.color); sm.color.multiply(snap.spr[i]); }
+        if (ridgeMesh) { ridgeMesh.material.color.set(b.ridge); ridgeMesh.material.opacity = blendNum('rg', m, snap.ridgeO, true); ridgeMesh.material.color.multiplyScalar(1 - 0.25 * eR); }
+        // sky
+        const sk = skyLast; if (wxSkyKey !== m || Math.abs(sk[0] - eC) > 4e-4 || Math.abs(sk[1] - eR) > 4e-4 || Math.abs(sk[2] - eF) > 4e-4 || Math.abs(sk[3] - wxFlash) > 4e-4) {
+          wxSkyKey = m; sk[0] = eC; sk[1] = eR; sk[2] = eF; sk[3] = wxFlash; if (drawSky(m)) scene.background = skyTexW; } else if (scene.background !== skyTexW) scene.background = skyTexW;
+        // cloud dome
+        const dA = eC * 0.95 + eR; dome.visible = dA > 0.002;
+        if (dome.visible) { dome.position.copy(camera.position); domeU.uA.value = Math.min(1, dA) * (night ? 0.9 : 1);
+          let wsum = 0; const L = domeU.uLight.value.setRGB(0, 0, 0), D = domeU.uDark.value.setRGB(0, 0, 0); let cov = 0;
+          for (const k of DOMEK) { const e = wxE[k]; if (e <= 0) continue; const d = P[k][m].dome; tc.set(d[0]); L.r += e * tc.r; L.g += e * tc.g; L.b += e * tc.b; tc.set(d[1]); D.r += e * tc.r; D.g += e * tc.g; D.b += e * tc.b; cov += e * d[3]; wsum += e; }
+          L.multiplyScalar(1 / wsum); D.multiplyScalar(1 / wsum); domeU.uCov.value = cov / wsum; domeU.uFlash.value = wxFlash * eR;
+          if (!wxRM) { domeU.uScroll.value.x += dt * 0.0016 * (1 + 1.5 * eR); domeU.uScroll.value.y += dt * 0.0011 * (1 + 1.5 * eR); } }
+        // rain, splashes, puddles
+        const pr = renderer.domElement.clientHeight || innerHeight; U.uPix.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / pr;
+        U.uNight.value = night ? 1 : 0;
+        const rc = U.uCol.value; if (night) rc.setRGB(0.16, 0.18, 0.24); else { rc.copy(scene.fog.color).multiplyScalar(m === 'evening' ? 1.25 : 1.32).addScalar(0.06); rc.r = Math.min(rc.r, 0.92); rc.g = Math.min(rc.g, 0.94); rc.b = Math.min(rc.b, 0.97); }
+        rc.offsetHSL(0, 0, wxFlash * 0.15);
+        U.uA.value = eR * (wxPhone ? 0.8 : 0.78);
+        rain.visible = splash.visible = eR > 0.002;
+        if (rain.visible) {
+          const t = controls.target, cp = camera.position, SN = wxPhone ? 11 : 12;
+          rainU.uBN.value.set(cp.x, cp.y + 2, cp.z, SN); rainU.uH.value.set(13, 0);
+          const SF = clamp(wxD * 1.1, 34, 170), HF = clamp(SF * 0.42, 14, 60); rainU.uBF.value.set(t.x, HF / 2 - 0.5, t.z, SF); rainU.uH.value.y = HF;
+          splU.uSC.value.set(t.x, t.z, clamp(wxD * 0.5, 7, 55)); splU.uA.value = eR;
+        }
+        puddle.visible = wxWet > 0.01; if (puddle.visible) { const pu = puddle.material.uniforms; pu.uA.value = ss(clamp((wxWet - 0.25) / 0.75, 0, 1)) * 0.75;
+          pu.uSky.value.copy(scene.fog.color).lerp(tc.set(night ? 0x0d1220 : 0xcfd8e0), 0.35).multiplyScalar(night ? 1 : 0.92); pu.uDark.value.set(night ? 0x07080b : (m === 'evening' ? 0x3d3835 : 0x4a4843)); }
+        // mist and the pale sun (Fog)
+        mist.visible = eF > 0.002; if (mist.visible) { const t = controls.target, S = clamp(wxD * 1.5, 46, 240); mistU.uMC.value.set(t.x, Math.max(0.3, wxD * 0.012), t.z, S); mistU.uA.value = eF * (night ? 0.22 : 0.28) * (1 - ss((wxD - 25) / 45)); mist.visible = mistU.uA.value > 0.002; }
+        const sdA = eF * (night ? 0 : m === 'evening' ? 0.75 : 0.9); sunDisc.visible = sdA > 0.002;
+        if (sunDisc.visible) { SUND.copy(sun.position).sub(sun.target.position); SUND.y = 0; SUND.normalize(); SUND.y = Math.tan(THREE.MathUtils.degToRad(m === 'evening' ? 8 : 16)); SUND.normalize();
+          sunDisc.position.copy(camera.position).addScaledVector(SUND, 420); sunDisc.scale.setScalar(46); sunDisc.material.opacity = sdA; sunDisc.material.color.set(m === 'evening' ? 0xffd2b0 : 0xfffdf4); }
+        // wet look
+        const wk = Math.round(wxWet * 400); if (wk !== wxWetKey) { wxWetKey = wk; if (wxWet > 0) applyWet(ss(wxWet)); else restoreWet(); }
+        // umbrellas
+        umbrellas(dt, eR);
+        // no fireworks in the rain
+        const fw = window.__lvFw; if (fw && eR > 0.15) { fw.fw.visible = false; for (const sl of fw.slots) if (sl.a < 0 && sl.wait < 1.5) sl.wait = 1.5; }
+      }
+
+      function umbrellas(dt, eR) {
+        const want = eR > 0.35 && studentsG.visible; let any = false;
+        for (let i = 0; i < holders.length; i++) { const a = holders[i], p = a.g.position; const tgt = want && !underRoof(p.x, p.y, p.z) ? 1 : 0;
+          const was = uOpen[i]; uOpen[i] = clamp(uOpen[i] + (tgt ? dt / 1.2 : -dt / 0.8), 0, 1); any = any || uOpen[i] > 0; if (was > 0 && uOpen[i] <= 0) a.arms[1].rotation.z = 0;
+          const u = ss(uOpen[i]); e4.set(a.g.rotation.x * 0, a.g.rotation.y, 0); q4.setFromEuler(e4); m4.compose(p, q4, s4.setScalar(a.g.scale.x));
+          m5.makeTranslation(LOC.x, LOC.y, LOC.z); m4.multiply(m5); m5.makeScale(Math.max(0.001, u), u > 0 ? 1 : 0.001, Math.max(0.001, u)); m4.multiply(m5); umb.setMatrixAt(i, m4); }
+        // the visitor, when walking in the open (not in a game, not dancing)
+        const j = NU - 1, me = want && walk.on && avatar.visible && !(NAV.bg && NAV.bg.on) && !(NAV.vb && NAV.vb.on) && !(NAV.dance && NAV.dance.on) && !underRoof(walk.pos.x, walk.avY, walk.pos.z);
+        const game = (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on) || (NAV.dance && NAV.dance.on), wasMe = uOpen[j];
+        uOpen[j] = game ? 0 : clamp(uOpen[j] + (me ? dt / 0.9 : -dt / 0.5), 0, 1); if (wasMe > 0 && uOpen[j] <= 0 && AV.arms && AV.arms[1] && !game) AV.arms[1].rotation.z = 0;
+        if (uOpen[j] > 0) { const u = ss(uOpen[j]); any = true; avatar.updateMatrixWorld(); m4.copy(avatar.matrixWorld); m5.makeTranslation(LOCA.x, LOCA.y, LOCA.z); m4.multiply(m5); m5.makeScale(u, 1, u); m4.multiply(m5); umb.setMatrixAt(j, m4);
+          if (walk.on && AV.arms && AV.arms[1]) { const r = AV.arms[1].rotation; r.x = lerp(r.x, -1.1, u); r.z = 0.15 * u; } }
+        else { m4.makeScale(0.001, 0.001, 0.001); umb.setMatrixAt(j, m4); }
+        umb.visible = any; if (any) umb.instanceMatrix.needsUpdate = true;
+      }
+
+      // ---------- lightning: a soft brightening of sky and light (never with reduced motion), and the thunder a few seconds later ----------
+      function lightning(dt) {
+        if (wxE.rain < 0.85) { wxFlash = 0; wxFlashT = -1; return; }
+        if (wxFlashT < 0) { if ((wxNextFlash -= dt) <= 0) { wxNextFlash = rnd(13, 30); wxFlashA = rnd(0.55, 0.95); if (!wxRM && !document.hidden) wxFlashT = 0; sndThunder(rnd(1.4, 3.8), rnd(0.6, 1)); } wxFlash = 0; return; }
+        wxFlashT += dt; const t = wxFlashT;
+        const f = (t < 0.07 ? t / 0.07 : Math.exp(-(t - 0.07) / 0.14)) + 0.45 * Math.exp(-Math.pow((t - 0.32) / 0.06, 2));
+        wxFlash = f * wxFlashA * 0.75; if (t > 1.1) { wxFlashT = -1; wxFlash = 0; }
+      }
+
+      // ---------- per frame ----------
+            NAV.hooks.push((dt, now) => {
+        wxT += dt; if (wxT > 1000) wxT -= 1000; U.uT.value = wxT;
+        const need = wxTarget !== 'clear' || wxActive || wxBowT >= 0;
+        if (!need) return;
+        // weights
+        let moving = false; for (const k of KINDS) { const g = wxTarget === k ? 1 : 0, w = wxW[k]; if (w !== g) { wxW[k] = g > w ? Math.min(g, w + dt / 3.5) : Math.max(g, w - dt / 3.5); moving = true; } wxE[k] = ss(wxW[k]); }
+        const wetGoal = wxTarget === 'rain' ? 1 : 0; wxWet = wetGoal > wxWet ? Math.min(1, wxWet + dt / 7) : Math.max(0, wxWet - dt / 18);
+        // the rainbow: after rain (Day, Evening) clears to Clear
+        rainbow(dt);
+        const sum = wxW.cloudy + wxW.rain + wxW.fog;
+        if (sum <= 0 && wxWet <= 0 && wxFlash <= 0 && wxBowT < 0) { if (wxActive) finish(); return; }
+        if (!wxActive) begin();
+        const m = modeNow(); if (m !== wxCur) { wxCur = m; wxSkyKey = ''; }
+        wxD = lerp(wxD, camera.position.distanceTo(controls.target), Math.min(1, dt * 3));
+        if (wxW.rain > 0 && (wxBakedA !== state.after || wxBakedR !== state.roof)) { wxBakedA = state.after; wxBakedR = state.roof; bakeHeights(); }
+        lightning(dt);
+        apply(dt);
+        sndStep(dt, wxE.rain);
+      });
+      function rainbow(dt) {
+        if (wxBowT >= 0) { wxBowT += dt; const m = modeNow(), T = wxBowT, a = (T < 5 ? 0 : T < 11 ? (T - 5) / 6 : T < 40 ? 1 : T < 52 ? 1 - (T - 40) / 12 : 0) * (m === 'night' || wxTarget !== 'clear' ? 0 : 1);
+          bow.visible = a > 0.002; if (bow.visible) { SUND.copy(sun.position).sub(sun.target.position).normalize(); const el = Math.min(Math.asin(SUND.y), THREE.MathUtils.degToRad(m === 'evening' ? 12 : 18));
+            V0.set(-SUND.x, 0, -SUND.z).normalize(); V0.y = -Math.tan(el); V0.normalize(); bow.position.copy(camera.position); bow.quaternion.setFromUnitVectors(CAM_DIR.set(0, 0, 1), V0); bow.material.uniforms.uA.value = a * 0.3; }
+          if (T > 52 || wxTarget !== 'clear') { wxBowT = -1; bow.visible = false; } }
+      }
+
+      // ---------- public interface ----------
+      function set(id, user) {
+        if (WX_IDS.indexOf(id) < 0) return; if (id === wxTarget) { sync(); return; }
+        if (id === 'clear' && wxW.rain > 0.6 && !wxRM) wxBowT = 0; else if (id !== 'clear') wxBowT = -1;
+        if (id === 'rain') wxNextFlash = rnd(6, 12);
+        wxTarget = id; try { localStorage.setItem(WX_KEY, id); } catch (e) {}
+        sync(); for (const fn of wxListeners) { try { fn(id); } catch (e) {} }
+      }
+      function sync() { document.querySelectorAll('[data-weather]').forEach(b => { const on = b.dataset.weather === wxTarget; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
+      NAV.weather = { modes: WX_MODES, get mode() { return wxTarget; }, set: id => set(id, false), onChange(fn) { if (typeof fn === 'function') wxListeners.push(fn); return () => { const i = wxListeners.indexOf(fn); if (i >= 0) wxListeners.splice(i, 1); }; },
+        get rain() { return wxE.rain; }, get fog() { return wxE.fog; }, get cloudy() { return wxE.cloudy; }, get wet() { return wxWet; }, get mixing() { return wxActive; },
+        _dbg: { get sndOn() { return !!SND.g; }, U, WXHF, hAt, bakeHeights, rain, splash, puddle, dome, mist, sunDisc, bow, umb, wetSet, get flash() { return wxFlash; }, flashNow() { wxNextFlash = 0; }, get bowT() { return wxBowT; }, set bowT(v) { wxBowT = v; },
+          snd: (sec) => { const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OC(1, Math.round(44100 * sec), 44100), out = oc.createGain(); out.gain.value = 0.6; out.connect(oc.destination);
+            const buf = noiseBuf(oc), r = rainGraph(oc, out, buf); r.g.gain.value = RAIN_VOL; thunder(oc, out, buf, sec * 0.5, THUNDER_VOL); return oc.startRendering(); } } };
+      document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-weather]'); if (!b) return; const id = b.dataset.weather; if (WX_IDS.indexOf(id) < 0) return;
+        const was = wxTarget; set(id, true); if (id !== was) { try { gtag('event', 'weather_set', { mode: id }); } catch (err) {} try { showToast(id === 'clear' ? 'Clear sky' : id === 'cloudy' ? 'Cloudy sky' : id === 'rain' ? 'Monsoon rain' : 'Winter fog', 1500); } catch (err) {} } });
+      // the visitor's choice from an earlier visit in this browser (none = Clear)
+      try { const saved = localStorage.getItem(WX_KEY); if (saved && saved !== 'clear' && WX_IDS.indexOf(saved) >= 0) wxTarget = saved; } catch (e) {}
+      // a small control of its own, only when the page has no [data-weather] buttons one second after load
+      setTimeout(() => {
+        if (!document.querySelector('[data-weather]')) {
+          const I = { clear: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
+            cloudy: '<path d="M7 18.5h10.2a4.3 4.3 0 0 0 .5-8.6 5.8 5.8 0 0 0-11.1 1.6A3.6 3.6 0 0 0 7 18.5z" fill="currentColor"/>',
+            rain: '<path d="M7 14.5h10.2a4.1 4.1 0 0 0 .5-8.2 5.6 5.6 0 0 0-10.7 1.5A3.4 3.4 0 0 0 7 14.5z" fill="currentColor"/><g stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8.5 17l-1.2 3.2M12.5 17l-1.2 3.2M16.5 17l-1.2 3.2"/></g>',
+            fog: '<g stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 8h12M7 12h13M4 16h11M8 20h9"/></g><circle cx="17.5" cy="5.5" r="2.3" fill="currentColor" opacity="0.7"/>' };
+          const box = document.createElement('div'); box.id = 'wxPill'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Weather');
+          for (const m of WX_MODES) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wxB'; b.dataset.weather = m.id; b.title = m.label; b.setAttribute('aria-label', m.label + ' weather');
+            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[m.id] + '</svg>'; box.appendChild(b); }
+          document.body.appendChild(box);
+        }
+        sync();
+      }, 1000);
+      sync();
+      window.__wx = NAV.weather;
     }
     //@slot-js
     let clockT = 0;
