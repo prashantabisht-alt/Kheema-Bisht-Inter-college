@@ -451,6 +451,25 @@
     #inTitles .inT, #inTitles .inT .inTE, #inTitles .inT .inTW, #inTitles .inTR { transform: none !important; letter-spacing: inherit; transition: opacity 0.8s ease !important; }
     #inFx .inBT, #inFx .inBB { display: none !important; } #inFx .inWarm { display: none; }
   }
+
+  /* ===== school records ===== */
+  #recChip { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 64px); transform: translateX(-50%); z-index: 40; padding: 7px 14px; border-radius: 999px; font: 600 13px/1.25 Inter, var(--font, system-ui), sans-serif; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+    background: rgba(14, 20, 28, 0.58); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -10px rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
+  #recChip b { color: #ffd84d; }
+  #recDlg, #recBoard { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(6, 10, 16, 0.45); }
+  #recDlg[hidden], #recBoard[hidden], #recChip[hidden] { display: none; }
+  #recDlg .rcBox, #recBoard .rcBox { width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 60px); overflow: auto; padding: 18px 18px 16px; border-radius: 22px; color: #fff; font: 500 14px/1.4 Inter, var(--font, system-ui), sans-serif;
+    background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 24px 60px -20px rgba(0, 0, 0, 0.7); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+  .rcBox h3 { margin: 0 0 4px; font: 700 19px/1.2 Inter, sans-serif; } .rcBox .rcSub { margin: 0 0 12px; color: rgba(255, 255, 255, 0.82); } .rcBox .rcSub b { color: #ffd84d; }
+  .rcBox label { display: block; margin: 8px 0 4px; font-size: 12.5px; color: rgba(255, 255, 255, 0.8); }
+  .rcBox input, .rcBox select { width: 100%; box-sizing: border-box; min-height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: #fff; font: 600 16px Inter, sans-serif; }
+  .rcBox select option { color: #111; }
+  .rcRow { display: flex; gap: 8px; margin-top: 14px; } .rcRow button { flex: 1; min-height: 42px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.12); color: #fff; font: 700 14px Inter, sans-serif; cursor: pointer; }
+  .rcRow button.rcGo { background: linear-gradient(180deg, #ffdf5c, #f5c800 52%, #e4b300); color: #231900; border: 0; }
+  .rcErr { min-height: 18px; margin-top: 8px; color: #ffb4a8; font-size: 12.5px; }
+  .rcGame { margin: 12px 0 2px; font-weight: 700; } .rcGame small { font-weight: 500; color: rgba(255, 255, 255, 0.7); }
+  .rcList { margin: 0; padding: 0; list-style: none; } .rcList li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); } .rcList li span:first-child { width: 22px; color: #ffd84d; font-weight: 700; } .rcList li span:nth-child(2) { flex: 1; } .rcList li span:last-child { font-weight: 700; }
+  .rcNone { color: rgba(255, 255, 255, 0.6); font-size: 13px; }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -1131,6 +1150,12 @@
 </div>
 <button type="button" id="inSkip" onclick="window.__inSkipEarly=1">Skip intro<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
 <script>try { var inP = document.getElementById('inProgI'); if (inP) { inP.getBoundingClientRect(); } } catch (e) {}</script>
+<div id="recChip" hidden></div>
+<div id="recDlg" hidden role="dialog" aria-modal="true" aria-labelledby="rcT"><div class="rcBox"><h3 id="rcT">🏆 New school top 5!</h3><p class="rcSub" id="rcS"></p>
+  <label for="rcName">Your first name</label><input id="rcName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Aman">
+  <label for="rcCls">Class</label><select id="rcCls"><option value="">Choose your class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+  <div class="rcErr" id="rcErr"></div><div class="rcRow"><button type="button" id="rcNo">No thanks</button><button type="button" class="rcGo" id="rcGo">Save my score</button></div></div></div>
+<div id="recBoard" hidden role="dialog" aria-modal="true" aria-labelledby="rbT"><div class="rcBox"><h3 id="rbT">🏆 School records</h3><p class="rcSub">The best scores by our students in the 3D tour. Can you beat them?</p><div id="rbList"></div><div class="rcRow"><button type="button" id="rbClose">Close</button></div></div></div>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -9357,6 +9382,61 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             const spd = e.run ? (e.spd || 2) : 0, stride = g === J ? 0.9 : 0.55; e.ph = (e.ph || 0) + dt * spd / stride * Math.PI; e.amp = (e.amp || 0) + ((e.run ? Math.min(0.6, 0.25 + spd * 0.12) : 0) - (e.amp || 0)) * Math.min(1, dt * 6); const LG = g.userData.legs; if (LG) for (let i = 0; i < LG.length; i++) LG[i].rotation.x = Math.sin(e.ph + (i === 0 || i === 3 ? 0 : Math.PI)) * e.amp; let y = base; if (e.hop > 0) { e.hop = Math.max(0, e.hop - dt); y += Math.sin((1 - e.hop / 0.5) * Math.PI) * 0.28 * k; } else y += Math.abs(Math.sin(e.ph)) * 0.035 * e.amp;
             g.position.y = y; e.wag = Math.max(0, e.wag - dt);
             const tl = g.userData.tail; if (tl) tl.rotation.y = Math.sin(t * (e.wag > 0 || e.run ? 22 : 11)) * (e.wag > 0 || e.run ? 0.85 : 0.55); }
+        });
+      }
+    }
+
+    { // ===== School records: one shared top 5 per game, kept in the school's Google Sheet (Apps Script web app). Banner while playing, board in the help card, first name + class on a new top-5 score =====
+      const REC_URL = window.__kbRecUrl || '';   // the deployed web app URL (ends in /exec); empty = records off
+      const GM = { basketball: { t: 'Basketball', u: 'points', min: 3 }, badminton: { t: 'Badminton', u: 'shot rally', min: 4 }, volleyball: { t: 'Volleyball', u: 'points in a row', min: 3 }, fetch: { t: 'Fetch with Jimmy', u: 'fetches in a row', min: 3 } };
+      const R = { board: null, at: 0, open: null, cur: '', seen: {} }; NAV.records = R;
+      const el = id => document.getElementById(id), chip = el('recChip'), dlg = el('recDlg'), brd = el('recBoard');
+      const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const cls = c => /^\d+$/.test(c) ? 'Class ' + c : c;
+      const load = () => { if (!REC_URL) return Promise.resolve(); return fetch(REC_URL + '?action=board&t=' + Date.now()).then(r => r.json()).then(j => { if (j && j.ok && j.board) { R.board = j.board; R.at = performance.now(); paint(); } }).catch(() => {}); };
+      const top = g => (R.board && R.board[g]) || [];
+      const paint = () => { if (!R.cur) { chip.hidden = true; return; } const l = top(R.cur), g = GM[R.cur];
+        chip.innerHTML = l.length ? '🏆 School record: <b>' + l[0].s + '</b> ' + esc(g.u) + ' · ' + esc(l[0].n) + ', ' + esc(cls(l[0].c)) : '🏆 No school record yet: set the first one!'; chip.hidden = false;
+        if (!brd.hidden) board(); };
+      const board = () => { el('rbList').innerHTML = Object.keys(GM).map(k => { const l = top(k);
+        return '<div class="rcGame">' + esc(GM[k].t) + ' <small>(' + esc(GM[k].u) + ')</small></div>' + (l.length ? '<ol class="rcList">' + l.map((x, i) => '<li><span>' + (i + 1) + '</span><span>' + esc(x.n) + ', ' + esc(cls(x.c)) + '</span><span>' + x.s + '</span></li>').join('') + '</ol>' : '<div class="rcNone">No score yet. Be the first!</div>'); }).join(''); };
+      const stopKeys = e => e.stopPropagation(); for (const d of [dlg, brd]) { d.addEventListener('keydown', stopKeys); d.addEventListener('keyup', stopKeys); d.addEventListener('pointerdown', stopKeys); }
+      const ask = (g, sc) => { R.open = { g, sc }; el('rcS').innerHTML = esc(GM[g].t) + ': <b>' + sc + '</b> ' + esc(GM[g].u) + '. Put your name on the school board!'; el('rcErr').textContent = '';
+        try { el('rcName').value = localStorage.getItem('kbic-rec-name') || ''; el('rcCls').value = localStorage.getItem('kbic-rec-cls') || ''; } catch (e) {} dlg.hidden = false; setTimeout(() => { try { el('rcName').focus({ preventScroll: true }); } catch (e) {} }, 50); };
+      el('rcNo').addEventListener('click', () => { dlg.hidden = true; R.open = null; });
+      el('rcGo').addEventListener('click', () => { const o = R.open; if (!o) return; const n = el('rcName').value.trim().replace(/\s+/g, ' '), c = el('rcCls').value;
+        if (!/^[A-Za-zऀ-ॿ .]{1,12}$/.test(n)) { el('rcErr').textContent = 'Please type your first name (letters only).'; return; }
+        if (!c) { el('rcErr').textContent = 'Please choose your class.'; return; }
+        try { localStorage.setItem('kbic-rec-name', n); localStorage.setItem('kbic-rec-cls', c); } catch (e) {}
+        el('rcGo').disabled = true; el('rcErr').textContent = 'Saving…';
+        fetch(REC_URL + '?action=add&game=' + encodeURIComponent(o.g) + '&score=' + o.sc + '&name=' + encodeURIComponent(n) + '&cls=' + encodeURIComponent(c) + '&t=' + Date.now()).then(r => r.json()).then(j => {
+          el('rcGo').disabled = false;
+          if (j && j.ok) { if (j.board) R.board = j.board; dlg.hidden = true; R.open = null; paint(); NAV.say && NAV.say(j.rank === 1 ? '🏆 New SCHOOL RECORD! Well done, ' + n + '!' : '🎉 Saved! You are number ' + (j.rank || '') + ' in the school.', 5000); try { gtag('event', 'school_record', { game: o.g, score: o.sc, rank: j.rank }); } catch (e) {} }
+          else el('rcErr').textContent = j && j.why === 'name' ? 'That name cannot be used. Please use your real first name.' : 'Could not save just now. Please try again.'; })
+          .catch(() => { el('rcGo').disabled = false; el('rcErr').textContent = 'No internet? Please try again.'; }); });
+      el('rbClose').addEventListener('click', () => { brd.hidden = true; });
+      brd.addEventListener('click', e => { if (e.target === brd) brd.hidden = true; });
+      // a candidate score: ask only when it would enter the top 5
+      const cand = (g, sc) => { if (!REC_URL || !R.board || !(sc >= GM[g].min) || R.open) return; const key = g + ':' + sc + ':' + Math.floor(performance.now() / 4000); if (R.seen[key]) return; R.seen[key] = 1;
+        const l = top(g); if (l.length < 5 || sc > l[l.length - 1].s) ask(g, sc); };
+      if (REC_URL) {
+        setTimeout(load, 5000); setInterval(() => { if (R.cur || !brd.hidden) load(); }, 60000);
+        { const card = el('card'), tb = el('toggleCard'); if (card && tb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'inReplay'; b.id = 'recOpen'; b.textContent = '🏆 School records';
+          b.addEventListener('click', e => { e.stopPropagation(); board(); brd.hidden = false; load(); }); card.insertBefore(b, tb); } }
+        const W = { bg: { on: false, mx: 0, ph: '' }, vb: { on: false, mx: 0, ph: '' }, bb: { ph: '' }, jm: '' };
+        NAV.hooks.push(() => {
+          const bg = NAV.bg, vb = NAV.vb, bb = NAV.bb, D = NAV.dogs, jm = D && D.jm;
+          let cur = '';
+          if (bg && bg.on) { cur = 'badminton'; const G = bg.G; W.bg.mx = Math.max(W.bg.mx, G.rally || 0); if (G.phase === 'over' && W.bg.ph !== 'over') { cand('badminton', W.bg.mx); W.bg.mx = 0; } W.bg.ph = G.phase; }
+          else if (W.bg.on) { cand('badminton', W.bg.mx); W.bg.mx = 0; }
+          W.bg.on = !!(bg && bg.on);
+          if (vb && vb.on) { cur = 'volleyball'; const V = vb.V; W.vb.mx = Math.max(W.vb.mx, V.streak || 0); if (V.phase === 'over' && W.vb.ph !== 'over') { cand('volleyball', W.vb.mx); W.vb.mx = 0; } W.vb.ph = V.phase; }
+          else if (W.vb.on) { cand('volleyball', W.vb.mx); W.vb.mx = 0; }
+          W.vb.on = !!(vb && vb.on);
+          if (bb && bb.on) { cur = 'basketball'; const B = bb.B; if (B.phase === 'over' && W.bb.ph !== 'over') cand('basketball', B.score); W.bb.ph = B.phase; } else W.bb.ph = '';
+          if (jm) { if (jm.mode === 'chase' || jm.mode === 'bring' || jm.mode === 'wait') cur = cur || 'fetch'; if (W.jm === 'wait' && jm.mode === 'home') { cand('fetch', jm.n); jm.n = 0; } W.jm = jm.mode; }
+          if (cur !== R.cur) { R.cur = cur; if (cur && (!R.board || performance.now() - R.at > 30000)) load(); paint(); }
+          if (!chip.hidden) { const tst = el('toast'), tv = tst && !tst.hidden && tst.style.opacity !== '0'; chip.style.opacity = tv ? '0' : '1'; }
         });
       }
     }
