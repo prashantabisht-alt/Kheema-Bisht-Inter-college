@@ -3295,7 +3295,7 @@
         return { tick, FX, music, E };
       };
 
-      const S = { dead: false, ctx: null, master: null, eng: null, live: false, mode: 'day', fx: {}, last: {}, starts: 0, st: 0 };
+      const S = { dead: false, ctx: null, master: null, eng: null, live: false, mode: 'day', fx: {}, last: {}, starts: 0, st: 0, wake: false, lastT: -1, stuck: 0 };
       const ui = () => { if (!sb) return; sb.textContent = muted ? '🔇' : '🔊'; sb.classList.toggle('off', muted); sb.setAttribute('aria-pressed', String(!muted));
         sb.setAttribute('aria-label', muted ? 'Sound is off. Tap to turn on music and sounds' : 'Sound is on. Tap to turn it off'); sb.title = muted ? 'Turn sound on' : 'Turn sound off'; };
       const fadeTo = (v, len) => { const t = S.ctx.currentTime, p = S.master.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + len); };
@@ -3317,13 +3317,15 @@
       };
       NAV.sfx = sfx;
       const kick = e => {
-        if (muted || (S.live && S.ctx.state === 'running')) return;
+        if (muted || (S.live && S.ctx.state === 'running' && !S.wake)) return;
         if (e.target && e.target.closest && e.target.closest('#sndBtn')) return;
+        if (S.wake && S.ctx && !S.dead) { S.wake = false; S.stuck = 0; if (S.ctx.state === 'running') q(S.ctx.suspend()); q(S.ctx.resume()); }
         if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Escape' || e.key === 'Tab' || e.key === 'Shift')) return;
         sndStart();
       };
       ['pointerup', 'touchend', 'mousedown', 'click', 'keydown'].forEach(n => addEventListener(n, kick, { capture: true, passive: true }));
-      document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) q(S.ctx.suspend()); else if (!muted && S.live) q(S.ctx.resume()); });
+      document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) q(S.ctx.suspend()); else if (!muted && S.live) { q(S.ctx.resume()); S.wake = true; } });
+      addEventListener('pageshow', () => { if (S.ctx && !muted && S.live) S.wake = true; });
       if (sb) { sb.hidden = !AC; ui(); sb.addEventListener('animationend', () => sb.classList.remove('pulse'));
         sb.addEventListener('click', () => { setMuted(!muted); sb.blur(); try { gtag('event', 'sound_toggle', { on: muted ? 0 : 1 }); } catch (e) {} }); }
       // per frame: keep the music scheduled ~0.6 s ahead, follow the time of day, and turn what happens in the tour into sounds
@@ -3332,6 +3334,7 @@
       NAV.hooks.push(dt => {
         sGap += dt; sBell += dt;
         const bg = NAV.bg, G = bg && bg.G, bgOn = !!(bg && bg.on), live = !S.dead && S.live && S.ctx.state === 'running';
+        if (S.ctx && S.live && !S.dead && !muted && !document.hidden) { const ct = S.ctx.currentTime; if (S.ctx.state !== 'running' || ct === S.lastT) { if ((S.stuck += dt) > 0.8) S.wake = true; } else S.stuck = 0; S.lastT = ct; }
         if (live) try {
           if ((sMode -= dt) <= 0) { sMode = 0.3; const b = document.querySelector('[data-time].on'); S.mode = lightsG.visible ? 'night' : (b && b.dataset.time === 'evening' ? 'evening' : 'day'); }
           if ((sAcc -= dt) <= 0) { sAcc = 0.1; const now = S.ctx.currentTime; S.eng.tick(now, now + 0.6, S.mode); }
