@@ -2490,31 +2490,52 @@
         part(sphG, m, 0, 0.8, 0.14, 0.82, 0.8, 0.85); part(sphG, m, 0, 0.74, 0.32, 0.46, 0.4, 0.6); part(sphG, nose, 0, 0.77, 0.44, 0.15, 0.12, 0.12); part(sphG, tongue, 0, 0.66, 0.38, 0.14, 0.05, 0.2, 0.5);
         const tp = new THREE.Group(); tp.position.set(0, 0.1, -0.3); d.add(tp); part(legG2, m, 0, 0, -0.18, 0.8, 1.0, 0.8, Math.PI / 2, tp).userData.keep = true; d.userData.tail = tp; return d; };
       // Jacky (black Labrador, on the new building's verandah) and Jimmy (small white Indian Spitz, lying on the courtyard grass): collars, name tags, solid for the walker
-      const jacky = dog(-1.8, window.__nb.lift + (PL + 0.02) * window.__nb.sy, 22.75 + CW, Math.PI + 0.15, 0x121212, 1.25); window.__dogTail = jacky.userData.tail;
-      const jimmy = dog(12.0, 0.02, 9.9, 1.2, 0xf8f6f1, 0.66, true);
       const collarM = mat(0xc0392b, { roughness: 0.5 }), tagM = mat(0xf2c200, { metalness: 0.6, roughness: 0.3 }), wh = mat(0xf8f6f1, { roughness: 0.95 }), earIn = mat(0xf0b8b0, { roughness: 0.8 });
       const add = (par, geo, mm, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, mm); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.x = rx; o.rotation.z = rz; o.castShadow = true; o.userData.keep = true; o.userData.noHit = true; par.add(o); return o; };
       const torG = new THREE.TorusGeometry(0.16, 0.028, 6, 18), tagG = new THREE.CylinderGeometry(0.045, 0.045, 0.012, 12), coneG = new THREE.ConeGeometry(0.075, 0.2, 7);
-      // Jacky: collar round the neck with a gold tag
-      add(jacky, torG, collarM, 0, 0.65, 0.08, 0.95, 0.95, 1, Math.PI / 2 - 0.55); add(jacky, tagG, tagM, 0, 0.55, 0.2, 1, 1, 1, Math.PI / 2 - 0.2);
-      // Jimmy: the Spitz look (thick white ruff, pointed upright ears, plumed tail curled over the back), collar and tag
-      add(jimmy, sphG, wh, 0, 0.25, 0.3, 1.05, 0.9, 0.75); add(jimmy, sphG, wh, 0, 0.2, 0.05, 1.12, 0.85, 1.1);
-      for (const sd of [-1, 1]) { add(jimmy, coneG, wh, sd * 0.1, 0.44, 0.44, 1, 1, 0.7, -0.15, -sd * 0.28); add(jimmy, coneG, earIn, sd * 0.1, 0.43, 0.455, 0.55, 0.7, 0.3, -0.15, -sd * 0.28); }
-      add(jimmy, sphG, wh, 0.06, 0.38, -0.3, 0.6, 0.55, 0.75); add(jimmy, sphG, wh, 0.12, 0.46, -0.16, 0.38, 0.36, 0.42);
-      add(jimmy, torG, collarM, 0, 0.23, 0.44, 0.78, 0.78, 1, 0.25); add(jimmy, tagG, tagM, 0, 0.12, 0.5, 1, 1, 1, Math.PI / 2 - 0.1);
+      // dogs modelled on the real Jacky (big black Labrador: broad head, floppy ears, tongue out, glossy coat, otter tail) and Jimmy (white Indian Spitz: thick fluffy coat and ruff, cream-tinted pointed ears, plume tail curled over the back)
+      const S1 = new THREE.SphereGeometry(1, 16, 12), CY = new THREE.CylinderGeometry(1, 0.8, 1, 10);
+      const leg = (par, mm, x, z, top, r, paw, fz = 0) => { const h = top - 0.04; add(par, CY, mm, x, 0.04 + h / 2, z, r, h, r); add(par, S1, mm, x, 0.035, z + 0.02 + fz, paw * 0.95, paw * 0.6, paw * 1.3); };
+      const breedDog = (x, y, z, rot, kind, lying) => { const d = new THREE.Group(); d.position.set(x, y, z); d.rotation.y = rot; H.add(d); const tp = new THREE.Group(); d.add(tp); d.userData.tail = tp;
+        const E = mat(0x1a0e08, { roughness: 0.15 }), N = mat(0x050505, { roughness: 0.25 }), G = mat(0xffffff, { roughness: 0.1 });
+        if (kind === 'lab') { const B = mat(0x16161b, { roughness: 0.55 }), MO = mat(0x2a1216, { roughness: 0.6 }), TG = mat(0xe36f84, { roughness: 0.45 });
+          add(d, S1, B, 0, 0.57, -0.05, 0.225, 0.2, 0.37); add(d, S1, B, 0, 0.54, 0.16, 0.22, 0.25, 0.2); add(d, S1, B, 0, 0.58, -0.28, 0.215, 0.21, 0.2); add(d, S1, B, 0, 0.47, 0.02, 0.17, 0.1, 0.22);
+          add(d, S1, B, 0, 0.74, 0.27, 0.165, 0.22, 0.17, -0.5);
+          add(d, S1, B, 0, 0.920, 0.400, 0.182, 0.16, 0.18); add(d, S1, B, 0, 0.995, 0.380, 0.145, 0.075, 0.14);
+          for (const sd of [-1, 1]) add(d, S1, B, sd * 0.075, 0.870, 0.480, 0.09, 0.085, 0.1);
+          add(d, S1, B, 0, 0.860, 0.575, 0.105, 0.09, 0.15); add(d, S1, N, 0, 0.875, 0.715, 0.048, 0.036, 0.032);
+          add(d, S1, MO, 0, 0.798, 0.545, 0.09, 0.044, 0.125); add(d, S1, TG, 0, 0.768, 0.615, 0.05, 0.017, 0.09, 0.35);
+          for (const sd of [-1, 1]) { add(d, S1, E, sd * 0.078, 0.935, 0.525, 0.022, 0.024, 0.016); add(d, S1, G, sd * 0.072, 0.944, 0.538, 0.007, 0.007, 0.005);
+            add(d, S1, B, sd * 0.172, 0.855, 0.400, 0.042, 0.15, 0.105, 0.1, sd * 0.2);
+            add(d, S1, B, sd * 0.115, 0.56, 0.19, 0.085, 0.15, 0.1); leg(d, B, sd * 0.11, 0.19, 0.55, 0.056, 0.066);
+            add(d, S1, B, sd * 0.12, 0.52, -0.29, 0.11, 0.17, 0.14); add(d, S1, B, sd * 0.122, 0.3, -0.34, 0.06, 0.12, 0.07); leg(d, B, sd * 0.124, -0.35, 0.3, 0.05, 0.064); }
+          tp.position.set(0, 0.62, -0.44); add(tp, CY, B, 0, -0.06, -0.15, 0.045, 0.34, 0.045, -1.15); d.userData.mouth = [0.64, 0.79]; d.userData.top = 1.25; }
+        else { const W = mat(0xf7f4ee, { roughness: 1 }), CR = mat(0xead6b0, { roughness: 1 }), PK = mat(0xf0b8b0, { roughness: 0.8 }), TG = mat(0xe8788a, { roughness: 0.5 });
+          const hy = lying ? 0.34 : 0.6, hz = lying ? 0.3 : 0.27;
+          if (lying) { add(d, S1, W, 0, 0.17, -0.04, 0.21, 0.16, 0.33); add(d, S1, W, 0, 0.25, 0.17, 0.2, 0.19, 0.16);
+            for (const sd of [-1, 1]) { add(d, S1, W, sd * 0.075, 0.055, 0.37, 0.048, 0.045, 0.14); add(d, S1, W, sd * 0.075, 0.04, 0.5, 0.042, 0.03, 0.056); add(d, S1, W, sd * 0.13, 0.13, -0.2, 0.085, 0.12, 0.14); }
+            tp.position.set(0.12, 0.2, -0.3); add(tp, S1, W, 0, 0.03, 0, 0.09, 0.09, 0.13); add(tp, S1, W, -0.03, 0.08, 0.1, 0.07, 0.07, 0.08); }
+          else { add(d, S1, W, 0, 0.36, -0.03, 0.2, 0.19, 0.31); add(d, S1, W, 0, 0.42, 0.16, 0.21, 0.22, 0.17); add(d, S1, W, 0, 0.5, 0.2, 0.18, 0.18, 0.15);
+            for (const sd of [-1, 1]) { add(d, S1, W, sd * 0.08, 0.2, 0.14, 0.048, 0.17, 0.052); add(d, S1, W, sd * 0.08, 0.035, 0.16, 0.042, 0.028, 0.058);
+              add(d, S1, W, sd * 0.085, 0.29, -0.19, 0.085, 0.13, 0.115); add(d, S1, W, sd * 0.085, 0.14, -0.23, 0.045, 0.13, 0.05); add(d, S1, W, sd * 0.085, 0.035, -0.21, 0.042, 0.028, 0.058); }
+            tp.position.set(0, 0.45, -0.3); add(tp, S1, W, 0, 0.1, -0.03, 0.1, 0.12, 0.1); add(tp, S1, W, 0, 0.2, 0.06, 0.11, 0.1, 0.13); add(tp, S1, W, 0, 0.2, 0.17, 0.08, 0.07, 0.08); }
+          add(d, S1, W, 0, hy, hz, 0.13, 0.12, 0.13); add(d, S1, W, 0, hy - 0.04, hz + 0.14, 0.06, 0.05, 0.1); add(d, S1, N, 0, hy - 0.03, hz + 0.235, 0.026, 0.022, 0.02);
+          add(d, S1, TG, 0, hy - 0.075, hz + 0.17, 0.025, 0.008, 0.035, 0.3);
+          for (const sd of [-1, 1]) { add(d, S1, E, sd * 0.055, hy + 0.025, hz + 0.1, 0.019, 0.02, 0.014); add(d, S1, G, sd * 0.05, hy + 0.032, hz + 0.111, 0.006, 0.006, 0.004);
+            add(d, coneG, CR, sd * 0.07, hy + 0.13, hz - 0.02, 0.6, 0.55, 0.42, -0.1, -sd * 0.25); add(d, coneG, PK, sd * 0.07, hy + 0.12, hz - 0.005, 0.33, 0.4, 0.2, -0.1, -sd * 0.25); }
+          d.userData.mouth = [hz + 0.17, hy - 0.06]; d.userData.top = lying ? 0.72 : 0.95; }
+        return d; };
+      const jacky = breedDog(-1.8, window.__nb.lift + (PL + 0.02) * window.__nb.sy, 22.75 + CW, Math.PI + 0.15, 'lab'); window.__dogTail = jacky.userData.tail;
+      const jimmy = breedDog(12.0, 0.02, 9.9, 1.2, 'spitz', true);
+      const jimmyS = breedDog(12.0, 0.02, 9.9, 1.2, 'spitz', false); jimmyS.visible = false;
+      add(jacky, torG, collarM, 0, 0.77, 0.29, 0.98, 0.98, 1, Math.PI / 2 - 0.5); add(jacky, tagG, tagM, 0, 0.67, 0.38, 1, 1, 1, Math.PI / 2 - 0.2);
       // floating name tags (shown when the camera is near)
       const nameTag = (par, text, y, k) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d');
         g.fillStyle = 'rgba(14,20,28,0.72)'; g.beginPath(); g.roundRect ? g.roundRect(8, 14, 240, 68, 34) : g.rect(8, 14, 240, 68); g.fill(); g.strokeStyle = 'rgba(242,194,0,0.95)'; g.lineWidth = 4; g.stroke();
         g.fillStyle = '#fff'; g.font = '700 44px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 50);
         const t = new THREE.CanvasTexture(c); t.anisotropy = 4; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
         sp.scale.set(0.75 / k, 0.28 / k, 1); sp.position.set(0, y, 0); sp.userData.keep = true; sp.userData.noHit = true; sp.renderOrder = 5; par.add(sp); return sp; };
-      // Jimmy standing (shown while he plays fetch)
-      const jimmyS = dog(12.0, 0.02, 9.9, 1.2, 0xf8f6f1, 0.66); jimmyS.visible = false;
-      add(jimmyS, sphG, wh, 0, 0.6, 0.02, 1.15, 1.0, 0.9); add(jimmyS, sphG, wh, 0, 0.42, -0.08, 1.2, 1.15, 1.35);
-      for (const sd of [-1, 1]) { add(jimmyS, coneG, wh, sd * 0.11, 1.0, 0.14, 1, 1, 0.7, -0.1, -sd * 0.28); add(jimmyS, coneG, earIn, sd * 0.11, 0.99, 0.155, 0.55, 0.7, 0.3, -0.1, -sd * 0.28); }
-      { const tl = jimmyS.userData.tail; add(tl, sphG, wh, 0, 0.3, -0.08, 0.55, 0.6, 0.6); add(tl, sphG, wh, 0, 0.42, 0.06, 0.4, 0.38, 0.42); }
-      add(jimmyS, torG, collarM, 0, 0.65, 0.08, 0.95, 0.95, 1, Math.PI / 2 - 0.55); add(jimmyS, tagG, tagM, 0, 0.55, 0.2, 1, 1, 1, Math.PI / 2 - 0.2);
-      window.__dogTags = [nameTag(jacky, 'Jacky', 1.2, 1.25), nameTag(jimmy, 'Jimmy', 0.78, 0.66), nameTag(jimmyS, 'Jimmy', 1.25, 0.66)];
+      window.__dogTags = [nameTag(jacky, 'Jacky', 1.3, 1), nameTag(jimmy, 'Jimmy', 0.8, 1), nameTag(jimmyS, 'Jimmy', 1.0, 1)];
       window.__dogs = { jacky, jimmy, jimmyS };
       window.__dogsCol = [{ g: jacky, r: 0.42 }, { g: jimmy, r: 0.36 }, { g: jimmyS, r: 0.34 }]; }
     for (let x = -1.0; x < 66.2 + NBL; x += 0.85) { if (x < -0.9) continue; const r = 0.42 + Math.random() * 0.22; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), hedgeM[Math.floor(Math.random() * 3)]); m.position.set(x, r * 0.85, 21.45 + CW); m.castShadow = true; H.add(m); }
@@ -9250,7 +9271,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
             if (jm.bt > 0.25) { face(JS, ball.position.x, ball.position.z, dt); const got = step(JS, ball.position.x, ball.position.z, dt * 3.8, 0.3) && u >= 1; fx.get(JS).run = got ? 0 : 1; if (got) { jm.mode = 'bring'; } } }
           else if (jm.mode === 'bring') { const p = me(), tx = p ? p.x : mHome.x + 1.2, tz = p ? p.z : mHome.z + 1.6; face(JS, tx, tz, dt);
             const there = step(JS, tx, tz, dt * 3.2, 0.95); fx.get(JS).run = there ? 0 : 1; const a = JS.rotation.y, k = JS.scale.x;
-            ball.position.set(JS.position.x + Math.sin(a) * 0.5 * k, 0.72 * k + JS.position.y, JS.position.z + Math.cos(a) * 0.5 * k);
+            const M = JS.userData.mouth || [0.5, 0.5]; ball.position.set(JS.position.x + Math.sin(a) * M[0], M[1] + JS.position.y, JS.position.z + Math.cos(a) * M[0]);
             if (there) { jm.n++; jm.mode = 'wait'; jm.t = 14; ball.position.set(JS.position.x + Math.sin(a) * 0.75 * k, 0.09, JS.position.z + Math.cos(a) * 0.75 * k); happy(JS); woof(480, 2);
               say(jm.n === 1 ? 'Good boy, Jimmy! 🐶 Tap him to throw again.' : 'Good boy, Jimmy! Fetched ' + jm.n + ' times 🎾'); } }
           else if (jm.mode === 'wait') { jm.t -= dt; const p = me(); if (p) face(JS, p.x, p.z, dt, 3); if (jm.t <= 0) { jm.mode = 'home'; ball.visible = false; } }
