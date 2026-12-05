@@ -4126,6 +4126,72 @@
       };
       NAV.hooks.push(tick);
     }
+    {
+      // The Principal: cream saree, teal blazer, glasses, hair tied back. She walks a round of the courtyard and stops to watch the students.
+      const pr = new THREE.Group(); pr.userData.keep = true; scene.add(pr);
+      const pm = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+      const SAREE = pm(0xe3d3b3), BORDER = pm(0xc9858d), BLAZER = pm(0x1c6b66), SKINM = pm(0xb9805a), HAIRM = pm(0x1a1310), DARK = pm(0x23262b), PALLU = pm(0xe6c9c0), SOLE = pm(0x5a4636);
+      const padd = (g, m, x, y, z, par) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); (par || pr).add(o); return o; };
+      const body = new THREE.Group(); pr.add(body);
+      padd(new THREE.CylinderGeometry(0.2, 0.31, 0.98, 14), SAREE, 0, 0.51, 0, body);
+      padd(new THREE.CylinderGeometry(0.312, 0.318, 0.09, 14), BORDER, 0, 0.075, 0, body);
+      const feet = [-1, 1].map(sd => padd(new THREE.BoxGeometry(0.09, 0.05, 0.2), SOLE, sd * 0.08, 0.025, 0.1, body));
+      padd(new THREE.BoxGeometry(0.43, 0.56, 0.27), BLAZER, 0, 1.24, 0, body);
+      padd(new THREE.BoxGeometry(0.47, 0.1, 0.3), BLAZER, 0, 0.96, 0, body);
+      padd(new THREE.BoxGeometry(0.13, 0.5, 0.02), SAREE, 0, 1.25, 0.137, body);
+      { const p1 = padd(new THREE.BoxGeometry(0.13, 0.62, 0.02), PALLU, -0.07, 1.27, 0.142, body); p1.rotation.z = -0.34; padd(new THREE.BoxGeometry(0.15, 0.7, 0.02), PALLU, -0.13, 1.15, -0.142, body); padd(new THREE.BoxGeometry(0.15, 0.03, 0.3), PALLU, -0.16, 1.53, 0, body); }
+      padd(new THREE.CylinderGeometry(0.05, 0.055, 0.08, 10), SKINM, 0, 1.55, 0, body);
+      const head = new THREE.Group(); head.position.set(0, 1.68, 0); body.add(head);
+      padd(new THREE.SphereGeometry(0.118, 18, 14), SKINM, 0, 0, 0, head).scale.set(0.95, 1.05, 1);
+      { const cap = padd(new THREE.SphereGeometry(0.126, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), HAIRM, 0, 0.012, -0.014, head); cap.rotation.x = -0.38; padd(new THREE.SphereGeometry(0.062, 12, 10), HAIRM, 0, -0.03, -0.135, head); }
+      for (const sd of [-1, 1]) { const r = padd(new THREE.TorusGeometry(0.03, 0.006, 6, 16), DARK, sd * 0.045, 0.012, 0.112, head); r.scale.y = 0.8; padd(new THREE.BoxGeometry(0.07, 0.006, 0.006), DARK, sd * 0.1, 0.014, 0.075, head).rotation.y = sd * 1.1; }
+      padd(new THREE.BoxGeometry(0.03, 0.006, 0.006), DARK, 0, 0.016, 0.114, head);
+      const arms = [-1, 1].map(sd => { const p = new THREE.Group(); p.position.set(sd * 0.265, 1.47, 0); padd(new THREE.BoxGeometry(0.105, 0.52, 0.115), BLAZER, 0, -0.26, 0, p); padd(new THREE.SphereGeometry(0.05, 10, 8), SKINM, 0, -0.56, 0, p); body.add(p); return p; });
+      pr.traverse(o => { o.userData.keep = true; o.userData.noHit = true; if (o.isMesh) o.castShadow = true; });
+      // small name tag over her head
+      let tag = null;
+      try { const c = document.createElement('canvas'); c.width = 256; c.height = 72; const g = c.getContext('2d'); g.fillStyle = 'rgba(19,29,40,0.86)'; const rr = 30; g.beginPath(); g.moveTo(rr, 4); g.lineTo(256 - rr, 4); g.quadraticCurveTo(252, 4, 252, 36); g.quadraticCurveTo(252, 68, 256 - rr, 68); g.lineTo(rr, 68); g.quadraticCurveTo(4, 68, 4, 36); g.quadraticCurveTo(4, 4, rr, 4); g.fill();
+        g.fillStyle = '#f2c200'; g.font = '700 34px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Principal', 128, 38);
+        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); tag.scale.set(0.95, 0.27, 1); tag.position.set(0, 2.08, 0); tag.userData.keep = true; tag.userData.noHit = true; pr.add(tag); } catch (e) {}
+      // her round: [x, z, seconds to stand and watch, x and z of what she looks at]; walk-through points have 0 seconds
+      const R = [
+        [26.2, 14.5 + CH, 13, 19.5, 14.5 + CH],                 // the PT class on the grass
+        [27.4, 16.6, 0],
+        [37.6, 16.6, 0],
+        [37.6, 15.7 + BZ, 12, 32, 15.7 + BZ],                   // the badminton court
+        [45.4 + CL, 11 + CH + 3, 13, 59 + CL, 11 + CH],         // the basketball court
+        [SX2 + 5.2, 16.6, 11, SX2, SZ2 + 2.8],                  // the skipping rope and the stage
+        [37.6, 16.6, 0],
+        [27.4, 16.6, 0]
+      ];
+      const P = { i: 0, x: R[0][0], z: R[0][1], yaw: 0, wait: 6, ph: 0, look: 0, t: 0 };
+      const prRM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const turn = (to, dt, k) => { let d = to - P.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); P.yaw += d * Math.min(1, dt * k); };
+      pr.position.set(P.x, 0.02, P.z); P.yaw = Math.atan2(R[0][3] - P.x, R[0][4] - P.z); pr.rotation.y = P.yaw;
+      NAV.hooks.push(dt => {
+        pr.visible = studentsG.visible; if (!pr.visible) return;
+        const far = camera.position.distanceToSquared(pr.position) > 150 * 150;
+        if (tag) tag.visible = camera.position.distanceToSquared(pr.position) < 45 * 45;
+        if (prRM) { arms[0].rotation.set(-0.42, 0, 0.3); arms[1].rotation.set(-0.42, 0, -0.3); return; }
+        P.t += dt; const w = R[P.i];
+        if (P.wait > 0) {                                        // standing, watching
+          P.wait -= dt; if (w[2]) turn(Math.atan2(w[3] - P.x, w[4] - P.z), dt, 3);
+          if (!far) { head.rotation.y = Math.sin(P.t * 0.45) * 0.42; head.rotation.x = 0.06 + Math.sin(P.t * 0.31) * 0.04;
+            arms[0].rotation.x += (-0.42 - arms[0].rotation.x) * Math.min(1, dt * 5); arms[1].rotation.x += (-0.42 - arms[1].rotation.x) * Math.min(1, dt * 5);
+            arms[0].rotation.z += (0.3 - arms[0].rotation.z) * Math.min(1, dt * 5); arms[1].rotation.z += (-0.3 - arms[1].rotation.z) * Math.min(1, dt * 5);
+            feet[0].position.z = feet[1].position.z = 0.1; body.rotation.z *= 0.9; body.position.y = Math.sin(P.t * 1.1) * 0.004; }
+          if (P.wait <= 0) P.i = (P.i + 1) % R.length;
+        } else {                                                 // walking to the next point
+          const dx = w[0] - P.x, dz = w[1] - P.z, d = Math.hypot(dx, dz);
+          if (d < 0.08) { P.wait = w[2] || 0.01; }
+          else { const st = Math.min(d, 0.95 * dt); P.x += dx / d * st; P.z += dz / d * st; turn(Math.atan2(dx, dz), dt, 5); P.ph += st * 5.2;
+            if (!far) { const sw = Math.sin(P.ph); feet[0].position.z = 0.1 + sw * 0.1; feet[1].position.z = 0.1 - sw * 0.1; arms[0].rotation.x = -sw * 0.32; arms[1].rotation.x = sw * 0.32;
+              arms[0].rotation.z *= 0.85; arms[1].rotation.z *= 0.85; body.rotation.z = Math.sin(P.ph) * 0.025; body.position.y = Math.abs(Math.cos(P.ph)) * 0.012; head.rotation.y *= 0.9; head.rotation.x *= 0.9; } }
+        }
+        pr.position.set(P.x, 0.02, P.z); pr.rotation.y = P.yaw;
+      });
+      NAV.principal = { group: pr, state: P, route: R };
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
