@@ -221,10 +221,365 @@
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
   #siteBack { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 30; background: #1f2937; color: #fff; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 10px 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+  /* ===== UI (job ui): one visual family for the whole tour interface: navy glass, cream text, gold accent ===== */
+  :root {
+    --u-glass: rgba(19, 29, 40, 0.72); --u-solid: #16212c; --u-line: rgba(255, 244, 222, 0.14); --u-line2: rgba(255, 244, 222, 0.26);
+    --u-ink: #fbf5e6; --u-mute: rgba(251, 245, 230, 0.74); --u-soft: rgba(255, 244, 222, 0.07); --u-hov: rgba(255, 244, 222, 0.13); --u-prs: rgba(255, 244, 222, 0.2);
+    --u-gold: #f2c200; --u-gold2: #ffd640; --u-gink: #1d1604; --u-red: #c8513f; --u-sel: rgba(242, 194, 0, 0.17); --u-selink: #ffe27d; --u-selring: inset 0 0 0 1.5px rgba(242, 194, 0, 0.9);
+    --u-r: 14px; --u-rl: 20px; --u-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --u-shadow: 0 12px 30px -12px rgba(4, 9, 16, 0.6), 0 2px 8px rgba(4, 9, 16, 0.22);
+    --u-st: env(safe-area-inset-top, 0px); --u-sb: env(safe-area-inset-bottom, 0px); --u-sl: env(safe-area-inset-left, 0px); --u-sr: env(safe-area-inset-right, 0px);
+  }
+  @media (pointer: coarse) { :root { --u-glass: rgba(19, 29, 40, 0.84); } }
+  .uiI { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .uiVh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* --- the shared panel: glass, hairline, soft shadow (blur only where it is cheap: mouse devices) --- */
+  #card.card, #uiDock, #siteBack, #sndBtn, #phBtn, #toast#toast, #placeChip, #walkBar, #bgHud, #vbHud, #bgQuit, #vbQuit, #vbSteps, #mapToggle, #dcBtn.dcOn {
+    background: var(--u-glass); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: var(--u-shadow); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #card.card, #uiDock, #siteBack, #sndBtn, #phBtn, #toast#toast, #placeChip, #walkBar, #bgHud, #vbHud, #bgQuit, #vbQuit, #vbSteps, #mapToggle, #dcBtn.dcOn {
+      -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+  }
+  /* shared button behaviour: short eased transitions, a press dip, one gold focus ring */
+  #uiDock button, #uiDock summary, #siteBack, #sndBtn, #phBtn, #toggleCard, #walkBar button, #bgBtn, #vbBtn, #dcBtn, #bgBar button, #vbBar button, #phRow button, #mapToggle {
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color 0.18s var(--u-ease), color 0.18s var(--u-ease), border-color 0.18s var(--u-ease), box-shadow 0.18s var(--u-ease), transform 0.12s var(--u-ease);
+  }
+  #uiDock button:focus-visible, #uiDock summary:focus-visible, #siteBack:focus-visible, #sndBtn:focus-visible, #phBtn:focus-visible, #toggleCard:focus-visible, #walkBar button:focus-visible,
+  #bgBtn:focus-visible, #vbBtn:focus-visible, #dcBtn:focus-visible, #bgBar button:focus-visible, #vbBar button:focus-visible, #phRow button:focus-visible, #mapToggle:focus-visible, .uiSw input:focus-visible + i {
+    outline: 2px solid var(--u-gold); outline-offset: 2px;
+  }
+  #uiDock button:active, #uiDock summary:active, #siteBack:active, #sndBtn:active, #phBtn:active, #walkBar button:active, #bgBtn:active, #vbBtn:active, #dcBtn:active, #bgBar button:active, #vbBar button:active, #phRow button:active { transform: scale(0.96); }
+
+  /* --- top left: the title card --- */
+  #card.card { top: calc(12px + var(--u-st)); left: calc(12px + var(--u-sl)); z-index: 11; box-sizing: border-box; max-width: min(380px, calc(100vw - 24px - var(--u-sl) - var(--u-sr)));
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 4px 4px 12px; border-radius: var(--u-rl); cursor: pointer; }
+  #card.card::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z%22/%3E%3Cpath d=%22M4 7.2l8 4.4 8-4.4M12 11.6v9.6%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z%22/%3E%3Cpath d=%22M4 7.2l8 4.4 8-4.4M12 11.6v9.6%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #card.card h1 { margin: 0; font: 700 15px/1.2 var(--font); letter-spacing: -0.01em; color: var(--u-ink); white-space: nowrap; }
+  #card.card p { flex: 1 0 100%; margin: 6px 0 2px; padding-right: 8px; font: 400 13px/1.55 var(--font); color: var(--u-mute); }
+  #card.card p b { color: var(--u-ink); font-weight: 600; }
+  #toggleCard { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 9px; border-radius: 999px; border: 1px solid var(--u-line);
+    background: var(--u-soft); color: var(--u-ink); font: 600 13px/1 var(--font); text-decoration: none; cursor: pointer; }
+  #toggleCard::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.8%22/%3E%3Cpath d=%22M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6%22/%3E%3Cpath d=%22M12 17.2h.01%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.8%22/%3E%3Cpath d=%22M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6%22/%3E%3Cpath d=%22M12 17.2h.01%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #toggleCard:hover { background: var(--u-hov); }
+  #card.card.open { cursor: default; padding: 12px 12px 12px 14px; border-radius: var(--u-rl); }
+  #card.card.open h1 { font-size: 16px; margin: 0; }
+  #card.card.open #toggleCard { order: 1; } #card.card.open p { order: 2; }
+  #card.card.open #toggleCard::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 14.5l6-6 6 6%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 14.5l6-6 6 6%22/%3E%3C/svg%3E"); }
+  @media (max-width: 599px) {
+    #card.card { max-width: calc(100vw - 186px); flex-wrap: nowrap; padding: 3px 3px 3px 14px; }
+    #card.card::before { display: none; }
+    #card.card:not(.open) #toggleCard { width: 44px; height: 44px; padding: 0; justify-content: center; font-size: 0; color: transparent; }
+    #card.card:not(.open) #toggleCard::before { width: 22px; height: 22px; }
+    #card.card.open { flex-wrap: wrap; padding: 12px 12px 12px 14px; }
+    #card.card.open p { font-size: 13px; line-height: 1.5; }
+  }
+
+  /* --- top right: back link, then photo and sound in one rail --- */
+  #siteBack { top: calc(12px + var(--u-st)); right: calc(12px + var(--u-sr)); z-index: 30; box-sizing: border-box; height: 44px; display: inline-flex; align-items: center; gap: 7px;
+    padding: 0 16px 0 12px; border-radius: 999px; font: 600 13px/1 var(--font); color: var(--u-ink); text-decoration: none; }
+  #siteBack .uiI { width: 18px; height: 18px; color: var(--u-gold); }
+  #siteBack:hover { background: rgba(31, 45, 58, 0.92); border-color: var(--u-line2); }
+  #phBtn { position: fixed; z-index: 20; top: calc(64px + var(--u-st)); right: calc(12px + var(--u-sr)); bottom: auto; transform: none; width: 56px; height: 60px; box-sizing: border-box; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 18px; color: var(--u-ink); font: 600 12px/1 var(--font); cursor: pointer; }
+  #phBtn .uiI { width: 24px; height: 24px; color: var(--u-gold); }
+  #phBtn:hover { background: rgba(31, 45, 58, 0.92); border-color: var(--u-line2); }
+  #phBtn:active { transform: scale(0.94); }
+  #sndBtn { top: calc(132px + var(--u-st)); right: calc(12px + var(--u-sr)); width: 56px; height: 48px; border-radius: 16px; font-size: 0 !important; color: transparent; display: grid; place-items: center; }
+  #sndBtn::before { content: ""; width: 22px; height: 22px; background: var(--u-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z%22/%3E%3Cpath d=%22M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z%22/%3E%3Cpath d=%22M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #sndBtn.off { background: var(--u-glass); }
+  #sndBtn.off::before { background: var(--u-mute); -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z%22/%3E%3Cpath d=%22M16 9.5l5 5M21 9.5l-5 5%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z%22/%3E%3Cpath d=%22M16 9.5l5 5M21 9.5l-5 5%22/%3E%3C/svg%3E"); }
+  #sndBtn:hover { border-color: var(--u-line2); }
+  body.bg #sndBtn, body.vb #sndBtn, body.phOpen #sndBtn { top: calc(64px + var(--u-st)); }
+
+  /* --- the bottom bar: things to do, places to see, options --- */
+  #uiDock { position: fixed; z-index: 10; left: 0; right: 0; margin: 0 auto; bottom: calc(12px + var(--u-sb)); box-sizing: border-box; width: min(1000px, calc(100vw - 24px - var(--u-sl) - var(--u-sr)));
+    padding: 8px; border-radius: 22px; display: block; font-family: var(--font); }
+  body.walking #uiDock, body.phOpen #uiDock { display: none; }
+  #views { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "acts opt min" "strip strip strip"; gap: 8px; align-items: center; }
+  .uiActs { grid-area: acts; display: flex; gap: 8px; min-width: 0; }
+  #views .uiAct { appearance: none; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 16px 0 13px; box-sizing: border-box;
+    border-radius: var(--u-r); border: 1px solid var(--u-line); background: var(--u-soft); color: var(--u-ink); font: 600 14px/1.1 var(--font); white-space: nowrap; cursor: pointer; }
+  #views .uiAct .uiI { width: 22px; height: 22px; color: var(--u-gold); }
+  #views .uiAct:hover { background: var(--u-hov); border-color: var(--u-line2); }
+  #views .uiAct.on { border-color: var(--u-gold); background: var(--u-sel); color: var(--u-selink); box-shadow: inset 0 0 0 0.5px var(--u-gold); }
+  #views #walkBtn { background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); border-color: rgba(255, 230, 140, 0.7); font-weight: 700; box-shadow: 0 6px 16px -6px rgba(242, 194, 0, 0.55); }
+  #views #walkBtn .uiI { color: var(--u-gink); }
+  #views #walkBtn:hover { background: var(--u-gold2); }
+  .uiSm { display: none; }
+  #uiDock.uiNew #walkBtn { animation: uiPulse 2.2s var(--u-ease) 1.4s 3; }
+  @keyframes uiPulse { 0% { box-shadow: 0 0 0 0 rgba(242, 194, 0, 0.7), 0 6px 16px -6px rgba(242, 194, 0, 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(242, 194, 0, 0), 0 6px 16px -6px rgba(242, 194, 0, 0.55); } }
+  /* places: a strip of chips that scrolls sideways, with a gold highlight that slides to the active one */
+  .uiStripW { grid-area: strip; position: relative; min-width: 0; }
+  .uiStrip { position: relative; display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; padding: 2px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.16); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
+  .uiStrip::-webkit-scrollbar { display: none; }
+  .uiStrip.uiS0 { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent 100%); }
+  .uiStrip.uiS1 { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px); mask-image: linear-gradient(90deg, transparent 0, #000 26px); }
+  .uiStrip.uiS0.uiS1 { -webkit-mask-image: none; mask-image: none; }
+  #views .uiChip { position: relative; z-index: 1; flex: none; appearance: none; margin: 0; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 11px; box-sizing: border-box;
+    border: 0; border-radius: 12px; background: transparent; color: var(--u-mute); font: 600 13px/1 var(--font); white-space: nowrap; cursor: pointer; scroll-snap-align: start; scroll-margin: 0 28px; }
+  #views .uiChip .uiI { width: 18px; height: 18px; }
+  #views .uiChip:hover { color: var(--u-ink); background: var(--u-hov); }
+  #views .uiChip.on, #views .uiChip.on:hover { color: var(--u-selink); background: var(--u-sel); box-shadow: var(--u-selring); }
+  .uiStrip.uiInkOn .uiChip.on, .uiStrip.uiInkOn .uiChip.on:hover { background: transparent; box-shadow: none; }
+  .uiInk { position: absolute; z-index: 0; left: 0; top: 2px; height: 40px; width: 0; border-radius: 12px; background: var(--u-sel); opacity: 0; pointer-events: none; box-shadow: var(--u-selring), 0 0 14px -4px rgba(242, 194, 0, 0.5);
+    transition: transform 0.38s var(--u-ease), width 0.38s var(--u-ease), opacity 0.2s; }
+  .uiArr { position: absolute; z-index: 2; top: 50%; width: 32px; height: 32px; margin-top: -16px; display: none; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--u-line2);
+    background: var(--u-solid); color: var(--u-ink); cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+  .uiArr .uiI { width: 18px; height: 18px; }
+  .uiArr:hover { background: #22303d; color: var(--u-gold); }
+  #uiPrev { left: -4px; } #uiNext { right: -4px; }
+  @media (hover: hover) and (pointer: fine) { .uiStripW.uiCanL #uiPrev, .uiStripW.uiCanR #uiNext { display: grid; } }
+  /* options: a native <details> so it works even without the script */
+  .uiOpt { grid-area: opt; position: static; }
+  #uiOptBtn { list-style: none; display: inline-flex; align-items: center; gap: 8px; height: 46px; box-sizing: border-box; padding: 0 15px 0 12px; border-radius: var(--u-r); border: 1px solid var(--u-line);
+    background: var(--u-soft); color: var(--u-ink); font: 600 14px/1 var(--font); cursor: pointer; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+  #uiOptBtn::-webkit-details-marker { display: none; }
+  #uiOptBtn::marker { content: ""; }
+  #uiOptBtn .uiI { width: 20px; height: 20px; color: var(--u-gold); }
+  #uiOptBtn:hover { background: var(--u-hov); border-color: var(--u-line2); }
+  .uiOpt[open] #uiOptBtn { background: var(--u-ink); color: var(--u-solid); border-color: var(--u-ink); }
+  .uiOpt[open] #uiOptBtn .uiI { color: var(--u-solid); }
+  #uiOpts { position: absolute; z-index: 3; right: 0; bottom: calc(100% + 10px); box-sizing: border-box; width: min(380px, calc(100vw - 24px - var(--u-sl) - var(--u-sr))); max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); overflow-y: auto; overscroll-behavior: contain;
+    display: grid; gap: 14px; padding: 16px; border-radius: var(--u-rl); background: rgba(19, 29, 40, 0.95); border: 1px solid var(--u-line); box-shadow: 0 22px 48px -14px rgba(4, 9, 16, 0.75); color: var(--u-ink);
+    transform-origin: 85% 100%; animation: uiIn 0.22s var(--u-ease); }
+  .uiGl { font: 600 12px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-mute); margin: 0 0 8px 2px; }
+  .uiSeg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 15px; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--u-line); }
+  .uiSeg button { appearance: none; margin: 0; min-height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 6px; border: 0; border-radius: 12px;
+    background: transparent; color: var(--u-mute); font: 600 13px/1.15 var(--font); text-align: center; cursor: pointer; }
+  .uiSeg button .uiI { width: 20px; height: 20px; }
+  .uiSeg button:hover { color: var(--u-ink); background: var(--u-hov); }
+  .uiSeg button.on, .uiSeg button.on:hover { background: var(--u-sel); color: var(--u-selink); box-shadow: var(--u-selring); }
+  .uiSeg small { font: 600 12px/1 var(--font); opacity: 0.8; }
+  .uiGw[hidden] { display: none !important; }
+  #uiDock.uiOptsOpen ~ #toast { display: none !important; }
+  @media (max-width: 599px) { #uiDock.uiOptsOpen ~ #phBtn, #uiDock.uiOptsOpen ~ #sndBtn { visibility: hidden; } }
+  .uiNote { margin: 7px 2px 0; font: 400 12px/1.4 var(--font); color: var(--u-mute); }
+  .uiSw { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid var(--u-line); font: 600 14px/1 var(--font); color: var(--u-ink); cursor: pointer; }
+  .uiSw .uiI { color: var(--u-gold); }
+  .uiSw span { flex: 1; }
+  .uiSw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .uiSw i { position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px; background: rgba(255, 244, 222, 0.22); transition: background-color 0.2s var(--u-ease); pointer-events: none; }
+  .uiSw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35); transition: transform 0.22s var(--u-ease); }
+  .uiSw input:checked + i { background: var(--u-gold); }
+  .uiSw input:checked + i::after { transform: translateX(18px); }
+  .uiHideB { appearance: none; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 14px; border: 1px dashed var(--u-line2); background: transparent;
+    color: var(--u-mute); font: 600 13px/1 var(--font); cursor: pointer; }
+  .uiHideB:hover { color: var(--u-ink); background: var(--u-soft); }
+  /* collapse: one small button; the collapsed bar is a single pill */
+  #uiMinB { grid-area: min; appearance: none; margin: 0; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border-radius: var(--u-r); border: 1px solid var(--u-line); background: var(--u-soft); color: var(--u-ink); cursor: pointer; }
+  #uiMinB:hover { background: var(--u-hov); border-color: var(--u-line2); }
+  #uiShow { display: none; }
+  #uiDock.uiMin { width: max-content; padding: 4px; border-radius: 999px; }
+  #uiDock.uiMin #views { display: none; }
+  #uiDock.uiMin #uiShow { appearance: none; margin: 0; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--u-ink);
+    font: 600 14px/1 var(--font); cursor: pointer; }
+  #uiDock.uiMin #uiShow .uiI { color: var(--u-gold); }
+  #uiDock.uiMin #uiShow:hover { background: var(--u-soft); }
+  #loading.done ~ #uiDock { animation: uiRise 0.6s var(--u-ease) 0.2s both; }
+  @keyframes uiRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes uiIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes uiPop { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: none; } }
+  /* tablet and small laptop: shorter labels on the four actions */
+  @media (max-width: 1023px) {
+    #uiDock { width: min(760px, calc(100vw - 24px - var(--u-sl) - var(--u-sr))); }
+    #views .uiAct { padding: 0 13px 0 11px; gap: 7px; }
+    #views .uiAct .uiLg { display: none; } #views .uiAct .uiSm { display: inline; }
+    #views #walkBtn .uiLg { display: inline; } #views #walkBtn .uiSm { display: none; }
+    #uiMinB { display: none; }
+    #views { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "acts opt" "strip strip"; }
+  }
+  @media (pointer: coarse) {
+    #toggleCard { height: 44px; }
+    #views .uiChip { height: 44px; }
+  }
+  /* phone, portrait: four big tiles, then the places strip with Options beside it */
+  @media (max-width: 599px) {
+    #uiDock { width: calc(100vw - 20px - var(--u-sl) - var(--u-sr)); bottom: calc(10px + var(--u-sb)); padding: 7px; border-radius: 22px; }
+    #views { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "acts acts" "strip opt"; gap: 7px; }
+    .uiActs { display: grid; grid-template-columns: 1.75fr 1fr 1fr 1fr; gap: 6px; }
+    #views .uiAct { flex-direction: column; height: 60px; padding: 6px 2px 5px; gap: 5px; font-size: 12px; line-height: 1.05; white-space: normal; text-align: center; border-radius: 15px; }
+    #views .uiAct .uiI { width: 24px; height: 24px; }
+    #views #walkBtn { flex-direction: row; gap: 7px; padding: 0 8px 0 9px; font-size: 13px; line-height: 1.15; text-align: left; }
+    #views #walkBtn .uiI { width: 26px; height: 26px; }
+    #views .uiChip { height: 44px; padding: 0 13px 0 10px; }
+    .uiInk { height: 44px; }
+    #uiOptBtn { flex-direction: column; width: 64px; height: 48px; padding: 0; gap: 3px; justify-content: center; font-size: 12px; border-radius: 13px; }
+    #uiOptBtn .uiI { width: 20px; height: 20px; }
+    #uiOpts { width: auto; left: 0; right: 0; }
+  }
+  /* phone on its side and other short screens: a single row */
+  @media (max-height: 500px) and (min-width: 600px) {
+    #uiDock { width: calc(100vw - 24px - var(--u-sl) - var(--u-sr)); padding: 6px; bottom: calc(8px + var(--u-sb)); }
+    #views { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "acts strip opt"; gap: 6px; }
+    .uiActs { gap: 5px; }
+    #views .uiAct { flex-direction: column; width: 70px; height: 54px; padding: 5px 2px; gap: 4px; font-size: 12px; line-height: 1; border-radius: 14px; }
+    #views #walkBtn { width: 76px; }
+    #views #walkBtn .uiLg { display: none; } #views #walkBtn .uiSm { display: inline; }
+    #views .uiChip { height: 48px; } .uiInk { height: 48px; }
+    #uiOptBtn { width: 54px; height: 54px; padding: 0; justify-content: center; }
+    #uiOptBtn .uiOl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #uiOpts { left: 0; right: auto; width: calc(100vw - 24px - 176px - var(--u-sl) - var(--u-sr)); max-height: calc(100vh - 100px); padding: 12px; grid-template-columns: 3fr 4fr;
+      grid-template-areas: "t w" "f s" "f h"; gap: 6px 12px; align-items: start; transform-origin: 10% 100%; }
+    .uiGt { grid-area: t; } .uiGw { grid-area: w; } .uiGf { grid-area: f; align-self: start; } #uiOpts .uiSw { grid-area: s; min-height: 44px; } #uiOpts .uiHideB { grid-area: h; }
+    #uiOpts:has(.uiGw[hidden]) { grid-template-areas: "t t" "f s" "f h"; }
+    .uiNote { display: none; }
+    #card.card.open { max-width: min(560px, calc(100vw - 24px - 190px)); max-height: calc(100vh - 24px - 96px); overflow-y: auto; }
+  }
+
+  /* --- toast tips: a calm note under the title (top centre on wide screens), never on the bar --- */
+  #toast#toast { position: fixed; z-index: 12; top: calc(74px + var(--u-st)); bottom: auto; left: calc(12px + var(--u-sl)); right: auto; transform: none; margin: 0; box-sizing: border-box;
+    width: max-content; max-width: min(440px, calc(100vw - 24px - 68px - var(--u-sl) - var(--u-sr))); display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px 11px 12px;
+    border-radius: 16px; font: 600 13px/1.45 var(--font); text-align: left; color: var(--u-ink); animation: uiPop 0.32s var(--u-ease); transition: opacity 0.6s; }
+  #toast#toast::before { content: ""; width: 18px; height: 18px; margin-top: 1px; flex: none; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  @media (min-width: 1180px) { #toast#toast { top: calc(14px + var(--u-st)); left: 0; right: 0; margin: 0 auto; max-width: 500px; } }
+  #card.open ~ #toast, body.phOpen #toast { display: none !important; }
+
+  /* --- walking: joystick bottom left, controls bottom right on touch screens (one centred bar with a mouse) --- */
+  #walkBar { position: fixed; z-index: 8; left: 0; right: 0; margin: 0 auto; transform: none; bottom: calc(12px + var(--u-sb)); width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
+    display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; padding: 6px; border-radius: 20px; }
+  #walkHelp { font: 400 12px/1.35 var(--font); color: var(--u-mute); max-width: 380px; padding: 0 6px 0 8px; }
+  #walkBar button { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 15px 0 12px; box-sizing: border-box; border-radius: 14px; border: 1px solid var(--u-line); background: var(--u-soft);
+    color: var(--u-ink); font: 600 14px/1 var(--font); cursor: pointer; white-space: nowrap; }
+  #walkBar button .uiI { color: var(--u-gold); }
+  #walkBar button:hover { background: var(--u-hov); border-color: var(--u-line2); }
+  #walkBar button.on { background: var(--u-gold); color: var(--u-gink); border-color: var(--u-gold); }
+  #walkBar button.on .uiI { color: var(--u-gink); }
+  #walkBar #wStop { background: var(--u-red); border-color: rgba(255, 200, 190, 0.35); color: #fff; }
+  #walkBar #wStop .uiI { color: #fff; }
+  #walkBar #wStop:hover { background: #d35d4a; }
+  #placeChip { position: fixed; z-index: 8; left: 0; right: 0; margin: 0 auto; transform: none; width: max-content; bottom: calc(76px + var(--u-sb)); display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; box-sizing: border-box; padding: 0 14px 0 10px; border-radius: 999px; font: 600 13px/1 var(--font); color: var(--u-ink); white-space: nowrap; pointer-events: none; }
+  #placeChip::before { content: ""; width: 16px; height: 16px; flex: none; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z%22/%3E%3Ccircle cx=%2212%22 cy=%2210%22 r=%222.3%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z%22/%3E%3Ccircle cx=%2212%22 cy=%2210%22 r=%222.3%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #placeChip.pop { animation: uiChip 0.5s var(--u-ease); }
+  @keyframes uiChip { from { transform: scale(1.12); border-color: var(--u-gold); } to { transform: none; } }
+  /* the one floating call to action while walking: play here / join the dance */
+  #bgBtn, #vbBtn, #dcBtn { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; transform: none; top: auto; bottom: calc(118px + var(--u-sb)); width: max-content; height: 50px; box-sizing: border-box;
+    display: inline-flex; align-items: center; gap: 9px; padding: 0 22px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.75); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold));
+    color: var(--u-gink); font: 700 15px/1 var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(242, 194, 0, 0.22); animation: uiPop 0.35s var(--u-ease); }
+  #bgBtn .uiI, #vbBtn .uiI { width: 22px; height: 22px; }
+  #dcBtn::before { content: ""; width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 17.5V5.8l10-2.3v11.7%22/%3E%3Ccircle cx=%226.6%22 cy=%2217.6%22 r=%222.4%22/%3E%3Ccircle cx=%2216.6%22 cy=%2215.3%22 r=%222.4%22/%3E%3Cpath d=%22M9 9.2l10-2.3%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 17.5V5.8l10-2.3v11.7%22/%3E%3Ccircle cx=%226.6%22 cy=%2217.6%22 r=%222.4%22/%3E%3Ccircle cx=%2216.6%22 cy=%2215.3%22 r=%222.4%22/%3E%3Cpath d=%22M9 9.2l10-2.3%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #dcBtn.dcOn { color: var(--u-ink); border-color: var(--u-line2); box-shadow: var(--u-shadow); }
+  #dcBtn.dcOn::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%226.2%22 y=%226.2%22 width=%2211.6%22 height=%2211.6%22 rx=%222.2%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%226.2%22 y=%226.2%22 width=%2211.6%22 height=%2211.6%22 rx=%222.2%22/%3E%3C/svg%3E"); }
+  #bgBtn:hover, #vbBtn:hover, #dcBtn:hover { filter: brightness(1.05); }
+  #joy { left: calc(16px + var(--u-sl)); bottom: calc(16px + var(--u-sb)); width: 128px; height: 128px; box-sizing: border-box; border-radius: 50%; background: radial-gradient(circle, rgba(19, 29, 40, 0.16) 0 55%, rgba(19, 29, 40, 0.42) 100%);
+    border: 1.5px solid rgba(255, 244, 222, 0.75); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(255, 244, 222, 0.08); }
+  #joy::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed rgba(255, 244, 222, 0.35); pointer-events: none; }
+  #joyKnob { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: radial-gradient(circle at 35% 30%, #2b3b4b, var(--u-solid)); border: 2px solid var(--u-gold); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45); }
+  @media (pointer: coarse) {
+    #walkBar { left: auto; right: calc(12px + var(--u-sr)); margin: 0; padding: 5px; gap: 5px; border-radius: 20px; }
+    #walkBar button { flex-direction: column; justify-content: center; gap: 4px; width: 68px; height: 58px; padding: 0; font-size: 12px; border-radius: 15px; }
+    #walkBar button .uiI { width: 22px; height: 22px; }
+    #walkBar #wStop .uiLg { display: none; } #walkBar #wStop .uiSm { display: inline; }
+    #placeChip { left: auto; right: calc(12px + var(--u-sr)); margin: 0; bottom: calc(90px + var(--u-sb)); }
+    #bgBtn, #vbBtn, #dcBtn { left: auto; right: calc(12px + var(--u-sr)); margin: 0; bottom: calc(134px + var(--u-sb)); }
+  }
+  #walkBar .uiSm { display: none; }
+
+  /* small phones (360 px wide and less, short screens) */
+  .uiBs { display: none; }
+  @media (max-width: 389px) {
+    .uiBk { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .uiBs { display: inline; }
+    #siteBack { padding: 0 14px 0 11px; }
+    #card.card { max-width: calc(100vw - 24px - 120px); }
+    #card.card h1 { font-size: 14px; }
+    #card.card.open { max-width: calc(100vw - 24px - 120px); }
+    #views .uiAct { padding-left: 1px; padding-right: 1px; letter-spacing: -0.01em; }
+  }
+  @media (max-width: 339px) { #card.card, #card.card.open { max-width: calc(100vw - 136px); padding-left: 12px; } #card.card { gap: 4px 6px; } }
+  @media (max-width: 599px) {
+    #card.card.open { max-height: calc(100vh - 175px); max-height: calc(100dvh - 175px); overflow-y: auto; overscroll-behavior: contain; }
+  }
+  @media (max-width: 599px) and (max-height: 780px) {
+    #uiOpts { padding: 12px; gap: 10px; grid-template-columns: 1fr 1fr; }
+    #uiOpts > .uiGt, #uiOpts > .uiGw, #uiOpts > .uiGf { grid-column: 1 / -1; }
+    .uiGl { margin-bottom: 6px; }
+    .uiSeg button { flex-direction: row; gap: 5px; min-height: 44px; padding: 4px; }
+    .uiSeg button .uiI { width: 18px; height: 18px; }
+    .uiNote { display: none; }
+    #uiOpts .uiSw { min-height: 44px; padding: 0 8px 0 10px; gap: 8px; font-size: 13px; }
+    #uiOpts .uiSw i { width: 40px; height: 24px; } #uiOpts .uiSw i::after { width: 18px; height: 18px; } #uiOpts .uiSw input:checked + i::after { transform: translateX(16px); }
+    #uiOpts .uiHideB { font-size: 12px; gap: 5px; }
+    .uiSeg small { display: none; }
+  }
+  @media (max-width: 359px) {
+    .uiActs { grid-template-columns: 1.15fr 1fr 1fr 1fr; }
+    #views #walkBtn { flex-direction: column; gap: 5px; padding: 6px 2px 5px; text-align: center; font-size: 12px; }
+    #views #walkBtn .uiI { width: 24px; height: 24px; }
+    #views #walkBtn .uiLg { display: none; } #views #walkBtn .uiSm { display: inline; }
+  }
+  @media (pointer: coarse) and (max-width: 399px) {
+    #walkBar button { width: 60px; }
+    #joy { width: 116px; height: 116px; }
+  }
+  @media (pointer: coarse) and (max-width: 339px) {
+    #walkBar button { width: 52px; }
+    #joy { width: 108px; height: 108px; }
+  }
+
+  /* --- games: score panel at the top, big Hit at the thumb, quiet Leave --- */
+  #bgHud, #vbHud { top: calc(12px + var(--u-st)); left: 0; right: 0; margin: 0 auto; transform: none; width: max-content; max-width: calc(100vw - 24px - 340px); box-sizing: border-box; padding: 9px 18px 10px; border-radius: 18px; white-space: normal; }
+  #bgScore, #vbScore { font: 700 18px/1.2 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--u-ink); white-space: pre; }
+  #bgSub, #vbSub { font: 600 12px/1.35 var(--font); color: var(--u-mute); opacity: 1; margin-top: 3px; text-wrap: balance; }
+  #bgMsg, #vbMsg { font-weight: 700; letter-spacing: -0.01em; }
+  #bgBar, #vbBar { bottom: calc(14px + var(--u-sb)); gap: 12px; padding: 0 12px; box-sizing: border-box; }
+  #bgBar button, #vbBar button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px/1 var(--font); }
+  #bgQuit, #vbQuit { height: 46px; padding: 0 16px 0 12px; border-radius: 999px; color: var(--u-ink); }
+  #bgQuit .uiI, #vbQuit .uiI { width: 18px; height: 18px; color: var(--u-mute); }
+  #bgQuit:hover, #vbQuit:hover { border-color: var(--u-line2); }
+  #bgHit, #vbAgain { height: 64px; min-width: 150px; padding: 0 28px 0 22px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.8); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold));
+    color: var(--u-gink); font: 700 18px/1 var(--font) !important; box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(242, 194, 0, 0.25); }
+  #bgHit::before { content: ""; width: 24px; height: 24px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cellipse cx=%2214.6%22 cy=%229.4%22 rx=%224.6%22 ry=%225.8%22 transform=%22rotate%2845 14.6 9.4%29%22/%3E%3Cpath d=%22M11.3 12.7 4.6 19.4M12.1 7.3l4.6 4.6M14.6 5.6l3.8 3.8%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cellipse cx=%2214.6%22 cy=%229.4%22 rx=%224.6%22 ry=%225.8%22 transform=%22rotate%2845 14.6 9.4%29%22/%3E%3Cpath d=%22M11.3 12.7 4.6 19.4M12.1 7.3l4.6 4.6M14.6 5.6l3.8 3.8%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #vbAgain { height: 54px; min-width: 0; font-size: 16px !important; }
+  #vbSteps { gap: 3px; padding: 4px; border-radius: 999px; }
+  #vbSteps span { font: 700 13px/1 var(--font); color: var(--u-mute); padding: 11px 13px; border-radius: 999px; transition: background-color 0.2s, color 0.2s; }
+  #vbSteps span.vbNow { background: var(--u-gold); color: var(--u-gink); }
+  #vbSteps span.vbOk { color: #fff; background: rgba(53, 208, 79, 0.5); }
+  #vbSteps span.vbTop { color: var(--u-gink); background: #6ee07f; }
+  @media (max-width: 700px) {
+    #bgHud, #vbHud { left: calc(12px + var(--u-sl)); right: auto; margin: 0; transform: none; max-width: calc(100vw - 24px - 168px); padding: 8px 14px 9px; }
+    #bgScore, #vbScore { font-size: 16px; } #bgSub, #vbSub { font-size: 12px; }
+    #bgBar { justify-content: space-between; padding: 0 calc(14px + var(--u-sr)) 0 calc(14px + var(--u-sl)); }
+    #bgHit { height: 72px; min-width: 132px; font-size: 18px !important; }
+    #vbSteps span { padding: 11px 10px; }
+    #bgHit { order: 2; }
+  }
+
+  /* --- photo sheet, map and loading card in the same family --- */
+  #phSheet { background: rgba(8, 13, 20, 0.66); }
+  #phPanel { background: var(--u-solid); color: var(--u-ink); border: 1px solid var(--u-line); border-top: 1px solid var(--u-line); border-radius: 22px; padding: 16px; gap: 12px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+    animation: uiIn 0.28s var(--u-ease); }
+  #phTitle { font: 700 16px/1.3 var(--font); display: flex; align-items: center; gap: 8px; }
+  #phTitle::before { content: ""; width: 20px; height: 20px; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.2 7.8h3l1.6-2.6h6.4l1.6 2.6h3a1.2 1.2 0 0 1 1.2 1.2v9.1a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 18.1V9a1.2 1.2 0 0 1 1.2-1.2z%22/%3E%3Ccircle cx=%2212%22 cy=%2213.3%22 r=%223.5%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.2 7.8h3l1.6-2.6h6.4l1.6 2.6h3a1.2 1.2 0 0 1 1.2 1.2v9.1a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 18.1V9a1.2 1.2 0 0 1 1.2-1.2z%22/%3E%3Ccircle cx=%2212%22 cy=%2213.3%22 r=%223.5%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #phImg { border-radius: 12px; }
+  #phRow button { font: 600 14px/1 var(--font); min-height: 46px; padding: 0 22px; border-radius: 999px; }
+  #phShare, #phSheet.noShare #phSave { background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); border-color: transparent !important; font-weight: 700 !important; }
+  #phSave { background: var(--u-soft); color: var(--u-ink); border: 1px solid var(--u-line2) !important; }
+  #phClose { background: transparent; color: var(--u-mute); }
+  #phClose:hover, #phSave:hover { color: var(--u-ink); }
+  #phHint { color: var(--u-mute); font-size: 12.5px; }
+  #mapToggle { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px 0 10px; border-radius: 999px; font: 600 13px/1 var(--font); color: var(--u-ink); }
+  #mapToggle::before { content: ""; width: 16px; height: 16px; background: var(--u-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 6.6 9 4.4l6 2.2 5.5-2.2v13l-5.5 2.2-6-2.2-5.5 2.2z%22/%3E%3Cpath d=%22M9 4.4v13M15 6.6v13%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3.5 6.6 9 4.4l6 2.2 5.5-2.2v13l-5.5 2.2-6-2.2-5.5 2.2z%22/%3E%3Cpath d=%22M9 4.4v13M15 6.6v13%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  #mapBox { border: 1px solid var(--u-line2); border-radius: 16px; box-shadow: var(--u-shadow); }
+  #mapBox .mapHint { font: 600 12px/1.2 var(--font); }
+  #loading { background: radial-gradient(120% 90% at 50% 0%, #2c3e50 0%, #1f2d3a 45%, #16212c 100%); }
+  #loading .ld { background: rgba(255, 244, 222, 0.05); border: 1px solid var(--u-line); border-radius: 24px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); padding: 26px 30px; }
+  #loading .ldDev { color: var(--u-gold); }
+  #loading .ldTitle { color: var(--u-ink); }
+  #loading .ldSub { color: var(--u-mute); }
+  #loading .ldBar { background: rgba(255, 244, 222, 0.14); }
+  #loading .ldBar i { background: var(--u-gold); }
+
+  @media (prefers-reduced-motion: reduce) {
+    #uiDock, #uiDock *, #toast#toast, #placeChip, #bgBtn, #vbBtn, #dcBtn, #phPanel, #walkBar button, #bgBar button, #vbBar button, .uiInk { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-<a id="siteBack" href="../">&larr; Back to website</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="ui-i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.3" r="1.9"/><path d="M12.6 7.6 11 13.6M11 13.6l-2.6 3.5L7 21M11 13.6l2.6 3.3.6 4.1M12.3 8.9 9.2 10.7 8.2 13.6M12.3 8.9l2.6 2.5 2.9.5"/></symbol><symbol id="ui-i-racket" viewBox="0 0 24 24"><ellipse cx="14.6" cy="9.4" rx="4.6" ry="5.8" transform="rotate(45 14.6 9.4)"/><path d="M11.3 12.7 4.6 19.4M12.1 7.3l4.6 4.6M14.6 5.6l3.8 3.8"/></symbol><symbol id="ui-i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4c2.6 2.2 3.6 5.3 3.1 8.6M20.2 14.6c-3.2.9-6.4.2-8.2-2.6M5.1 17.2c.7-3.3 3.1-5.6 6.9-5.2M7.7 4.6c-.4 2.7.5 5.2 2.6 6.8"/></symbol><symbol id="ui-i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.8l10-2.3v11.7"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="16.6" cy="15.3" r="2.4"/><path d="M9 9.2l10-2.3"/></symbol><symbol id="ui-i-camera" viewBox="0 0 24 24"><path d="M4.2 7.8h3l1.6-2.6h6.4l1.6 2.6h3a1.2 1.2 0 0 1 1.2 1.2v9.1a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 18.1V9a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.3" r="3.5"/></symbol><symbol id="ui-i-back" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6"/></symbol><symbol id="ui-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17.2h.01"/></symbol><symbol id="ui-i-sliders" viewBox="0 0 24 24"><path d="M4 7h8.5M16.5 7H20M4 17h3M11 17h9"/><circle cx="14.5" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="ui-i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol><symbol id="ui-i-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol><symbol id="ui-i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol><symbol id="ui-i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol><symbol id="ui-i-map" viewBox="0 0 24 24"><path d="M3.5 6.6 9 4.4l6 2.2 5.5-2.2v13l-5.5 2.2-6-2.2-5.5 2.2z"/><path d="M9 4.4v13M15 6.6v13"/></symbol><symbol id="ui-i-school" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-10l7-4.6 7 4.6v10M10 20.5v-4.6h4v4.6"/><path d="M8.5 12.2h.01M15.5 12.2h.01M12 10.3h.01"/></symbol><symbol id="ui-i-gate" viewBox="0 0 24 24"><path d="M4 21V7.5M20 21V7.5M2.8 7.5h2.4M18.8 7.5h2.4M4 9.5c4.6-3.2 11.4-3.2 16 0M8 21v-11M12 21V8.9M16 21v-11"/></symbol><symbol id="ui-i-swing" viewBox="0 0 24 24"><path d="M3.5 21 7.6 4h8.8l4.1 17M9.8 4v10M14.2 4v10M8.6 14h6.8"/></symbol><symbol id="ui-i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8.5 20.5 10 16M15.5 20.5 14 16M7 8.5h5M7 11.5h8"/></symbol><symbol id="ui-i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.7L12 16.8l-5.2 2.7 1-5.7-4.2-4.1 5.8-.9z"/></symbol><symbol id="ui-i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 5.7 12 5.7 21.4 12 21.4 12 18 18.3 12 18.3 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.9"/></symbol><symbol id="ui-i-drone" viewBox="0 0 24 24"><rect x="9.4" y="9.4" width="5.2" height="5.2" rx="1.2"/><path d="M9.4 9.4 7.4 7.4M14.6 9.4l2-2M9.4 14.6l-2 2M14.6 14.6l2 2"/><circle cx="5.8" cy="5.8" r="2.5"/><circle cx="18.2" cy="5.8" r="2.5"/><circle cx="5.8" cy="18.2" r="2.5"/><circle cx="18.2" cy="18.2" r="2.5"/></symbol><symbol id="ui-i-turn" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3L4.6 8.9"/><path d="M4.6 4.4v4.5h4.5"/></symbol><symbol id="ui-i-roof" viewBox="0 0 24 24"><path d="M2.6 12.6 12 5.2l9.4 7.4"/><path d="M5.4 10.6v9.6h13.2v-9.6"/><path d="M12 2.2v3"/><path d="M12 2.4h3.2v1.9H12"/></symbol><symbol id="ui-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.8v2.1M12 19.1v2.1M5.5 5.5 7 7M17 17l1.5 1.5M2.8 12h2.1M19.1 12h2.1M5.5 18.5 7 17M17 7l1.5-1.5"/></symbol><symbol id="ui-i-sunset" viewBox="0 0 24 24"><path d="M3 17.5h18M6.8 17.5a5.2 5.2 0 0 1 10.4 0M12 5.2v3.3M5.3 10.7l1.6 1.4M18.7 10.7l-1.6 1.4M8.5 21h7"/></symbol><symbol id="ui-i-diya" viewBox="0 0 24 24"><path d="M3.2 13.6h17.6c-1.2 3.7-4.4 5.9-8.8 5.9s-7.6-2.2-8.8-5.9z"/><path d="M12 3.8c1.9 2.3 2.6 3.9 2.6 5.1a2.6 2.6 0 0 1-5.2 0c0-1.2.7-2.8 2.6-5.1z"/></symbol><symbol id="ui-i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.3a4.2 4.2 0 0 0 .5-8.4 6 6 0 0 0-11.4 1.5A3.5 3.5 0 0 0 7 18.5z"/></symbol><symbol id="ui-i-rain" viewBox="0 0 24 24"><path d="M7 14.2h10.3a4 4 0 0 0 .5-8 5.7 5.7 0 0 0-10.9 1.4A3.3 3.3 0 0 0 7 14.2z"/><path d="M8.6 17.2 7.6 20M12.6 17.2l-1 2.8M16.6 17.2l-1 2.8"/></symbol><symbol id="ui-i-fog" viewBox="0 0 24 24"><path d="M3.5 8.5h12M7.5 12.5h13M3.5 16.5h13M8 20.5h8.5"/><path d="M18.5 8.5h2"/></symbol><symbol id="ui-i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.4h5.6l-.9 7.8 7.6-10.6h-5.6z"/></symbol><symbol id="ui-i-jump" viewBox="0 0 24 24"><path d="M12 17V4.5M6.5 10l5.5-5.5 5.5 5.5M5 20.5h14"/></symbol><symbol id="ui-i-stop" viewBox="0 0 24 24"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.2"/></symbol><symbol id="ui-i-exit" viewBox="0 0 24 24"><path d="M14 4h3.8A2.2 2.2 0 0 1 20 6.2v11.6a2.2 2.2 0 0 1-2.2 2.2H14M10 16l-4-4 4-4M6 12h10"/></symbol><symbol id="ui-i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="ui-i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.4 19.4a5.6 5.6 0 0 1 11.2 0"/><path d="M15.6 5.2a3 3 0 0 1 0 5.7M17.4 14.2a5.2 5.2 0 0 1 3.2 5"/></symbol><symbol id="ui-i-spkOn" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/></symbol><symbol id="ui-i-spkOff" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.5v13l-4.6-3.9H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ui-i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="ui-i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2z"/><path d="M4 7.2l8 4.4 8-4.4M12 11.6v9.6"/></symbol><symbol id="ui-i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol></svg>
+<a id="siteBack" href="../"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-back"/></svg><span class="uiBk">Back to website</span><span class="uiBs" aria-hidden="true">Website</span></a>
 
 <div id="loading" role="status"><div class="ld"><div class="ldDev">खीमा बिष्ट सरस्वती मंदिर इण्टर कॉलेज</div><div class="ldTitle">Kheema Bisht S.M. Inter College, Gaujhariya</div><div class="ldSub">Building the 3D campus…</div><div class="ldBar"><i></i></div></div></div>
 <div id="view"></div>
@@ -232,56 +587,63 @@
 
 <div class="card" id="card">
   <h1>3D Campus Tour</h1>
-  <p>Kheema Bisht Saraswati Mandir Inter College, Gaujhariya, Khatima.<br><br><span class="mouseOnly"><b>On a computer:</b> drag to turn. Right-drag to slide. Scroll to zoom. Double-click any place to fly there. Press <b>Walk as a student</b> and use the W A S D or arrow keys to walk.</span><span class="touchOnly"><b>On a phone or tablet:</b> move one finger to turn. Move two fingers to slide. Pinch to zoom. Double-tap any place to fly there. Press <b>Walk as a student</b> and use the round pad to walk.</span><br><br>The new 3rd floor on the old building is coming soon. Press <b>Today</b> to see the school as it is now.</p>
+  <p>Kheema Bisht Saraswati Mandir Inter College, Gaujhariya, Khatima.<br><br><span class="mouseOnly"><b>On a computer:</b> drag to turn. Right-drag to slide. Scroll to zoom. Double-click any place to fly there. Press <b>Walk as a student</b> and use the W A S D or arrow keys to walk.</span><span class="touchOnly"><b>On a phone or tablet:</b> move one finger to turn. Move two fingers to slide. Pinch to zoom. Double-tap any place to fly there. Press <b>Walk as a student</b> and use the round pad to walk.</span><br><br>The new 3rd floor on the old building is coming soon. Open <b>Options</b> and pick <b>Today</b> to see the school as it is now.</p>
   <button id="toggleCard" type="button">How to move</button>
 </div>
 
-<div class="dock" role="toolbar" aria-label="Views and options">
-  <div class="row group" id="views">
-    <button type="button" id="walkBtn">🚶 Walk as a student</button>
-    <button type="button" id="bgDock">🏸 Play badminton</button>
-    <button type="button" data-view="dance">💃 Dance class</button>
-    <button type="button" id="vbDock">🏐 Play volleyball</button>
-    <button type="button" data-view="campus" class="on">Whole campus</button>
-    <button type="button" data-view="front">Front</button>
-    <button type="button" data-view="maingate">Main gate</button>
-    <button type="button" data-view="nursery">Nursery play area</button>
-    <button type="button" data-view="nurseryIn">Nursery inside</button>
-    <button type="button" data-view="best">Best view</button>
-    <button type="button" data-view="angle">From new building</button>
-    <button type="button" data-view="drone">Drone</button>
-    <button type="button" data-view="back">Back</button>
-    <button type="button" data-view="roof">On the roof</button>
+<div id="uiDock" role="group" aria-label="Tour controls">
+  <div id="views">
+    <div class="uiActs" role="group" aria-label="Things to do">
+      <button type="button" id="walkBtn" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-walk"/></svg><span class="uiLg">Walk as a student</span><span class="uiSm" aria-hidden="true">Walk</span></button>
+      <button type="button" id="bgDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span class="uiLg">Play badminton</span><span class="uiSm" aria-hidden="true">Badminton</span></button>
+      <button type="button" id="vbDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span class="uiLg">Play volleyball</span><span class="uiSm" aria-hidden="true">Volleyball</span></button>
+      <button type="button" data-view="dance" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-music"/></svg><span class="uiLg">Dance class</span><span class="uiSm" aria-hidden="true">Dance</span></button>
+    </div>
+    <div class="uiStripW">
+      <div class="uiStrip" id="uiStrip" role="group" aria-label="Places to see"><span class="uiInk" id="uiInk" aria-hidden="true"></span><button type="button" data-view="campus" class="uiChip on"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-map"/></svg><span>Whole campus</span></button><button type="button" data-view="front" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-school"/></svg><span>Front</span></button><button type="button" data-view="maingate" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-gate"/></svg><span>Main gate</span></button><button type="button" data-view="nursery" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-swing"/></svg><span>Nursery play area</span></button><button type="button" data-view="nurseryIn" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-board"/></svg><span>Nursery inside</span></button><button type="button" data-view="best" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-star"/></svg><span>Best view</span></button><button type="button" data-view="angle" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-eye"/></svg><span>From new building</span></button><button type="button" data-view="drone" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-drone"/></svg><span>Drone</span></button><button type="button" data-view="back" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-turn"/></svg><span>Back</span></button><button type="button" data-view="roof" class="uiChip"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-roof"/></svg><span>On the roof</span></button></div>
+      <button type="button" class="uiArr" id="uiPrev" tabindex="-1" aria-hidden="true"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-left"/></svg></button><button type="button" class="uiArr" id="uiNext" tabindex="-1" aria-hidden="true"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-right"/></svg></button>
+    </div>
+    <details class="uiOpt" id="uiOpt">
+      <summary id="uiOptBtn" aria-label="Options: time of day, building, students"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sliders"/></svg><span class="uiOl" aria-hidden="true">Options</span></summary>
+      <div id="uiOpts" role="group" aria-label="Options">
+        <div class="uiGt"><div class="uiGl" id="uiTl">Time of day</div>
+          <div class="uiSeg" role="group" aria-labelledby="uiTl"><button type="button" data-time="day" class="on"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sun"/></svg><span>Day</span></button><button type="button" data-time="evening"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sunset"/></svg><span>Evening</span></button><button type="button" data-time="night"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-diya"/></svg><span>Diwali night</span></button></div></div>
+        <div class="uiGw" id="uiWeather"><div class="uiGl" id="uiWl">Weather</div>
+          <div class="uiSeg" role="group" aria-labelledby="uiWl"><button type="button" data-weather="clear" class="on" aria-pressed="true"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sun"/></svg><span>Clear</span></button><button type="button" data-weather="cloudy" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-cloud"/></svg><span>Cloudy</span></button><button type="button" data-weather="rain" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-rain"/></svg><span>Rain</span></button><button type="button" data-weather="fog" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-fog"/></svg><span>Fog</span></button></div></div>
+        <div class="uiGf"><div class="uiGl" id="uiFl">Old building</div>
+          <div class="uiSeg" role="group" aria-labelledby="uiFl"><button type="button" data-floor="before"><span>Today</span></button><button type="button" data-floor="after" class="on"><span>New 3rd floor</span><small>coming soon</small></button></div>
+          <p class="uiNote">Today shows the school as it is now. The new floor is being built.</p></div>
+        <label class="uiSw"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-people"/></svg><span>Students</span><input type="checkbox" id="optStudents" checked role="switch"><i aria-hidden="true"></i></label>
+        <div id="nfOptions" hidden><input type="checkbox" id="optFrame"><input type="checkbox" id="optCut"></div>
+        <input type="checkbox" id="optLabels" hidden>
+        <input type="checkbox" id="optMark" hidden>
+        <button type="button" class="uiHideB" data-ui-min><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-down"/></svg><span>Hide the buttons</span></button>
+      </div>
+    </details>
+    <button type="button" id="uiMinB" data-ui-min aria-expanded="true" aria-label="Hide the buttons" title="Hide the buttons"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-down"/></svg></button>
   </div>
-  <div class="row">
-    <div class="seg"><button type="button" data-time="day" class="on">Day</button><button type="button" data-time="evening">Evening</button><button type="button" data-time="night">Diwali night</button></div>
-    <div class="seg"><button type="button" data-floor="before">Today</button><button type="button" data-floor="after" class="on">New 3rd floor (coming soon)</button></div>
-    <div id="nfOptions" hidden><input type="checkbox" id="optFrame"><input type="checkbox" id="optCut"></div>
-    <label><input type="checkbox" id="optStudents" checked> Students</label>
-    <input type="checkbox" id="optLabels" hidden>
-    <input type="checkbox" id="optMark" hidden>
-  </div>
+  <button type="button" id="uiShow" aria-expanded="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-up"/></svg><span>Show buttons</span></button>
 </div>
 
 
 <div id="mapWrap"><button id="mapToggle" type="button" aria-controls="mapBox" aria-expanded="true">Hide map</button><div id="mapBox" role="button" aria-label="Map of the campus: tap a place to go there"><canvas id="mapImg"></canvas><canvas id="mapDot"></canvas><span class="mapHint">Tap the map to go there</span></div></div>
-<div id="walkBar" hidden role="toolbar" aria-label="Walking"><span id="walkHelp"></span><button type="button" id="wRun">Run</button><button type="button" id="wJump">Jump</button><button type="button" id="wStop">Stop walking</button></div>
+<div id="walkBar" hidden role="toolbar" aria-label="Walking"><span id="walkHelp"></span><button type="button" id="wRun"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-bolt"/></svg><span>Run</span></button><button type="button" id="wJump"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-jump"/></svg><span>Jump</span></button><button type="button" id="wStop"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-close"/></svg><span class="uiLg">Stop walking</span><span class="uiSm" aria-hidden="true">Stop</span></button></div>
 <div id="joy" hidden aria-label="Move the student"><div id="joyKnob"></div></div>
 <div id="placeChip" hidden role="status"></div>
 <div id="toast" hidden role="status"></div>
-<button type="button" id="bgBtn" hidden>🏸 Play badminton</button>
+<button type="button" id="bgBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span>Play badminton</span></button>
 <div id="bgHud" hidden role="status"><div id="bgScore"></div><div id="bgSub"></div></div>
 <div id="bgMsg" hidden></div>
-<div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit">Leave game</button></div>
-<button type="button" id="vbBtn" hidden>🏐 Play volleyball</button>
+<div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-exit"/></svg><span>Leave game</span></button></div>
+<button type="button" id="vbBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span>Play volleyball</span></button>
 <div id="vbHud" hidden role="status"><div id="vbScore"></div><div id="vbSub"></div></div>
 <div id="vbMsg" hidden></div>
-<div id="vbBar" hidden><div id="vbSteps" aria-hidden="true"><span>Bump</span><span>Set</span><span>Spike</span></div><button type="button" id="vbAgain" hidden>Play again</button><button type="button" id="vbQuit">Leave game</button></div>
-<button type="button" id="phBtn" aria-label="Take a photo of this view"><span class="phIc" aria-hidden="true">📷</span><span>Photo</span></button>
+<div id="vbBar" hidden><div id="vbSteps" aria-hidden="true"><span>Bump</span><span>Set</span><span>Spike</span></div><button type="button" id="vbAgain" hidden>Play again</button><button type="button" id="vbQuit"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-exit"/></svg><span>Leave game</span></button></div>
+<button type="button" id="phBtn" aria-label="Take a photo of this view"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-camera"/></svg><span>Photo</span></button>
 <div id="phFlash" hidden></div>
 <div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
 <button type="button" id="sndBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn it off" title="Turn sound off">🔊</button>
-<button type="button" id="dcBtn" hidden>💃 Join the dance</button>
+<button type="button" id="dcBtn" hidden>Join the dance</button>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -2184,6 +2546,49 @@
     placeMap(); addEventListener('resize', placeMap); try { new ResizeObserver(placeMap).observe($('card')); } catch (e) {}
     const toastEl = $('toast');
     function showToast(msg, ms = 6000) { toastEl.textContent = msg; toastEl.hidden = false; toastEl.style.opacity = '1'; clearTimeout(showToast.t); showToast.t = setTimeout(() => { toastEl.style.opacity = '0'; setTimeout(() => { toastEl.hidden = true; }, 700); }, ms); }
+    { // ===== UI (job ui): bar collapse, options sheet, active states for screen readers, the places strip. Never lets an error stop the tour. =====
+      try {
+        const uDock = $('uiDock'), uStrip = $('uiStrip'), uInk = $('uiInk'), uOpt = $('uiOpt'), uW = uStrip && uStrip.parentElement, uRM = matchMedia('(prefers-reduced-motion: reduce)');
+        const uOnChip = () => uStrip.querySelector('.uiChip.on');
+        // the gold highlight slides under the active place
+        const uInkTo = () => { const c = uOnChip(); if (!c || !c.offsetWidth) { uInk.style.opacity = '0'; uStrip.classList.remove('uiInkOn'); return; }
+          if (!uStrip.classList.contains('uiInkOn')) uStrip.classList.add('uiInkOn'); uInk.style.opacity = '1'; uInk.style.height = c.offsetHeight + 'px'; uInk.style.width = c.offsetWidth + 'px'; uInk.style.transform = 'translateX(' + c.offsetLeft + 'px)'; };
+        // fades and arrows only on the sides that have more places
+        const uEdges = () => { const a = uStrip.scrollLeft <= 2, b = uStrip.scrollLeft + uStrip.clientWidth >= uStrip.scrollWidth - 2;
+          if (uStrip.classList.contains('uiS0') !== a) uStrip.classList.toggle('uiS0', a); if (uStrip.classList.contains('uiS1') !== b) uStrip.classList.toggle('uiS1', b);
+          if (uW) { uW.classList.toggle('uiCanL', !a); uW.classList.toggle('uiCanR', !b); } };
+        const uShow = smooth => { const c = uOnChip(); if (!c || !uStrip.clientWidth) return; const L = Math.max(0, c.offsetLeft - (uStrip.clientWidth - c.offsetWidth) / 2);
+          try { uStrip.scrollTo({ left: L, behavior: smooth && !uRM.matches ? 'smooth' : 'auto' }); } catch (e) { uStrip.scrollLeft = L; } };
+        // aria-pressed follows the "on" class that the tour already sets (views, time of day, building)
+        const uBtns = [...uDock.querySelectorAll('[data-view], [data-time], [data-floor]')];
+        let uLast = null;
+        const uSync = () => { for (const b of uBtns) { const v = String(b.classList.contains('on')); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); }
+          uInkTo(); const c = uOnChip(); if (c !== uLast) { const first = uLast === null; uLast = c; uShow(!first); } };
+        const uMo = new MutationObserver(uSync); for (const b of uBtns) uMo.observe(b, { attributes: true, attributeFilter: ['class'] });
+        uStrip.addEventListener('scroll', uEdges, { passive: true });
+        // a mouse wheel scrolls the strip sideways
+        uStrip.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && uStrip.scrollWidth > uStrip.clientWidth + 2) { uStrip.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+        const uPage = d => { try { uStrip.scrollBy({ left: d * uStrip.clientWidth * 0.7, behavior: uRM.matches ? 'auto' : 'smooth' }); } catch (e) { uStrip.scrollLeft += d * uStrip.clientWidth * 0.7; } };
+        $('uiPrev').addEventListener('click', () => uPage(-1)); $('uiNext').addEventListener('click', () => uPage(1));
+        try { new ResizeObserver(() => { uInkTo(); uEdges(); }).observe(uStrip); } catch (e) { addEventListener('resize', () => { uInkTo(); uEdges(); }); }
+        try { document.fonts.ready.then(() => { uInkTo(); uEdges(); uShow(false); }); } catch (e) {}
+        // Options closes on a tap outside, on Escape, and when an action starts
+        document.addEventListener('pointerdown', e => { if (uOpt.open && !uOpt.contains(e.target)) uOpt.open = false; }, true);
+        addEventListener('keydown', e => { if (e.key === 'Escape' && uOpt.open) { uOpt.open = false; try { $('uiOptBtn').focus({ preventScroll: true }); } catch (er) {} } });
+        // collapse the bar to one small pill, and back
+        const uMin = m => { uDock.classList.toggle('uiMin', m); uOpt.open = false; $('uiShow').setAttribute('aria-expanded', String(!m)); $('uiMinB').setAttribute('aria-expanded', String(!m));
+          try { (m ? $('uiShow') : $('walkBtn')).focus({ preventScroll: true }); } catch (e) {} if (!m) setTimeout(() => { uInkTo(); uEdges(); uShow(false); }, 0); };
+        uDock.querySelectorAll('[data-ui-min]').forEach(b => b.addEventListener('click', () => uMin(true)));
+        $('uiShow').addEventListener('click', () => uMin(false));
+        // a gentle pulse on "Walk as a student" until the visitor has tried it once
+        let uTried = false; try { uTried = localStorage.getItem('kbic-ui-walked') === '1'; } catch (e) {}
+        if (!uTried) { uDock.classList.add('uiNew'); $('walkBtn').addEventListener('click', () => { uDock.classList.remove('uiNew'); try { localStorage.setItem('kbic-ui-walked', '1'); } catch (e) {} }, { once: true }); }
+        // the weather buttons belong to a separate feature (NAV.weather): hide them if it is not there 2 s after load, show them when it appears
+        { const wg = $('uiWeather'); let n = 0; const wChk = () => { const has = !!(NAV && NAV.weather); if (wg.hidden === has) wg.hidden = !has; if (!has && ++n < 30) setTimeout(wChk, 1000); }; setTimeout(wChk, 2000); }
+        uOpt.addEventListener('toggle', () => uDock.classList.toggle('uiOptsOpen', uOpt.open));
+        uSync(); uEdges();
+      } catch (e) { try { console.warn('ui', e); } catch (er) {} }
+    }
     setTimeout(() => showToast(coarse ? 'Tip: double-tap any place to fly there. Try "Walk as a student".' : 'Tip: double-click any place to fly there. Scroll zooms where you point. W A S D glide. Try "Walk as a student".', 8000), 900);
     const NB = 7, birds = [], bp = new Float32Array(NB * 18), birdGeo = new THREE.BufferGeometry(); birdGeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
     const birdMesh = new THREE.Mesh(birdGeo, new THREE.MeshBasicMaterial({ color: 0x2a2f36, side: THREE.DoubleSide })); birdMesh.frustumCulled = false; birdMesh.userData.noHit = true; birdMesh.userData.keep = true; scene.add(birdMesh);
@@ -3350,12 +3755,12 @@
       const btn = $('dcBtn'), D = { on: false, t: 0 };
       const inStudio = (x, y, z) => x > h.FX - 0.3 && x < h.BX && z > h.Z0 && z < h.Z3 && y < 2.5;
       function resetAV() { AV.body.position.set(0, 0, 0); AV.body.rotation.set(0, 0, 0); for (const a of AV.arms) a.rotation.set(0, 0, 0); for (const l of AV.legs) l.rotation.set(0, 0, 0); avatar.rotation.y = walk.yaw; avatar.position.set(walk.pos.x, walk.avY, walk.pos.z); }
-      function stopDance() { if (!D.on) return; D.on = false; resetAV(); btn.classList.remove('dcOn'); btn.textContent = '💃 Join the dance'; }
+      function stopDance() { if (!D.on) return; D.on = false; resetAV(); btn.classList.remove('dcOn'); btn.textContent = 'Join the dance'; }
       function joinDance() {
         if (D.on || !walk.on || (NAV.bg && NAV.bg.on)) return;
         keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
         const gy = groundAt(FREE.x, FREE.z, 1.6); walk.pos.set(FREE.x, gy, FREE.z); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.jump = false; walk.yaw = YAW0;
-        avatar.position.set(FREE.x, gy, FREE.z); avatar.rotation.y = YAW0; D.on = true; btn.classList.add('dcOn'); btn.textContent = '⏹ Stop dancing';
+        avatar.position.set(FREE.x, gy, FREE.z); avatar.rotation.y = YAW0; D.on = true; btn.classList.add('dcOn'); btn.textContent = 'Stop dancing';
         const head = new THREE.Vector3(FREE.x, gy + EYE, FREE.z), cp = head.clone().addScaledVector(F, -4.4); cp.y += 1.05;
         anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: cp }, t0: performance.now(), dur: 1100, arc: 0 };
         showToast(coarse ? 'You joined the dance class! Follow the teacher. Move the circle to stop.' : 'You joined the dance class! Follow the teacher. Press any key to stop.', 5000);
