@@ -27,16 +27,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
-  <link rel="stylesheet" href="assets/css/theme-c.css?v=20261204a" />
-  <link rel="stylesheet" href="assets/js/fx/transitions.css?v=20261204a" />
-  <link rel="stylesheet" href="assets/css/theme-c-fx.css?v=20261204a" />
-  <link rel="stylesheet" href="assets/css/theme-c-home-fx.css?v=20261204a" />
-  <link rel="stylesheet" href="assets/css/theme-c-owner.css?v=20261204a" />
-  <script src="assets/js/fx/transitions.js?v=20261204a"></script>
+  <link rel="stylesheet" href="assets/css/theme-c.css?v=20261206a" />
+  <link rel="stylesheet" href="assets/js/fx/transitions.css?v=20261206a" />
+  <link rel="stylesheet" href="assets/css/theme-c-fx.css?v=20261206a" />
+  <link rel="stylesheet" href="assets/css/theme-c-home-fx.css?v=20261206a" />
+  <link rel="stylesheet" href="assets/css/theme-c-owner.css?v=20261206a" />
+  <script src="assets/js/fx/transitions.js?v=20261206a"></script>
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
-  <link rel="preload" as="image" href="assets/images/hero/campus-hero-2026.jpg" imagesrcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026.jpg 1456w" imagesizes="(max-width: 959px) 140vw, 100vw" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026-1456.avif 1456w" imagesizes="(max-width: 959px) 140vw, 100vw" fetchpriority="high" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -109,7 +109,7 @@
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
     <div class="container header-inner">
       <a href="./" class="brand">
-        <picture class="brand-pic"><source srcset="assets/images/brand/logo-192.png" /><img class="brand-mark" src="assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
+        <picture class="brand-pic"><source type="image/webp" srcset="assets/images/brand/logo-192.webp" /><source srcset="assets/images/brand/logo-192.png" /><img class="brand-mark" src="assets/images/brand/logo.png" alt="Kheema Bisht Inter College Logo" width="192" height="172" loading="eager" onerror="this.style.display='none'" /></picture>
         <span class="brand-text">
           <strong class="js-school-name">Kheema Bisht Inter College</strong>
           <small class="js-tagline">Education for All. Excellence for Each.</small>
@@ -145,6 +145,7 @@
       <div class="hero-media" id="kb-hero" data-fx-vt="hero" aria-hidden="true">
         <div class="hero-frame">
           <picture class="hero-photo">
+            <source type="image/avif" srcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026-1456.avif 1456w" sizes="(max-width: 959px) 140vw, 100vw" />
             <img src="assets/images/hero/campus-hero-2026.jpg" srcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026.jpg 1456w" sizes="(max-width: 959px) 140vw, 100vw" alt="" width="1456" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
           </picture>
           <span class="hero-dim"></span>
@@ -250,22 +251,22 @@
           <div class="nursery-slider" data-reveal>
             <div class="nursery-slides" id="nursery-slides">
               <div class="nursery-slide active">
-                <img src="assets/images/nursery/classroom-1.jpg" alt="Nursery classroom — colourful walls, small tables, teachers with young learners" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/classroom-1-480.avif 480w, assets/images/nursery/classroom-1-960.avif 960w, assets/images/nursery/classroom-1-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/classroom-1.jpg" alt="Nursery classroom — colourful walls, small tables, teachers with young learners" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/classroom-2.jpg" alt="Nursery classroom from a different angle — kids working at tables" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/classroom-2-480.avif 480w, assets/images/nursery/classroom-2-960.avif 960w, assets/images/nursery/classroom-2-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/classroom-2.jpg" alt="Nursery classroom from a different angle — kids working at tables" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-1.jpg" alt="Nursery play area — slides, tunnels, and children at play" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/play-area-1-480.avif 480w, assets/images/nursery/play-area-1-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/play-area-1.jpg" alt="Nursery play area — slides, tunnels, and children at play" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-2.jpg" alt="Wide view of 'Learn With Fun' play zone with slides and swings" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/play-area-2-480.avif 480w, assets/images/nursery/play-area-2-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/play-area-2.jpg" alt="Wide view of 'Learn With Fun' play zone with slides and swings" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-3.jpg" alt="Children on slides and see-saws in the nursery play zone" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/play-area-3-480.avif 480w, assets/images/nursery/play-area-3-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/play-area-3.jpg" alt="Children on slides and see-saws in the nursery play zone" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
               <div class="nursery-slide">
-                <img src="assets/images/nursery/play-area-4.jpg" alt="Full play zone — trampoline, slides, and colourful murals" width="1200" height="800" loading="lazy" fetchpriority="low" />
+                <picture class="kb-pic"><source type="image/avif" srcset="assets/images/nursery/play-area-4-480.avif 480w, assets/images/nursery/play-area-4-1200.avif 1200w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 50vw" /><img src="assets/images/nursery/play-area-4.jpg" alt="Full play zone — trampoline, slides, and colourful murals" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low" /></picture>
               </div>
             </div>
             <button class="nursery-arrow nursery-prev" aria-label="Previous slide" type="button">&#8249;</button>
@@ -286,7 +287,7 @@
     <!-- Why choose us: opens on the golden-hour view of the campus and the Himalaya -->
     <section class="section why">
       <div class="why-panorama">
-        <img src="assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" />
+        <picture class="kb-pic"><source type="image/avif" srcset="assets/images/gallery/campus/campus-view-5-480.avif 480w, assets/images/gallery/campus/campus-view-5-960.avif 960w, assets/images/gallery/campus/campus-view-5-1536.avif 1536w" sizes="(max-width: 420px) 185vw, (max-width: 800px) 170vw, (max-width: 1100px) 100vw, 100vw" /><img src="assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></picture>
         <div class="container why-head">
           <div class="why-title">
             <p class="section-eyebrow kicker" data-i18n="whySetsApartEyebrow">What Sets Us Apart</p>
@@ -303,7 +304,7 @@
         <div class="why-grid" data-kb-rim=".feature-photo">
           <div class="why-main">
             <article class="feature feature-lead" data-kb-stagger>
-              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/academic/smart-classroom.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></figure>
+              <figure class="feature-photo" data-kb-shutter><picture class="kb-pic"><source type="image/avif" srcset="assets/images/gallery/academic/smart-classroom-480.avif 480w, assets/images/gallery/academic/smart-classroom-960.avif 960w, assets/images/gallery/academic/smart-classroom-1536.avif 1536w" sizes="(max-width: 420px) 105vw, (max-width: 800px) 105vw, (max-width: 1100px) 105vw, 60vw" /><img src="assets/images/gallery/academic/smart-classroom.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></picture></figure>
               <h3 data-i18n="smartClassTitle" data-reveal>Hi-Tech Smart Classrooms</h3>
               <p data-i18n="smartClassPara" data-reveal>Every classroom equipped with projectors, TV screens, proper ventilation and 24/7 lights and fans &mdash; thanks to full solar power, learning never stops for a power cut.</p>
             </article>
@@ -314,12 +315,12 @@
           </div>
           <div class="why-side">
             <article class="feature" data-kb-stagger>
-              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/academic/science-exhibition-3.jpg" alt="" width="1280" height="853" loading="lazy" decoding="async" /></figure>
+              <figure class="feature-photo" data-kb-shutter><picture class="kb-pic"><source type="image/avif" srcset="assets/images/gallery/academic/science-exhibition-3-480.avif 480w, assets/images/gallery/academic/science-exhibition-3-960.avif 960w, assets/images/gallery/academic/science-exhibition-3-1280.avif 1280w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 45vw, 40vw" /><img src="assets/images/gallery/academic/science-exhibition-3.jpg" alt="" width="1280" height="853" loading="lazy" decoding="async" /></picture></figure>
               <h3 data-i18n="nurseryToXIITitle" data-reveal>Nursery to Class 12 &mdash; All Streams</h3>
               <p data-i18n-html="hm_why_streams_para" data-reveal>A complete path from nursery to senior secondary, with <strong>Science (PCM &amp; PCB)</strong> and <strong>Arts</strong> streams in Class 11 &amp; 12, plus free after-school coaching for Class 10 and 12 board students.</p>
             </article>
             <article class="feature" data-kb-stagger>
-              <figure class="feature-photo" data-kb-shutter><img src="assets/images/gallery/campus/school-buses-aerial.jpg" alt="" width="1354" height="1162" loading="lazy" decoding="async" /></figure>
+              <figure class="feature-photo" data-kb-shutter><picture class="kb-pic"><source type="image/avif" srcset="assets/images/gallery/campus/school-buses-aerial-480.avif 480w, assets/images/gallery/campus/school-buses-aerial-960.avif 960w, assets/images/gallery/campus/school-buses-aerial-1354.avif 1354w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 45vw, 40vw" /><img src="assets/images/gallery/campus/school-buses-aerial.jpg" alt="" width="1354" height="1162" loading="lazy" decoding="async" /></picture></figure>
               <h3 data-i18n="safetyFirstTitle" data-reveal>Safety First, Always</h3>
               <p data-i18n="safetyFirstPara" data-reveal>100+ CCTV cameras with audio on campus, 11 vehicles with female conductors and onboard cameras, secure boundary wall, RO drinking water, and fire safety across every building.</p>
             </article>
@@ -562,6 +563,7 @@
       <div class="container principal-grid">
         <article class="principal-letter">
           <picture class="principal-portrait" data-kb-shutter>
+            <source type="image/avif" srcset="assets/images/portraits/principal-480.avif 480w, assets/images/portraits/principal-800.avif 800w" sizes="(max-width: 420px) 105vw, (max-width: 800px) 100vw, (max-width: 1100px) 50vw, 50vw" width="800" height="800" />
             <source srcset="assets/images/portraits/principal.jpg" width="800" height="800" />
             <img src="assets/images/principal.jpg" alt="Mrs. Deepa Bisht, Principal" width="800" height="800" loading="lazy" onerror="this.style.display='none'" />
           </picture>
@@ -595,7 +597,7 @@
 
     <!-- Testimonials over the morning assembly -->
     <section class="section voices">
-      <img class="voices-bg" src="assets/images/gallery/cultural/morning-prayer.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async" />
+      <picture class="kb-pic"><source type="image/avif" srcset="assets/images/gallery/cultural/morning-prayer-480.avif 480w, assets/images/gallery/cultural/morning-prayer-960.avif 960w, assets/images/gallery/cultural/morning-prayer-1600.avif 1600w" sizes="(max-width: 420px) 280vw, (max-width: 800px) 260vw, (max-width: 1100px) 195vw, 170vw" /><img class="voices-bg" src="assets/images/gallery/cultural/morning-prayer.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async" /></picture>
       <div class="container voices-grid">
         <div class="section-header-center voices-head">
           <p class="section-eyebrow kicker" data-i18n="testimonialEyebrow">In Their Own Words</p>
@@ -631,7 +633,7 @@
     </svg>
     <div class="container footer-grid">
       <section class="footer-brand">
-        <img class="footer-logo" src="assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" />
+        <picture class="kb-pic"><source type="image/webp" srcset="assets/images/brand/logo-192.webp" /><img class="footer-logo" src="assets/images/brand/logo-192.png" alt="" width="192" height="172" loading="lazy" /></picture>
         <h3 class="js-school-name">Kheema Bisht Inter College</h3>
         <p class="js-tagline">Education for All. Excellence for Each.</p>
         <p data-i18n="footerAffiliation">Affiliated to the Uttarakhand Board of School Education (UBSE). NCERT-based curriculum offered in both English and Hindi medium, from Nursery to Class XII.</p>
@@ -690,13 +692,13 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-config.js?v=20261204a" defer></script>
-  <script src="assets/js/fx/magnetic.js?v=20261204a" defer></script>
-  <script src="assets/js/i18n/home.js?v=20261204a" defer></script>
-  <script src="assets/js/main.js?v=20261204a" defer></script>
-  <script src="assets/js/theme-c.js?v=20261204a" defer></script>
-  <script src="assets/js/dusk/core.js?v=20261204a" defer></script>
-  <script src="assets/js/dusk/home.js?v=20261204a" defer></script>
+  <script src="assets/js/site-config.js?v=20261206a" defer></script>
+  <script src="assets/js/fx/magnetic.js?v=20261206a" defer></script>
+  <script src="assets/js/i18n/home.js?v=20261206a" defer></script>
+  <script src="assets/js/main.js?v=20261206a" defer></script>
+  <script src="assets/js/theme-c.js?v=20261206a" defer></script>
+  <script src="assets/js/dusk/core.js?v=20261206a" defer></script>
+  <script src="assets/js/dusk/home.js?v=20261206a" defer></script>
   <script>
     /* Nursery Slideshow */
     document.addEventListener('DOMContentLoaded', function () {
@@ -795,7 +797,7 @@
     overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
   })();
   </script>
-<script src="assets/js/fx/galaxy.js?v=20261204a" defer></script>
-<script src="assets/js/fx/constellation.js?v=20261204a" defer></script>
+<script src="assets/js/fx/galaxy.js?v=20261206a" defer></script>
+<script src="assets/js/fx/constellation.js?v=20261206a" defer></script>
 </body>
 </html>

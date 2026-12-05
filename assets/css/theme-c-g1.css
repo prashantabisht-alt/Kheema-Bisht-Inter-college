@@ -75,7 +75,7 @@
   align-items: flex-start;
   padding-block: clamp(84px, 9vw, 132px) clamp(72px, 9vw, 128px);
 }
-.about-motto > img { object-position: 50% 70%; }
+.about-motto > img , .about-motto > :where(.kb-pic) > img { object-position: 50% 70%; }
 .about-motto::before {
   /* lighter than the shared band: the campus stays bright at the foot of the frame */
   background: linear-gradient(0deg, rgba(27, 31, 64, 0.35) 0%, rgba(27, 31, 64, 0) 30%);
@@ -226,7 +226,7 @@
   .mvv-grid { grid-template-columns: minmax(0, 1fr); }
   .facts-row.grid-3 { grid-template-columns: minmax(0, 1fr); }
   .about-motto { min-height: 0; padding-block: 96px clamp(180px, 52vw, 260px); }
-  .about-motto > img { object-position: 46% 78%; }
+  .about-motto > img , .about-motto > :where(.kb-pic) > img { object-position: 46% 78%; }
   .about-motto::after { background: linear-gradient(180deg, var(--dusk) 0%, rgba(38, 43, 82, 0.8) 30%, rgba(27, 31, 64, 0.74) 62%, rgba(27, 31, 64, 0.12) 92%); }
   .motto-quote .motto-part-2, .motto-caption { padding-left: 0; }
   .motto-quote .motto-part-2 { margin-left: 0.6em; }
@@ -668,9 +668,9 @@
   background: linear-gradient(90deg, var(--brass-light), rgba(235, 203, 138, 0));
 }
 /* the campus photo makes one slow push-in (transform only, never past 1.04) */
-.about-motto > img { transform-origin: 50% 72%; }
+.about-motto > img , .about-motto > :where(.kb-pic) > img { transform-origin: 50% 72%; }
 @media (prefers-reduced-motion: no-preference) {
-  html.kb-on .about-motto > img { animation: g1-push 16s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+  html.kb-on .about-motto > img , html.kb-on .about-motto > :where(.kb-pic) > img { animation: g1-push 16s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
 }
 @keyframes g1-push { from { scale: 1; } to { scale: 1.04; } }
 

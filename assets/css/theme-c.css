@@ -150,6 +150,7 @@ body {
 @supports (overflow: clip) { body { overflow-x: clip; } }
 
 img, svg, picture { display: block; max-width: 100%; }
+picture.kb-pic { display: contents; }
 img { height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -1228,7 +1229,7 @@ body:not(:has(.top-utility-bar)) { border-top: calc(var(--utility-h) + 1px) soli
   overflow: hidden;
   background: var(--slate);
 }
-.why-panorama > img {
+.why-panorama > img , .why-panorama > :where(.kb-pic) > img {
   position: absolute;
   inset: 0;
   width: 100%;

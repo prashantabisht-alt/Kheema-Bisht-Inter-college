@@ -265,7 +265,7 @@
 
 /* ---------- Results band over the Class 12 science classroom ---------- */
 .acad-trust { min-height: clamp(560px, 52vw, 760px); padding-block: clamp(72px, 9vw, 120px) clamp(80px, 9vw, 128px); }
-.acad-trust > img { object-position: 60% 40%; }
+.acad-trust > img , .acad-trust > :where(.kb-pic) > img { object-position: 60% 40%; }
 .acad-trust::before {
   background:
     linear-gradient(90deg, rgba(27, 31, 64, 0.95) 0%, rgba(27, 31, 64, 0.86) 40%, rgba(27, 31, 64, 0.35) 72%, rgba(27, 31, 64, 0.12) 100%),
@@ -282,7 +282,7 @@
 :lang(hi) .acad-trust h2:not(.is-latin) { line-height: 1.3; }
 @media (max-width: 720px) {
   .acad-trust { padding-top: 300px; }
-  .acad-trust > img { object-position: 62% 0%; height: 360px; }
+  .acad-trust > img , .acad-trust > :where(.kb-pic) > img { object-position: 62% 0%; height: 360px; }
   .acad-trust::before { background: linear-gradient(0deg, var(--night) 0%, var(--night) calc(100% - 340px), rgba(27, 31, 64, 0.5) calc(100% - 220px), rgba(27, 31, 64, 0) 100%); }
   .acad-trust-facts .fact,
   .acad-trust-facts .fact:nth-child(n) { grid-column: auto; padding: 18px 10px 20px; border-top: 0; border-left: 1px solid var(--hair-dark); }

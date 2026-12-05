@@ -48,7 +48,7 @@
     /* the golden-hour photo enters as a tall arched window and opens to full bleed
        (the photo is only cropped; the heading and the paper ridge are not clipped) */
     html.kb-on .why-panorama { view-timeline: --home-why block; background: var(--paper); }
-    html.kb-on .why-panorama > img,
+    html.kb-on .why-panorama > img, html.kb-on .why-panorama > :where(.kb-pic) > img,
     html.kb-on .why-panorama::before {
       animation: home-arch linear both;
       animation-timeline: --home-why;
@@ -202,7 +202,7 @@
 
 @media print {
   .fame .topper-card::after, .fame .topper-card::before { display: none !important; }
-  .hero-frame, .why-panorama > img, .why-panorama::before { animation: none !important; clip-path: none !important; scale: none !important; opacity: 1 !important; }
+  .hero-frame, .why-panorama > img, .why-panorama > :where(.kb-pic) > img, .why-panorama::before { animation: none !important; clip-path: none !important; scale: none !important; opacity: 1 !important; }
 }
 
 /* ---------- Print: black on white, every number final ---------- */
