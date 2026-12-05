@@ -729,6 +729,240 @@
   @media (prefers-reduced-motion: reduce) {
     #uiDock, #uiDock *, #toast#toast, #placeChip, #bgBtn, #vbBtn, #dcBtn, #phPanel, #walkBar button, #bgBar button, #vbBar button, .uiInk { animation: none !important; transition: none !important; }
   }
+  /* ===== GLASS (job ui, v2): "liquid glass" look for the whole interface. Two tones: smoke glass with white text (the safe default, readable on any picture)
+     and clear white glass with dark text (.ugL, granted per panel by the ui script when the picture behind is bright; html.ugDay = the whole page clear, lite mode by day).
+     html.ugLite drops the blur on big panels (frosted, more opaque). Gold = primary action + selected only. ===== */
+  :root {
+    --g-gold: linear-gradient(180deg, #ffdf5c 0%, #f5c800 52%, #e4b300 100%); --g-gink: #231900;
+    --g-spring: cubic-bezier(0.34, 1.56, 0.64, 1); --g-glide: cubic-bezier(0.3, 1.32, 0.55, 1); --g-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --g-px: linear-gradient(transparent, transparent);
+  }
+  :root, html.ugDark, #phSheet, #loading, .ugD {
+    --g-fill: rgba(14, 20, 28, 0.5); --g-tile: rgba(255, 255, 255, 0.06); --g-tile2: rgba(255, 255, 255, 0.16); --g-sheet: rgba(14, 20, 28, 0.66); --g-trough: rgba(255, 255, 255, 0.08);
+    --g-ink: #ffffff; --g-mute: rgba(255, 255, 255, 0.82); --g-rim: rgba(255, 255, 255, 0.42); --g-edge: rgba(255, 255, 255, 0.16); --g-glow: rgba(255, 255, 255, 0.06);
+    --g-tsh: 0 1px 2px rgba(0, 0, 0, 0.45); --g-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+    --g-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 34%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.06) 100%);
+    --g-blur: blur(18px) saturate(1.4) brightness(0.78); --g-blur-s: blur(14px) saturate(1.4) brightness(0.78);
+    --g-sel: rgba(246, 200, 20, 0.9); --g-selink: #231900; --g-selring: inset 0 0 0 1px rgba(255, 236, 160, 0.9); --g-red: rgba(214, 62, 46, 0.86);
+  }
+  #uiDock.ugD, html:not(.ugDay) #uiDock:not(.ugL) { --g-fill: rgba(14, 20, 28, 0.58); }
+  html:not(.ugDay) #walkBar, html:not(.ugDay) #placeChip, html:not(.ugDay) #funChip, html:not(.ugDay) #funStop { --g-fill: rgba(14, 20, 28, 0.62); --g-tile: rgba(255, 255, 255, 0.05); }   /* over the moving ground: always smoke, a bit deeper */
+  html.ugDay, .ugL {
+    --g-fill: rgba(255, 255, 255, 0.28); --g-tile: rgba(255, 255, 255, 0.3); --g-tile2: rgba(255, 255, 255, 0.48); --g-sheet: rgba(255, 255, 255, 0.55); --g-trough: rgba(120, 128, 140, 0.18);
+    --g-ink: #0b1622; --g-mute: rgba(11, 22, 34, 0.8); --g-rim: rgba(255, 255, 255, 0.8); --g-edge: rgba(255, 255, 255, 0.5); --g-glow: rgba(255, 255, 255, 0.16);
+    --g-tsh: 0 1px 0 rgba(255, 255, 255, 0.4); --g-shadow: 0 12px 32px -12px rgba(10, 22, 38, 0.42), 0 2px 6px -2px rgba(10, 22, 38, 0.16);
+    --g-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.12) 100%);
+    --g-blur: blur(18px) saturate(1.45) brightness(1.12); --g-blur-s: blur(14px) saturate(1.45) brightness(1.12);
+    --g-sel: rgba(246, 200, 20, 0.9); --g-selink: #231900; --g-selring: inset 0 0 0 1px rgba(255, 236, 160, 0.9); --g-red: rgba(226, 64, 48, 0.88);
+  }
+  @media (pointer: coarse) { :root, html.ugDark, .ugD { --g-blur: blur(14px) saturate(1.4) brightness(0.78); --g-blur-s: blur(12px) saturate(1.4) brightness(0.78); } html.ugDay, .ugL { --g-blur: blur(14px) saturate(1.45) brightness(1.1); --g-blur-s: blur(12px) saturate(1.45) brightness(1.1); } }
+  /* fallbacks: lite = no blur on the big panels (frosted, more opaque); no backdrop-filter support or "reduce transparency" = no blur anywhere, near-solid */
+  html.ugLite, html.ugLite .ugD { --g-blur: none; --g-fill: rgba(20, 28, 38, 0.84); --g-sheet: rgba(20, 28, 38, 0.92); }
+  html.ugLite.ugDay, html.ugLite .ugL { --g-blur: none; --g-fill: rgba(240, 244, 248, 0.84); --g-sheet: rgba(240, 244, 248, 0.92); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root, html.ugDark, #phSheet, #loading, .ugD { --g-blur: none; --g-blur-s: none; --g-fill: rgba(20, 28, 38, 0.86); --g-sheet: rgba(20, 28, 38, 0.94); }
+    html.ugDay, .ugL { --g-blur: none; --g-blur-s: none; --g-fill: rgba(240, 244, 248, 0.86); --g-sheet: rgba(240, 244, 248, 0.94); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :root, html.ugDark, #phSheet, #loading, .ugD { --g-blur: none; --g-blur-s: none; --g-fill: #18222d; --g-sheet: #18222d; --g-tile: rgba(255, 255, 255, 0.08); --g-sheen: none; }
+    html.ugDay, .ugL { --g-blur: none; --g-blur-s: none; --g-fill: #eef2f6; --g-sheet: #eef2f6; --g-tile: rgba(11, 22, 34, 0.06); --g-sheen: none; }
+  }
+  /* desktop: a soft highlight follows the pointer across all glass (html.ugPtr + --gx/--gy set by the ui script) */
+  html.ugPtr, html.ugPtr .ugD { --g-px: radial-gradient(220px circle at var(--gx, -999px) var(--gy, -999px), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 70%); }
+  html.ugPtr.ugDay, html.ugPtr .ugL { --g-px: radial-gradient(220px circle at var(--gx, -999px) var(--gy, -999px), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%); }
+  .uiI, .funI { stroke-width: 1.75; }
+
+  /* --- glass panels (each blurs what is behind it; the small ones keep blur even in lite mode) --- */
+  #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #funStop, #mapToggle, #dcBtn.dcOn, #bgQuit, #vbQuit, #bbQuit, #vbSteps,
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #funDone, #phPanel, #joy, #uiDock::before, #loading .ld {
+    background-color: var(--g-fill); background-image: var(--g-px), var(--g-sheen); background-attachment: fixed, scroll; color: var(--g-ink); border: 1px solid var(--g-edge);
+    box-shadow: inset 0 1px 0 var(--g-rim), inset 0 0 18px var(--g-glow), var(--g-shadow); text-shadow: var(--g-tsh);
+    -webkit-backdrop-filter: var(--g-blur-s); backdrop-filter: var(--g-blur-s);
+  }
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #funDone, #phPanel, #uiDock::before, #loading .ld { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+  #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #walkBar, #bgHud, #vbHud, #bbHud, #uiDock::before, #uiOpts { transition: background-color 0.45s var(--g-out), color 0.45s var(--g-out), border-color 0.45s var(--g-out), box-shadow 0.45s var(--g-out); }
+  #uiOpts, #bbEnd, #funDone, #phPanel, #loading .ld { background-color: var(--g-sheet); }
+  #phSheet { background: rgba(6, 10, 16, 0.5); }
+  /* the bar: its glass lives on a layer behind it, so the Options sheet above it can blur the campus too */
+  #uiDock { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 30px; isolation: isolate; color: var(--g-ink); }
+  #uiDock::before { content: ""; position: absolute; inset: 0; z-index: -1; box-sizing: border-box; border-radius: inherit; pointer-events: none; }
+  #loading.done ~ #uiDock { animation: ugRise 0.7s var(--g-spring) 0.15s both; }
+  @keyframes ugRise { from { transform: translateY(40px) scale(0.96); } to { transform: none; } }
+  #uiDock.uiMin { border-radius: 999px; padding: 4px; }
+
+  /* --- shared: springy press, one focus ring, ink text --- */
+  #uiDock button, #uiDock summary, #siteBack, #sndBtn, #phBtn, #toggleCard, #walkBar button, #bgBtn, #vbBtn, #bbBtn, #dcBtn, #bgBar button, #vbBar button, #bbBar button, #phRow button, #funBtn, #funStop, #funDone button, #mapToggle {
+    transition: background-color 0.2s var(--g-out), color 0.2s var(--g-out), border-color 0.2s var(--g-out), box-shadow 0.2s var(--g-out), transform 0.42s var(--g-spring), filter 0.2s;
+  }
+  #uiDock button:active, #uiDock summary:active, #siteBack:active, #sndBtn:active, #phBtn:active, #walkBar button:active, #bgBtn:active, #vbBtn:active, #bbBtn:active, #dcBtn:active,
+  #bgBar button:active, #vbBar button:active, #bbBar button:active, #phRow button:active, #funBtn:active, #funStop:active, #funDone button:active { transform: scale(0.93); transition-duration: 0.08s; }
+  #uiDock button:focus-visible, #uiDock summary:focus-visible, #siteBack:focus-visible, #sndBtn:focus-visible, #phBtn:focus-visible, #toggleCard:focus-visible, #walkBar button:focus-visible, #bgBtn:focus-visible, #vbBtn:focus-visible,
+  #bbBtn:focus-visible, #dcBtn:focus-visible, #bgBar button:focus-visible, #vbBar button:focus-visible, #bbBar button:focus-visible, #phRow button:focus-visible, #funBtn:focus-visible, #funStop:focus-visible, #funDone button:focus-visible,
+  #mapToggle:focus-visible, .uiSw input:focus-visible + i { outline: 2.5px solid #f2c200; outline-offset: 2px; }
+  #views .uiAct .uiI, #views .uiChip .uiI, #walkBar button .uiI, #uiDock .uiI, #walkBar .uiI, #siteBack .uiI, #phBtn .uiI, #bgQuit .uiI, #vbQuit .uiI, #bbQuit .uiI, #uiOptBtn .uiI, #uiOpts .uiI, .uiSw .uiI, #funStop .funI { color: var(--g-ink); }
+
+  /* --- liquid gold: the things to press (Walk, Play here, Hit, Shoot, Play again, Share) --- */
+  #views #walkBtn, #bgBtn, #vbBtn, #bbBtn, #dcBtn:not(.dcOn), #funBtn, #bgHit, #vbAgain, #bbBar #bbPad, #bbAgain, #funAgain, #phShare, #phSheet.noShare #phSave {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 42%), var(--g-gold) !important; color: var(--g-gink) !important; border: 1px solid rgba(255, 236, 160, 0.9) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(150, 100, 0, 0.22), 0 10px 24px -10px rgba(150, 105, 0, 0.75), 0 2px 6px -2px rgba(0, 0, 0, 0.25) !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); font-weight: 700;
+  }
+  #views #walkBtn .uiI, #bgBtn .uiI, #vbBtn .uiI, #bbBtn .uiI, #bbPad .uiI, #funBtn .funI, #funAgain .funI { color: var(--g-gink); }
+  #views #walkBtn:hover, #bgBtn:hover, #vbBtn:hover, #bbBtn:hover, #dcBtn:not(.dcOn):hover, #funBtn:hover, #bgHit:hover, #bbAgain:hover, #vbAgain:hover, #funAgain:hover { filter: brightness(1.06) saturate(1.05); }
+  #uiDock.uiNew #walkBtn { animation: ugPulse 2.4s var(--g-out) 1.4s 3; }
+  @keyframes ugPulse { 0% { outline: 0 solid rgba(242, 194, 0, 0.6); outline-offset: 0; } 70%, 100% { outline: 10px solid rgba(242, 194, 0, 0); outline-offset: 4px; } }
+  #bbPad.bbDown { transform: scale(0.92); }
+  #funBtn.funNow { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 7px rgba(255, 214, 64, 0.55), 0 10px 24px -10px rgba(150, 105, 0, 0.75) !important; }
+
+  /* --- the bar: tiles, places strip, Options, collapse --- */
+  #views .uiAct, #uiOptBtn, #uiMinB, .uiSw, .uiHideB, #walkBar button, #toggleCard {
+    background-color: var(--g-tile); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)); color: var(--g-ink); border: 1px solid var(--g-edge);
+    box-shadow: inset 0 1px 0 var(--g-rim), 0 1px 2px rgba(0, 0, 0, 0.06); text-shadow: var(--g-tsh);
+  }
+  #views .uiAct { border-radius: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  #views .uiAct:hover, #uiOptBtn:hover, #uiMinB:hover, .uiHideB:hover, #walkBar button:hover, #toggleCard:hover { background-color: var(--g-tile2); border-color: var(--g-rim); }
+  #views .uiAct.on { background-color: var(--g-sel); color: var(--g-selink); box-shadow: var(--g-selring), inset 0 1px 0 var(--g-rim); border-color: transparent; }
+  #views .uiAct.on .uiI { color: var(--g-selink); }
+  #views #walkBtn { border-radius: 20px; }
+  .uiStrip { background: var(--g-trough); border-radius: 999px; padding: 3px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12); }
+  #views .uiChip { color: var(--g-ink); border-radius: 999px; text-shadow: var(--g-tsh); font-weight: 600; letter-spacing: -0.01em; }
+  #views .uiChip .uiI { color: var(--g-ink); }
+  #views .uiChip:hover { background: var(--g-tile); color: var(--g-ink); }
+  #views .uiChip.on, #views .uiChip.on:hover { color: var(--g-selink); background: var(--g-sel); box-shadow: var(--g-selring); }
+  #views .uiChip.on .uiI { color: var(--g-selink); }
+  .uiStrip.uiInkOn .uiChip.on, .uiStrip.uiInkOn .uiChip.on:hover { background: transparent; box-shadow: none; }
+  .uiInk { top: 3px; border-radius: 999px; background: var(--g-sel); box-shadow: var(--g-selring), inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 12px -4px rgba(180, 130, 0, 0.45);
+    transition: transform 0.5s var(--g-glide), width 0.5s var(--g-glide), opacity 0.2s; }
+  .uiArr { background: var(--g-tile2); color: var(--g-ink); border: 1px solid var(--g-edge); box-shadow: inset 0 1px 0 var(--g-rim), 0 4px 10px rgba(0, 0, 0, 0.2); -webkit-backdrop-filter: var(--g-blur-s); backdrop-filter: var(--g-blur-s); }
+  #uiOptBtn, #uiMinB { border-radius: 18px; font-weight: 600; }
+  .uiOpt[open] #uiOptBtn { background: #ffffff; color: #0b1622; border-color: #ffffff; text-shadow: none; box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35); }
+  .uiOpt[open] #uiOptBtn .uiI { color: #0b1622; }
+  #uiDock.uiMin #uiShow { color: var(--g-ink); text-shadow: var(--g-tsh); }
+  #uiDock.uiMin #uiShow .uiI { color: var(--g-ink); }
+  #uiDock.uiMin #uiShow:hover { background: var(--g-tile); }
+  /* Options sheet: opens with a small overshoot; the selected segment is a gold lens that glides */
+  #uiOpts { border-radius: 28px; animation: ugSheet 0.46s var(--g-out); transform-origin: 85% 100%; }
+  @keyframes ugSheet { 0% { opacity: 0; transform: translateY(16px) scale(0.94); } 55% { opacity: 1; transform: translateY(-3px) scale(1.012); } 100% { opacity: 1; transform: none; } }
+  .uiGl { color: var(--g-mute); text-shadow: none; }
+  .uiNote { color: var(--g-mute); }
+  .uiSeg { position: relative; background: var(--g-trough); border: 0; border-radius: 16px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12); }
+  .uiSeg button { position: relative; z-index: 1; color: var(--g-ink); border-radius: 13px; text-shadow: var(--g-tsh); }
+  .uiSeg button .uiI { color: var(--g-ink); }
+  .uiSeg button:hover { background: var(--g-tile); color: var(--g-ink); }
+  .uiSeg button.on, .uiSeg button.on:hover { background: var(--g-sel); color: var(--g-selink); box-shadow: var(--g-selring); }
+  .uiSeg button.on .uiI { color: var(--g-selink); }
+  .uiSeg.ugThumb button.on, .uiSeg.ugThumb button.on:hover { background: transparent; box-shadow: none; }
+  .uiSeg.ugThumb::before { content: ""; position: absolute; z-index: 0; top: 3px; bottom: 3px; --cw: calc((100% - 6px - 3px * (var(--n, 3) - 1)) / var(--n, 3));
+    left: calc(3px + var(--i, 0) * (var(--cw) + 3px)); width: var(--cw); border-radius: 13px; background: var(--g-sel); box-shadow: var(--g-selring), inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 12px -4px rgba(180, 130, 0, 0.45);
+    transition: left 0.5s var(--g-glide); pointer-events: none; }
+  .uiSeg small { color: inherit; }
+  .uiSw { border-radius: 18px; }
+  .uiSw i { background: rgba(120, 128, 140, 0.34); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18); }
+  .uiSw i::after { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 -1px 1px rgba(0, 0, 0, 0.08); transition: transform 0.4s var(--g-spring); }
+  .uiSw input:checked + i { background: #f2c200; }
+  .uiHideB { border-style: solid; color: var(--g-mute); border-radius: 18px; }
+  .uiHideB .uiI { color: var(--g-mute); }
+
+  /* --- top: title pill, help card, back link, photo and sound --- */
+  #card.card { border-radius: 999px; }
+  #card.card.open { border-radius: 26px; }
+  #card.card h1 { color: var(--g-ink); letter-spacing: -0.02em; }
+  #card.card p { color: var(--g-mute); text-shadow: none; }
+  #card.card p b { color: var(--g-ink); }
+  #card.card::before, #toggleCard::before, #toast#toast::before, #placeChip::before, #mapToggle::before { background: var(--g-ink); }
+  #toggleCard { color: var(--g-ink); border-radius: 999px; }
+  #siteBack { color: var(--g-ink); font-weight: 600; letter-spacing: -0.01em; }
+  #siteBack:hover, #phBtn:hover, #sndBtn:hover { background-color: var(--g-tile2); border-color: var(--g-rim); }
+  #phBtn { border-radius: 22px; color: var(--g-ink); }
+  #sndBtn { border-radius: 20px; }
+  #sndBtn::before { background: var(--g-ink); }
+  #sndBtn.off { background-color: var(--g-fill); }
+  #sndBtn.off::before { background: var(--g-mute); }
+  #sndBtn.pulse { animation: ugSnd 1.3s var(--g-out) 2; }
+  @keyframes ugSnd { from { outline: 0 solid rgba(242, 194, 0, 0.7); outline-offset: 0; } to { outline: 12px solid rgba(242, 194, 0, 0); outline-offset: 4px; } }
+
+  /* --- tips, place chip, star chip --- */
+  #toast#toast { border-radius: 22px; color: var(--g-ink); font-weight: 600; }
+  #toast#toast::before { background: var(--g-mute); }
+  #placeChip, #funChip { color: var(--g-ink); font-weight: 600; }
+  #funChip b { color: var(--g-ink); }
+  #funChip em { color: var(--g-mute); }
+  #funChip .funI { color: #e0a800; fill: rgba(242, 194, 0, 0.6); }
+
+  /* --- walking: Run / Jump / Stop tiles, joystick --- */
+  #walkBar { border-radius: 26px; }
+  #walkHelp { color: var(--g-ink); font-weight: 500; }
+  #walkBar button { border-radius: 18px; }
+  #walkBar button.on { background-color: var(--g-sel); color: var(--g-selink); box-shadow: var(--g-selring), inset 0 1px 0 var(--g-rim); border-color: transparent; }
+  #walkBar button.on .uiI { color: var(--g-selink); }
+  #walkBar #wStop { background-color: var(--g-red); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)); color: #fff; border-color: rgba(255, 190, 180, 0.55); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25); }
+  #walkBar #wStop .uiI { color: #fff; }
+  #walkBar #wStop:hover { background-color: rgba(236, 76, 58, 0.95); }
+  #joy { background-color: rgba(16, 22, 30, 0.22); border: 1px solid rgba(255, 255, 255, 0.6); }
+  html.ugDay #joy:not(.ugD), #joy.ugL { background-color: rgba(255, 255, 255, 0.14); }
+  #joy::before { border: 1px solid rgba(255, 255, 255, 0.28); inset: 16px; }
+  #joyKnob { background: radial-gradient(circle at 34% 28%, #ffffff 0%, #eef2f6 45%, #c9d2dc 100%); border: 2px solid #f2c200; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 -2px 4px rgba(0, 0, 0, 0.12); }
+
+  /* --- floating pills: the quieter ones are glass --- */
+  #dcBtn.dcOn { color: var(--g-ink); }
+  #dcBtn.dcOn::before { background: var(--g-ink); }
+  #funStop { color: var(--g-ink); }
+  #funStop:hover { background-color: var(--g-tile2); }
+
+  /* --- games: score panels, Leave, step pills, end cards --- */
+  #bgHud, #vbHud, #bbHud { border-radius: 22px; }
+  #bgScore, #vbScore, #bbScore, #bbPts b { color: var(--g-ink); }
+  #bgSub, #vbSub, #bbSub { color: var(--g-mute); text-shadow: none; }
+  #bbSub.bbFire { color: #ffb347; }
+  html.ugDay #bbHud:not(.ugD) #bbSub.bbFire, #bbHud.ugL #bbSub.bbFire { color: #b8480c; }
+  #bbClock { background: var(--g-tile); border: 1px solid var(--g-edge); color: var(--g-ink); box-shadow: inset 0 1px 0 var(--g-rim); }
+  #bbClock.bbLow { background: var(--g-red); color: #fff; border-color: rgba(255, 190, 180, 0.55); text-shadow: none; }
+  #bgQuit, #vbQuit, #bbQuit { color: var(--g-ink); }
+  #bgQuit:hover, #vbQuit:hover, #bbQuit:hover { background-color: var(--g-tile2); }
+  #vbSteps span { color: var(--g-mute); text-shadow: none; }
+  #vbSteps span.vbNow { background: var(--g-gold); color: var(--g-gink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+  #vbSteps span.vbOk { background: rgba(52, 199, 89, 0.55); color: #fff; }
+  #vbSteps span.vbTop { background: #6ee07f; color: #0b2410; }
+  #bbEnd, #funDone { border-radius: 30px; }
+  #bbEndT { color: var(--g-mute); text-shadow: none; }
+  #bbEndS { color: var(--g-ink); }
+  #bbStars svg { stroke: var(--g-mute); }
+  #bbStars svg.on { fill: #f2c200; stroke: #e0a800; }
+  #bbEndL, .funDoneT { color: var(--g-ink); }
+  #bbEndB { color: var(--g-selink); }
+  .funDoneS { color: var(--g-mute); text-shadow: none; }
+  #funClose { background-color: var(--g-tile); color: var(--g-ink); border: 1px solid var(--g-edge); box-shadow: inset 0 1px 0 var(--g-rim); }
+  #funClose:hover { background-color: var(--g-tile2); }
+
+  /* --- photo sheet, map, loading card --- */
+  #phPanel { border-radius: 30px; }
+  #phTitle::before { background: #ffffff; }
+  #phSave { background: var(--g-tile) !important; color: var(--g-ink); border: 1px solid var(--g-edge) !important; box-shadow: inset 0 1px 0 var(--g-rim); }
+  #phClose { color: var(--g-mute); }
+  #phHint { color: var(--g-mute); }
+  #mapToggle { color: var(--g-ink); }
+  #mapBox { border: 1px solid var(--g-edge); border-radius: 20px; }
+  #loading { background: radial-gradient(120% 90% at 50% 10%, #3d5a78 0%, #24364a 45%, #142030 100%); }
+  #loading .ld { border-radius: 30px; }
+  #loading .ldTitle { color: #fff; } #loading .ldSub { color: rgba(255, 255, 255, 0.74); }
+  #loading .ldBar { background: rgba(255, 255, 255, 0.16); border-radius: 999px; } #loading .ldBar i { border-radius: 999px; }
+
+  /* --- small and short phones: a more compact bar, and the Options sheet and help card sized to the space above the bar (--ugDockH set by the ui script) --- */
+  @media (max-width: 599px) {
+    #uiOpts { max-height: calc(100vh - 96px - var(--ugDockH, 200px)); max-height: calc(100dvh - 96px - var(--ugDockH, 200px)); }
+    #card.card.open { max-height: calc(100vh - 40px - var(--ugDockH, 200px)); max-height: calc(100dvh - 40px - var(--ugDockH, 200px)); }
+  }
+  @media (max-width: 599px) and (max-height: 700px) {
+    #uiDock #views { gap: 6px; } #uiDock #views .uiActs { gap: 5px; }
+    #uiDock #views #walkBtn { height: 44px; }
+    #uiDock #views .uiActs .uiAct:not(#walkBtn) { height: 52px; gap: 3px; padding-top: 4px; padding-bottom: 4px; }
+    #uiDock #views .uiActs .uiAct:not(#walkBtn) .uiI { width: 21px; height: 21px; }
+  }
+  @media (max-width: 359px) { #bbMsg { top: calc(122px + var(--u-st)); font-size: 21px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #uiDock, #uiOpts, .uiInk, .uiSeg::before, .uiSw i::after, #sndBtn, #uiDock button, #walkBar button { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -3356,6 +3590,109 @@
         uSync(); uEdges();
       } catch (e) { try { console.warn('ui', e); } catch (er) {} }
     }
+    { // ===== GLASS (job ui, v2): per-panel tone (clear or smoke glass), the gliding segment lens, the pointer sheen on desktop, and the cheap mode for slow devices. Never throws. =====
+      try {
+        const gH = document.documentElement, gQ = s => [...document.querySelectorAll(s)], gNow = () => performance.now();
+        // Safe default: panels are smoke glass (white text), readable on any picture. Clear glass (dark text) is granted per panel by the picture sampler below.
+        // In lite mode (no sampling) the page tone follows the scene: clear by day, smoke at evening, Diwali night and in rain (html.ugDay).
+        const gDayScene = () => { const t = document.querySelector('[data-time].on'), w = document.querySelector('[data-weather].on');
+          return !((t && t.dataset.time !== 'day') || (w && w.dataset.weather === 'rain')); };
+        const gTone = () => { const day = gH.classList.contains('ugLite') && gDayScene(); if (gH.classList.contains('ugDay') !== day) gH.classList.toggle('ugDay', day);
+          const dark = !gDayScene(); if (gH.classList.contains('ugDark') !== dark) gH.classList.toggle('ugDark', dark); };
+        // the cheap mode: no blur on the big panels (frosted, more opaque). The verdict is remembered for 7 days.
+        // Test hook: window.__ugNoAuto = true stops the automatic switch (probe and watchdog), window.__ugNoSample = true stops the sampler.
+        const GK = 'kbic-ui-lite', gLite = why => { if (gH.classList.contains('ugLite')) return; gH.classList.add('ugLite'); gTone(); try { localStorage.setItem(GK, why + ':' + Date.now()); } catch (e) {} };
+        let gKnown = null; try { gKnown = localStorage.getItem(GK); } catch (e) {}
+        if (gKnown) { const at = +(gKnown.split(':')[1] || 0); if (at && Date.now() - at > 7 * 864e5) gKnown = null; else gKnown = gKnown.split(':')[0]; }
+        if (gKnown && gKnown !== 'ok') gH.classList.add('ugLite');
+        // per panel: what is behind it decides clear or smoke glass. Right after an on-screen render, when the view or the interface changed (at most once a
+        // second while moving, and every 2 s anyway), two thin rows of the picture under each visible panel are read back; with WebGL2 they are copied into a
+        // GPU buffer and read a few frames later, when a fence says they are ready, so the page never waits. A panel turns smoke on one dark reading and
+        // clear only after three clearly bright ones (a wide middle band keeps whatever it is, so panels do not pump while walking). In lite mode there is no sampling. A blank picture or a slow read stops the sampler (panels stay smoke).
+        { const cv = renderer.domElement, PAN = ['#uiDock', '#uiOpts', '#card', '#siteBack', '#phBtn', '#sndBtn', '#toast',
+            '#bgHud', '#vbHud', '#bbHud', '#bgQuit', '#vbQuit', '#bbQuit', '#vbSteps', '#bbEnd', '#funDone'];   // the walking controls near the moving ground stay smoke
+          let due = false, bad = 0, slow = 0, lastAt = -1e9, sig = '', sigAt = -1e9, on = true; const tone = new Map(), los = new Map(), brt = new Map(), lp = new THREE.Vector3(1e9, 0, 0), lt = new THREE.Vector3();
+          const vis = e => { if (!e || e.hidden || e.closest('details:not([open])')) return false; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && e.getClientRects().length > 0; };
+          const gl = renderer.getContext(), G2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+          let buf = new Uint8Array(4096), pend = null;
+          const set = (e, t) => { if (tone.get(e) === t) return; tone.set(e, t); e.classList.toggle('ugD', t === 'd'); e.classList.toggle('ugL', t === 'l'); };
+          const decide = (e, v) => { if (!v.length) return; v.sort((a, b) => a - b); const lo = v[Math.floor(v.length * 0.2)]; los.set(e, lo);
+            if (lo < 0.55) { brt.set(e, 0); set(e, 'd'); } else if (lo > 0.68 || tone.get(e) === 'l') { const n = (brt.get(e) || 0) + 1; brt.set(e, n); if (n >= 3) set(e, 'l'); } else brt.set(e, 0); };
+          // rows to read: two thin rows across each visible panel (at 30% and 70% of its height), in drawing-buffer pixels
+          const rows = () => { const k = cv.width / Math.max(1, cv.clientWidth), out = []; let off = 0;
+            if (!cv.clientWidth || Math.abs(cv.clientWidth - innerWidth) > 2 || Math.abs(cv.width - Math.round(cv.clientWidth * renderer.getPixelRatio())) > 2) return null;
+            for (const s of PAN) { const e = document.querySelector(s); if (!e || !vis(e)) continue;
+              const r = e.getBoundingClientRect(), x0 = Math.max(0, Math.floor(r.left * k)), w = Math.min(cv.width, Math.floor(r.right * k)) - x0; if (w < 2) continue;
+              for (const f of [0.3, 0.7]) { const y = Math.floor((r.top + r.height * f) * k); if (y >= 0 && y < cv.height) { out.push({ e, x0, y: cv.height - 1 - y, w, off }); off += w * 4; } } }
+            return { out, n: off }; };
+          const clear = () => { for (const e of tone.keys()) e.classList.remove('ugD', 'ugL'); tone.clear(); brt.clear(); };
+          const stop = () => { on = false; if (pend) { try { gl.deleteSync(pend.f); gl.deleteBuffer(pend.pbo); } catch (e) {} } pend = null; clear(); };
+          const use = (R, data) => { let any = false; const per = new Map();
+            for (const q of R.out) { const st = Math.max(1, Math.floor(q.w / 24)), v = per.get(q.e) || []; per.set(q.e, v);
+              for (let x = 0; x < q.w; x += st) { const o = q.off + x * 4; if (data[o + 3]) any = true; v.push((0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2]) / 255); } }
+            if (!any) { if (++bad > 3) stop(); return; } bad = 0; for (const [e, v] of per) decide(e, v); };
+          const sample = () => { const R = rows(); if (!R || !R.out.length) return;
+            if (G2) { if (pend) return; const pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.bufferData(gl.PIXEL_PACK_BUFFER, R.n, gl.STREAM_READ);   // a fresh buffer each time: never rewritten before it is read
+              for (const q of R.out) gl.readPixels(q.x0, q.y, q.w, 1, gl.RGBA, gl.UNSIGNED_BYTE, q.off);
+              gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); pend = { R, pbo, f: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), age: 0 }; gl.flush(); return; }
+            if (buf.length < R.n) buf = new Uint8Array(R.n); for (const q of R.out) gl.readPixels(q.x0, q.y, q.w, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf.subarray(q.off, q.off + q.w * 4)); use(R, buf); };
+          const poll = () => { if (!pend) return; const s = gl.clientWaitSync(pend.f, 0, 0);
+            if (s === gl.ALREADY_SIGNALED || s === gl.CONDITION_SATISFIED) { const P = pend; pend = null; gl.deleteSync(P.f); if (buf.length < P.R.n) buf = new Uint8Array(P.R.n);
+              gl.bindBuffer(gl.PIXEL_PACK_BUFFER, P.pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, buf, 0, P.R.n); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.deleteBuffer(P.pbo); use(P.R, buf); }
+            else if (s === gl.WAIT_FAILED || ++pend.age > 240) { gl.deleteSync(pend.f); gl.deleteBuffer(pend.pbo); pend = null; if (++bad > 3) stop(); } };
+          // running watchdog (all states: overview, walking, games): if the median frame time stays above 34 ms for three 2-second windows, go lite
+          const fr = new Float32Array(120); let fi = 0, fl = -1, slowWin = 0;
+          const watch = t => { if (fl > 0) { fr[fi++] = Math.min(250, t - fl); } fl = t;
+            if (fi === fr.length) { fi = 0; const s = Array.from(fr).sort((a, b) => a - b), med = s[60]; gH.dataset.ugRun = med.toFixed(1);
+              if (!document.hidden && !window.__ugNoAuto && !gH.classList.contains('ugLite') && gH.dataset.ugReady) { slowWin = med > 34 ? slowWin + 1 : 0; if (slowWin >= 3) gLite('slow-run'); } } };
+          const r0 = renderer.render;
+          renderer.render = function (s, c) { r0.apply(this, arguments); if (this.getRenderTarget() !== null) return;
+            try { const t0 = gNow(); watch(t0); if (!on) return; if (pend) poll(); if (due) { due = false; lastAt = t0; sample(); } const ms = gNow() - t0;
+              if (ms > 0.05) { gH.dataset.ugMs = ms.toFixed(2); if (ms > 7 && ++slow >= 2) { stop(); if (!window.__ugNoAuto) gLite('readback'); } } } catch (e) { due = false; pend = null; } };
+          setInterval(() => {
+            if (!on || document.hidden || window.__ugNoSample) return; const ld = document.getElementById('loading'); if (ld && !ld.classList.contains('done')) return;
+            if (gH.classList.contains('ugLite')) { if (tone.size) clear(); return; }
+            const tq = document.querySelector('[data-time].on'), wq = document.querySelector('[data-weather].on'), tst = document.getElementById('toast');
+            const s = document.body.className + '|' + gH.className + '|' + innerWidth + 'x' + innerHeight + '|' + (document.getElementById('uiOpt') || {}).open + '|' + (tq && tq.dataset.time) + '|' + (wq && wq.dataset.weather) + '|' + (tst && tst.hidden);
+            const moved = lp.distanceToSquared(camera.position) > 0.04 || lt.distanceToSquared(controls.target) > 0.04, age = gNow() - lastAt;
+            if (s !== sig) sigAt = gNow(); const fresh = gNow() - sigAt < 6000;   // the scene still fading after a change (weather, time): look more often
+            if ((s !== sig && age > 250) || ((moved || fresh) && age > (fresh ? 600 : 1000)) || age > 2000) { sig = s; lp.copy(camera.position); lt.copy(controls.target); due = true; }
+          }, 250);
+          NAV.glass = { get ms() { return +gH.dataset.ugMs || 0; }, get on() { return on; }, get tones() { return [...tone].map(([e, t]) => (e.id || e.className) + ':' + t + (los.has(e) ? '@' + los.get(e).toFixed(2) : '')); }, stop };
+        }
+        // the bar's height as a CSS variable, so the Options sheet and the help card always fit above it
+        { const dk = document.getElementById('uiDock'), setH = () => { const h = dk.offsetHeight; if (h > 30 && !dk.classList.contains('uiMin')) gH.style.setProperty('--ugDockH', h + 'px'); };
+          try { new ResizeObserver(setH).observe(dk); } catch (e) { addEventListener('resize', setH); } setH(); }
+        // the selected segment is one lens that glides (index and count as CSS variables)
+        const gSegs = gQ('#uiOpts .uiSeg');
+        const gLens = () => { for (const s of gSegs) { const b = [...s.querySelectorAll('button')], i = b.findIndex(x => x.classList.contains('on'));
+          if (i < 0) { s.classList.remove('ugThumb'); continue; } s.style.setProperty('--n', b.length); s.style.setProperty('--i', i); if (!s.classList.contains('ugThumb')) s.classList.add('ugThumb'); } };
+        const gMo = new MutationObserver(() => { gTone(); gLens(); });
+        for (const b of gQ('[data-time], [data-weather], #uiOpts .uiSeg button')) gMo.observe(b, { attributes: true, attributeFilter: ['class'] });
+        gTone(); gLens();
+        // desktop: a soft highlight follows the pointer over the glass
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let gx = -999, gy = -999, gq = false; gH.classList.add('ugPtr');
+          addEventListener('pointermove', e => { gx = e.clientX; gy = e.clientY; if (gq) return; gq = true;
+            requestAnimationFrame(() => { gq = false; gH.style.setProperty('--gx', gx + 'px'); gH.style.setProperty('--gy', gy + 'px'); }); }, { passive: true });
+        }
+        // first decision: low memory or data saver -> lite at once; otherwise a 2 s frame probe after the intro (the watchdog keeps watching afterwards)
+        const gNav = navigator, gLow = (gNav.deviceMemory && gNav.deviceMemory <= 2) || (gNav.connection && gNav.connection.saveData);
+        const gWait = f => { const ld = document.getElementById('loading'); if (ld && !ld.classList.contains('done')) { setTimeout(() => gWait(f), 500); return; } setTimeout(f, 3500); };
+        if (!gKnown && gLow) gLite('low');
+        gWait(() => {
+          gH.dataset.ugReady = '1';
+          if (gKnown || gH.classList.contains('ugLite')) return;
+          const gProbe = () => { if (document.hidden) { setTimeout(gProbe, 3000); return; }
+            const t = []; let last = gNow(); const end = last + 2000;
+            const f = now => { t.push(now - last); last = now; if (now < end) requestAnimationFrame(f);
+              else { t.sort((a, b) => a - b); const med = t[Math.floor(t.length / 2)] || 0, p90 = t[Math.floor(t.length * 0.9)] || 0; gH.dataset.ugProbe = med.toFixed(1) + '/' + p90.toFixed(1);
+                if (window.__ugNoAuto) return; if (med > 26 || p90 > 45) gLite('slow'); else { try { localStorage.setItem(GK, 'ok:' + Date.now()); } catch (e) {} } } };
+            requestAnimationFrame(f); };
+          gProbe();
+        });
+      } catch (e) { try { console.warn('ui glass', e); } catch (er) {} }
+    }
     setTimeout(() => showToast(coarse ? 'Tip: double-tap any place to fly there. Try "Walk as a student".' : 'Tip: double-click any place to fly there. Scroll zooms where you point. W A S D glide. Try "Walk as a student".', 8000), 900);
     const NB = 7, birds = [], bp = new Float32Array(NB * 18), birdGeo = new THREE.BufferGeometry(); birdGeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
     const birdMesh = new THREE.Mesh(birdGeo, new THREE.MeshBasicMaterial({ color: 0x2a2f36, side: THREE.DoubleSide })); birdMesh.frustumCulled = false; birdMesh.userData.noHit = true; birdMesh.userData.keep = true; scene.add(birdMesh);
@@ -4908,8 +5245,12 @@
       const clamp = THREE.MathUtils.clamp, sstep = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
       const angD = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a)), rr = (a, b) => a + Math.random() * (b - a);
       const prRM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // ---------- the figure: one skinned mesh (one draw call, one shadow call), one material, one small canvas atlas ----------
-      // Built in her own space: feet at the origin, facing +z, about 1.64 m tall. Her left is +x.
+      // ---------- the figure, built the way the student kit (NAV.studentKit) builds a student: one skinned mesh (one draw call, one shadow call),
+      // one material with vertex colours and one small canvas atlas for the printed saree. The kit's joint layout (body, pelvis, spine, chest, neck, head;
+      // shoulder, elbow, hand; hip, knee, ankle, toes; eyes, brows, nose, jaw, spectacles) and its head, face and hands, plus the bones of the saree:
+      // the drape in front and behind (at the hips and at the knees, moved by the legs every frame) and the free end of the pallu.
+      // Built in her own space at her own size: feet at the origin, facing +z, about 1.61 m to the top of the hair. Her left is +x;
+      // arms[0] and legs[0] are her right side (-x), as in the kit. No legs are drawn above the ankle: the saree hides them, so nothing can poke through it.
       const AW = 512, AH = 512;
       // atlas: rows 0..95 the printed border of the saree, rows 104..343 the printed pallu, a white block (bottom left) for the plain parts
       const atlas = tex(canvas(AW, AH, (g, w, h) => {
@@ -4918,15 +5259,15 @@
           g.fillStyle = c2; g.beginPath(); g.ellipse(-1, 4, 5, 5.5, 0, 0, 7); g.fill(); g.fillStyle = c3; g.beginPath(); g.arc(-1, 4, 2.2, 0, 7); g.fill(); g.restore(); };
         const flower = (x, y, r, c1, c2) => { g.fillStyle = c1; for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; g.beginPath(); g.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, 0, 7); g.fill(); } g.fillStyle = c2; g.beginPath(); g.arc(x, y, r * 0.32, 0, 7); g.fill(); };
         const leaf = (x, y, s, rot, c) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 6 * s, 2.4 * s, 0, 0, 7); g.fill(); g.restore(); };
-        const PINK = '#d8668f', ROSE = '#e9a3b8', BLUE = '#3f78b8', SKY = '#86b4dc', GREEN = '#5d9a62', SAGE = '#9cc59a', MAR = '#a83a5c', GOLD = '#d9b25c';
+        const PINK = '#d8668f', ROSE = '#e9a3b8', BLUE = '#3f78b8', SKY = '#86b4dc', GREEN = '#5d9a62', SAGE = '#9cc59a', MAR = '#b54a68', GOLD = '#d9b25c';
         g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-        // the border (hem): cream ground, a deep rose edge, a row of paisleys with leaves and dots, a thin blue line above
-        g.fillStyle = '#d6c19e'; g.fillRect(0, 0, w, 96);
-        g.fillStyle = MAR; g.fillRect(0, 84, w, 12); g.fillStyle = GOLD; g.fillRect(0, 81, w, 3); g.fillStyle = BLUE; g.fillRect(0, 10, w, 3);
+        // the border (hem): the saree's cream ground, a row of large paisleys and peacock blues with leaves and flowers, a thin rose edge at the hem
+        g.fillStyle = '#e6d0b6'; g.fillRect(0, 0, w, 96);
+        g.fillStyle = MAR; g.fillRect(0, 88, w, 8); g.fillStyle = GOLD; g.fillRect(0, 85, w, 3); g.fillStyle = PINK; g.fillRect(0, 8, w, 2);
         for (let i = 0; i < 8; i++) { const x = 32 + i * 64; paisley(x, 47, 2.0, 0.5 + (i % 2) * 0.3, i % 2 ? BLUE : PINK, i % 2 ? SKY : ROSE, i % 2 ? PINK : BLUE);
           leaf(x - 24, 64, 1.6, -0.6, GREEN); leaf(x + 24, 30, 1.5, 0.7, SAGE); flower(x + 30, 66, 7, i % 2 ? PINK : SKY, GOLD); g.fillStyle = GREEN; g.beginPath(); g.arc(x - 26, 24, 3, 0, 7); g.fill(); }
         // the pallu: a peach-pink ground densely printed with small flowers, paisleys and leaves, and a few blue peacocks (drawn narrow: the body stretches it back)
-        g.fillStyle = '#d4a28c'; g.fillRect(0, 104, w, 240); g.save(); g.beginPath(); g.rect(0, 104, w, 240); g.clip(); g.scale(0.62, 1);
+        g.fillStyle = '#ddb09a'; g.fillRect(0, 104, w, 240); g.save(); g.beginPath(); g.rect(0, 104, w, 240); g.clip(); g.scale(0.62, 1);
         const VW = w / 0.62, ORG = '#df8d5e', PCH = '#e8b49a';
         let sd = 7; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
         const peacock = (x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); for (let k = 0; k < 9; k++) { const a = -2.2 + k * 0.28; g.fillStyle = k % 2 ? GREEN : SKY; g.beginPath(); g.ellipse(Math.cos(a) * 16 - 8, Math.sin(a) * 16 + 6, 5, 3, a, 0, 7); g.fill(); g.fillStyle = BLUE; g.beginPath(); g.arc(Math.cos(a) * 18 - 8, Math.sin(a) * 18 + 6, 1.6, 0, 7); g.fill(); }
@@ -4936,117 +5277,208 @@
           else if (k < 0.72) flower(x, y, 5 + R() * 5, [PINK, ROSE, ORG, MAR][i % 4], GOLD); else leaf(x, y, 0.8 + R() * 0.5, R() * 6, [GREEN, SAGE][i % 2]); }
         for (const [x, y] of [[110, 170], [430, 290], [640, 200], [250, 300], [760, 140]]) peacock(x, y, 1.25);
         g.restore();
+        g.globalAlpha = 0.22; g.fillStyle = '#e2c3a8'; g.fillRect(0, 104, w, 240); g.globalAlpha = 1;   // a soft wash: the print is muted, as on her pallu
         g.fillStyle = '#ffffff'; g.fillRect(0, 480, 40, 32);
       }));
+      atlas.wrapS = THREE.RepeatWrapping;   // the border repeats round the hem
       const UVW = [20 / AW, 1 - 496 / AH];                                     // the white block
       const UB = (u, t) => [u, 1 - (92 - t * 86) / AH];                         // border strip: t = 0 at the hem edge, 1 at the top
       const UP = (u, t) => [u, 1 - (338 - t * 228) / AH];                       // pallu
-      // ---- bones (rest pose = the shape below) ----
-      const BL = [], BN = {};
-      const bone = (name, par, x, y, z) => { const b = new THREE.Bone(); b.name = name; b.position.set(x, y, z); if (par) BN[par].add(b); BN[name] = b; BL.push(b); return BL.length - 1; };
-      const I = {};
-      I.root = bone('root', null, 0, 0, 0); I.pel = bone('pel', 'root', 0, 0.92, 0);
-      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { I['th' + k] = bone('th' + k, 'pel', s * 0.085, -0.06, 0); I['sn' + k] = bone('sn' + k, 'th' + k, 0, -0.39, 0); I['ft' + k] = bone('ft' + k, 'sn' + k, 0, -0.39, 0); }
-      I.sp = bone('sp', 'pel', 0, 0.1, 0); I.ch = bone('ch', 'sp', 0, 0.18, 0); I.nk = bone('nk', 'ch', 0, 0.21, 0); I.hd = bone('hd', 'nk', 0, 0.1, 0);
-      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { I['sh' + k] = bone('sh' + k, 'ch', s * 0.222, 0.115, 0); I['el' + k] = bone('el' + k, 'sh' + k, 0, -0.28, 0); I['ha' + k] = bone('ha' + k, 'el' + k, 0, -0.245, 0); }
-      // ---- geometry accumulator: indexed, smooth normals per part, vertex colours (linear), uv into the atlas, two bones per vertex ----
+      const PI = Math.PI, TAU = PI * 2, lerp = (a, b, t) => a + (b - a) * t, ss = sstep;
+      // her measures (metres, rest pose): hips, knees, ankles, the spine, the shoulders; the head is the kit's head shape placed by hmap()
+      const PM = { hipX: 0.088, hipY: 0.8, th: 0.365, sh: 0.36, ank: 0.075, ballZ: 0.115, ballY: 0.024, pelY: 0.86, spY: 0.96, chY: 1.12, nkY: 1.335, hdY: 1.406, shX: 0.18, shY: 1.3, ua: 0.272, fa: 0.232 };
+      PM.FA = PM.fa + 0.068;
+      const HK = 0.98, HXW = 1.05, HOY = 1.396, hmap = (x, y, z) => [x * HK * HXW, HOY + (y - 1.47) * HK, 0.005 + (z - 0.005) * HK];   // kit head space -> hers (a rounder face)
+      // ---- bones: the kit's order (0 body .. 27 spectacles), then the irises and the saree ----
+      const BL = [], bone = (par, w, pw) => { const b = new THREE.Bone(); b.position.set(w[0] - (pw ? pw[0] : 0), w[1] - (pw ? pw[1] : 0), w[2] - (pw ? pw[2] : 0)); par.add(b); BL.push(b); b.userData.w = w; return b; };
+      const Wp = b => b.userData.w;
+      const pr = new THREE.Group(); pr.userData.keep = true; pr.userData.noHit = true;
+      const bBody = bone(pr, [0, 0, 0]), bPel = bone(bBody, [0, PM.pelY, 0], [0, 0, 0]), bSp = bone(bPel, [0, PM.spY, 0], Wp(bPel)), bCh = bone(bSp, [0, PM.chY, 0], Wp(bSp));
+      const bNk = bone(bCh, [0, PM.nkY, 0], Wp(bCh)), bHd = bone(bNk, [0, PM.hdY, 0], Wp(bNk));
+      const bPallu = bone(bPel, [0.12, 0.79, -0.16], Wp(bPel));
+      const arms = [], elbows = [], hands = [], legs = [], knees = [], ankles = [], toes = [];
+      for (const s of [-1, 1]) {
+        const a = bone(bCh, [s * PM.shX, PM.shY, 0], Wp(bCh)), e = bone(a, [s * PM.shX, PM.shY - PM.ua, 0], Wp(a)), h = bone(e, [s * PM.shX, PM.shY - PM.ua - PM.fa, 0], Wp(e)); arms.push(a); elbows.push(e); hands.push(h);
+        const l = bone(pr, [s * PM.hipX, PM.hipY, 0]), k = bone(l, [s * PM.hipX, PM.hipY - PM.th, 0], Wp(l)), f = bone(k, [s * PM.hipX, PM.ank, 0], Wp(k)), t = bone(f, [s * PM.hipX, PM.ballY, PM.ballZ], Wp(f)); legs.push(l); knees.push(k); ankles.push(f); toes.push(t);
+      }
+      const HD = Wp(bHd), eyes = [-1, 1].map(s => bone(bHd, hmap(s * 0.034, 1.571, 0.1), HD)), brows = [-1, 1].map(s => bone(bHd, hmap(s * 0.035, 1.594, 0.1), HD));
+      const bNose = bone(bHd, hmap(0, 1.553, 0.105), HD), bJaw = bone(bHd, hmap(0, 1.53, 0.02), HD), bGl = bone(bHd, hmap(0, 1.575, 0.1), HD);
+      const irises = [0, 1].map(i => bone(eyes[i], Wp(eyes[i]), Wp(eyes[i])));
+      const KNY = 0.44, skF = bone(bPel, [0, PM.hipY, 0], Wp(bPel)), skFk = bone(skF, [0, KNY, 0], Wp(skF)), skB = bone(bPel, [0, PM.hipY, 0], Wp(bPel)), skBk = bone(skB, [0, KNY, 0], Wp(skB));
+      const I = { body: 0, pel: 1, sp: 2, ch: 3, nk: 4, hd: 5, pallu: 6, arm: [7, 14], el: [8, 15], ha: [9, 16], leg: [10, 17], kn: [11, 18], an: [12, 19], toe: [13, 20],
+        eye: [21, 22], brow: [23, 24], nose: 25, jaw: 26, gl: 27, iris: [28, 29], skF: 30, skFk: 31, skB: 32, skBk: 33 };
+      // ---- geometry accumulator (as the kit's): indexed, smooth normals per part, linear vertex colours, uv into the atlas, up to three bones per vertex ----
       const GP = [], GN = [], GU = [], GC = [], GI = [], GJ = [], GW = [], cc = new THREE.Color();
       const lin = hex => { cc.set(hex).convertSRGBToLinear(); return [cc.r, cc.g, cc.b]; };
-      const part = (geo, o) => {   // o: { c: hex | fn(x,y,z,i)->[r,g,b], uv: fn(i, u, v, x, y, z)->[u,v] | null (white), b: bone index | fn(x,y,z)->[b0, b1, w1] }
-        if (!geo.attributes.normal) geo.computeVertexNormals();
-        const p = geo.attributes.position, n = geo.attributes.normal, u = geo.attributes.uv, base = GP.length / 3, fixedC = typeof o.c === 'function' ? null : lin(o.c);
-        for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); GP.push(x, y, z); GN.push(n.getX(i), n.getY(i), n.getZ(i));
-          const c = fixedC || o.c(x, y, z, i); GC.push(c[0], c[1], c[2]);
-          const t = o.uv ? o.uv(i, u ? u.getX(i) : 0, u ? u.getY(i) : 0, x, y, z) : UVW; GU.push(t[0], t[1]);
-          if (typeof o.b === 'number') { GJ.push(o.b, 0, 0, 0); GW.push(1, 0, 0, 0); } else { const s = o.b(x, y, z); GJ.push(s[0], s[1], 0, 0); GW.push(1 - s[2], s[2], 0, 0); } }
-        const ix = geo.index; if (ix) for (let i = 0; i < ix.count; i++) GI.push(base + ix.getX(i)); else for (let i = 0; i < p.count; i++) GI.push(base + i); };
-      // a lathe of elliptic rings: rows = [y, rx, rz, a0, a1] from top to bottom; angle 0 = front (+z), growing towards her left (+x)
-      const lathe = (rows, seg, disp) => { const pos = [], uv = [], idx = [];
-        rows.forEach((r, j) => { for (let i = 0; i <= seg; i++) { const t = i / seg, th = r[3] + (r[4] - r[3]) * t; let x = Math.sin(th) * r[1], z = Math.cos(th) * r[2], y = r[0];
-          if (disp) { const d = disp(th, y, t, j, i); x += Math.sin(th) * d[0]; z += Math.cos(th) * d[0]; y += d[1] || 0; } pos.push(x, y, z); uv.push(t, 1 - j / (rows.length - 1)); } });
+      let XF = null;   // a point map for the parts being added (the head parts are given in the kit's head space)
+      const part = (geo, o) => {   // o: { c: hex | [r,g,b] | fn(x,y,z,i), k: shade fn, uv: fn(i,u,v,x,y,z) | none (white), b: bone | fn(x,y,z) -> [b0, b1, w1] | [b0, b1, b2, w1, w2] }
+        const p = geo.attributes.position, n = geo.attributes.normal, u = geo.attributes.uv, base = GP.length / 3, fc = typeof o.c === 'function' ? null : Array.isArray(o.c) ? o.c : lin(o.c);
+        for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), col = fc || o.c(x, y, z, i), k = o.k ? o.k(x, y, z, i) : 1;
+          GC.push(col[0] * k, col[1] * k, col[2] * k); const t = o.uv ? o.uv(i, u ? u.getX(i) : 0, u ? u.getY(i) : 0, x, y, z) : UVW; GU.push(t[0], t[1]);
+          if (typeof o.b === 'number') { GJ.push(o.b, 0, 0, 0); GW.push(1, 0, 0, 0); } else { const s = o.b(x, y, z); if (s.length === 3) { GJ.push(s[0], s[1], 0, 0); GW.push(1 - s[2], s[2], 0, 0); } else { GJ.push(s[0], s[1], s[2], 0); GW.push(1 - s[3] - s[4], s[3], s[4], 0); } }
+          const w = XF ? XF(x, y, z) : null; if (w) GP.push(w[0], w[1], w[2]); else GP.push(x, y, z); GN.push(n.getX(i), n.getY(i), n.getZ(i)); }
+        const ix = geo.index; if (ix) for (let i = 0; i < ix.count; i++) GI.push(base + ix.getX(i)); else for (let i = 0; i < p.count; i++) GI.push(base + i);
+        geo.dispose(); };
+      // a lathe of elliptic rings (the kit's): rows [y, rx, rz, a0, a1] from top to bottom; angle 0 = front (+z), growing towards her left (+x);
+      // disp(th, y, t, j) -> radial push (or [push, dy]); ang(t) -> angle for t in 0..1 when a row is a full ring (denser at the front for the pleats)
+      const lathe = (rows, seg, cx, cz, disp, ang) => { cx = cx || 0; cz = cz || 0; const pos = [], uv = [], idx = [];
+        rows.forEach((r, j) => { const a0 = r[3] === undefined ? -PI : r[3], a1 = r[4] === undefined ? PI : r[4];
+          for (let i = 0; i <= seg; i++) { const t = i / seg, th = ang && r[3] === undefined ? ang(t) : a0 + (a1 - a0) * t; let rx = r[1], rz = r[2], dy = 0;
+            if (disp) { const d = disp(th, r[0], t, j); if (typeof d === 'number') { rx += d; rz += d; } else { rx += d[0]; rz += d[0]; dy = d[1] || 0; } }
+            pos.push(cx + Math.sin(th) * rx, r[0] + dy, cz + Math.cos(th) * rz); uv.push(t, rows.length > 1 ? 1 - j / (rows.length - 1) : 0); } });
         for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+        if (rows.every(r => r[3] === undefined)) { const n = g.attributes.normal; for (let j = 0; j < rows.length; j++) { const a = j * (seg + 1), b = a + seg; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } }
+        return g; };
+      const rbox = (w, h, d, r, x, y, z, seg = 3) => { const g = new THREE.BoxGeometry(w, h, d, seg, seg, seg), p = g.attributes.position, n = g.attributes.normal, hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
+        for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), ix = clamp(px, -hx, hx), iy = clamp(py, -hy, hy), iz = clamp(pz, -hz, hz);
+          let nx = px - ix, ny = py - iy, nz = pz - iz; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; p.setXYZ(i, ix + nx * r + x, iy + ny * r + y, iz + nz * r + z); n.setXYZ(i, nx, ny, nz); }
+        return g; };
       const at = (g, x, y, z, rx, ry, rz, sx, sy, sz) => { if (sx) g.scale(sx, sy, sz); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); if (rz) g.rotateZ(rz); g.translate(x, y, z); return g; };
-      const CREAM = 0xcfb894, TEAL = 0x17605d, TEALD = 0x0f4644, SKIN = 0x9c6646, HAIR = 0x17110e, DARK = 0x1c1c1f, GOLDC = 0xd8b04a, SOLE = 0x4a3426, BTN = 0x0f3b3a;
-      const W = [1, 1, 1];
-      // skirt weights: the waist follows the pelvis, the lower front follows the nearer thigh (so the hem swings with each step)
-      const skirtB = (x, y, z) => { const k = 0.6 * sstep((0.8 - y) / 0.72) * clamp(0.35 + 0.65 * z / 0.22, 0, 1); return [I.pel, x >= 0 ? I.thL : I.thR, k * clamp(Math.abs(x) / 0.12, 0.25, 1)]; };
-      // the saree below the blazer: gently flared, a little fuller to her left, soft pleats falling at the front, the hem a little higher at the front
-      const SK = [[1.0, 0.18, 0.14], [0.9, 0.218, 0.168], [0.8, 0.238, 0.186], [0.62, 0.246, 0.194], [0.44, 0.254, 0.202], [0.3, 0.264, 0.21], [0.2, 0.274, 0.218]];
-      const pleat = (th, y) => { const f = clamp(1 - Math.abs(angD(0, th)) / 0.62, 0, 1), fade = sstep((0.86 - y) / 0.4); return 0.011 * fade * f * Math.cos(th * 22) + 0.012 * fade * Math.max(0, Math.sin(th)) ; };
-      const hemY = th => 0.035 + 0.03 * Math.max(0, Math.cos(th));
-      part(lathe(SK.map(r => [r[0], r[1], r[2], -Math.PI, Math.PI]), 40, (th, y) => [pleat(th, y)]), { c: CREAM, b: skirtB });
-      // the printed border: the same surface from y 0.2 down to the hem
-      { const rows = [], N = 4; for (let j = 0; j <= N; j++) { const t = j / N; rows.push([0.2 - t * 0.2, 0.274 + t * 0.018, 0.218 + t * 0.016, -Math.PI, Math.PI]); }
-        part(lathe(rows, 40, (th, y, t, j) => [pleat(th, 0.2 - j / 4 * 0.2), j === 4 ? hemY(th) : j === 3 ? hemY(th) * 0.5 + 0.0125 : 0]), { c: W, b: skirtB, uv: (i, u, v) => UB((u * 3) % 1 * 0.999, v) }); }
-      // ---- the blazer: open at the front in a V (the printed pallu shows between the lapels), hip length, darker lapel edges ----
-      const OPEN = y => y > 1.15 ? 0.36 + (y - 1.15) * 2.0 : y > 0.98 ? 0.1 + (y - 0.98) * 1.5 : 0.1 + (0.98 - y) * 1.1;
-      const BZr = [[1.405, 0.075, 0.065], [1.39, 0.155, 0.095], [1.36, 0.222, 0.124], [1.3, 0.228, 0.152], [1.22, 0.232, 0.178], [1.12, 0.228, 0.186], [1.0, 0.222, 0.176], [0.9, 0.246, 0.192], [0.8, 0.258, 0.204], [0.77, 0.26, 0.206]];
-      const torsoB = (x, y) => y < 0.97 ? [I.pel, I.sp, 0] : y < 1.12 ? [I.sp, I.ch, sstep((y - 0.97) / 0.15)] : [I.ch, I.ch, 0];
-      { const seg = 36; part(lathe(BZr.map(r => { const a = Math.min(OPEN(r[0]), 1.2); return [r[0], r[1], r[2], a, Math.PI * 2 - a]; }), seg, (th, y, t, j, i) => [(i <= 1 || i >= seg - 1) && y > 0.95 ? 0.007 : 0]),
-          { c: (x, y, z, i) => { const col = i % (seg + 1); return lin((col <= 1 || col >= seg - 1) && y > 0.97 ? TEALD : TEAL); }, b: torsoB }); }
-      // the printed pallu behind the opening, from the neck down to the waist
-      { const rows = [[1.415, 0.07, 0.07], [1.385, 0.16, 0.1], [1.34, 0.205, 0.13], [1.28, 0.222, 0.158], [1.2, 0.226, 0.175], [1.1, 0.222, 0.178], [1.0, 0.214, 0.168], [0.955, 0.214, 0.166]].map(r => { const a = Math.min(OPEN(r[0]), 1.2) + 0.08; return [r[0], r[1] * 0.985, r[2] * 0.985, -a, a]; });
-        part(lathe(rows, 10), { c: () => W, uv: (i, u, v, x, y) => UP(clamp(0.36 + x * 1.5, 0.01, 0.99), clamp((y - 0.955) / 0.46, 0, 1)), b: torsoB }); }
-      // below the waist the pallu falls on her right side: its edge runs diagonally from her left hip down to her right thigh; the cream pleats show to the left of it
-      { const rows = [], N = 7, edgeX = y => 0.15 + (y - 0.98) / 1.03, sk = y => { let a = SK[0]; for (const r of SK) if (r[0] >= y) a = r; return a; };
-        for (let j = 0; j <= N; j++) { const y = 0.99 - j * (0.99 - 0.6) / N, r = sk(y), rx = r[1] * 1.035 + 0.004, rz = r[2] * 1.035 + 0.004, ex = edgeX(y), a1 = Math.asin(clamp(ex / rx, -1, 1));
-          rows.push([y, rx, rz, -1.05, Math.max(-1.0, a1)]); }
-        part(lathe(rows, 8, (th, y) => [pleat(th, y) * 0.8]), { c: () => W, uv: (i, u, v, x, y) => UP(clamp(0.45 + x * 1.5, 0.01, 0.99), clamp((y - 0.6) / 0.85, 0.01, 0.99)), b: skirtB });
-        // the pallu's edge: a narrow cream band with a rose line
-        part(lathe(rows.map(r => [r[0], r[1] * 1.004, r[2] * 1.004, r[4] - 0.07, r[4] + 0.005]), 2), { c: (x, y, z, i) => lin(i % 3 === 2 ? 0xb8506e : 0xe6d2b2), b: skirtB }); }
+      const sph = (r, ws, hs) => new THREE.SphereGeometry(r, ws, hs);
+      const prof = (rows, y) => { if (y >= rows[0][0]) return [rows[0][1], rows[0][2]]; for (let j = 1; j < rows.length; j++) if (y >= rows[j][0]) { const a = rows[j - 1], b = rows[j], t = (y - b[0]) / (a[0] - b[0]); return [lerp(b[1], a[1], t), lerp(b[2], a[2], t)]; } const l = rows[rows.length - 1]; return [l[1], l[2]]; };
+      // colours (from the photos): wheatish brown skin, black hair, a teal blazer, a cream saree with a peach printed pallu, a gold bangle, brown sandals
+      const SKIN = lin(0xa86f4c), HAIR = lin(0x17110e), TEAL = lin(0x17625f), TEALD = lin(0x0c3f3d), CREAM = lin(0xe0c8ac), CREAMD = lin(0xb7a088);
+      const GOLDC = 0xd8b04a, DARK = 0x2a2422, SOLE = 0x4a3222, STRAP = 0x6b4630, SINDOOR = 0xb3172a, LIP = 0x8a4136;
+      const sh = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+      // ---- skinning of the body and the saree ----
+      const torsoW = (x, y) => y < 0.92 ? [I.pel, I.pel, 0] : y < 1.02 ? [I.pel, I.sp, ss((y - 0.92) / 0.1)] : y < 1.16 ? [I.sp, I.ch, ss((y - 1.02) / 0.14)] : [I.ch, I.ch, 0];
+      // the drape: below the hips the front of the saree follows the leg that is more forward, the back the one more behind (bones moved each frame),
+      // the part below the knees hangs towards the ankles; the sides stay with the pelvis (the cloth is pulled across, as a saree is)
+      const drapeW = (x, y, z) => { const th = Math.atan2(x, z), c = Math.cos(th), l = ss((0.8 - y) / 0.42), lk = ss((0.5 - y) / 0.22), f = Math.pow(Math.abs(c), 0.7) * l;
+        return c >= 0 ? [I.pel, I.skF, I.skFk, f * (1 - lk), f * lk] : [I.pel, I.skB, I.skBk, f * (1 - lk), f * lk]; };
+      // ---- the saree: a skirt gently flared over full hips, soft pleats falling at the front (a little to her left), the hem a little higher at the front ----
+      const SK = [[1.0, 0.178, 0.142], [0.93, 0.192, 0.15], [0.86, 0.204, 0.157], [0.78, 0.211, 0.162], [0.7, 0.216, 0.167], [0.6, 0.221, 0.172], [0.5, 0.227, 0.177], [0.4, 0.233, 0.183], [0.3, 0.24, 0.189], [0.22, 0.246, 0.194]];
+      const pleat = (th, y) => { const f = clamp(1 - Math.abs(angD(0.14, th)) / 0.75, 0, 1), fade = ss((0.9 - y) / 0.45); return fade * f * (0.0085 * Math.cos((th - 0.14) * 27) + 0.008); };
+      const hemY = th => 0.03 + 0.045 * Math.max(0, Math.cos(th)) ** 2;
+      const angF = t => { const u = t * 2 - 1; return PI * (0.45 * u + 0.55 * u * Math.abs(u)); };   // full rings: denser at the front
+      part(lathe(SK, 56, 0, 0, (th, y) => pleat(th, y), angF), { c: CREAM, b: drapeW, k: (x, y, z) => 1 - 0.07 * ss((0.86 - y) / 0.2) * (0.5 + 0.5 * Math.cos(Math.atan2(x, z) * 27 - 0.14 * 27)) * ss(z / 0.1) });
+      { // the printed border from y 0.22 down to the hem, and a lining inside it (so the inside never shows through the hem)
+        const rows = [], NB = 4; for (let j = 0; j <= NB; j++) { const t = j / NB; rows.push([0.22 - t * 0.22, 0.246 + t * 0.014, 0.194 + t * 0.011]); }
+        const bd = (th, y, t, j) => [pleat(th, y), j === NB ? hemY(th) : 0];
+        part(lathe(rows, 56, 0, 0, bd, angF), { c: [1, 1, 1], b: drapeW, uv: (i, u, v) => UB((angF(u) + PI) / TAU * 3, v) });
+        part(lathe(rows.slice(1).map(r => [r[0], r[1] - 0.003, r[2] - 0.003]).reverse(), 40, 0, 0, (th, y, t, j) => [0, j === 0 ? hemY(th) + 0.002 : 0]), { c: CREAMD, b: drapeW }); }
+      // below the blazer the pallu falls on her right side: its edge runs diagonally from her left hip down to her right thigh; the cream pleats show to the left of it
+      const edgeX = y => 0.11 + (y - 0.99) * 0.78;
+      { const rows = [], NR = 8; for (let j = 0; j <= NR; j++) { const y = 0.99 - j * (0.99 - 0.55) / NR, r = prof(SK, y), rx = r[0] * 1.02 + 0.004, rz = r[1] * 1.02 + 0.004, a1 = Math.asin(clamp(edgeX(y) / rx, -1, 1)); rows.push([y, rx, rz, -1.75, a1]); }
+        part(lathe(rows, 9, 0, 0, (th, y) => pleat(th, y) * 0.7), { c: [1, 1, 1], uv: (i, u, v, x, y) => UP(clamp(0.45 + x * 1.5, 0.01, 0.99), clamp((y - 0.55) / 0.85, 0.01, 0.99)), b: drapeW });
+        part(lathe(rows.map(r => [r[0], r[1] + 0.0015, r[2] + 0.0015, r[4] - 0.075, r[4] + 0.004]), 3, 0, 0, (th, y) => pleat(th, y) * 0.7), { c: (x, y, z, i) => i % 4 === 3 ? lin(0xb8506e) : i % 4 === 2 ? lin(0xd99a8a) : lin(0xead6bc), b: drapeW }); }
+      // the free end of the pallu: over her left shoulder under the blazer, it falls down her back below the blazer to the calves in soft folds,
+      // gathered at the top, a little wider and longer at its outer edge, the printed border at its end; it swings a little behind her
+      { const NR = 9, rows = [], seg = 16, Y0 = 0.82, Y1 = 0.34;
+        for (let j = 0; j <= NR; j++) { const q = j / NR, y = Y0 - q * (Y0 - Y1), r = prof(SK, y), o = 0.011 + 0.02 * q; rows.push([y, r[0] + o, r[1] + o, lerp(2.05, 1.72, q), lerp(2.85, 3.12, q)]); }
+        const fold = (th, y, t, j) => { const q = j / NR; return [0.009 * ss(q / 0.5) * Math.cos(t * PI * 7) + 0.004 * q, j >= NR - 1 ? -0.06 * (1 - t) * (j - NR + 2) / 2 : 0]; };
+        const tw = (x, y, z) => { const d = drapeW(x, y, z), p = ss((0.8 - y) / 0.3) * 0.45; const w1 = (d[3] + d[4]) * 0.75; return [I.pel, I.skB, I.pallu, w1, Math.min(p, 1 - w1)]; };
+        const fk = (x, y, z) => 0.9 + 0.12 * Math.cos(Math.atan2(x, z) * 25);
+        part(lathe(rows.slice(0, NR - 1), seg, 0, 0, fold), { c: [1, 1, 1], k: (x, y, z) => fk(x, y, z) * (1 - 0.15 * ss((0.8 - y) / -0.04)), uv: (i, u, v, x, y) => UP(clamp(0.15 + u * 0.7, 0.01, 0.99), clamp((y - 0.34) / 0.55, 0.01, 0.99)), b: tw });
+        part(lathe(rows.slice(NR - 2), seg, 0, 0, (th, y, t, j) => fold(th, y, t, j + NR - 2)), { c: [1, 1, 1], k: fk, uv: (i, u, v) => UB(u * 1.5, v * 0.85 + 0.1), b: tw });
+        for (const e of [0, 1]) part(lathe(rows.map(r => e ? [r[0], r[1] + 0.001, r[2] + 0.001, r[4] - 0.035, r[4]] : [r[0], r[1] + 0.001, r[2] + 0.001, r[3], r[3] + 0.035]), 1, 0, 0, (th, y, t, j) => [fold(th, y, e, j)[0], fold(th, y, e, j)[1]]),
+          { c: (x, y, z, i) => i % 2 === e ? lin(0xb8506e) : lin(0xe7cdb6), b: tw });
+        part(lathe(rows.slice(NR - 3).map(r => [r[0], r[1] - 0.002, r[2] - 0.002, r[4], r[3]]), 6, 0, 0, (th, y, t, j) => [0, j >= 2 ? -0.06 * t * (j - 1) / 2 : 0]), { c: lin(0xb99682), b: tw }); }   // its back side
+      // ---- the blazer: hip length, the front open (the pallu shows between the lapels), notched lapels, a collar round the back of the neck ----
+      const BLZ = [[1.372, 0.072, 0.066], [1.36, 0.108, 0.079], [1.345, 0.15, 0.095], [1.325, 0.186, 0.107], [1.3, 0.208, 0.117], [1.27, 0.214, 0.127], [1.24, 0.212, 0.134], [1.21, 0.209, 0.142], [1.15, 0.202, 0.146],
+        [1.08, 0.196, 0.143], [1.01, 0.197, 0.146], [0.94, 0.207, 0.157], [0.87, 0.219, 0.168], [0.8, 0.228, 0.178], [0.77, 0.231, 0.182]];
+      const bust = (th, y) => { const f = Math.max(0, Math.cos(th)); return 0.02 * f * f * ss((y - 1.08) / 0.07) * ss((1.29 - y) / 0.08) + 0.012 * f * f * ss((y - 0.86) / 0.06) * ss((1.04 - y) / 0.08) + 0.006 * Math.max(0, -Math.cos(th)) ** 2 * ss((y - 1.12) / 0.06) * ss((1.3 - y) / 0.06); };
+      // half width of the front opening: the roll line of the lapels from the side of the neck down to the break, then the open front edges down to the hem
+      const OPX = y => y >= 1.36 ? 0.064 : y >= 1.13 ? lerp(0.05, 0.064, (y - 1.13) / 0.23) : y >= 1.0 ? lerp(0.066, 0.05, (y - 1.0) / 0.13) : lerp(0.1, 0.066, (y - 0.77) / 0.23);
+      const opA = (y, rx) => Math.asin(clamp(OPX(y) / rx, 0, 1));
+      const bzShade = (x, y, z) => (1 - 0.12 * ss((Math.abs(x) - 0.14) / 0.06) * ss((1.25 - y) / 0.1) * ss((y - 0.95) / 0.05)) * (1 - 0.18 * ss((0.83 - y) / 0.06) * ss(-z / 0.05));
+      { const seg = 40, rows = BLZ.map(r => { const a = opA(r[0], r[1]); return [r[0], r[1], r[2], a, TAU - a]; });
+        part(lathe(rows, seg, 0, 0, (th, y) => bust(th, y)), { c: (x, y, z, i) => { const col = i % (seg + 1); return col === 0 || col === seg ? (y > 1.12 ? TEAL : sh(TEALD, 1.3)) : TEAL; }, k: bzShade, b: torsoW });
+        // the inside of the hem and of the front edges (seen from below or from the side when she walks)
+        part(lathe([[0.83, 0.222, 0.172, opA(0.83, 0.222), TAU - opA(0.83, 0.222)], [0.77, 0.229, 0.18, opA(0.77, 0.229), TAU - opA(0.77, 0.229)]].reverse(), 28), { c: sh(TEALD, 0.8), b: I.pel });
+        for (const s of [-1, 1]) { const r = []; for (const y of [1.1, 1.0, 0.9, 0.8, 0.77]) { const p = prof(BLZ, y), a = opA(y, p[0]) + 0.02; r.push(s > 0 ? [y, p[0] - 0.004, p[1] - 0.004 + bust(0, y) * 0.9, a + 0.16, a] : [y, p[0] - 0.004, p[1] - 0.004 + bust(0, y) * 0.9, -a, -a - 0.16]); }
+          part(lathe(r, 2), { c: sh(TEALD, 0.85), b: torsoW }); } }
+      // lapels: from the roll line outward, widest at the notch, nothing at the break; the outer edge darker so the fold reads
+      for (const s of [-1, 1]) { const rows = [];
+        for (const y of [1.343, 1.33, 1.31, 1.28, 1.25, 1.22, 1.19, 1.16, 1.13]) { const p = prof(BLZ, y), a = opA(y, p[0]), wdt = y > 1.31 ? lerp(0.07, 0.045, (y - 1.31) / 0.033) : 0.07 * ss((y - 1.13) / 0.18), b = Math.asin(clamp((OPX(y) + wdt) / p[0], 0, 1));
+          rows.push(s > 0 ? [y, p[0] + 0.005, p[1] + 0.005, a - 0.005, Math.max(a, b)] : [y, p[0] + 0.005, p[1] + 0.005, -Math.max(a, b), -a + 0.005]); }
+        part(lathe(rows, 3, 0, 0, (th, y) => bust(th, y)), { c: (x, y, z, i) => { const col = i % 4; return col === (s > 0 ? 3 : 0) ? TEALD : col === (s > 0 ? 0 : 3) ? sh(TEAL, 1.12) : sh(TEAL, 1.04); }, b: torsoW }); }
+      // collar: round the back of the neck, standing a little, turning down onto the shoulders
+      { const rows = [[1.408, 0.069, 0.064], [1.385, 0.08, 0.072], [1.36, 0.1, 0.085], [1.348, 0.13, 0.094]].map(r => { const a = Math.asin(clamp(0.058 / r[1], 0, 1)); return [r[0], r[1] + 0.003, r[2] + 0.004, a, TAU - a]; });
+        part(lathe(rows, 22, 0, -0.004), { c: (x, y) => y > 1.4 ? sh(TEALD, 1.25) : TEAL, b: (x, y) => [I.ch, I.nk, ss((y - 1.36) / 0.06) * 0.5] });
+        part(lathe(rows.slice(0, 2).map(r => [r[0], r[1] - 0.004, r[2] - 0.004, r[4], r[3]]), 18, 0, -0.004), { c: sh(TEALD, 0.7), b: (x, y) => [I.ch, I.nk, ss((y - 1.36) / 0.06) * 0.5] }); }
+      // the printed pallu in the opening, from the neck down to the waist (it goes over her left shoulder under the blazer)
+      { const rows = []; for (const y of [1.37, 1.35, 1.32, 1.28, 1.22, 1.16, 1.1, 1.04, 0.98, 0.95]) { const p = prof(BLZ, y), a = Math.min(1.5, opA(y, p[0]) + 0.2); rows.push([y, p[0] * 0.965, p[1] * 0.97, -a, a]); }
+        part(lathe(rows, 10, 0, 0, (th, y) => bust(th, y) * 0.95), { c: [1, 1, 1], uv: (i, u, v, x, y) => UP(clamp(0.36 + x * 1.5, 0.01, 0.99), clamp((y - 0.955) / 0.46, 0, 1)), b: torsoW }); }
       // three buttons on her left front edge, two pocket flaps
-      for (const y of [1.06, 0.99, 0.92]) { const a = OPEN(y) + 0.13, r = 0.222 + (y < 1.0 ? (1.0 - y) * 0.24 : 0); part(at(new THREE.SphereGeometry(0.011, 6, 4), Math.sin(a) * r, y, Math.cos(a) * 0.188 + 0.004, 0, 0, 0, 1, 1, 0.55), { c: BTN, b: torsoB }); }
-      for (const s of [1, -1]) part(at(new THREE.BoxGeometry(0.1, 0.012, 0.01), s * 0.165, 0.86, 0.178, 0, s * 0.62, 0), { c: TEALD, b: I.pel });
-      // ---- neck, head, face, hair, spectacles, earrings, bindi ----
-      part(at(new THREE.CylinderGeometry(0.043, 0.048, 0.12, 10, 1), 0, 1.44, -0.005), { c: SKIN, b: (x, y) => [I.ch, I.nk, sstep((y - 1.4) / 0.06)] });
-      const HY = 1.55, HZ = 0.0;
-      part(at(new THREE.SphereGeometry(0.1, 20, 16), 0, HY, HZ, 0, 0, 0, 0.9, 1.1, 0.98), { c: SKIN, b: I.hd });
-      { // hair: a cap over the top and the back, parted in the middle (a thin line at x = 0 on the top), pulled back to a low bun
-        const g = new THREE.SphereGeometry(0.106, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.6); g.rotateX(-0.42); g.scale(0.92, 1.08, 1.0); g.translate(0, HY + 0.012, HZ - 0.012);
-        part(g, { c: (x, y, z) => (Math.abs(x) < 0.004 && z > -0.02 && y > HY + 0.05) ? lin(0x6a2a22) : lin(HAIR), b: I.hd });
-        part(at(new THREE.SphereGeometry(0.052, 12, 9), 0, HY - 0.06, HZ - 0.1, 0, 0, 0, 1.15, 0.88, 0.8), { c: HAIR, b: I.hd });
-        part(at(new THREE.SphereGeometry(0.06, 12, 8), 0, HY - 0.03, HZ - 0.06, 0, 0, 0, 1.25, 0.9, 0.95), { c: HAIR, b: I.hd }); }
-      for (const s of [1, -1]) {
-        part(at(new THREE.SphereGeometry(0.0085, 6, 5), s * 0.031, HY + 0.008, HZ + 0.088, 0, 0, 0, 1, 0.8, 0.6), { c: 0x120c0a, b: I.hd });                 // eye
-        part(at(new THREE.BoxGeometry(0.03, 0.005, 0.006), s * 0.032, HY + 0.035, HZ + 0.091, 0, 0, s * -0.12), { c: 0x1a120e, b: I.hd });                  // eyebrow
-        part(at(new THREE.TorusGeometry(0.023, 0.0032, 4, 16), s * 0.033, HY + 0.006, HZ + 0.101, 0, 0, 0, 1, 0.78, 1), { c: DARK, b: I.hd });            // spectacle rim
-        part(at(new THREE.BoxGeometry(0.004, 0.004, 0.09), s * 0.058, HY + 0.012, HZ + 0.056, 0, s * 0.18, 0), { c: DARK, b: I.hd });                       // temple
-        part(at(new THREE.SphereGeometry(0.0075, 6, 4), s * 0.091, HY - 0.02, HZ + 0.005), { c: GOLDC, b: I.hd });                                          // earring
+      for (const y of [1.07, 0.995, 0.92]) { const p = prof(BLZ, y), a = opA(y, p[0]) + 0.1; part(at(sph(0.0105, 8, 5), Math.sin(a) * (p[0] + 0.004), y, Math.cos(a) * (p[1] + bust(a, y)) + 0.003, 0, 0, 0, 1, 1, 0.5), { c: 0x0f3b3a, b: torsoW }); }
+      for (const s of [-1, 1]) { const a = s * 0.98, p = prof(BLZ, 0.86); part(at(new THREE.BoxGeometry(0.11, 0.022, 0.008), Math.sin(a) * (p[0] + 0.002), 0.86, Math.cos(a) * (p[1] + 0.002), 0, a, 0), { c: sh(TEAL, 0.92), k: (x, y) => y < 0.852 ? 0.6 : 1, b: I.pel }); }
+      // ---- arms: teal sleeves with a fold at the elbow and a cuff, hands (the kit's), a thin gold bangle on her right wrist, a watch on her left ----
+      for (let k = 0; k < 2; k++) { const s = k ? 1 : -1, cx = s * PM.shX, arm = I.arm[k], el = I.el[k], ha = I.ha[k], yE = PM.shY - PM.ua, yW = yE - PM.fa;
+        const armW = (x, y) => y > yE + 0.085 ? [arm, arm, 0] : y > yE + 0.01 ? [arm, el, ss((yE + 0.085 - y) / 0.075)] : y > yW + 0.03 ? [el, el, 0] : [el, ha, ss((yW + 0.03 - y) / 0.03)];
+        part(at(sph(0.058, 14, 9), cx - s * 0.006, PM.shY - 0.036, -0.004, 0, 0, 0, 1, 0.72, 1.04), { c: TEAL, b: arm });
+        const SL = [[PM.shY + 0.01, 0.058, 0.057], [1.25, 0.057, 0.056], [1.17, 0.053, 0.052], [1.1, 0.05, 0.049], [yE + 0.02, 0.05, 0.049], [yE - 0.01, 0.048, 0.047], [0.95, 0.045, 0.044], [0.89, 0.042, 0.041], [yW + 0.04, 0.04, 0.039], [yW + 0.027, 0.043, 0.042], [yW + 0.018, 0.036, 0.035]];
+        part(lathe(SL, 12, cx, 0), { c: (x, y) => y < yW + 0.03 ? sh(TEALD, 1.25) : TEAL, k: (x, y, z) => 1 - 0.28 * ss(1 - Math.abs(y - yE) / 0.035) * ss(z / 0.03), b: armW });
+        part(at(sph(0.047, 10, 6), cx, yE, -0.003), { c: TEAL, b: el });
+        // the hand, a little smaller than the kit's senior hand
+        XF = (x, y, z) => [cx + (x - cx) * 0.95, yW + (y - 0.855) * 0.95, z * 0.95];
+        part(at(sph(0.025, 8, 5), cx, 0.855, 0), { c: SKIN, b: ha });
+        part(rbox(0.028, 0.085, 0.066, 0.012, cx + s * 0.002, 0.8, 0.008, 2), { c: SKIN, b: ha });
+        part(at(rbox(0.024, 0.07, 0.06, 0.011, 0, -0.035, 0, 2), cx, 0.757, 0.01, 0, 0, -s * 0.22), { c: SKIN, k: () => 0.97, b: ha });
+        part(at(sph(0.011, 6, 5), cx - s * 0.008, 0.792, 0.04, 0.4, 0, 0, 1, 2.4, 1), { c: SKIN, k: () => 0.97, b: ha });
+        XF = null;
+        if (s < 0) part(at(new THREE.TorusGeometry(0.031, 0.0035, 4, 16), cx, yW + 0.012, 0.002, PI / 2), { c: GOLDC, b: el });
+        else { part(at(new THREE.TorusGeometry(0.03, 0.005, 4, 12), cx, yW + 0.016, 0, PI / 2, 0, 0, 1, 1, 0.95), { c: 0x2a2320, b: el });
+          part(rbox(0.008, 0.024, 0.024, 0.003, cx + 0.03, yW + 0.016, 0, 1), { c: 0xd8d4c8, b: el }); }
       }
-      part(at(new THREE.BoxGeometry(0.02, 0.0035, 0.004), 0, HY + 0.012, HZ + 0.103), { c: DARK, b: I.hd });                                               // bridge
-      part(at(new THREE.ConeGeometry(0.012, 0.03, 5), 0, HY - 0.012, HZ + 0.097, Math.PI / 2 - 0.25, 0, 0), { c: 0x9a6240, b: I.hd });                     // nose
-      part(at(new THREE.TorusGeometry(0.014, 0.0026, 4, 8, Math.PI), 0, HY - 0.035, HZ + 0.089, 0, 0, Math.PI, 1, 0.55, 1), { c: 0x7a3a34, b: I.hd });  // a gentle smile
-      part(at(new THREE.CylinderGeometry(0.0055, 0.0055, 0.003, 8), 0, HY + 0.048, HZ + 0.096, Math.PI / 2 - 0.3, 0, 0), { c: 0xb3122a, b: I.hd });      // bindi
-      // ---- arms: teal sleeves with elbows, skin hands, a thin gold bangle on the right wrist, a watch on the left ----
-      for (const [s, k] of [[1, 'L'], [-1, 'R']]) {
-        const sh = I['sh' + k], el = I['el' + k], ha = I['ha' + k], X = s * 0.222, Y = 1.335;
-        part(at(new THREE.SphereGeometry(0.058, 10, 8), X - s * 0.008, Y - 0.004, 0, 0, 0, 0, 1, 0.78, 1), { c: TEAL, b: sh });
-        part(at(new THREE.CylinderGeometry(0.055, 0.047, 0.28, 10, 2), X, Y - 0.14, 0), { c: TEAL, b: (x, y) => [sh, el, sstep((Y - 0.2 - y) / 0.08) * 0.5] });
-        part(at(new THREE.SphereGeometry(0.047, 10, 6), X, Y - 0.28, 0), { c: TEAL, b: el });
-        part(at(new THREE.CylinderGeometry(0.046, 0.04, 0.24, 10, 1), X, Y - 0.28 - 0.12, 0), { c: TEAL, b: el });
-        part(at(new THREE.CylinderGeometry(0.042, 0.042, 0.018, 10, 1), X, Y - 0.515, 0), { c: TEALD, b: el });
-        part(at(new THREE.CylinderGeometry(0.026, 0.028, 0.05, 8, 1), X, Y - 0.545, 0), { c: SKIN, b: ha });
-        part(at(new THREE.SphereGeometry(0.042, 10, 8), X, Y - 0.61, 0.005, 0, 0, 0, 0.55, 1.15, 0.95), { c: SKIN, b: ha });
-        part(at(new THREE.SphereGeometry(0.016, 6, 5), X + s * 0.012, Y - 0.59, 0.03, 0, 0, 0, 0.8, 1.4, 0.8), { c: SKIN, b: ha });
-        if (s < 0) part(at(new THREE.TorusGeometry(0.031, 0.0045, 4, 14), X, Y - 0.548, 0, Math.PI / 2, 0, 0), { c: GOLDC, b: ha });
-        else { part(at(new THREE.TorusGeometry(0.03, 0.0055, 4, 12), X, Y - 0.542, 0, Math.PI / 2, 0, 0), { c: 0x2a2320, b: ha }); part(at(new THREE.BoxGeometry(0.008, 0.024, 0.024), X + 0.03, Y - 0.542, 0), { c: 0xd8d4c8, b: ha }); }
-      }
-      // ---- feet in flat sandals (the toes show under the front of the hem) ----
-      for (const [s, k] of [[1, 'L'], [-1, 'R']]) { const ft = I['ft' + k], X = s * 0.085;
-        part(at(new THREE.BoxGeometry(0.088, 0.022, 0.235), X, 0.011, 0.06), { c: SOLE, b: ft });
-        part(at(new THREE.SphereGeometry(0.05, 10, 6), X, 0.03, 0.07, 0, 0, 0, 0.78, 0.52, 2.0), { c: SKIN, b: ft });
-        part(at(new THREE.BoxGeometry(0.084, 0.012, 0.022), X, 0.05, 0.1), { c: SOLE, b: ft });
-        part(at(new THREE.CylinderGeometry(0.036, 0.04, 0.12, 8, 1), X, 0.1, 0.0), { c: SKIN, b: (x, y) => [ft, I['sn' + k], sstep((y - 0.08) / 0.08)] }); }
+      // ---- feet in flat sandals (the toes show under the front of the hem), a little of the ankle above them ----
+      for (let k = 0; k < 2; k++) { const s = k ? 1 : -1, cx = s * PM.hipX, an = I.an[k], toe = I.toe[k], kn = I.kn[k], sw = (x, y, z) => z < 0.08 ? [an, an, 0] : [an, toe, ss((z - 0.08) / 0.05)];
+        const taper = (g, top) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), t = ss((z - 0.05) / 0.12);
+          p.setX(i, cx + (x - cx) * (1 - 0.2 * t)); if (top && y > 0.02) p.setY(i, 0.02 + (y - 0.02) * (1 - 0.5 * ss(z / 0.14))); } return g; };
+        part(lathe([[0.2, 0.034, 0.034], [0.12, 0.031, 0.032], [0.07, 0.033, 0.036], [0.045, 0.034, 0.04]], 8, cx, -0.006), { c: SKIN, b: (x, y) => [kn, an, ss((0.16 - y) / 0.06)] });
+        part(taper(rbox(0.074, 0.05, 0.232, 0.022, cx, 0.035, 0.052, 2), true), { c: SKIN, k: (x, y, z) => 0.95 + 0.05 * ss((z - 0.1) / 0.05), b: sw });
+        part(taper(rbox(0.088, 0.014, 0.255, 0.006, cx, 0.007, 0.052, 2), false), { c: SOLE, b: sw });
+        part(taper(rbox(0.082, 0.012, 0.028, 0.005, cx, 0.04, 0.125, 1), false), { c: STRAP, b: sw });
+        part(lathe([[0.062, 0.04, 0.043], [0.05, 0.041, 0.044]], 10, cx, -0.008, null), { c: STRAP, b: an }); }
+      // ---- neck, head and face (the kit's head: a rounder face for her), spectacles, ear studs, bindi, hair parted in the middle with sindoor, a low bun ----
+      part(at(new THREE.CylinderGeometry(0.044, 0.05, 0.13, 12, 3, true), 0, 1.395, -0.006), { c: SKIN, k: (x, y, z) => z > 0 ? 0.88 : 0.94, b: (x, y) => y < 1.37 ? [I.ch, I.nk, ss((y - 1.32) / 0.04)] : [I.nk, I.hd, ss((y - 1.39) / 0.03)] });
+      const HEAD0 = [[1.676, 0.012, 0.012], [1.668, 0.045, 0.05], [1.652, 0.07, 0.078], [1.63, 0.084, 0.094], [1.6, 0.092, 0.103], [1.57, 0.094, 0.105], [1.54, 0.091, 0.102], [1.515, 0.084, 0.096], [1.495, 0.074, 0.089], [1.478, 0.06, 0.08], [1.465, 0.042, 0.066], [1.456, 0.02, 0.045], [1.452, 0.004, 0.01]];
+      const RD = 0.55, HZ = 0.008, HEAD = HEAD0.map(r => { const k = RD * ss((1.575 - r[0]) / 0.06) * ss((r[0] - 1.452) / 0.03); return [r[0], r[1] + 0.008 * k, r[2] + 0.004 * k]; });
+      const chin = (th, y) => { const f = Math.max(0, Math.cos(th)); return (1 - 0.7 * RD) * 0.009 * f * f * f * ss((1.51 - y) / 0.04) - 0.004 * f * f * f * f * ss((y - 1.55) / 0.02) * ss((1.62 - y) / 0.02); };
+      const headZ = (x, y) => { const p = prof(HEAD, y), s = clamp(x / p[0], -1, 1), th = Math.asin(s); return HZ + Math.cos(th) * (p[1] + chin(th, y)); };
+      XF = hmap;
+      part(lathe(HEAD, 24, 0, HZ, chin), { c: SKIN, k: (x, y, z) => 1 - 0.06 * ss((1.5 - y) / 0.04) * ss(z / 0.05), b: (x, y) => [I.hd, I.jaw, ss((1.54 - y) / 0.05)] });
+      for (let k = 0; k < 2; k++) { const s = k ? 1 : -1, ex = s * 0.034, ey = 1.571, ez = headZ(ex, ey);
+        part(at(sph(0.02, 8, 6), s * 0.093, 1.556, -0.002, 0, 0, 0, 0.55, 1.5, 1.0), { c: SKIN, k: () => 0.9, b: I.hd });                                    // ear
+        part(at(sph(0.0058, 6, 4), s * 0.098, 1.531, 0.004), { c: GOLDC, b: I.hd });                                                                       // a small gold stud
+        part(at(sph(0.0112, 8, 5), ex, ey, ez - 0.006, 0, 0, 0, 1.25, 0.7, 0.5), { c: 0xefe9e0, b: I.eye[k] });                                            // eye white
+        part(at(new THREE.BoxGeometry(0.027, 0.0028, 0.005), ex, ey + 0.0072, ez - 0.0005, 0, s * 0.25, 0), { c: 0x120c0a, b: I.eye[k] });                // lash line (closes with the eye)
+        part(at(sph(0.0066, 8, 5), ex, ey - 0.0005, ez - 0.0012, 0, 0, 0, 1, 1, 0.45), { c: 0x1a110b, b: I.iris[k] });                                    // iris
+        part(at(new THREE.BoxGeometry(0.031, 0.0048, 0.007), s * 0.035, 1.5945, headZ(s * 0.035, 1.594) - 0.001, 0, s * 0.3, s * -0.1), { c: HAIR, b: I.brow[k] });   // eyebrow
+        part(at(sph(0.0055, 6, 4), s * 0.0088, 1.5445, headZ(s * 0.0088, 1.5445) - 0.002, 0, 0, 0, 1.15, 0.8, 0.8), { c: SKIN, k: () => 0.9, b: I.nose }); }  // nostril wings
+      part(at(sph(0.0108, 8, 6), 0, 1.553, headZ(0, 1.553) - 0.003, -0.3, 0, 0, 0.92, 1.35, 0.95), { c: SKIN, k: () => 0.95, b: I.nose });                  // nose
+      part(at(new THREE.TorusGeometry(0.0145, 0.0026, 4, 10, PI), 0, 1.513, headZ(0, 1.513) - 0.0015, 0, 0, PI, 1, 0.45, 1), { c: 0x6e3129, b: I.jaw });   // a kind smile
+      part(at(sph(0.0105, 8, 4), 0, 1.5045, headZ(0, 1.5045) - 0.0045, 0, 0, 0, 1.3, 0.34, 0.5), { c: LIP, b: I.jaw });                                  // lower lip
+      part(at(new THREE.CylinderGeometry(0.0055, 0.0055, 0.0016, 12), 0, 1.607, headZ(0, 1.607) + 0.0004, PI / 2 - 0.12), { c: SINDOOR, b: I.hd });       // bindi
+      // spectacles: thin dark rims (rounded oblongs), the bridge, the arms back to the ears
+      for (const s of [-1, 1]) { part(at(new THREE.TorusGeometry(0.0228, 0.0019, 4, 18), s * 0.0345, 1.572, headZ(s * 0.0345, 1.572) + 0.009, 0, s * 0.22, 0, 1.1, 0.74, 1), { c: DARK, b: I.gl });
+        part(at(new THREE.BoxGeometry(0.003, 0.003, 0.088), s * 0.091, 1.576, 0.05, 0, s * 0.09, 0), { c: DARK, b: I.gl }); }
+      part(at(new THREE.BoxGeometry(0.017, 0.0028, 0.003), 0, 1.575, headZ(0, 1.575) + 0.0105), { c: DARK, b: I.gl });
+      // hair: a shell over the head down to the hairline (the kit's), parted in the middle and pulled back over the tops of the ears
+      { const seg = 24, R = 9, pos = [], idx = [], hl = th => 1.632 - 0.17 * ss(Math.abs(th) / PI) - 0.022 * ss(1 - Math.abs(Math.abs(th) - 1.5) / 0.45);
+        const tk = (th, y, e) => 0.004 + 0.0075 * e + 0.004 * e * Math.sin(th) ** 2 * ss((1.64 - y) / 0.05) + 0.003 * e * ss((y - 1.6) / 0.05) * Math.max(0, -Math.cos(th));
+        for (let j = 0; j <= R; j++) for (let i = 0; i <= seg; i++) { const th = -PI + TAU * i / seg, tp = 1.676, y0 = hl(th), y = tp - (tp - y0) * Math.pow(j / R, 1.15), p = prof(HEAD, y), e = ss((y - y0) / 0.02), d = tk(th, y, e);
+          if (j === 0) pos.push(0, tp + 0.016, HZ); else pos.push(Math.sin(th) * (p[0] + d), y + 0.004 * e, HZ + Math.cos(th) * (p[1] + d + chin(th, y))); }
+        for (let j = 0; j < R; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        const n = g.attributes.normal; for (let j = 0; j <= R; j++) { const a = j * (seg + 1), b = a + seg; const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); }
+        part(g, { c: HAIR, k: (x, y, z) => (1 + 0.5 * ss((y - 1.655) / 0.025)) * (1 + 0.25 * ss(Math.abs(Math.sin(Math.atan2(x, z - HZ) * 7)) - 0.4)) * (Math.abs(x) < 0.006 && z > 0 && y > 1.63 ? 0.6 : 1), b: I.hd });
+        // sindoor: a thin red line in the parting, from the hairline back over the top
+        const rows = []; for (let j = 6; j >= 0; j--) { const y = 1.633 + j * 0.0065, p = prof(HEAD, y), e = ss((y - 1.632) / 0.02), d = tk(0, y, e) + 0.0012; rows.push([y, p[0] + d, p[1] + d + chin(0, y), -0.035, 0.035]); }
+        part(lathe(rows, 1, 0, HZ, (th, y) => [0, 0.004 * ss((y - 1.632) / 0.02)]), { c: SINDOOR, b: I.hd }); }
+      // a low bun at the nape: a coil of hair, and the hair drawn into it
+      part(at(sph(0.05, 12, 9), 0, 1.495, -0.113, 0, 0, 0, 1.22, 0.92, 0.8), { c: HAIR, k: (x, y, z) => 0.8 + 0.45 * ss(Math.abs(Math.sin(Math.atan2(y - 1.495, x) * 3 + z * 60))), b: I.hd });
+      part(at(sph(0.043, 10, 7), 0, 1.528, -0.1, 0.5, 0, 0, 1.2, 0.85, 0.75), { c: HAIR, k: () => 1.05, b: I.hd });
+      XF = null;
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(GP, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(GN, 3));
       geo.setAttribute('uv', new THREE.Float32BufferAttribute(GU, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(GC, 3));
       geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(GJ, 4)); geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(GW, 4)); geo.setIndex(GI);
       geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.85, 0), 1.15);
-      const prM = new THREE.MeshStandardMaterial({ map: atlas, vertexColors: true, skinning: true, roughness: 0.8, metalness: 0, envMapIntensity: 0.45 });
-      const body = new THREE.SkinnedMesh(geo, prM); body.add(BN.root); body.updateMatrixWorld(true); body.bind(new THREE.Skeleton(BL));
-      body.castShadow = true; body.receiveShadow = true; body.userData.keep = true; body.userData.noHit = true;
-      const pr = new THREE.Group(); pr.add(body); pr.userData.keep = true; pr.userData.noHit = true; studentsG.add(pr);
+      const prM = new THREE.MeshStandardMaterial({ map: atlas, vertexColors: true, skinning: true, roughness: 0.8, metalness: 0, envMapIntensity: 0.4 });
+      const body = new THREE.SkinnedMesh(geo, prM); pr.add(body); pr.updateMatrixWorld(true); body.bind(new THREE.Skeleton(BL));
+      body.castShadow = true; body.receiveShadow = true; body.userData.keep = true; body.userData.noHit = true; studentsG.add(pr);
       // her umbrella for the rain (hidden otherwise): a black canopy on a thin stick, held in her right hand
       const umbM = (() => { const parts = [new THREE.SphereGeometry(0.6, 14, 3, 0, Math.PI * 2, 0, 1.05), new THREE.CylinderGeometry(0.012, 0.012, 1.02, 5), new THREE.CylinderGeometry(0.02, 0.02, 0.13, 6)];
         parts[0].scale(1, 0.5, 1); parts[0].translate(0, 0.86, 0); parts[1].translate(0, 0.47, 0); parts[2].translate(0, -0.02, 0);
@@ -5054,34 +5486,12 @@
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3));
         const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x1b1d24, roughness: 0.5, metalness: 0, envMapIntensity: 0.4, side: THREE.DoubleSide }));
         m.visible = false; m.castShadow = true; m.userData.keep = true; m.userData.noHit = true; pr.add(m); return m; })();
-      // ---------- poses: named joint angles ----------
-      const K = ['py', 'px', 'prx', 'pry', 'prz', 'thLx', 'thLz', 'snLx', 'ftLx', 'thRx', 'thRz', 'snRx', 'ftRx', 'spx', 'spy', 'spz', 'chx', 'chy', 'nkx', 'nky', 'hdx', 'hdy', 'hdz',
-        'shLx', 'shLy', 'shLz', 'elLx', 'elLy', 'haLx', 'haLz', 'shRx', 'shRy', 'shRz', 'elRx', 'elRy', 'haRx', 'haRz'];
-      const mkPose = o => { const p = {}; for (const k of K) p[k] = 0; return Object.assign(p, o); };
-      const POSES = {
-        rest: mkPose({ shLz: 0.1, shRz: -0.1, elLx: -0.12, elRx: -0.12 }),
-        front: mkPose({ shLx: -0.3, shLy: -0.9, shLz: 0.02, elLx: -1.35, shRx: -0.3, shRy: 0.9, shRz: -0.02, elRx: -1.35 }),     // hands clasped in front
-        back: mkPose({ shLx: 0.3, shLy: -2.4, shLz: 0.28, elLx: -1.7, shRx: 0.3, shRy: 2.4, shRz: -0.28, elRx: -1.7, chx: -0.02 })    // hands clasped behind her back
-      };
-      // short actions laid over the standing pose (only the channels they name)
-      const ACTS = {
-        glasses: { d: 2.4, q: { shRx: -0.75, shRz: 0.28, shRy: 0.6, elRx: -2.35, elRy: 0, hdx: 0.05 } },                                  // a hand to her spectacles
-        watch: { d: 2.8, q: { shLx: -0.45, shLz: -0.12, shLy: -0.75, elLx: -1.55, elLy: 0, haLz: -0.5, hdx: 0.4 } },                       // a glance at her watch
-        gesture: { d: 2.6, q: { shRx: -0.8, shRz: -0.22, shRy: 0, elRx: -0.45, elRy: 0, haRz: -0.3 } },                                    // an open hand towards a student
-        nod: { d: 1.2, q: null }                                                                                                       // a small nod
-      };
-      const UMBQ = { shRx: -0.5, shRy: 0.35, shRz: 0.12, elRx: -1.3, elRy: 0, haRx: 0.2, haRz: 0 };   // the right hand holding the umbrella in front of her shoulder
-      const ARMK = { L: ['shLx', 'shLy', 'shLz', 'elLx', 'elLy', 'haLx', 'haLz'], R: ['shRx', 'shRy', 'shRz', 'elRx', 'elRy', 'haRx', 'haRz'] };
-      const cur = mkPose(POSES.rest), stand = mkPose(POSES.rest), out = mkPose(POSES.rest), gait = mkPose(POSES.rest);
-      const B = BN;
-      const applyPose = q => {
-        B.pel.position.set(q.px, 0.92 + q.py, 0); B.pel.rotation.set(q.prx, q.pry, q.prz);
-        B.thL.rotation.set(q.thLx, 0, q.thLz); B.snL.rotation.x = q.snLx; B.ftL.rotation.x = q.ftLx;
-        B.thR.rotation.set(q.thRx, 0, q.thRz); B.snR.rotation.x = q.snRx; B.ftR.rotation.x = q.ftRx;
-        B.sp.rotation.set(q.spx, q.spy, q.spz); B.ch.rotation.set(q.chx, q.chy, 0); B.nk.rotation.set(q.nkx, q.nky, 0); B.hd.rotation.set(q.hdx, q.hdy, q.hdz);
-        B.shL.rotation.set(q.shLx, q.shLy, q.shLz); B.elL.rotation.set(q.elLx, q.elLy, 0); B.haL.rotation.set(q.haLx, 0, q.haLz);
-        B.shR.rotation.set(q.shRx, q.shRy, q.shRz); B.elR.rotation.set(q.elRx, q.elRy, 0); B.haR.rotation.set(q.haRx, 0, q.haRz); };
-      applyPose(cur);
+      // the old names of her joints, for other code that reads NAV.principal.bones (L = her left = +x = the kit's index 1)
+      const BN = { root: bBody, body: bBody, pel: bPel, sp: bSp, ch: bCh, nk: bNk, hd: bHd, thL: legs[1], snL: knees[1], ftL: ankles[1], thR: legs[0], snR: knees[0], ftR: ankles[0],
+        shL: arms[1], elL: elbows[1], haL: hands[1], shR: arms[0], elR: elbows[0], haR: hands[0], toeL: toes[1], toeR: toes[0], pallu: bPallu, skF, skFk, skB, skBk, eyes, irises, brows, nose: bNose, jaw: bJaw, glasses: bGl };
+      // ---------- poses and small actions (what her hands do; the hands go to targets by a two-bone fit, the walk is solved below) ----------
+      const POSES = { rest: { base: 'rest' }, front: { base: 'front' }, back: { base: 'back' } };   // standing: arms hanging, hands clasped in front, hands clasped behind
+      const ACTS = { glasses: { d: 2.4 }, watch: { d: 2.8 }, gesture: { d: 2.6 }, nod: { d: 1.2 } };   // a hand to her spectacles, a glance at her watch, an open hand towards a student, a small nod
 
       // ---------- the places, from the campus expressions ----------
       const CT = { x0: 48 + CL, x1: 70 + CL, z0: 4 + CH, z1: 18 + CH, cz: 11 + CH };                 // basketball court (as in the lv2 block)
@@ -5340,46 +5750,147 @@
         if (P.mode === 'idle') newVisit();
         if (P.sq > 0) P.sq -= dt;
         if (P.mode === 'walk') { walkStep(dt); if (P.yieldT > 9) { if (P.segs[P.gi].from >= 0) abort(); else if (P.sq <= 0) { P.sq = 4; P.sqN = (P.sqN || 0) + 1; P.yieldT = 0; } } } else standStep(dt); };
-      // ---------- the body: the standing pose, the walk, the head ----------
+      // ---------- the body: her walk (the kit's walk solver, slowed for a saree), the stands and gestures (hand targets), the head, the eyes, the drape ----------
       const lookAt = () => {
         if (P.greetV > 0 || (walk.on && Math.hypot(walk.pos.x - P.x, walk.pos.z - P.z) < 3)) return LK.set(walk.pos.x, walk.pos.y + 1.35, walk.pos.z);
         if (P.look > 0) return LKS;
         if (P.mode === 'walk') return P.near && nearD < 2.6 && P.nearP ? LK.copy(P.nearP) : null;
         const st = P.steps[P.si] && P.steps[P.si].stand; if (st && st.room) return LK.set(P.x + Math.sin(P.yaw) * 4, P.y + 1.1, P.z + Math.cos(P.yaw) * 4);
         return P.f ? LK.copy(P.f(P.t)) : null; };
-      const gaitPose = (ph, a, up) => { Object.assign(gait, cur); const s = Math.sin(ph), c = Math.cos(ph), back = P.walkHands === 'back';
-        gait.thLx = -0.3 * s * a - up * 0.55 * Math.max(0, c); gait.thRx = 0.3 * s * a - up * 0.55 * Math.max(0, -c);
-        gait.snLx = 0.42 * Math.max(0, c) * a + up * 0.95 * Math.max(0, c); gait.snRx = 0.42 * Math.max(0, -c) * a + up * 0.95 * Math.max(0, -c);
-        gait.ftLx = -(gait.thLx + gait.snLx) * 0.85; gait.ftRx = -(gait.thRx + gait.snRx) * 0.85; gait.thLz = 0.015; gait.thRz = -0.015;
-        gait.py = -0.011 * Math.cos(2 * ph) * a - 0.006 - up * 0.02; gait.px = -0.012 * c * a; gait.prz = 0.03 * c * a; gait.pry = -0.075 * s * a; gait.prx = 0.015;
-        gait.spx = 0.025; gait.spy = 0; gait.spz = 0; gait.chx = 0.01; gait.chy = 0.055 * s * a; gait.nkx = 0; gait.nky = -0.02 * s * a; gait.hdz = 0;
-        if (!back) { gait.shLx = 0.24 * s * a; gait.shRx = -0.24 * s * a; gait.shLz = 0.14; gait.shRz = -0.14; gait.shLy = gait.shRy = 0; gait.elLx = -0.3 - 0.14 * Math.max(0, -s) * a; gait.elRx = -0.3 - 0.14 * Math.max(0, s) * a;
-          gait.elLy = gait.elRy = 0; gait.haLx = gait.haRx = 0; gait.haLz = 0.1; gait.haRz = -0.1; }
-        if (P.umb > 0.01) for (const k of ARMK.R) gait[k] = cur[k]; };
-      const animate = dt => { const walking = P.mode === 'walk', turning = P.mode === 'turn';
-        Object.assign(stand, walking ? (P.walkHands === 'back' ? POSES.back : POSES.rest) : POSES[P.base]);
-        let hw = 1;   // how much the head follows what she watches (acts that move the head take it over)
-        if (P.act) { const A = ACTS[P.act], e = P.actE, w = sstep(e / 0.45) * sstep((A.d - e) / 0.45);
-          if (A.q) { if (!walking) for (const k in A.q) stand[k] += (A.q[k] - stand[k]) * w; if (A.q.hdx) hw = 1 - w; }
-          else stand.hdx += 0.17 * Math.pow(Math.sin(Math.PI * clamp(e / A.d, 0, 1) * 2), 2); }
-        if (P.umb > 0.001) { const u = sstep(P.umb); for (const k of ARMK.R) stand[k] += (UMBQ[k] - stand[k]) * u; }
-        const tt = P.t + P.wph; stand.chx += 0.012 * Math.sin(tt * 1.7); stand.px += 0.013 * Math.sin(tt * 0.37); stand.prz -= 0.016 * Math.sin(tt * 0.37);
-        stand.snLx += 0.07 * (0.5 + 0.5 * Math.sin(tt * 0.37)); stand.snRx += 0.07 * (0.5 - 0.5 * Math.sin(tt * 0.37)); stand.ftLx = -stand.snLx * 0.6; stand.ftRx = -stand.snRx * 0.6;
-        const k = 1 - Math.exp(-dt * 5); for (const q of K) cur[q] += (stand[q] - cur[q]) * k;
-        P.gw += clamp((walking ? clamp(P.v / 0.4, 0, 1) : turning ? 0.55 : 0) - P.gw, -dt * 2.5, dt * 2.5);
-        if (P.gw > 0.002) { gaitPose(walking ? P.ph : P.turnPh, walking ? 1 : 0.45, walking ? P.stepUp : 0); for (const q of K) out[q] = cur[q] + (gait[q] - cur[q]) * P.gw; } else Object.assign(out, cur);
+      const MX = new THREE.Matrix4(), MI = new THREE.Matrix4(), MH = new THREE.Matrix4(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), QA = new THREE.Quaternion(), QB = new THREE.Quaternion();
+      // two-bone fit (the kit's): point the limb from its pivot at a target in the pivot's parent space and bend the middle joint (knee forward, elbow back)
+      const fit = (top, mid, L1, L2, px, py, pz, tx, ty, tz, arm) => {
+        let vx = tx - px, vy = ty - py, vz = tz - pz, d = Math.hypot(vx, vy, vz) || 1e-6; vx /= d; vy /= d; vz /= d;
+        d = clamp(d, Math.abs(L1 - L2) + 0.04, L1 + L2 - 1e-4);
+        const zr = Math.asin(clamp(vx, -1, 1)), x0 = Math.atan2(-vz, -vy);
+        const k = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)), ph = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+        if (arm) { top.rotation.set(x0 + ph, 0, zr); mid.rotation.set(-k, 0, 0); } else { top.rotation.set(x0 - ph, 0, zr); mid.rotation.set(k, 0, 0); } };
+      const hips = () => { bBody.updateMatrix(); bPel.updateMatrix(); MX.multiplyMatrices(bBody.matrix, bPel.matrix);
+        for (let i = 0; i < 2; i++) { V1.set((i ? 1 : -1) * PM.hipX, PM.hipY - PM.pelY, 0).applyMatrix4(MX); legs[i].position.copy(V1); } };
+      const foot = (i, x, y, z, p, toeOut) => { const l = legs[i]; fit(l, knees[i], PM.th, PM.sh, l.position.x, l.position.y, l.position.z, x, y, z, false);
+        ankles[i].rotation.set(-p - l.rotation.x - knees[i].rotation.x, toeOut || 0, -l.rotation.z * 0.6); toes[i].rotation.set(Math.min(0, p) * 0.9, 0, 0); };
+      // her step for a speed: short steps in a saree (0.44 m at her usual 0.86 m/s); the phase grows by PI per step from the distance she really moved,
+      // and the planted foot moves back exactly as far as she moves forward, so it does not slide
+      const stepW = v => 0.18 + 0.3 * clamp(v, 0, 1.1), BETA = 0.58;
+      const GT = { t: 0, v: 0, turn: 0, gw: 0, ph: 0, lx: null, lz: 0, lyaw: 0, sw: 0, swV: 0, tw: 0, twV: 0, pa: 0, paV: 0, pz: 0, pzV: 0, lv: 0, blink: 2.5, bl: -1, sacT: 1, sx: 0, sy: 0 };
+      const FK = [{ x: 0, z: 0, e: 0 }, { x: 0, z: 0, e: 0 }];
+      let fseed = 12345; const fr = (a, b) => { fseed = (fseed * 16807) % 2147483647; return a + (b - a) * fseed / 2147483647; };   // her own random numbers for blinks and glances (the rounds keep their Math.random stream)
+      const gaitH = (dt, moved, dyaw, up) => {
+        GT.t += dt; GT.v += (moved / Math.max(dt, 1e-3) - GT.v) * Math.min(1, dt * 10); if (GT.v < 0.02 && moved < 1e-4) GT.v *= 0.5;
+        const mv = ss(GT.v / 0.18), turnIn = clamp(Math.abs(dyaw) / Math.max(dt, 1e-3) / 1.7, 0, 1) * (1 - mv);
+        GT.turn += (turnIn - GT.turn) * Math.min(1, dt * 8);
+        const gw = Math.max(mv, GT.turn * 0.8); GT.gw = gw;
+        GT.ph += PI * moved / stepW(GT.v) + Math.abs(dyaw) * 2.0 * (1 - mv);
+        const ph = GT.ph, S = stepW(GT.v) * mv, Ls = 2 * S * BETA, zL = Ls * 0.53, zT = zL - Ls;
+        const lift = 0.07 * clamp(S / 0.42, 0, 1) + 0.05 * GT.turn + 0.12 * up, hs = 0.2, to = 0.4, fx = lerp(0.095, 0.078, gw);
+        const c1 = Math.cos(ph), cm = Math.cos(2 * (ph - BETA * PI)), csw = Math.cos(ph - BETA * PI);
+        // standing: breathing, the weight going slowly from one foot to the other (the other knee eases), the feet a little turned out
+        const idle = 1 - gw, br = Math.sin(GT.t * 1.6), shift = Math.sin(GT.t * 0.42 + P.wph) * 0.02 * idle;
+        const yawP = gw * 0.11 * c1, rollP = -0.06 * gw * csw + 1.7 * shift;
+        const py = PM.pelY - gw * 0.045 + gw * 0.02 * cm + 0.003 * br * idle - 0.01 * Math.abs(shift) / 0.02 * idle;
+        bBody.position.set(0, 0, 0); bBody.rotation.set(0, 0, 0);
+        bPel.position.set(shift - 0.02 * gw * csw, py, 0); bPel.rotation.set(0.02 * gw, yawP, rollP);
+        hips();
+        for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, u = ((ph / TAU + (i ? 0.5 : 0)) % 1 + 1) % 1;
+          let z, y = PM.ank, p;
+          if (u < BETA) { const q = u / BETA; z = zL - Ls * q; p = hs * (1 - ss(q / 0.18)) - to * ss((q - 0.62) / 0.38); }   // heel strike, flat, heel off
+          else { const w = (u - BETA) / (1 - BETA); z = zT + (zL - zT) * ss(w); y += lift * Math.sin(PI * w); p = -to * (1 - ss(w / 0.35)) + 0.2 * ss((w - 0.6) / 0.4); }   // toe off, swing
+          if (p < 0) { y += PM.ballZ * Math.sin(-p) * 0.9; z -= PM.ballZ * (1 - Math.cos(p)); }
+          foot(i, s * fx, lerp(PM.ank, y, gw), lerp(0.035, z, gw), p * gw, s * 0.12 * idle); }
+        // the spine: the shoulders turn against the hips, the chest rolls back so the head stays level
+        bSp.rotation.set(0.012 * gw, -yawP * 0.55, -rollP * 0.55); bCh.rotation.set(0.012 * gw + 0.012 * br * (0.4 + idle), -yawP * 0.65, -rollP * 0.3);
+        bNk.rotation.set(-0.01 * gw, yawP * 0.12, -rollP * 0.1); bHd.rotation.set(-0.012 * gw * cm, yawP * 0.08, -rollP * 0.05);
+        // arms swinging opposite to the legs, a little bend at the elbow, a little out from her sides
+        const A = gw * 0.28;
+        for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, sw = s * c1; FK[i].x = 0.04 * gw - A * sw; FK[i].z = s * (0.135 + 0.012 * gw + 0.005 * br * idle); FK[i].e = 0.24 + 0.1 * gw + 0.26 * Math.max(0, sw) * gw; }
+        return gw; };
+      // where her hands go (her own space, metres): hands clasped in front of her, clasped behind, holding the umbrella; a gesture's hand is worked out each frame
+      const HT = { front: [[-0.015, 0.885, 0.205], [0.02, 0.875, 0.198]], back: [[-0.025, 0.87, -0.205], [0.025, 0.86, -0.21]], umb: [-0.13, 1.13, 0.235] };
+      const ARM = [0, 1].map(() => ({ w: 0, t: new THREE.Vector3(), p: new THREE.Vector3(), tw: 0, hx: 0, hy: 0, hz: 0, d: { w: 0, t: new THREE.Vector3(), p: new THREE.Vector3(1, 0, 0), tw: 0, hx: 0, hy: 0, hz: 0 } }));
+      // a hand target (t), where the elbow points (p), the forearm's twist and the hand's turn: set (want) or blended over what is there (blendTo)
+      const want = (a, w, x, y, z, px, py, pz, tw, hx, hy, hz) => { const d = a.d; d.w = w; d.t.set(x, y, z); d.p.set(px, py, pz); d.tw = tw; d.hx = hx; d.hy = hy; d.hz = hz; };
+      const blendTo = (a, k, x, y, z, px, py, pz, tw, hx, hy, hz) => { const d = a.d; d.w = Math.max(d.w, k); d.t.x += (x - d.t.x) * k; d.t.y += (y - d.t.y) * k; d.t.z += (z - d.t.z) * k;
+        d.p.x += (px - d.p.x) * k; d.p.y += (py - d.p.y) * k; d.p.z += (pz - d.p.z) * k; d.tw += (tw - d.tw) * k; d.hx += (hx - d.hx) * k; d.hy += (hy - d.hy) * k; d.hz += (hz - d.hz) * k; };
+      const MB = new THREE.Matrix4(), XB = new THREE.Vector3(), YB = new THREE.Vector3(), ZB = new THREE.Vector3();
+      const armPose = (i, dt) => { const s = i ? 1 : -1, a = arms[i], e = elbows[i], h = hands[i], A = ARM[i], d = A.d, k = 1 - Math.exp(-dt * 6);
+        if (A.w < 0.01) { A.t.copy(d.t); A.p.copy(d.p); A.tw = d.tw; A.hx = d.hx; A.hy = d.hy; A.hz = d.hz; }
+        A.w += clamp(d.w - A.w, -dt * 2.6, dt * 2.6); A.t.lerp(d.t, k); A.p.lerp(d.p, k); A.tw += (d.tw - A.tw) * k; A.hx += (d.hx - A.hx) * k; A.hy += (d.hy - A.hy) * k; A.hz += (d.hz - A.hz) * k;
+        a.rotation.set(FK[i].x, 0, FK[i].z); const eF = FK[i].e, w = ss(A.w);
+        if (w > 0.001) { QA.copy(a.quaternion); V1.copy(A.t).applyMatrix4(MI); V2.copy(A.p).transformDirection(MI);   // the hand target and the elbow's direction in the chest's space
+          const S = a.position, L1 = PM.ua, L2 = PM.FA; let nx = V1.x - S.x, ny = V1.y - S.y, nz = V1.z - S.z, dd = Math.hypot(nx, ny, nz) || 1e-6; nx /= dd; ny /= dd; nz /= dd; dd = clamp(dd, Math.abs(L1 - L2) + 0.03, L1 + L2 - 1e-4);
+          const ca = (L1 * L1 - L2 * L2 + dd * dd) / (2 * dd), hh = Math.sqrt(Math.max(0, L1 * L1 - ca * ca)), pd = V2.x * nx + V2.y * ny + V2.z * nz;
+          let qx = V2.x - pd * nx, qy = V2.y - pd * ny, qz = V2.z - pd * nz, ql = Math.hypot(qx, qy, qz); if (ql < 1e-4) { qx = s; qy = 0; qz = 0; ql = 1; } qx /= ql; qy /= ql; qz /= ql;
+          // the elbow: on the circle of reach, on the side the elbow should point to; then the upper arm and the bend that put the hand on the target
+          const ux = (nx * ca + qx * hh) / L1, uy = (ny * ca + qy * hh) / L1, uz = (nz * ca + qz * hh) / L1, fx = (nx * dd - nx * ca - qx * hh) / L2, fy = (ny * dd - ny * ca - qy * hh) / L2, fz = (nz * dd - nz * ca - qz * hh) / L2;
+          const dot = clamp(ux * fx + uy * fy + uz * fz, -1, 1); ZB.set(fx - dot * ux, fy - dot * uy, fz - dot * uz); if (ZB.lengthSq() < 1e-8) ZB.set(-qx, -qy, -qz); ZB.normalize();
+          YB.set(-ux, -uy, -uz); XB.crossVectors(YB, ZB); MB.makeBasis(XB, YB, ZB); QB.setFromRotationMatrix(MB); a.quaternion.slerpQuaternions(QA, QB, w);
+          e.rotation.set(-lerp(eF, Math.acos(dot), w), A.tw * w, 0); h.rotation.set(lerp(-0.08, A.hx, w), A.hy * w, lerp(-s * 0.05, A.hz, w)); }
+        else { e.rotation.set(-eF, 0, 0); h.rotation.set(-0.08, 0, -s * 0.05); } };
+      const animate = dt => { const walking = P.mode === 'walk' && !P.hold, turning = P.mode === 'turn' && !P.hold;
+        // how far she moved and turned since the last pose (a jump, after she was far away or held, counts as standing still)
+        let moved = GT.lx === null ? 0 : Math.hypot(P.x - GT.lx, P.z - GT.lz), dyaw = angD(GT.lyaw, P.yaw); if (moved > 0.6) moved = 0; if (Math.abs(dyaw) > 1) dyaw = 0;
+        GT.lx = P.x; GT.lz = P.z; GT.lyaw = P.yaw;
+        const gw = gaitH(dt, moved, dyaw, walking ? P.stepUp : 0); P.gw = gw;
+        // the head: turn to what she watches (eyes first, then the head, the neck and a little of the chest)
+        let hw = 1, hdx = 0, hdy = 0, nod = 0, gl = 0, wa = 0, ge = 0;
+        if (P.act) { const A = ACTS[P.act], e = P.actE, w = ss(e / 0.45) * ss((A.d - e) / 0.45);
+          if (P.act === 'nod') nod = Math.pow(Math.sin(PI * clamp(e / A.d, 0, 1) * 2), 2); else if (!walking) { if (P.act === 'glasses') gl = w; else if (P.act === 'watch') wa = w; else ge = w; } }
+        hw = 1 - Math.max(wa, gl * 0.5); hdx += 0.06 * gl + 0.42 * wa + 0.17 * nod; hdy += 0.2 * wa;
         const t = lookAt(); let hy = 0, hp = walking ? 0.08 : 0.04;
-        if (t) { hy = clamp(angD(P.yaw, Math.atan2(t.x - P.x, t.z - P.z)), -1.2, 1.2); hp = clamp(-Math.atan2(t.y - (P.y + 1.55), Math.max(0.4, Math.hypot(t.x - P.x, t.z - P.z))), -0.35, 0.45); }
+        if (t) { hy = clamp(angD(P.yaw, Math.atan2(t.x - P.x, t.z - P.z)), -1.2, 1.2); hp = clamp(-Math.atan2(t.y - (P.y + 1.5), Math.max(0.4, Math.hypot(t.x - P.x, t.z - P.z))), -0.35, 0.45); }
         const hk = 1 - Math.exp(-dt * 2.4); P.hy += (hy * hw - P.hy) * hk; P.hp += (hp * hw - P.hp) * hk;
-        out.hdy += P.hy * 0.62; out.nky += P.hy * 0.22; out.chy += P.hy * 0.12; out.hdx += P.hp * 0.7; out.nkx += P.hp * 0.3;
-        applyPose(out); };
+        bHd.rotation.y += P.hy * 0.62 + hdy; bNk.rotation.y += P.hy * 0.22; bCh.rotation.y += P.hy * 0.12; bHd.rotation.x += P.hp * 0.7 + hdx; bNk.rotation.x += P.hp * 0.3;
+        if (P.base === 'back' && !walking) bCh.rotation.x -= 0.02;
+        // the eyes lead the head; now and then a blink
+        if ((GT.sacT -= dt) <= 0) { GT.sacT = fr(0.6, 2.2); GT.sx = fr(-0.0012, 0.0012); GT.sy = fr(-0.0008, 0.0008); }
+        const ey = clamp((hy * hw - P.hy) * 0.008, -0.0035, 0.0035) + GT.sx, ep = clamp((hp * hw - P.hp) * -0.006, -0.002, 0.002) - 0.0025 * wa + GT.sy;
+        if ((GT.blink -= dt) <= 0 && GT.bl < 0) { GT.bl = 0; GT.blink = fr(2.2, 5.5); } let lid = 1; if (GT.bl >= 0) { GT.bl += dt; lid = 1 - 0.92 * Math.sin(PI * clamp(GT.bl / 0.16, 0, 1)); if (GT.bl > 0.16) GT.bl = -1; }
+        for (let i = 0; i < 2; i++) { irises[i].position.set(ey, ep, 0); eyes[i].scale.set(1, lid, 1); }
+        const greet = P.greetV > 0 ? ss(Math.min(P.greetV, 2.6 - P.greetV) / 0.4) : 0;
+        brows[0].position.y = brows[1].position.y = Wp(brows[0])[1] - HD[1] + 0.0022 * greet + 0.0012 * nod; bJaw.scale.set(1 + 0.12 * greet, 1, 1);
+        bGl.position.y = Wp(bGl)[1] - HD[1] + 0.0018 * gl * ss((P.actE - 0.8) / 0.4);
+        // the hands: the walk's swing, or a target (clasped in front or behind, the spectacles, the watch, an open hand, the umbrella)
+        bBody.updateMatrix(); bPel.updateMatrix(); bSp.updateMatrix(); bCh.updateMatrix(); MX.multiplyMatrices(bBody.matrix, bPel.matrix).multiply(bSp.matrix).multiply(bCh.matrix); MI.copy(MX).invert();
+        const base = walking ? (P.walkHands === 'back' ? 'back' : 'rest') : (POSES[P.base] ? P.base : 'front');
+        for (let i = 0; i < 2; i++) { const s = i ? 1 : -1, A = ARM[i];
+          if (base === 'front') want(A, 1, HT.front[i][0], HT.front[i][1], HT.front[i][2], s * 0.9, -0.25, -0.35, 0, 0.3, 0, 0);
+          else if (base === 'back') want(A, 1, HT.back[i][0], HT.back[i][1], HT.back[i][2], s * 0.45, -0.35, -0.8, 0, 0.3, 0, 0);
+          else want(A, 0, A.d.t.x, A.d.t.y, A.d.t.z, A.d.p.x, A.d.p.y, A.d.p.z, A.d.tw, A.d.hx, A.d.hy, A.d.hz); }
+        if (P.umb > 0.001) ARM[1].d.w *= 1 - ss(P.umb);   // with the umbrella in her right hand, the left arm hangs relaxed
+        if (gl > 0) { bNk.updateMatrix(); bHd.updateMatrix(); MH.copy(MX).multiply(bNk.matrix).multiply(bHd.matrix); V2.set(-0.012, 0.078, 0.15).applyMatrix4(MH);   // her right hand up to the bridge of her spectacles
+          blendTo(ARM[0], gl, V2.x, V2.y, V2.z, -0.35, -0.9, 0.25, 0, 0.25, 0, 0.3); }
+        if (wa > 0) blendTo(ARM[1], wa, 0.03, 1.1, 0.3, 0.7, -0.7, -0.1, 0, 0, 0, 0);                                 // her left wrist raised in front of her, the watch turned up
+        if (ge > 0) { const dx = (P.nearP ? P.nearP.x : P.x + Math.sin(P.yaw)) - P.x, dz = (P.nearP ? P.nearP.z : P.z + Math.cos(P.yaw)) - P.z, c = Math.cos(P.yaw), sn = Math.sin(P.yaw);
+          const a = clamp(Math.atan2(dx * c - dz * sn, dx * sn + dz * c), -1.1, 0.3);   // towards the student, in front of her or to her right
+          blendTo(ARM[0], ge, -PM.shX + Math.sin(a) * 0.4, 1.02, 0.05 + Math.cos(a) * 0.4, -0.3, -0.9, -0.3, -1.3, -0.2, 0, 0); }
+        if (P.umb > 0.001) blendTo(ARM[0], ss(P.umb), HT.umb[0], HT.umb[1], HT.umb[2], -0.6, -0.8, 0, 0, 0, 0, 0);
+        armPose(0, dt); armPose(1, dt);
+        // the saree: front and back follow the legs (the most forward and the most backward), the part below the knees hangs towards the ankles;
+        // a soft spring swings the whole drape when she starts, stops and turns, and the free end of the pallu swings behind her
+        let fK = 0, fA = 0, bK = 0, bA = 0;
+        for (let i = 0; i < 2; i++) { const lx = legs[i].rotation.x, kx = knees[i].rotation.x, a = Math.atan2(PM.th * Math.sin(lx) + PM.sh * Math.sin(lx + kx), PM.th * Math.cos(lx) + PM.sh * Math.cos(lx + kx));
+          fK = Math.min(fK, lx); fA = Math.min(fA, a); bK = Math.max(bK, lx); bA = Math.max(bA, a); }
+        const acc = clamp((GT.v - GT.lv) / Math.max(dt, 1e-3), -3, 3), yr = clamp(dyaw / Math.max(dt, 1e-3), -3, 3); GT.lv = GT.v;
+        for (let n = Math.ceil(dt / 0.034), h = dt / n, j = 0; j < n; j++) {
+          GT.swV += (-90 * GT.sw - 9 * GT.swV + acc * 0.9) * h; GT.sw += GT.swV * h;
+          GT.twV += (-70 * GT.tw - 8 * GT.twV - yr * 3.5) * h; GT.tw += GT.twV * h;
+          GT.paV += (-45 * (GT.pa - 0.07 * GT.v - 0.03 * gw * Math.cos(2 * GT.ph)) - 5 * GT.paV + acc * 1.4) * h; GT.pa += GT.paV * h;
+          GT.pzV += (-45 * GT.pz - 5 * GT.pzV - yr * 2 + bPel.rotation.z * 25) * h; GT.pz += GT.pzV * h; }
+        GT.sw = clamp(GT.sw, -0.12, 0.12); GT.tw = clamp(GT.tw, -0.15, 0.15); GT.pa = clamp(GT.pa, 0, 0.3); GT.pz = clamp(GT.pz, -0.15, 0.15);
+        // a saree is narrow and pulled across the legs: it moves much less than the legs (the toes of the front foot show under the hem)
+        const f1 = Math.min(fA * 0.48, fK * 0.36), b1 = Math.max(bA * 0.55, bK * 0.4), px = bPel.rotation.x;
+        skF.rotation.set(f1 - px + GT.sw, GT.tw, 0); skFk.rotation.set(clamp((fA * 0.48 - f1) * 0.7, -0.1, 0.1), 0, 0);
+        skB.rotation.set(b1 - px + GT.sw * 0.7, GT.tw, 0); skBk.rotation.set(clamp((bA * 0.55 - b1) * 0.7, -0.1, 0.1) + 0.12 * ss((bA - 0.15) / 0.2), 0, 0);
+        bPallu.rotation.set(GT.pa, 0, GT.pz); };
+      // one still pose (reduced motion; a held pose): stand there long enough for the smoothing to settle, eyes open
+      const settlePose = n => { const f = P.f; P.f = null; for (let i = 0; i < n; i++) animate(0.05); P.f = f; GT.bl = -1; GT.blink = 3; for (const e of eyes) e.scale.set(1, 1, 1); };
       // ---------- the per-frame hook ----------
       let farAcc = 0, scanT = 0; const UV = new THREE.Vector3();
       const PRF = { ms: 0, prof: false, buf: new Float32Array(600), i: 0 };   // (for measuring the cost of this hook)
       NAV.hooks.push(dt => {
         pr.visible = studentsG.visible; if (!pr.visible) return;
-        if (P.hold) { const h = P.hold; P.x = h.x; P.z = h.z; P.y = h.y || 0; P.yaw = h.yaw || 0; pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; const q = typeof h.pose === 'string' ? POSES[h.pose] : h.pose; if (q) { Object.assign(cur, POSES.rest, q); applyPose(cur); } else animate(dt); return; }
-        if (prRM) { if (!P.rm) { P.rm = 1; const nd = NODE.ls; P.x = nd.x; P.z = nd.z; P.y = nd.y; P.yaw = Math.atan2(STAIR_X + 3 - P.x, 16 - P.z); Object.assign(cur, POSES.front); cur.hdy = -0.12; cur.hdx = 0.08; applyPose(cur); pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; } return; }   // reduced motion: a still pose at the top of the front steps
+        if (P.hold) { const h = P.hold; P.x = h.x; P.z = h.z; P.y = h.y || 0; P.yaw = h.yaw || 0; pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; const q = typeof h.pose === 'string' ? POSES[h.pose] : h.pose; if (q) P.base = q.base || 'front'; animate(dt); return; }
+        if (prRM) { if (!P.rm) { P.rm = 1; const nd = NODE.ls; P.x = nd.x; P.z = nd.z; P.y = nd.y; P.yaw = Math.atan2(STAIR_X + 3 - P.x, 16 - P.z); P.base = 'front'; pr.position.set(P.x, P.y, P.z); settlePose(60); bHd.rotation.y -= 0.12; bHd.rotation.x += 0.08; pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw; } return; }   // reduced motion: a still pose at the top of the front steps
         const t0 = PRF.prof ? performance.now() : 0;
         const cd2 = camera.position.distanceToSquared(pr.position), far = cd2 > 70 * 70, vfar = cd2 > 130 * 130;
         farAcc += dt; if (vfar && farAcc < 0.2) return; const st = Math.min(farAcc, 0.25); farAcc = 0;
@@ -5390,7 +5901,7 @@
         { const W = NAV.weather, cov = (P.y > 0.3 && P.z < 0.3 && P.z > -VER - 0.1 && P.x > XS - 1 && P.x < XE) || (P.x < 0 && P.z < 0.3 && P.z > -14.5), want = !!(W && W.rain > 0.5) && !cov;
           P.umb = clamp(P.umb + (want ? st / 1.0 : -st / 0.7), 0, 1); umbM.visible = P.umb > 0.01; }
         if (!far) animate(st);
-        if (umbM.visible) { BN.haR.getWorldPosition(UV); pr.worldToLocal(UV); const u = sstep(P.umb); umbM.position.set(UV.x, UV.y - 0.02, UV.z); umbM.scale.set(Math.max(0.001, u), 1, Math.max(0.001, u)); }
+        if (umbM.visible) { hands[0].updateWorldMatrix(true, false); UV.set(0, -0.068, 0.012).applyMatrix4(hands[0].matrixWorld); pr.worldToLocal(UV); const u = sstep(P.umb); umbM.position.set(UV.x, UV.y + 0.02, UV.z); umbM.scale.set(Math.max(0.001, u), 1, Math.max(0.001, u)); }
         pr.position.set(P.x, P.y, P.z); pr.rotation.y = P.yaw;
         if (PRF.prof) { const d = performance.now() - t0; PRF.ms += (d - PRF.ms) * 0.05; PRF.buf[PRF.i++ % PRF.buf.length] = d; }
       });
