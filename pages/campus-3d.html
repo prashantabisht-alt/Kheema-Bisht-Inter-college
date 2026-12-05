@@ -318,6 +318,50 @@
     #uiDock #views .uiActs #walkBtn { height: 54px; }
   }
   @media (min-width: 600px) and (max-width: 759px) and (min-height: 501px) { #uiDock #views .uiActs #walkBtn .uiLg { display: none; } #uiDock #views .uiActs #walkBtn .uiSm { display: inline; } }
+  /* ===== Fun (job fun): the star chip, the gold action button with its small stop button, the finish card. Same family as the ui job: navy glass, cream text, gold for the action ===== */
+  #funAct[hidden], #funChip[hidden], #funDone[hidden], #funStop[hidden] { display: none !important; }
+  #funAct { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; bottom: calc(118px + var(--u-sb)); width: max-content; display: flex; align-items: center; gap: 8px; }
+  #funBtn { height: 50px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 22px 0 16px; border-radius: 999px;
+    border: 1px solid rgba(255, 230, 140, 0.75); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); font: 700 15px/1 var(--font); white-space: nowrap; cursor: pointer;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(242, 194, 0, 0.22); animation: uiPop 0.35s var(--u-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    -webkit-user-select: none; user-select: none; transition: box-shadow 0.12s var(--u-ease), transform 0.1s var(--u-ease), filter 0.12s; }
+  #funBtn .funI { width: 22px; height: 22px; }
+  #funBtn.funBig { height: 64px; min-width: 140px; padding: 0 26px 0 20px; font-size: 18px; }
+  #funBtn.funNow { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 7px rgba(255, 214, 64, 0.62); filter: brightness(1.08); }
+  #funBtn.funHit, #funBtn:active { transform: scale(0.95); }
+  #funBtn.funWait { filter: saturate(0.4) brightness(0.9); }
+  #funBtn:hover { filter: brightness(1.05); }
+  #funStop { width: 48px; height: 48px; box-sizing: border-box; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer; background: var(--u-glass); color: var(--u-ink);
+    border: 1px solid var(--u-line2); box-shadow: var(--u-shadow); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #funStop .funI { width: 20px; height: 20px; }
+  #funStop:hover { background: rgba(31, 45, 58, 0.92); }
+  #funBtn:focus-visible, #funStop:focus-visible, #funDone button:focus-visible { outline: 2px solid var(--u-gold); outline-offset: 2px; }
+  #funChip { position: fixed; z-index: 8; left: calc(16px + var(--u-sl)); bottom: calc(84px + var(--u-sb)); max-width: calc(100vw - 32px - var(--u-sl) - var(--u-sr)); height: 34px; box-sizing: border-box;
+    display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--u-glass); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: var(--u-shadow);
+    font: 600 13px/1 var(--font); white-space: nowrap; overflow: hidden; pointer-events: none; font-variant-numeric: tabular-nums; }
+  #funChip .funI { width: 17px; height: 17px; color: var(--u-gold); fill: rgba(242, 194, 0, 0.35); }
+  #funChip span { overflow: hidden; text-overflow: ellipsis; }
+  #funChip b { color: var(--u-selink); font-weight: 700; }
+  #funChip em { font-style: normal; color: var(--u-mute); }
+  @media (pointer: coarse) {
+    #funAct { left: auto; right: calc(12px + var(--u-sr)); margin: 0; bottom: calc(134px + var(--u-sb)); }
+    #funChip { bottom: calc(156px + var(--u-sb)); max-width: calc(100vw - 24px - var(--u-sl) - var(--u-sr)); }
+  }
+  #funDone { position: fixed; z-index: 13; left: 0; right: 0; top: 50%; margin: 0 auto; transform: translateY(-50%); width: min(330px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px 18px 16px;
+    border-radius: 22px; background: var(--u-solid); color: var(--u-ink); border: 1px solid var(--u-line2); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7); text-align: center; animation: uiIn 0.3s var(--u-ease); }
+  .funDoneStars { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
+  .funDoneStars .funI { width: 30px; height: 30px; color: var(--u-gold); fill: var(--u-gold); }
+  .funDoneStars .funI:nth-child(2) { width: 40px; height: 40px; margin-top: -8px; }
+  .funDoneT { margin: 0; font: 700 18px/1.3 var(--font); }
+  .funDoneS { margin: 4px 0 14px; font: 500 14px/1.4 var(--font); color: var(--u-mute); }
+  .funDoneRow { display: flex; justify-content: center; gap: 10px; }
+  #funAgain { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.8); cursor: pointer;
+    background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); font: 700 15px/1 var(--font); touch-action: manipulation; }
+  #funAgain .funI { width: 20px; height: 20px; }
+  #funClose { height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--u-line2); background: transparent; color: var(--u-ink); font: 600 14px/1 var(--font); cursor: pointer; touch-action: manipulation; }
+  body.bg #funChip, body.vb #funChip, body.phOpen #funChip, body.bg #funAct, body.vb #funAct, body.phOpen #funAct, body.phOpen #funDone, body.bg #funDone, body.vb #funDone { display: none !important; }
+  body.funDoneOn #toast#toast { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { #funBtn, #funDone { animation: none !important; transition: none !important; } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -5956,6 +6000,411 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         });
         NAV.bb = { get on() { return B.on; }, start, end, step, key, again, shoot, B, ME, AIM, BALLS, SP, W, ideal, refH, refW, team, get state() { return { on: B.on, phase: B.phase, t: B.t, score: B.score, best: B.best, shots: B.shots, makes: B.makes, streak: B.streak, fire: B.fire, spot: B.spot, hasBall: !!ME.ball, run: ME.run, defOn: B.defOn, swish: B.swish, team: team(), amb: TEAM_OK ? A0.step === AMB : null }; } };
       } catch (e) { try { console.warn('bb', e); } catch (er) {} }
+    }
+    { // ===== Fun (job fun): a star hunt over the whole campus, a turn on the nursery trampoline, a turn at the skipping rope, and the school bell by the stage =====
+      // Every place is written with the campus expressions (CL, CW, CH, WZ, BZ, SC, STAIR_X, STP, PL, F2, SX1, SX2, SZ2, window.__home, window.__nb)
+      // or read from the blocks that own the thing (trampoline children: window.__lvPeople, skipping rope: window.__lv2.ACT[3]).
+      // One activity at a time; any game, the dance, the joystick, a walking key, the small stop button or "Stop" walking ends it and gives the student back.
+      try {
+        const fRM = matchMedia('(prefers-reduced-motion: reduce)'), fNB = window.__nb || { lift: 0, sy: 1 }, fH = window.__home, TAU = Math.PI * 2;
+        const fClamp = THREE.MathUtils.clamp, fSm = u => { u = fClamp(u, 0, 1); return u * u * (3 - 2 * u); };
+        const fFlag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; if (m.isMesh || m.isPoints) { m.castShadow = false; m.receiveShadow = false; } }); return o; };
+        const fSfx = n => { try { NAV.sfx && NAV.sfx(n); } catch (e) {} };
+        const fEv = (n, p) => { try { gtag('event', n, p || {}); } catch (e) {} };
+        const fGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+        const fPut = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+        const gameOn = () => !!((NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on) || (NAV.bb && NAV.bb.on) || document.body.classList.contains('bg') || document.body.classList.contains('vb'));
+        const danceOn = () => !!(NAV.dance && NAV.dance.on);
+        const fGlowT = tex(canvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.22, 'rgba(255,255,255,0.7)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
+
+        // ---------------- the interface: one chip (stars, or the score of what you are doing), one gold action button with a small stop button, a finish card ----------------
+        const SVG = (p, extra) => '<svg class="uiI funI" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + (extra || '') + '>' + p + '</svg>';
+        const IC = {
+          star: '<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/>',
+          up: '<path d="M12 19.5V5.5M6.5 11 12 5.5l5.5 5.5"/><path d="M7 21h10"/>',
+          tramp: '<ellipse cx="12" cy="15.5" rx="8.5" ry="2.6"/><path d="M5 17.2 4 21M19 17.2l1 3.8M12 3.5v6.5M9.5 6 12 3.5 14.5 6"/>',
+          rope: '<circle cx="12" cy="5.2" r="1.8"/><path d="M12 7.4v5.4M9.4 9.6h5.2M12 12.8l-2 3.4M12 12.8l2 3.4"/><path d="M4.5 3.5v5M19.5 3.5v5"/><path d="M4.5 8.5c0 12 15 12 15 0"/>',
+          bell: '<path d="M6.5 16.5c1-1.3 1.3-3 1.3-5.2a4.2 4.2 0 0 1 8.4 0c0 2.2.3 3.9 1.3 5.2z"/><path d="M5 16.5h14M10.4 19.2a1.8 1.8 0 0 0 3.2 0M12 4.3V2.8"/>',
+          stop: '<path d="M7 7l10 10M17 7 7 17"/>'
+        };
+        const mk = (tag, id, html) => { const e = document.createElement(tag); if (id) e.id = id; if (html != null) e.innerHTML = html; return e; };
+        const fAct = mk('div', 'funAct'); fAct.hidden = true; fAct.setAttribute('role', 'group');
+        const fStop = mk('button', 'funStop', SVG(IC.stop) + '<span class="uiVh">Stop</span>'); fStop.type = 'button'; fStop.hidden = true; fStop.title = 'Stop';
+        const fBtn = mk('button', 'funBtn'); fBtn.type = 'button';
+        fAct.append(fStop, fBtn);
+        const fChip = mk('div', 'funChip'); fChip.hidden = true; fChip.setAttribute('role', 'status'); fChip.setAttribute('aria-live', 'polite');
+        const fDone = mk('div', 'funDone', '<div class="funDoneStars" aria-hidden="true">' + SVG(IC.star) + SVG(IC.star) + SVG(IC.star) + '</div><p class="funDoneT">You found every star!</p><p class="funDoneS">You know the school now.</p>' +
+          '<div class="funDoneRow"><button type="button" id="funAgain">' + SVG(IC.star) + '<span>Play again</span></button><button type="button" id="funClose">Close</button></div>');
+        fDone.hidden = true; fDone.setAttribute('role', 'dialog'); fDone.setAttribute('aria-label', 'Star hunt finished');
+        document.body.append(fChip, fAct, fDone);
+        const setDone = v => { fDone.hidden = !v; document.body.classList.toggle('funDoneOn', !!v); };
+        let btnKey = '';
+        const setBtn = (key, icon, label, big) => { if (btnKey === key) return; btnKey = key; fBtn.innerHTML = SVG(icon) + '<span>' + label + '</span>'; fBtn.classList.toggle('funBig', !!big); };
+
+        // ---------------- star hunt ----------------
+        // two sets of 10 places a visitor can walk to: [x, floor height to search the ground from, z, the place (for the hint), one short line about it]
+        const H0 = 0.6, VZ = -0.65 * VER, NBF = fNB.lift + PL * fNB.sy;
+        const SETS = [[
+          [-2.2, H0, -10.6, 'the nursery play area', 'This is the nursery play area.'],
+          [STAIR_X + 2.6, 1.6, SZ2 - 2.6, 'the stage', 'Assemblies and functions happen on this stage.'],
+          [STAIR_X - 14, PL + H0, VZ, 'the old building verandah', 'This verandah runs along the classrooms of the old building.'],
+          [STAIR_X, F2 + H0, 1.0, 'the front staircase', 'The front staircase goes up to the upper floor.'],
+          [12.5, H0, 26 + CW, 'the cycle parking', 'This is the cycle parking, under the new building.'],
+          [16, NBF + H0, 23.4 + CW, 'the new building verandah', 'This is the verandah of the new building.'],
+          [fH.FX + 4.5, 0.3 + H0, fH.Z0 + 13, 'the dance class', 'Dance classes happen in this room.'],
+          [-3.8 + 0.55 - 4 * WZ / 59 + 1.7, H0, 14.9 + WZ, 'the water cooler', 'This is the drinking water corner.'],
+          [7.6, H0, 11.6, 'the big tree', 'The big tree gives shade to the grass ground.'],
+          [75.5 + CL - 1.4, H0, -10 + 2.5, 'the volleyball ground', 'Volleyball is played on this ground.']
+        ], [
+          [8.6, H0, -19.6, 'the nursery class yard', 'This yard is next to the nursery class.'],
+          [-4.2, H0, 5.2, 'the main gate', 'This is the main gate of the school.'],
+          [34.8 + 1.2, H0, 15.7 + BZ - 2.6, 'the badminton court', 'Badminton is played on this court.'],
+          [47.3 + CL + 1.6, H0, 11 + CH, 'the basketball court', 'Basketball is played in the courtyard.'],
+          [40.4 + SC, H0, 9.6, 'the flag', 'The flag flies over the courtyard.'],
+          [STAIR_X - 22, F2 + H0, VZ, 'the upper verandah', 'From the upper verandah you can see the courtyard.'],
+          [19.5 - 3.8, H0, 14.5 + CH - 4.2, 'the grass ground', 'The PT class meets on the grass ground.'],
+          [fH.FX + 10, H0, fH.Z3 + 5, 'the garden', 'Banana plants and trees grow in this garden.'],
+          [-2.45, NBF + H0, 19.6 + CW + 4, 'the office stairs', 'These stairs go up to the new building.'],
+          [30, H0, -18.2, 'behind the old building', 'A row of trees grows behind the old building.']
+        ]];
+        const NS = 10, SY = 1.0;
+        let sv = fGet('kbic-fun-stars', null); if (!sv || typeof sv.g !== 'number' || (sv.s !== 0 && sv.s !== 1)) sv = { s: 0, g: 0, d: 0 };
+        // a hunt finished on an earlier visit starts again with the other places
+        let fresh = false; if (sv.d) { sv = { s: 1 - sv.s, g: 0, d: 0 }; fresh = true; fPut('kbic-fun-stars', sv); }
+        const S = { fresh, set: sv.s, got: sv.g, done: !!sv.d, pos: new Float32Array(NS * 3), ready: false, quiet: 0, anim: new Float32Array(NS), hintT: 0, hint: '', hideOnce: false, gone: 0, far: null, gDirty: true, gNight: null };
+        const count = () => { let n = 0; for (let i = 0; i < NS; i++) if (S.got & (1 << i)) n++; return n; };
+        const saveStars = () => fPut('kbic-fun-stars', { s: S.set, g: S.got, d: S.done ? 1 : 0 });
+        // the star: a little 5-point gold star, all 10 in one instanced mesh; the glows in one Points draw call
+        const shp = new THREE.Shape(); for (let k = 0; k < 10; k++) { const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 0.105 : 0.25; if (k) shp.lineTo(Math.cos(a) * r, Math.sin(a) * r); else shp.moveTo(Math.cos(a) * r, Math.sin(a) * r); } shp.closePath();
+        const starG = new THREE.ExtrudeGeometry(shp, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 1, curveSegments: 1 }); starG.translate(0, 0, -0.03); starG.computeVertexNormals();
+        const starM = new THREE.MeshStandardMaterial({ color: 0xf6c21c, emissive: 0x6a4a00, roughness: 0.32, metalness: 0.45, envMapIntensity: 0.9 });
+        const stars = new THREE.InstancedMesh(starG, starM, NS); stars.instanceMatrix.setUsage(THREE.DynamicDrawUsage); stars.frustumCulled = false; scene.add(stars);
+        const gPos = new Float32Array(NS * 3), gCol = new Float32Array(NS * 3), gGeo = new THREE.BufferGeometry();
+        gGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3).setUsage(THREE.DynamicDrawUsage)); gGeo.setAttribute('color', new THREE.BufferAttribute(gCol, 3).setUsage(THREE.DynamicDrawUsage));
+        const glowM = new THREE.PointsMaterial({ size: 1.3, map: fGlowT, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+        const glows = new THREE.Points(gGeo, glowM); glows.frustumCulled = false; scene.add(glows);
+        // the pop: a burst of 36 little sparks (one Points draw call, only while it lasts)
+        const BN = 36, bPos = new Float32Array(BN * 3), bCol = new Float32Array(BN * 3), bVel = new Float32Array(BN * 3), bGeo = new THREE.BufferGeometry();
+        bGeo.setAttribute('position', new THREE.BufferAttribute(bPos, 3).setUsage(THREE.DynamicDrawUsage)); bGeo.setAttribute('color', new THREE.BufferAttribute(bCol, 3).setUsage(THREE.DynamicDrawUsage));
+        const burst = new THREE.Points(bGeo, new THREE.PointsMaterial({ size: 0.34, map: fGlowT, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+        burst.frustumCulled = false; burst.visible = false; scene.add(burst);
+        const BU = { t: 9, x: 0, y: 0, z: 0 };
+        // the finish: confetti around the student (one Points draw call, only for a few seconds)
+        const CN = 160, cPos = new Float32Array(CN * 3), cCol = new Float32Array(CN * 3), cVel = new Float32Array(CN * 3), cGeo = new THREE.BufferGeometry();
+        cGeo.setAttribute('position', new THREE.BufferAttribute(cPos, 3).setUsage(THREE.DynamicDrawUsage)); cGeo.setAttribute('color', new THREE.BufferAttribute(cCol, 3));
+        { const PAL = [[0.95, 0.76, 0.0], [0.86, 0.2, 0.22], [0.2, 0.55, 0.95], [0.25, 0.75, 0.35], [1, 1, 1], [0.95, 0.45, 0.75]]; for (let i = 0; i < CN; i++) { const c = PAL[i % PAL.length]; cCol[i * 3] = c[0]; cCol[i * 3 + 1] = c[1]; cCol[i * 3 + 2] = c[2]; } }
+        const confetti = new THREE.Points(cGeo, new THREE.PointsMaterial({ size: 0.075, vertexColors: true, sizeAttenuation: true }));
+        confetti.frustumCulled = false; confetti.visible = false; scene.add(confetti);
+        const CF = { t: 9 };
+        fFlag(stars); fFlag(glows); fFlag(burst); fFlag(confetti);
+        const DM = new THREE.Object3D();
+        // the stars' heights are found on the walking ground once the walls are known
+        const placeStars = () => { const L = SETS[S.set]; collectSolids();
+          for (let i = 0; i < NS; i++) { const [x, yh, z] = L[i], y = groundAt(x, z, yh); S.pos[i * 3] = x; S.pos[i * 3 + 1] = y + SY; S.pos[i * 3 + 2] = z; S.anim[i] = 0; }
+          S.ready = true; S.gone = 0; S.gDirty = true; S.full = true; };
+        const starText = () => { const n = count(); return n ? '<b>' + n + '</b> / ' + NS + ' stars' : 'Find ' + NS + ' gold stars'; };
+        // pop: sparks + sound + the line about the place
+        function collect(i, quiet) {
+          if (S.got & (1 << i)) return; S.got |= 1 << i; S.anim[i] = 0.0001; S.quiet = 0; S.hint = ''; S.gDirty = true;
+          const n = count(); saveStars();
+          BU.t = 0; BU.x = S.pos[i * 3]; BU.y = S.pos[i * 3 + 1]; BU.z = S.pos[i * 3 + 2]; burst.visible = true;
+          for (let k = 0; k < BN; k++) { const u = Math.random() * 2 - 1, f = Math.random() * TAU, q = Math.sqrt(1 - u * u), sp = 1.6 + Math.random() * 1.6;
+            bVel[k * 3] = q * Math.cos(f) * sp; bVel[k * 3 + 1] = Math.abs(u) * sp * 0.9 + 1.2; bVel[k * 3 + 2] = q * Math.sin(f) * sp; bPos[k * 3] = BU.x; bPos[k * 3 + 1] = BU.y; bPos[k * 3 + 2] = BU.z;
+            const w = k % 3 === 0; bCol[k * 3] = 1; bCol[k * 3 + 1] = w ? 1 : 0.8; bCol[k * 3 + 2] = w ? 0.85 : 0.25; }
+          if (quiet) return;
+          fSfx('point'); fEv('star_found', { count: n });
+          if (n >= NS) finish(); else showToast(SETS[S.set][i][4] + '  (' + n + ' / ' + NS + ')', 4200);
+          chipNow = true;
+        }
+        function finish() {
+          S.done = true; saveStars(); fSfx('win'); fEv('stars_all_found');
+          CF.t = 0; confetti.visible = true; const x = walk.pos.x, y = walk.pos.y, z = walk.pos.z;
+          for (let i = 0; i < CN; i++) { const a = Math.random() * TAU, r = Math.random() * 1.4; cPos[i * 3] = x + Math.cos(a) * r; cPos[i * 3 + 1] = y + 2.6 + Math.random() * 1.6; cPos[i * 3 + 2] = z + Math.sin(a) * r;
+            cVel[i * 3] = Math.cos(a) * (0.6 + Math.random()); cVel[i * 3 + 1] = 2.2 + Math.random() * 2.2; cVel[i * 3 + 2] = Math.sin(a) * (0.6 + Math.random()); }
+          setTimeout(() => { if (walk.on) setDone(true); else showToast('You found every star! You know the school now.', 6000); }, 900);
+        }
+        function playAgain() { setDone(false); S.set = 1 - S.set; S.got = 0; S.done = false; saveStars(); placeStars(); chipNow = true; showToast('New stars are hidden in other places. Happy hunting!', 5000); }
+        $('funAgain').addEventListener('click', playAgain);
+        $('funClose').addEventListener('click', () => { setDone(false); });
+        // no stars in the photo: the photo renders the main view synchronously inside the button's click, so hide them just before and bring them back next frame
+        document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#phBtn'); if (b) { stars.visible = glows.visible = burst.visible = false; S.hideOnce = true; } }, true);
+
+        // ---------------- shared: the student's pose, the stand-off, the timing taps ----------------
+        let ACT = null, lastTap = -1, chipNow = true;
+        const resetPose = () => { AV.body.position.set(0, 0, 0); AV.body.rotation.set(0, 0, 0); for (const a of AV.arms) a.rotation.set(0, 0, 0); for (const l of AV.legs) l.rotation.set(0, 0, 0);
+          avatar.rotation.set(0, walk.yaw, 0); avatar.rotation.order = 'XYZ'; avatar.position.set(walk.pos.x, walk.avY, walk.pos.z); };
+        const freeInput = () => { keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; walk.jump = false; try { $('joyKnob').style.transform = ''; } catch (e) {} };
+        const near2 = (x, z, r) => { const dx = walk.pos.x - x, dz = walk.pos.z - z; return dx * dx + dz * dz < r * r; };
+
+        // ---------------- trampoline (nursery class yard): bounce, tap as you land to go higher, a flip at the top ----------------
+        const kidsT = (window.__lvPeople && window.__lvPeople.AG || []).filter(a => a.kind === 'jump');
+        const TC = kidsT.length ? { x: kidsT.reduce((s, a) => s + a.g.position.x, 0) / kidsT.length, z: kidsT.reduce((s, a) => s + a.g.position.z, 0) / kidsT.length } : { x: 5.6, z: -17.2 };
+        const TL = [0.5, 0.95, 1.5, 2.15, 2.9, 3.7], TMAX = TL.length - 1, TDIP = 0.13, TG = 11;
+        const TB = fGet('kbic-fun-best', {}) || {};
+        const T = { ph: 'off', lvl: 0, q: false, dip: 0, air: 0, Tair: 1, y: 0.65, peak: 0, last: 0, flips: 0, flip: false, phi: 0, leave: false, best: +TB.t || 0, bestF: +TB.f || 0, kid: 0,
+          home: kidsT.map(a => ({ a, x: a.g.position.x, z: a.g.position.z })) };
+        const tWin = () => (T.ph === 'dip') || (T.ph === 'air' && walk.vy < 0 && walk.pos.y - T.y < 0.55);
+        function tLaunch() { const v = Math.sqrt(2 * TG * TL[T.lvl]); walk.grounded = false; walk.vy = v; T.ph = 'air'; T.air = 0; T.Tair = 2 * v / TG; T.flip = T.lvl === TMAX && !fRM.matches; T.peak = 0; }
+        function tStart() {
+          if (ACT || !walk.on || gameOn() || danceOn()) return; collectSolids(); freeInput();
+          T.y = groundAt(TC.x, TC.z, 2.2); if (T.y < 0.3) T.y = 0.65;
+          placeAvatar(TC.x, T.y, TC.z); walk.grounded = true; avatar.rotation.order = 'YXZ';
+          ACT = 'tramp'; T.lvl = 0; T.q = true; T.ph = 'dip'; T.dip = 0; T.flips = 0; T.last = 0; chipNow = true;
+          showToast(coarse ? 'Tap "Jump!" just as you land to bounce higher. At the top you do a flip! Move the circle to get off.' : 'Press Space (or "Jump!") just as you land to bounce higher. At the top you do a flip! Press a walking key to get off.', 6500);
+          fEv('trampoline_start');
+        }
+        function tEnd() { if (ACT !== 'tramp') return; ACT = null; T.ph = 'off'; T.leave = !walk.grounded; resetPose(); chipNow = true; }
+        function tTap() { if (T.ph === 'off') return; if (tWin()) { T.q = true; fBtn.classList.add('funHit'); setTimeout(() => fBtn.classList.remove('funHit'), 160); } }
+        function tStep(dt) {
+          // carried away (a double tap on the picture moves the student): that ends the bounce
+          if (ACT === 'tramp' && !near2(TC.x, TC.z, 1.3)) tEnd();
+          // never drift off the mat in the air (also just after getting off, until the feet are down)
+          if (ACT === 'tramp' || T.leave) { const dx = walk.pos.x - TC.x, dz = walk.pos.z - TC.z, d = Math.hypot(dx, dz), R = ACT === 'tramp' ? 0.6 : 1.1;
+            if (!walk.grounded && d > R) { walk.pos.x = TC.x + dx / d * R; walk.pos.z = TC.z + dz / d * R; }
+            if (T.leave && walk.grounded) T.leave = false; }
+          // the two children make room: they bounce beside you
+          { const want = ACT === 'tramp' ? 1 : 0; T.kid += fClamp(want - T.kid, -dt * 2.5, dt * 2.5);
+            if (T.kid > 0 || T.kidWas) { for (const h of T.home) { const ox = h.x - TC.x, oz = h.z - TC.z, d = Math.hypot(ox, oz) || 1, k = 1 + (0.95 / d - 1) * fSm(T.kid); h.a.g.position.x = TC.x + ox * k; h.a.g.position.z = TC.z + oz * k; } T.kidWas = T.kid > 0; } }
+          if (ACT !== 'tramp') return;
+          const h = walk.pos.y - T.y;
+          if (T.ph === 'air') { T.air += dt; if (h > T.peak) T.peak = h;
+            if (walk.grounded) { T.ph = 'dip'; T.dip = 0; T.last = T.peak; T.phi = 0;
+              if (T.peak > T.best + 0.05) { T.best = T.peak; fPut('kbic-fun-best', Object.assign(fGet('kbic-fun-best', {}) || {}, { t: +T.best.toFixed(2), f: T.bestF })); if (T.best > 1.2) fSfx('point'); }
+              chipNow = true; } }
+          else if (T.ph === 'dip') { T.dip += dt; if (T.dip >= TDIP) { T.lvl = T.q ? Math.min(TMAX, T.lvl + 1) : Math.max(0, T.lvl - 1); T.q = false; tLaunch(); } }
+          // pose: arms up in the air, a little sink into the mat on landing, a front flip at the highest bounce (turning about the waist)
+          const u = T.ph === 'air' ? fClamp(T.air / T.Tair, 0, 1) : 0, up = T.ph === 'air' ? Math.sin(Math.PI * u) : 0;
+          for (let i = 0; i < 2; i++) { const sd = i ? 1 : -1; AV.arms[i].rotation.set(T.ph === 'air' ? -0.6 - 2.2 * up : -0.35, 0, sd * (0.25 + 0.2 * up)); AV.legs[i].rotation.set(T.ph === 'air' ? -0.12 * up : 0.1, 0, sd * 0.05); }
+          AV.body.rotation.set(0, 0, 0); AV.body.position.set(0, 0, 0);
+          let phi = 0; if (T.flip && T.ph === 'air') { phi = TAU * fSm((u - 0.14) / 0.72); if (phi >= TAU - 1e-3 && T.phi < TAU - 1e-3) { T.flips++; if (T.flips > T.bestF) { T.bestF = T.flips; fPut('kbic-fun-best', Object.assign(fGet('kbic-fun-best', {}) || {}, { t: +T.best.toFixed(2), f: T.bestF })); } chipNow = true; }
+            if (phi > 0.2 && phi < TAU - 0.2) { for (let i = 0; i < 2; i++) { AV.legs[i].rotation.x = -1.3; AV.arms[i].rotation.x = -1.0; } } }
+          T.phi = phi;
+          const sink = T.ph === 'dip' ? 0.16 * Math.sin(Math.PI * T.dip / TDIP) : 0, oy = 0.9 * (1 - Math.cos(phi)), oz = -0.9 * Math.sin(phi);
+          avatar.rotation.x = phi; avatar.position.set(walk.pos.x + Math.sin(walk.yaw) * oz, walk.avY + oy - sink, walk.pos.z + Math.cos(walk.yaw) * oz);
+        }
+
+        // ---------------- skipping rope (in front of the stage): the jumper steps aside, you jump as the rope comes round ----------------
+        const L2 = window.__lv2, RA = L2 && L2.ACT && L2.ACT[3], RF = RA && RA.figs, ropeM = RA && RA.extra;
+        const RC = RA ? { x: RA.c.x, z: RA.c.z } : { x: SX2, z: SZ2 + 2.8 };
+        const R = { on: false, ph: 'off', th: 0, thO: 0, w: 1.15, n: 0, best: +TB.r || 0, jt: -1, h: 0, t: 0, gx: RC.x, gz: RC.z, gy: 0.25, gw: 0, orig: RA ? RA.step : null, from: null, yaw: 0, sx: 0, sz: 0 };
+        const RJ = 0.44, RH = 0.3, RGIRL = { x: RC.x - 0.7, z: RC.z - 1.55 }, RASIDE = { x: RC.x + 0.15, z: RC.z + 1.35 };
+        const ropeOK = () => !!(RA && RF && ropeM && RA.on && studentsG.visible && !fRM.matches && R.orig);
+        // the lv2 tick still calls this step (and then writes the figures); while you play it turns the rope with your speed and moves the jumper aside
+        function rStepWrap(dt) {
+          R.orig(dt); R.thO = ropeM.rotation.x;
+          const th = R.th, c = Math.cos(th), s = Math.sin(th);
+          ropeM.rotation.x = ((th % TAU) + TAU) % TAU;
+          for (let k = 0; k < 2; k++) { const f = RF[k]; f.am[2] = -0.71 + 0.22 * c; f.am[3] = 0.12 + 0.15 * s; }
+          const J = RF[2], dx = R.gx - J.x, dz = R.gz - J.z, d = Math.hypot(dx, dz), st = Math.min(d, 1.1 * dt);
+          if (d > 0.02) { J.x += dx / d * st; J.z += dz / d * st; J.yaw = Math.atan2(dx, dz); R.gw += st * 3.6; const sw = Math.sin(R.gw) * 0.5; J.lg[0] = sw; J.lg[1] = 0; J.lg[2] = -sw; J.lg[3] = 0; J.am[0] = -sw * 0.8; J.am[1] = -0.07; J.am[2] = sw * 0.8; J.am[3] = 0.07; J.y = 0.02; }
+          else if (R.ph === 'back') { const up = Math.pow(Math.max(0, c), 3); J.yaw += (0.25 - J.yaw) * Math.min(1, dt * 6); J.y = 0.02 + 0.2 * up; J.lg[0] = J.lg[2] = -0.12 * up; J.lg[1] = J.lg[3] = 0; J.am[0] = J.am[2] = -0.35; J.am[1] = -0.45; J.am[3] = 0.45; }
+          else { J.yaw += (Math.atan2(RC.x - J.x, RC.z - J.z) - J.yaw) * Math.min(1, dt * 6); J.y = 0.02; const cl = ACT === 'rope' && R.ph === 'play' ? Math.max(0, Math.sin(R.t * 9)) : 0;
+            J.lg[0] = J.lg[1] = J.lg[2] = J.lg[3] = 0; J.am[0] = J.am[2] = -0.9 - 0.25 * cl; J.am[1] = 0.25 + 0.3 * cl; J.am[3] = -0.25 - 0.3 * cl; }
+        }
+        function rStart() {
+          if (ACT || !walk.on || gameOn() || danceOn() || !ropeOK()) return; collectSolids(); freeInput();
+          if (!R.on) { R.on = true; R.th = ropeM.rotation.x; RA.step = rStepWrap; }
+          const y = groundAt(RC.x, RC.z, 1.2); placeAvatar(RC.x, y, RC.z); R.yaw = 0; walk.yaw = 0; avatar.rotation.set(0, 0, 0);
+          ACT = 'rope'; R.ph = 'ready'; R.t = 0; R.n = 0; R.jt = -1; R.h = 0; R.w = 0.8; R.gx = RGIRL.x; R.gz = RGIRL.z; chipNow = true;
+          // look at the rope from the side, from the open courtyard
+          const head = new THREE.Vector3(RC.x, y + EYE, RC.z), cp = new THREE.Vector3(RC.x - 3.3, y + EYE + 0.35, RC.z + 3.3);
+          anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: cp }, t0: performance.now(), dur: 900, arc: 0 };
+          showToast(coarse ? 'Tap "Jump!" each time the rope comes down to your feet.' : 'Press Space (or "Jump!") each time the rope comes down to your feet.', 5000);
+          fEv('rope_start');
+        }
+        function rEnd(stepAside) { if (ACT !== 'rope') return; if (stepAside && near2(RC.x, RC.z, 0.6)) { R.ph = 'aside'; R.t = 0; R.sx = walk.pos.x; R.sz = walk.pos.z; return; } ACT = null; R.ph = 'back'; resetPose(); chipNow = true; }
+        function rTap() { if (ACT === 'rope' && (R.ph === 'play' || R.ph === 'ready') && R.jt < 0) { R.jt = 0; fBtn.classList.add('funHit'); setTimeout(() => fBtn.classList.remove('funHit'), 160); } }
+        function rStep(dt) {
+          if (!R.on) return;
+          if (ACT === 'rope') {
+            R.t += dt; const th0 = R.th;
+            if (R.ph === 'ready' || R.ph === 'play') R.th += TAU * R.w * dt;
+            if (R.jt >= 0) { R.jt += dt; const u = R.jt / RJ; if (u >= 1) { R.jt = -1; R.h = 0; } else R.h = 4 * RH * u * (1 - u); }
+            if (R.ph === 'ready' && R.t > 1.5) { R.ph = 'play'; chipNow = true; }
+            else if (R.ph === 'play' && Math.floor(R.th / TAU) > Math.floor(th0 / TAU)) {
+              if (R.h > 0.06) { R.n++; R.w = Math.min(1.5, 0.8 + 0.03 * R.n); fSfx('click'); if (R.n > R.best) { R.best = R.n; fPut('kbic-fun-best', Object.assign(fGet('kbic-fun-best', {}) || {}, { r: R.best })); } chipNow = true; }
+              else { R.ph = 'out'; R.t = 0; R.th = Math.floor(R.th / TAU) * TAU; fSfx('land'); chipNow = true;
+                showToast(R.n ? R.n + (R.n === 1 ? ' jump!' : ' jumps!') + ' Best ' + R.best + '. Tap "Take a turn" to go again.' : 'The rope caught your feet. Jump just as it comes down. Try again!', 4500); } }
+            else if (R.ph === 'out' && R.t > 1.1) { R.ph = 'aside'; R.t = 0; R.sx = walk.pos.x; R.sz = walk.pos.z; }
+            else if (R.ph === 'aside') { const u = fSm(R.t / 0.6); walk.pos.x = R.sx + (RASIDE.x - R.sx) * u; walk.pos.z = R.sz + (RASIDE.z - R.sz) * u;
+              if (R.t >= 0.6) { walk.yaw = Math.PI; ACT = null; R.ph = 'back'; resetPose(); chipNow = true; } }
+            // a double tap on the picture would carry the student away: bring them back to the rope
+            if (ACT === 'rope' && R.ph !== 'aside' && !near2(RC.x, RC.z, 0.3)) placeAvatar(RC.x, walk.pos.y, RC.z);
+            if (ACT === 'rope') {
+              walk.yaw = R.yaw; const k = R.h / RH, out = R.ph === 'out' ? fSm(R.t / 0.25) * (1 - fSm((R.t - 0.8) / 0.3)) : 0;
+              for (let i = 0; i < 2; i++) { const sd = i ? 1 : -1; AV.arms[i].rotation.set(-0.3 - 0.6 * out, 0, sd * (0.4 + 0.2 * k)); AV.legs[i].rotation.set(-0.35 * k + (i ? 0.3 : -0.2) * out, 0, sd * 0.04); }
+              AV.body.rotation.set(0.3 * out, 0, 0); AV.body.position.set(0, 0, 0);
+              avatar.rotation.y = R.yaw; avatar.position.set(walk.pos.x, walk.avY + R.h, walk.pos.z);
+            }
+          } else if (R.ph === 'back') {
+            // give the rope back to the girls: the jumper walks in (once you are clear), the rope slides into their own beat, then their step runs alone again
+            const clear = !walk.on || !near2(RC.x, RC.z, 0.85);
+            if (clear) { R.gx = RC.x; R.gz = RC.z; }
+            R.w += (1.15 - R.w) * Math.min(1, dt * 2); let d = R.thO - (((R.th % TAU) + TAU) % TAU); d = Math.atan2(Math.sin(d), Math.cos(d));
+            R.th += TAU * R.w * dt + fClamp(d, -1.2 * dt, 1.2 * dt);
+            const J = RF[2]; if (clear && Math.hypot(J.x - RC.x, J.z - RC.z) < 0.03 && Math.abs(d) < 0.05) { J.x = RC.x; J.z = RC.z; RA.step = R.orig; R.on = false; R.ph = 'off'; }
+          }
+        }
+        // if the scene is switched off while you play (night, Students off), the lv2 tick stops calling the step: give it back at once
+        const rDrop = () => { if (R.on) { RA.step = R.orig; R.on = false; const J = RF[2]; J.x = RC.x; J.z = RC.z; } if (ACT === 'rope') { ACT = null; resetPose(); } R.ph = 'off'; chipNow = true; };
+
+        // ---------------- the school bell (a hand-rung bell on a little frame at the west end of the stage) ----------------
+        const BL = { x: SX1 - 1.25, z: SZ2 - 0.9 }, BELL = { t: 9, cd: 0, look: 0 };
+        const bellG = new THREE.Group(); bellG.position.set(BL.x, 0, BL.z); scene.add(bellG);
+        const bellPiv = new THREE.Group(); bellPiv.position.y = 2.05; bellG.add(bellPiv);
+        // 3 draw calls (+1 shadow): the frame, the brass bell with its clapper, the yoke with the pull rope; each merged into one mesh with vertex colours
+        { const col = new THREE.Color(), part = (g, x, y, z, hex) => { g = g.index ? g.toNonIndexed() : g; g.translate(x, y, z); col.set(hex).convertSRGBToLinear(); const n = g.attributes.position.count, c = new Float32Array(n * 3); for (let k = 0; k < n; k++) { c[k * 3] = col.r; c[k * 3 + 1] = col.g; c[k * 3 + 2] = col.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); return g; };
+          const join = list => { const P = [], Nn = [], C = []; for (const g of list) { P.push(...g.attributes.position.array); Nn.push(...g.attributes.normal.array); C.push(...g.attributes.color.array); }
+            const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return o; };
+          const WOOD = 0x6b4423, vc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), brass = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.75, envMapIntensity: 1.0, side: THREE.DoubleSide });
+          const frame = new THREE.Mesh(join([part(new THREE.BoxGeometry(0.09, 2.3, 0.09), -0.45, 1.15, 0, WOOD), part(new THREE.BoxGeometry(0.09, 2.3, 0.09), 0.45, 1.15, 0, WOOD), part(new THREE.BoxGeometry(1.08, 0.1, 0.12), 0, 2.3, 0, WOOD), part(new THREE.BoxGeometry(1.2, 0.08, 0.36), 0, 0.04, 0, WOOD)]), vc);
+          bellG.add(frame);
+          const prof = [[0.02, 0], [0.07, -0.02], [0.1, -0.08], [0.12, -0.2], [0.15, -0.3], [0.2, -0.36], [0.215, -0.39], [0.2, -0.4]].map(([r, y]) => new THREE.Vector2(r, y));
+          bellPiv.add(new THREE.Mesh(join([part(new THREE.LatheGeometry(prof, 18), 0, -0.18, 0, 0xc9a13b), part(new THREE.SphereGeometry(0.05, 10, 8), 0, -0.56, 0, 0xc9a13b)]), brass));
+          bellPiv.add(new THREE.Mesh(join([part(new THREE.BoxGeometry(0.08, 0.2, 0.08), 0, -0.1, 0, WOOD), part(new THREE.CylinderGeometry(0.012, 0.012, 0.95, 5), 0, -1.05, 0, 0xd8cfb8)]), vc));
+          fFlag(bellG); frame.castShadow = true; }
+        const BSTAND = { x: BL.x, z: BL.z + 0.55 }; const BLV = new THREE.Vector3(BL.x, 1.2, BL.z);
+        const bellOK = () => BELL.cd <= 0;
+        function bRing() {
+          if (!walk.on || gameOn() || danceOn() || (ACT && ACT !== 'bell') || !bellOK()) return; freeInput();
+          placeAvatar(BSTAND.x, groundAt(BSTAND.x, BSTAND.z, 1.2), BSTAND.z); walk.yaw = Math.PI; avatar.rotation.set(0, Math.PI, 0);
+          ACT = 'bell'; BELL.t = 0; BELL.cd = 3.4; fSfx('bell'); fEv('bell_ring');
+          // the students nearby stop and look at the bell
+          for (const w of wanderers) { const p = w.g.position; if (Math.abs(p.y) < 1.5 && Math.hypot(p.x - BL.x, p.z - BL.z) < 22) { w.wait = Math.max(w.wait, 3 + Math.random()); w.funLook = 3.2; w.sw = 0; } }
+        }
+        function bStep(dt) {
+          BELL.cd -= dt; BELL.t += dt; const bv = camera.position.distanceToSquared(BLV) < 6400; if (bellG.visible !== bv) bellG.visible = bv;
+          const t = BELL.t, sw = t < 4 ? 0.42 * Math.exp(-t * 0.7) * Math.sin(t * TAU / 0.85) : 0; bellPiv.rotation.x = sw;
+          for (const w of wanderers) if (w.funLook > 0) { w.funLook -= dt; const p = w.g.position; let dy = Math.atan2(BL.x - p.x, BL.z - p.z) - w.g.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); w.g.rotation.y += dy * Math.min(1, dt * 5); }
+          if (ACT !== 'bell') return;
+          const pull = t < 2.55 ? Math.abs(Math.sin(t * Math.PI / 0.85)) : 0;
+          AV.arms[1].rotation.set(-2.5 + 1.0 * pull, 0, 0.1); AV.arms[0].rotation.set(-0.2, 0, -0.1); AV.legs[0].rotation.set(0, 0, 0); AV.legs[1].rotation.set(0, 0, 0); AV.body.rotation.set(0.05 * pull, 0, 0);
+          if (t > 2.7) { ACT = null; resetPose(); chipNow = true; }
+        }
+
+        // ---------------- input: the gold button, Space / Enter while you play ----------------
+        let fPD = 0;
+        const tapNow = () => { lastTap = performance.now(); if (ACT === 'tramp') tTap(); else if (ACT === 'rope') rTap(); };
+        fBtn.addEventListener('pointerdown', e => { if (ACT === 'tramp' || (ACT === 'rope' && R.ph !== 'out' && R.ph !== 'aside')) { e.preventDefault(); fPD = performance.now(); tapNow(); } });
+        fBtn.addEventListener('click', () => {
+          if (performance.now() - fPD < 700) return;
+          if (ACT === 'tramp' || ACT === 'rope') { if (performance.now() - lastTap > 300) tapNow(); return; }
+          if (spot === 'tramp') tStart(); else if (spot === 'rope') rStart(); else if (spot === 'bell') bRing();
+          try { fBtn.blur(); } catch (e) {}
+        });
+        // the walk bar's own Jump tile does the game's jump while you play (it would make the student jump a metre)
+        document.addEventListener('click', e => { if ((ACT === 'tramp' || ACT === 'rope') && e.target && e.target.closest && e.target.closest('#wJump')) { e.stopImmediatePropagation(); e.preventDefault(); if (performance.now() - lastTap > 120) tapNow(); } }, true);
+        fStop.addEventListener('click', () => { if (ACT === 'tramp') tEnd(); else if (ACT === 'rope') rEnd(true); });
+        addEventListener('keydown', e => {
+          if (!(ACT === 'tramp' || ACT === 'rope')) return;
+          const k = e.key;
+          if (k === ' ' || k === 'Enter' || k === 'Spacebar') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) tapNow(); }
+        }, true);
+
+        // ---------------- which spot you are at, and the chip ----------------
+        let freshT = -1, doneT = -1, spot = '', spotT = 0, lastSpot = null, chipT = 0, layT = 0, wasWalk = false, introT = -1, statKey = '';
+        const fGold = ['bgBtn', 'vbBtn', 'dcBtn', 'bbBtn'].map(id => $(id)).filter(Boolean);
+        // keep the chip clear of the floating buttons (they share the lower corners on small screens)
+        const layout = () => {
+          fChip.style.bottom = ''; if (fChip.hidden) return;
+          const c = fChip.getBoundingClientRect(); let lift = 0;
+          for (const el of [fAct, ...fGold, $('placeChip'), $('joy')]) { if (!el || el.hidden) continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+            if (r.left < c.right + 6 && r.right > c.left - 6 && r.top < c.bottom + 6 && r.bottom > c.top - 6) lift = Math.max(lift, c.bottom - r.top + 8); }
+          if (lift > 0) fChip.style.bottom = (parseFloat(getComputedStyle(fChip).bottom) + lift) + 'px';
+        };
+        const chipHTML = () => {
+          if (ACT === 'tramp') return SVG(IC.tramp) + '<span>Height <b>' + T.last.toFixed(1) + ' m</b> · Best ' + T.best.toFixed(1) + ' m' + (T.flips ? ' · Flips ' + T.flips : '') + '</span>';
+          if (ACT === 'rope') return SVG(IC.rope) + '<span>' + (R.ph === 'ready' ? 'Get ready…' : 'Jumps <b>' + R.n + '</b> · Best ' + R.best) + '</span>';
+          return SVG(IC.star) + '<span>' + starText() + (S.hint && !S.done ? '<em> · try ' + S.hint + '</em>' : '') + '</span>';
+        };
+
+        // ---------------- every frame ----------------
+        const FR = new THREE.Frustum(), PM = new THREE.Matrix4(), V3 = new THREE.Vector3();
+        let night = null, modeT = 0, prof = false, ms = 0;
+        NAV.hooks.push((dt, now) => {
+          const t0 = prof ? performance.now() : 0;
+          const wOn = walk.on, busy = gameOn(), dOn = danceOn();
+          // anything else taking over ends what you are doing
+          if (ACT && (!wOn || busy || dOn || (ACT !== 'bell' && (walk.joy.active || keys.size)))) {
+            if (ACT === 'tramp') tEnd(); else if (ACT === 'rope') { if (!wOn || busy || dOn) { ACT = null; R.ph = 'back'; resetPose(); chipNow = true; } else rEnd(false); } else { ACT = null; resetPose(); } }
+          if (R.on && (!RA.on || !studentsG.visible || busy)) rDrop();
+          tStep(dt); rStep(dt); bStep(dt);
+          // stars: place them once the walls are known
+          if (!S.ready) { if (now > 1500 || wOn) placeStars(); else return; }
+          if ((modeT -= dt) <= 0) { modeT = 0.4; const n = lightsG.visible; if (n !== night) { night = n; starM.emissive.setHex(n ? 0xc88a00 : 0x6a4a00); } }
+          const showStars = !busy;
+          stars.visible = glows.visible = showStars;
+          if (showStars) {
+            const cd = camera.position.distanceTo(controls.target), far = !wOn;
+            glowM.size = far ? fClamp(cd * 0.045, 1.3, 7) : night ? 1.9 : 1.3; const fs = far ? fClamp(cd * 0.035, 1, 4) : 1;
+            const gk = (night ? 1.0 : 0.6) * (far ? 1.2 : 1), spin = fRM.matches ? 0.6 : now * 0.0018, cp = camera.position;
+            if (far !== S.far) { S.far = far; S.gDirty = true; S.full = true; }
+            let upd = false; const full = S.full; S.full = false;
+            for (let i = 0; i < NS; i++) { const x = S.pos[i * 3], y = S.pos[i * 3 + 1], z = S.pos[i * 3 + 2], got = S.got & (1 << i);
+              // walking: only the stars near enough to be seen spin and bob (the rest keep their last matrix)
+              if (!far && !full && !(S.anim[i] > 0) && (got ? S.gone & (1 << i) : (x - cp.x) * (x - cp.x) + (z - cp.z) * (z - cp.z) > 4900)) continue;
+              let s = 1, extra = 0;
+              if (got) { const a = S.anim[i]; if (a > 0 && a < 0.45) { S.anim[i] = a + dt; s = a < 0.15 ? 1 + a / 0.15 * 0.8 : 1.8 * (1 - (a - 0.15) / 0.3); extra = a * 18; } else { s = 0; S.anim[i] = 0; S.gone |= 1 << i; } }
+              DM.position.set(x, y + (fRM.matches ? 0 : Math.sin(now * 0.0022 + i * 1.3) * 0.08), z);
+              if (far) { DM.lookAt(cp); DM.rotateZ(spin * 0.5 + i); } else DM.rotation.set(0, spin + i * 0.7 + extra, 0);
+              DM.scale.setScalar(Math.max(0, s) * fs); DM.updateMatrix(); stars.setMatrixAt(i, DM.matrix); upd = true; }
+            if (upd) stars.instanceMatrix.needsUpdate = true;
+            if (S.gDirty || night !== S.gNight) { S.gDirty = false; S.gNight = night;
+              for (let i = 0; i < NS; i++) { gPos[i * 3] = S.pos[i * 3]; gPos[i * 3 + 1] = S.pos[i * 3 + 1]; gPos[i * 3 + 2] = S.pos[i * 3 + 2]; const gl = (S.got & (1 << i)) ? 0 : gk; gCol[i * 3] = gl; gCol[i * 3 + 1] = gl * 0.78; gCol[i * 3 + 2] = gl * 0.3; }
+              gGeo.attributes.position.needsUpdate = true; gGeo.attributes.color.needsUpdate = true; }
+            // pick up: walk into a star (its height counts too: a star on the floor above is not yours yet)
+            if (wOn && !anim) { const px = walk.pos.x, py = walk.pos.y + 0.9, pz = walk.pos.z;
+              for (let i = 0; i < NS; i++) { if (S.got & (1 << i)) continue; const dx = S.pos[i * 3] - px, dz = S.pos[i * 3 + 2] - pz, dy = S.pos[i * 3 + 1] - py; if (dx * dx + dz * dz < 0.64 && Math.abs(dy) < 1.0) collect(i); } }
+          }
+          // the pop and the confetti
+          if (BU.t < 1) { BU.t += dt; const f = Math.max(0, 1 - BU.t); for (let k = 0; k < BN; k++) { bVel[k * 3 + 1] -= 6 * dt; bPos[k * 3] += bVel[k * 3] * dt; bPos[k * 3 + 1] += bVel[k * 3 + 1] * dt; bPos[k * 3 + 2] += bVel[k * 3 + 2] * dt; }
+            burst.material.opacity = f; bGeo.attributes.position.needsUpdate = true; if (BU.t >= 1) burst.visible = false; else burst.visible = showStars; }
+          if (CF.t < 4.5) { CF.t += dt; for (let i = 0; i < CN; i++) { const vy = cVel[i * 3 + 1] - 9 * dt; cVel[i * 3 + 1] = Math.max(vy, -1.1); cVel[i * 3] *= 0.985; cVel[i * 3 + 2] *= 0.985;
+              cPos[i * 3] += (cVel[i * 3] + Math.sin(now * 0.004 + i) * 0.4) * dt; cPos[i * 3 + 1] += cVel[i * 3 + 1] * dt; cPos[i * 3 + 2] += (cVel[i * 3 + 2] + Math.cos(now * 0.0037 + i) * 0.4) * dt; }
+            cGeo.attributes.position.needsUpdate = true; if (CF.t >= 4.5) confetti.visible = false; }
+          // where you are (a few times a second), the button and the chip
+          if (wOn !== wasWalk) { wasWalk = wOn; chipNow = true; if (wOn && !fGet('kbic-fun-intro', 0) && !S.got) introT = 8.5; if (wOn && S.fresh) { S.fresh = false; introT = -1; freshT = 8.5; } if (wOn && S.done) doneT = 1.5; if (!wOn) setDone(false); }
+          if (freshT > 0 && (freshT -= dt) <= 0 && walk.on && !ACT) showToast('New stars are hidden in other places. Happy hunting!', 6000);
+          if (doneT > 0 && (doneT -= dt) <= 0 && walk.on && S.done && !ACT && !busy && !dOn) setDone(true);
+          if (introT > 0 && (introT -= dt) <= 0) { if (walk.on && !ACT) { showToast('Gold stars are hidden around the school. Walk into one to collect it. Can you find all ' + NS + '?', 7000); fPut('kbic-fun-intro', 1); } }
+          if ((spotT -= dt) <= 0) { spotT = 0.15;
+            let sp = ''; if (wOn && !busy && !dOn && (!ACT || ACT === 'bell') && walk.grounded) { const y = walk.pos.y;
+              if (y < 1.3 && near2(TC.x, TC.z, 2.9)) sp = 'tramp'; else if (y < 0.8 && ropeOK() && near2(RC.x, RC.z, 2.6)) sp = 'rope'; else if (y < 0.8 && near2(BL.x, BL.z + 0.3, 2.1)) sp = 'bell'; }
+            spot = sp;
+            // a hint after a long time without a star: the place of the nearest one
+            if (wOn && !ACT && !S.done && (S.quiet += 0.15) > 75) { let best = 1e9, bi = -1; for (let i = 0; i < NS; i++) { if (S.got & (1 << i)) continue; const d = Math.hypot(S.pos[i * 3] - walk.pos.x, S.pos[i * 3 + 2] - walk.pos.z); if (d < best) { best = d; bi = i; } }
+              const h = bi >= 0 && best > 6 ? SETS[S.set][bi][3] : ''; if (h !== S.hint) { S.hint = h; chipNow = true; } }
+            const showBtn = !!(ACT === 'tramp' || ACT === 'rope' || spot) && wOn && !busy && !dOn;
+            if (ACT === 'tramp') setBtn('tj', IC.up, 'Jump!', true);
+            else if (ACT === 'rope') setBtn('rj', IC.up, 'Jump!', true);
+            else if (spot === 'tramp') setBtn('ts', IC.tramp, 'Jump on the trampoline');
+            else if (spot === 'rope') setBtn('rs', IC.rope, R.n ? 'Take another turn' : 'Take a turn');
+            else if (spot === 'bell') setBtn('bs', IC.bell, 'Ring the bell');
+            fStop.hidden = !(ACT === 'tramp' || ACT === 'rope');
+            if (fAct.hidden === showBtn) { fAct.hidden = !showBtn; chipNow = true; }
+            fBtn.classList.toggle('funWait', spot === 'bell' && !bellOK());
+            if (lastSpot !== spot) { lastSpot = spot; chipNow = true; }
+            const showChip = wOn && !busy && !dOn && fDone.hidden;
+            if (fChip.hidden === showChip) { fChip.hidden = !showChip; chipNow = true; }
+            if ((layT -= 0.15) <= 0) { layT = 1; chipNow = true; } }
+          if (ACT === 'tramp') fBtn.classList.toggle('funNow', tWin()); else if (fBtn.classList.contains('funNow')) fBtn.classList.remove('funNow');
+          if (ACT === 'rope') { const near = R.ph === 'play' && R.jt < 0 && Math.cos(R.th) > 0.55 && Math.sin(R.th) < 0; fBtn.classList.toggle('funNow', near); }
+          if (chipNow && !fChip.hidden) { chipNow = false; const h = chipHTML(); if (h !== statKey) { statKey = h; fChip.innerHTML = h; } layout(); }
+          if (prof) ms += (performance.now() - t0 - ms) * 0.05;
+        });
+
+        // ---------------- for tests ----------------
+        NAV.fun = {
+          stars: { get set() { return S.set; }, get got() { return S.got; }, get count() { return count(); }, get done() { return S.done; }, get pos() { return Array.from(S.pos); }, list: () => SETS[S.set].map(r => ({ x: r[0], z: r[2], place: r[3], line: r[4] })), SETS,
+            collect: i => collect(i), playAgain, reset: () => { S.set = 0; S.got = 0; S.done = false; saveStars(); placeStars(); chipNow = true; }, get hint() { return S.hint; }, set quiet(v) { S.quiet = v; } },
+          tramp: { get on() { return ACT === 'tramp'; }, get ph() { return T.ph; }, get lvl() { return T.lvl; }, get best() { return T.best; }, get flips() { return T.flips; }, get last() { return T.last; }, get win() { return tWin(); }, C: TC, start: tStart, stop: tEnd, tap: tTap },
+          rope: { get on() { return ACT === 'rope'; }, get ph() { return R.ph; }, get n() { return R.n; }, get best() { return R.best; }, get th() { return R.th; }, get h() { return R.h; }, get wrapped() { return R.on; }, C: RC, start: rStart, stop: () => rEnd(true), tap: rTap, ok: ropeOK },
+          bell: { get t() { return BELL.t; }, get cd() { return BELL.cd; }, ring: bRing, B: BL },
+          get act() { return ACT; }, get spot() { return spot; },
+          place: (x, y, z) => { collectSolids(); placeAvatar(x, y == null ? groundAt(x, z, 30) : y, z); },
+          prof: v => { prof = !!v; ms = 0; }, get ms() { return ms; }
+        };
+      } catch (e) { try { console.warn('fun', e); } catch (er) {} }
     }
     //@slot-js
     let clockT = 0;
