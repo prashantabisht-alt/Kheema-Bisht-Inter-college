@@ -2481,7 +2481,7 @@
       hedge(1.9, 6.95, 24.3, 6.95); hedge(1.55, 12.6, 1.55, 16.7 + CW); }
     { const sphG = new THREE.SphereGeometry(0.2, 14, 10), legG2 = new THREE.CylinderGeometry(0.045, 0.04, 0.4, 8), nose = mat(0x111111), tongue = mat(0xe86a8a);
       const dog = (x, y, z, rot, col, k, lying) => { const d = new THREE.Group(); d.position.set(x, y, z); d.rotation.y = rot; d.scale.setScalar(k); H.add(d); const m = mat(col, { roughness: 0.75 });
-        const part = (geo, mm, px, py, pz, sx = 1, sy = 1, sz = 1, rx = 0, parent = d) => { const o = new THREE.Mesh(geo, mm); o.position.set(px, py, pz); o.scale.set(sx, sy, sz); o.rotation.x = rx; o.castShadow = true; o.userData.noHit = true; parent.add(o); return o; };
+        const part = (geo, mm, px, py, pz, sx = 1, sy = 1, sz = 1, rx = 0, parent = d) => { const o = new THREE.Mesh(geo, mm); o.position.set(px, py, pz); o.scale.set(sx, sy, sz); o.rotation.x = rx; o.castShadow = true; o.userData.noHit = true; o.userData.keep = true; parent.add(o); return o; };
         if (lying) { part(sphG, m, 0, 0.16, 0, 1.0, 0.75, 1.9); part(sphG, m, 0, 0.24, 0.42, 0.8, 0.75, 0.85); part(sphG, m, 0, 0.2, 0.6, 0.42, 0.38, 0.5); part(sphG, nose, 0, 0.22, 0.7, 0.14, 0.12, 0.12);
           for (const sd of [-1, 1]) { part(sphG, m, sd * 0.13, 0.3, 0.38, 0.22, 0.42, 0.3); part(legG2, m, sd * 0.1, 0.05, 0.5, 1, 0.8, 1, Math.PI / 2); }
           part(legG2, m, 0.06, 0.1, -0.45, 0.8, 1.1, 0.8, Math.PI / 2 + 0.3); return d; }
@@ -2489,8 +2489,34 @@
         for (const sd of [-1, 1]) { part(legG2, m, sd * 0.1, 0.22, 0.2, 1.1, 1.1, 1.1); part(sphG, m, sd * 0.1, 0.03, 0.24, 0.28, 0.16, 0.36); part(sphG, m, sd * 0.19, 0.12, -0.1, 0.4, 0.5, 0.75); part(sphG, m, sd * 0.14, 0.8, 0.1, 0.22, 0.5, 0.36); part(sphG, nose, sd * 0.07, 0.86, 0.29, 0.06, 0.06, 0.05); }
         part(sphG, m, 0, 0.8, 0.14, 0.82, 0.8, 0.85); part(sphG, m, 0, 0.74, 0.32, 0.46, 0.4, 0.6); part(sphG, nose, 0, 0.77, 0.44, 0.15, 0.12, 0.12); part(sphG, tongue, 0, 0.66, 0.38, 0.14, 0.05, 0.2, 0.5);
         const tp = new THREE.Group(); tp.position.set(0, 0.1, -0.3); d.add(tp); part(legG2, m, 0, 0, -0.18, 0.8, 1.0, 0.8, Math.PI / 2, tp).userData.keep = true; d.userData.tail = tp; return d; };
-      window.__dogTail = dog(-1.8, window.__nb.lift + (PL + 0.02) * window.__nb.sy, 22.75 + CW, Math.PI + 0.15, 0x121212, 1.25).userData.tail;
-      dog(12.0, 0.02, 9.9, 1.2, 0xf1ede4, 0.75, true); }
+      // Jacky (black Labrador, on the new building's verandah) and Jimmy (small white Indian Spitz, lying on the courtyard grass): collars, name tags, solid for the walker
+      const jacky = dog(-1.8, window.__nb.lift + (PL + 0.02) * window.__nb.sy, 22.75 + CW, Math.PI + 0.15, 0x121212, 1.25); window.__dogTail = jacky.userData.tail;
+      const jimmy = dog(12.0, 0.02, 9.9, 1.2, 0xf8f6f1, 0.66, true);
+      const collarM = mat(0xc0392b, { roughness: 0.5 }), tagM = mat(0xf2c200, { metalness: 0.6, roughness: 0.3 }), wh = mat(0xf8f6f1, { roughness: 0.95 }), earIn = mat(0xf0b8b0, { roughness: 0.8 });
+      const add = (par, geo, mm, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, mm); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.x = rx; o.rotation.z = rz; o.castShadow = true; o.userData.keep = true; o.userData.noHit = true; par.add(o); return o; };
+      const torG = new THREE.TorusGeometry(0.16, 0.028, 6, 18), tagG = new THREE.CylinderGeometry(0.045, 0.045, 0.012, 12), coneG = new THREE.ConeGeometry(0.075, 0.2, 7);
+      // Jacky: collar round the neck with a gold tag
+      add(jacky, torG, collarM, 0, 0.65, 0.08, 0.95, 0.95, 1, Math.PI / 2 - 0.55); add(jacky, tagG, tagM, 0, 0.55, 0.2, 1, 1, 1, Math.PI / 2 - 0.2);
+      // Jimmy: the Spitz look (thick white ruff, pointed upright ears, plumed tail curled over the back), collar and tag
+      add(jimmy, sphG, wh, 0, 0.25, 0.3, 1.05, 0.9, 0.75); add(jimmy, sphG, wh, 0, 0.2, 0.05, 1.12, 0.85, 1.1);
+      for (const sd of [-1, 1]) { add(jimmy, coneG, wh, sd * 0.1, 0.44, 0.44, 1, 1, 0.7, -0.15, -sd * 0.28); add(jimmy, coneG, earIn, sd * 0.1, 0.43, 0.455, 0.55, 0.7, 0.3, -0.15, -sd * 0.28); }
+      add(jimmy, sphG, wh, 0.06, 0.38, -0.3, 0.6, 0.55, 0.75); add(jimmy, sphG, wh, 0.12, 0.46, -0.16, 0.38, 0.36, 0.42);
+      add(jimmy, torG, collarM, 0, 0.23, 0.44, 0.78, 0.78, 1, 0.25); add(jimmy, tagG, tagM, 0, 0.12, 0.5, 1, 1, 1, Math.PI / 2 - 0.1);
+      // floating name tags (shown when the camera is near)
+      const nameTag = (par, text, y, k) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d');
+        g.fillStyle = 'rgba(14,20,28,0.72)'; g.beginPath(); g.roundRect ? g.roundRect(8, 14, 240, 68, 34) : g.rect(8, 14, 240, 68); g.fill(); g.strokeStyle = 'rgba(242,194,0,0.95)'; g.lineWidth = 4; g.stroke();
+        g.fillStyle = '#fff'; g.font = '700 44px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 50);
+        const t = new THREE.CanvasTexture(c); t.anisotropy = 4; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+        sp.scale.set(0.75 / k, 0.28 / k, 1); sp.position.set(0, y, 0); sp.userData.keep = true; sp.userData.noHit = true; sp.renderOrder = 5; par.add(sp); return sp; };
+      // Jimmy standing (shown while he plays fetch)
+      const jimmyS = dog(12.0, 0.02, 9.9, 1.2, 0xf8f6f1, 0.66); jimmyS.visible = false;
+      add(jimmyS, sphG, wh, 0, 0.6, 0.02, 1.15, 1.0, 0.9); add(jimmyS, sphG, wh, 0, 0.42, -0.08, 1.2, 1.15, 1.35);
+      for (const sd of [-1, 1]) { add(jimmyS, coneG, wh, sd * 0.11, 1.0, 0.14, 1, 1, 0.7, -0.1, -sd * 0.28); add(jimmyS, coneG, earIn, sd * 0.11, 0.99, 0.155, 0.55, 0.7, 0.3, -0.1, -sd * 0.28); }
+      { const tl = jimmyS.userData.tail; add(tl, sphG, wh, 0, 0.3, -0.08, 0.55, 0.6, 0.6); add(tl, sphG, wh, 0, 0.42, 0.06, 0.4, 0.38, 0.42); }
+      add(jimmyS, torG, collarM, 0, 0.65, 0.08, 0.95, 0.95, 1, Math.PI / 2 - 0.55); add(jimmyS, tagG, tagM, 0, 0.55, 0.2, 1, 1, 1, Math.PI / 2 - 0.2);
+      window.__dogTags = [nameTag(jacky, 'Jacky', 1.2, 1.25), nameTag(jimmy, 'Jimmy', 0.78, 0.66), nameTag(jimmyS, 'Jimmy', 1.25, 0.66)];
+      window.__dogs = { jacky, jimmy, jimmyS };
+      window.__dogsCol = [{ g: jacky, r: 0.42 }, { g: jimmy, r: 0.36 }, { g: jimmyS, r: 0.34 }]; }
     for (let x = -1.0; x < 66.2 + NBL; x += 0.85) { if (x < -0.9) continue; const r = 0.42 + Math.random() * 0.22; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), hedgeM[Math.floor(Math.random() * 3)]); m.position.set(x, r * 0.85, 21.45 + CW); m.castShadow = true; H.add(m); }
     const nb = window.__nb, Wn = y => nb.lift + y * nb.sy, potC = [mat(0xd35400), mat(0xc0392b), mat(0xf2c200)];
     for (let x = -3; x < 66 + NBL; x += 2.2) { if (x < -0.9) continue; cyl(x, Wn(PL) + 0.38, 22.12 + CW, 0.15, 0.25, potC[Math.floor(Math.random() * 3)], H, 8); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), hedgeM[1]); l.position.set(x, Wn(PL) + 0.8, 22.12 + CW); H.add(l); }
@@ -8347,6 +8373,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const L2 = window.__lv2; if (L2 && L2.F) for (const f of L2.F) addD(f, rad(f.s || 1), NaN, f, 2, null);
       if (NAV.dance && NAV.dance.rigs) NAV.dance.rigs.forEach((r, i) => addD(r.root.position, i ? rad(r.root.scale.x) : ADULT, NaN, null, 0, null));
       if (NAV.principal && NAV.principal.group) addD(NAV.principal.group.position, ADULT, NaN, NAV.principal.group, 1, null);
+      if (window.__dogsCol) for (const D of window.__dogsCol) addD(D.g.position, D.r, NaN, D.g, 1, null);
       const ND = DP.length;
       // ---------- the people near the walker this frame (fixed arrays, no allocation) ----------
       // after 2 s of pushing against the same person without getting past (a narrow stair, a student by a pillar), that one person lets the walker through for 2 s
@@ -9167,6 +9194,77 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       });
       window.__kbBirds = { birdEngine, BAMP, st: BDS, snd: () => NAV.snd };
     }
+
+    { // ===== Jacky and Jimmy: tap a dog to say hello (bark, spin, wag); tap Jimmy to play fetch; Jacky now and then keeps the Principal company =====
+      const D = window.__dogs; if (D && NAV.hooks) {
+        const J = D.jacky, JL = D.jimmy, JS = D.jimmyS, TAU = Math.PI * 2;
+        const jHome = J.position.clone(), jRot = J.rotation.y, mHome = JL.position.clone(), mRot = JL.rotation.y;
+        window.__dogTail = null;
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), new THREE.MeshStandardMaterial({ color: 0xcfe23a, roughness: 0.55 })); ball.castShadow = true; ball.userData.keep = true; ball.userData.noHit = true; ball.visible = false; scene.add(ball);
+        const woof = (f0, n) => { const s = NAV.snd; if (!s || !s.ctx || !s.master || s.ctx.state !== 'running') return; const c = s.ctx, t = c.currentTime;
+          for (let i = 0; i < n; i++) { const t0 = t + 0.02 + i * 0.24, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+            o.type = 'sawtooth'; o.frequency.setValueAtTime(f0 * 1.3, t0); o.frequency.exponentialRampToValueAtTime(f0 * 0.72, t0 + 0.13); f.type = 'bandpass'; f.frequency.value = f0 * 2.6; f.Q.value = 1.1;
+            g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.32, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+            o.connect(f); f.connect(g); g.connect(s.master); o.start(t0); o.stop(t0 + 0.2); o.onended = () => { o.disconnect(); f.disconnect(); g.disconnect(); }; } };
+        const say = m => { try { NAV.say && NAV.say(m, 2600); } catch (e) {} };
+        const me = () => (NAV.walking && NAV.walking() && NAV.walk) ? NAV.walk.pos : null;
+        // per-dog fun: spin, hop, wag
+        const fx = new Map([[J, { spin: 0, hop: 0, wag: 0 }], [JS, { spin: 0, hop: 0, wag: 0 }], [JL, { spin: 0, hop: 0, wag: 0 }]]);
+        const happy = g => { const e = fx.get(g); e.spin = 0.7; e.hop = 0.5; e.wag = 3; };
+        const face = (g, x, z, dt, k = 8) => { const ty = Math.atan2(x - g.position.x, z - g.position.z); let dr = ty - g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); g.rotation.y += dr * Math.min(1, dt * k); };
+        const step = (g, x, z, sp, stop) => { const dx = x - g.position.x, dz = z - g.position.z, d = Math.hypot(dx, dz); if (d <= stop) return true; const m = Math.min(d - stop, sp); g.position.x += dx / d * m; g.position.z += dz / d * m; return d - m <= stop + 1e-3; };
+        // Jacky
+        const jk = { mode: 'home', t: 45 + Math.random() * 40 };
+        // Jimmy: lie, chase (ball in the air or on the grass), bring, wait, home
+        const jm = { mode: 'lie', t: 0, n: 0, bx: 0, bz: 0, bt: 0, sx: 0, sy: 0, sz: 0 };
+        const standJimmy = () => { if (JS.visible) return; JS.position.copy(JL.position); JS.rotation.y = JL.rotation.y; JS.visible = true; JL.visible = false; };
+        const throwBall = () => { standJimmy(); const p = me(); const from = p ? new THREE.Vector3(p.x, 1.3, p.z) : new THREE.Vector3(JS.position.x + 1.2, 1.3, JS.position.z + 1.6);
+          jm.sx = from.x; jm.sy = from.y; jm.sz = from.z; jm.bx = mHome.x + 0.5 + Math.random() * 5; jm.bz = mHome.z + 1.2 + Math.random() * 2.6; jm.bt = 0; jm.mode = 'chase'; ball.visible = true; ball.position.copy(from); happy(JS); woof(470, 2); };
+        const tapDog = g => {
+          if (g === J) { happy(J); woof(250, 2); say(jk.mode === 'follow' ? 'Jacky: Woof! I am with Principal Ma’am today 🐾' : 'Jacky: Woof! Woof! 🐾  (Jimmy plays fetch on the grass)'); try { gtag('event', 'dog_pat', { dog: 'jacky' }); } catch (e) {} return; }
+          try { gtag('event', 'dog_pat', { dog: 'jimmy' }); } catch (e) {}
+          if (jm.mode === 'lie' || jm.mode === 'wait' || jm.mode === 'home') { throwBall(); say(jm.n ? 'Jimmy: again! again! 🎾' : 'You threw the ball. Fetch, Jimmy! 🎾'); }
+          else { happy(JS); woof(470, 1); } };
+        // tap: a short press near a dog on screen (generous, finger-friendly)
+        const cv = renderer.domElement, v3 = new THREE.Vector3(); let pd = null;
+        cv.addEventListener('pointerdown', e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+        cv.addEventListener('pointerup', e => { if (!pd) return; const q = pd; pd = null; if (Math.hypot(e.clientX - q.x, e.clientY - q.y) > 10 || performance.now() - q.t > 450) return;
+          const r = cv.getBoundingClientRect(); let best = null, bd = 1e9;
+          for (const g of [J, JL, JS]) { if (!g.visible) continue; const k = g.scale.x; v3.set(g.position.x, g.position.y + 0.5 * k, g.position.z); const dist = v3.distanceTo(camera.position); if (dist > 45) continue; v3.project(camera); if (v3.z > 1) continue;
+            const sx = (v3.x + 1) / 2 * r.width + r.left, sy = (1 - v3.y) / 2 * r.height + r.top, px = Math.hypot(sx - e.clientX, sy - e.clientY), lim = Math.max(34, 260 * k / dist);
+            if (px < lim && px < bd) { bd = px; best = g; } }
+          if (best) tapDog(best); }, { passive: true });
+        NAV.dogs = { J, JL, JS, jk, jm, tap: tapDog, throwBall };
+        NAV.hooks.push((dt, now) => { dt = Math.min(dt, 0.1); const t = now * 0.001;
+          // ---- Jacky ----
+          const pr = NAV.principal, P = pr && pr.state, pOk = P && isFinite(P.x) && (P.y || 0) < 0.3 && pr.group && pr.group.visible !== false;
+          const far = (x, y, z, m) => camera.position.distanceTo(v3.set(x, y, z)) > m;
+          jk.t -= dt;
+          if (jk.mode === 'home' && jk.t <= 0) { if (pOk && far(jHome.x, jHome.y, jHome.z, 20) && far(P.x, 0.5, P.z, 20)) { J.position.set(P.x + 1.3, 0.02, P.z - 1.0); jk.mode = 'follow'; jk.t = 30 + Math.random() * 25; } else jk.t = 6; }
+          else if (jk.mode === 'follow') { if (!pOk || jk.t <= 0) jk.mode = 'back';
+            else { const d = Math.hypot(P.x - J.position.x, P.z - J.position.z); const moving = !step(J, P.x, P.z, dt * (d > 4 ? 3.4 : 2.0), 1.3); if (d > 0.2) face(J, P.x, P.z, dt); fx.get(J).run = moving ? 1 : 0; } }
+          else if (jk.mode === 'back') { if (far(J.position.x, 0.5, J.position.z, 20) && far(jHome.x, jHome.y, jHome.z, 20)) { J.position.copy(jHome); J.rotation.y = jRot; jk.mode = 'home'; jk.t = 70 + Math.random() * 50; fx.get(J).run = 0; } }
+          // ---- Jimmy ----
+          if (jm.mode === 'chase') { jm.bt += dt; const T = 0.9, u = Math.min(1, jm.bt / T);
+            if (u < 1) ball.position.set(jm.sx + (jm.bx - jm.sx) * u, jm.sy + (0.09 - jm.sy) * u + Math.sin(u * Math.PI) * 2.2, jm.sz + (jm.bz - jm.sz) * u); else ball.position.set(jm.bx, 0.09, jm.bz);
+            if (jm.bt > 0.25) { face(JS, ball.position.x, ball.position.z, dt); const got = step(JS, ball.position.x, ball.position.z, dt * 3.8, 0.3) && u >= 1; fx.get(JS).run = got ? 0 : 1; if (got) { jm.mode = 'bring'; } } }
+          else if (jm.mode === 'bring') { const p = me(), tx = p ? p.x : mHome.x + 1.2, tz = p ? p.z : mHome.z + 1.6; face(JS, tx, tz, dt);
+            const there = step(JS, tx, tz, dt * 3.2, 0.95); fx.get(JS).run = there ? 0 : 1; const a = JS.rotation.y, k = JS.scale.x;
+            ball.position.set(JS.position.x + Math.sin(a) * 0.5 * k, 0.72 * k + JS.position.y, JS.position.z + Math.cos(a) * 0.5 * k);
+            if (there) { jm.n++; jm.mode = 'wait'; jm.t = 14; ball.position.set(JS.position.x + Math.sin(a) * 0.75 * k, 0.09, JS.position.z + Math.cos(a) * 0.75 * k); happy(JS); woof(480, 2);
+              say(jm.n === 1 ? 'Good boy, Jimmy! 🐶 Tap him to throw again.' : 'Good boy, Jimmy! Fetched ' + jm.n + ' times 🎾'); } }
+          else if (jm.mode === 'wait') { jm.t -= dt; const p = me(); if (p) face(JS, p.x, p.z, dt, 3); if (jm.t <= 0) { jm.mode = 'home'; ball.visible = false; } }
+          else if (jm.mode === 'home') { face(JS, mHome.x, mHome.z, dt); const there = step(JS, mHome.x, mHome.z, dt * 1.8, 0.05); fx.get(JS).run = there ? 0 : 1;
+            if (there) { JL.position.copy(mHome); JL.rotation.y = mRot; JL.visible = true; JS.visible = false; jm.mode = 'lie'; } }
+          // ---- spin, hop, trot bob, tails ----
+          for (const [g, e] of fx) { if (!g.visible) continue; const k = g.scale.x, base = g === J && jk.mode === 'home' ? jHome.y : g === J ? 0.02 : (g === JL ? mHome.y : 0.02);
+            if (e.spin > 0) { const s0 = e.spin; e.spin = Math.max(0, e.spin - dt); g.rotation.y += (s0 - e.spin) / 0.7 * TAU; }
+            let y = base; if (e.hop > 0) { e.hop = Math.max(0, e.hop - dt); y += Math.sin((1 - e.hop / 0.5) * Math.PI) * 0.28 * k; } else if (e.run) y += Math.abs(Math.sin(t * 13)) * 0.05 * k;
+            g.position.y = y; e.wag = Math.max(0, e.wag - dt);
+            const tl = g.userData.tail; if (tl) tl.rotation.y = Math.sin(t * (e.wag > 0 || e.run ? 22 : 11)) * (e.wag > 0 || e.run ? 0.85 : 0.55); }
+        });
+      }
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
@@ -9176,7 +9274,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       else if (NAV.bb && NAV.bb.on) NAV.bb.step(dt);
       else if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
       else glide(dt);
-      wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
+      wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6; if (window.__dogTags) { const T = window.__dogTags, w = T.w || (T.w = new THREE.Vector3()); for (let i = 0; i < T.length; i++) { T[i].getWorldPosition(w); const d = camera.position.distanceTo(w); T[i].visible = d < 16; if (d < 16) T[i].material.opacity = Math.min(1, (16 - d) / 3); } }
       if ((clockT -= dt) <= 0) { clockT = 1; if (state.after) drawClock(); }
       for (const h of NAV.hooks) h(dt, now);
     };
