@@ -7711,6 +7711,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         a(lathe([[1.39, 0.11, 0.08], [1.34, 0.148, 0.096], [1.1, 0.13, 0.1], [0.97, 0.142, 0.103], [0.815, 0.166, 0.12]], 8), (x, y) => (y < 0.95 ? R.SHIRTLO : R.SHIRT), 1);
         a(lathe([[0.99, 0.141, 0.104], [0.96, 0.145, 0.107]], 8), R.BELT, 1);
         a(lathe([[1.445, 0.055, 0.055], [1.385, 0.115, 0.1]], 6), R.COLLAR, 1);
+        a(lathe([[1.43, 0.062, 0.062], [1.372, 0.122, 0.104]], 6, 0, 0.002), R.VNECK, 1);
+        a(new THREE.BoxGeometry(0.05, 0.066, 0.01).translate(0, 1.16, 0.112), R.CARD, 1);
         a(lathe([[1.39, 0.03, 0.04, -0.35, 0.35], [1.1, 0.03, 0.105, -0.12, 0.12]], 1), R.TIE, 1);
         a(lathe([[1.38, 0.142, 0.1, 0.4, TAU - 0.4], [1.1, 0.14, 0.108, 0.1, TAU - 0.1], [0.96, 0.157, 0.122, 0.06, TAU - 0.06]], 5), R.VEST, 1);
         a(lathe([[0.83, 0.17, 0.123], [0.49, 0.205, 0.156]], 6), R.KURTA, 0.95);
@@ -7737,10 +7739,11 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         return B.done(0, 0.84, 0); }
 
       // ---------- one material for every part: the colours of each student come from per-instance attributes ----------
-      const DECL = 'attribute float hk;\nattribute vec4 iA;\nattribute vec4 iB;\nattribute vec4 iC;\nattribute vec4 iD;\nattribute vec4 iE;\n' +
+      const DECL = 'attribute float hk;\nattribute vec4 iA;\nattribute vec4 iB;\nattribute vec4 iC;\nattribute vec4 iD;\nattribute vec4 iE;\nattribute float iF;\nvarying float vHsF;\n' +
         'float hsBit(float f, float b) { return mod(floor(f / b + 0.001), 2.0); }\n';
       // what is shown for this student (girls' plaits, tie, vest, kurta, saree, bun, glasses, ID card) and the head size / build / hair volume
       const SHAPE = `
+        vHsF = iF;
         float hsF = iA.w, hsK = floor(hk + 0.5);
         float hsShow = 1.0;
         if (hsK == 7.0 || hsK == 8.0) hsShow = hsBit(hsF, 1.0);
@@ -7826,6 +7829,9 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           if (!depth) sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>', '').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n#include <color_vertex>');
           // the colour needs the flags read in SHAPE: so the colour is set after the shape (it only writes vColor)
           if (!depth) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', COLOR + '\n#include <project_vertex>');
+          // the dissolve between the simple and the detailed body: a fixed screen pattern keeps a share iF of the pixels
+          if (!depth) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vHsF;')
+            .replace('#include <clipping_planes_fragment>', 'if (vHsF < 0.999) { vec2 hsQ = floor(gl_FragCoord.xy); if (fract(sin(dot(hsQ, vec2(12.9898, 78.233))) * 43758.5453) >= vHsF) discard; }\n#include <clipping_planes_fragment>');
         }; m.customProgramCacheKey = () => key; return m; };
       hook(mainMat, 'hs-crowd', false);
       const depthMat = hook(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), 'hs-crowd-depth', true);
@@ -7909,7 +7915,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         const at4 = n => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; };
         const A = { iA: at4(4), iB: at4(4), iC: at4(4), iD: at4(4), iE: at4(4) }; for (const k in A) m.geometry.setAttribute(k, A[k]);
         m.userData.keep = true; m.userData.noHit = true; parent.add(m);
-        return { m, A, parts, cap, n: 0, ids: new Int32Array(cap).fill(-1), dirty: false }; }
+        const F = new THREE.InstancedBufferAttribute(new Float32Array(cap).fill(1), 1); F.setUsage(THREE.DynamicDrawUsage); m.geometry.setAttribute('iF', F);
+        return { m, A, F, parts, cap, n: 0, ids: new Int32Array(cap).fill(-1), dirty: false }; }
       // the geometry is shared by several meshes: each needs its own copy with its own instance attributes
       const cg = g => { const c = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color', 'hk']) c.setAttribute(k, g.attributes[k]); c.setIndex(g.index); c.boundingSphere = g.boundingSphere; return c; };
       // shadows: every student casts the shadow of the simple body. The far meshes also hold the near students at the end of their list:
@@ -7921,10 +7928,10 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
         const far = withFar ? farSet(cap, mat, parent, withShadow) : [];
         for (const sl of far) { sl.main = 0; sl.m.onBeforeRender = function () { this.count = sl.main; }; sl.m.onAfterRender = function () { this.count = sl.tot; }; }
         return { near, far, capNear, all: [...near, ...far] }; }
-      const put = (sl, f) => { const M = f.M, IA = sl.m.instanceMatrix.array; for (let q = 0; q < sl.parts.length; q++) { const pi = sl.parts[q] * 16, k = sl.n++, o = k * 16; for (let j = 0; j < 16; j++) IA[o + j] = M[pi + j];
+      const put = (sl, f, a) => { const M = f.M, IA = sl.m.instanceMatrix.array; for (let q = 0; q < sl.parts.length; q++) { const pi = sl.parts[q] * 16, k = sl.n++, o = k * 16; for (let j = 0; j < 16; j++) IA[o + j] = M[pi + j]; sl.F.array[k] = a;
           if (sl.ids[k] !== f.uid) { sl.ids[k] = f.uid; const L = f.L, A = sl.A; A.iA.array.set(L.subarray(0, 4), k * 4); A.iB.array.set(L.subarray(4, 8), k * 4); A.iC.array.set(L.subarray(8, 12), k * 4); A.iD.array.set(L.subarray(12, 16), k * 4); A.iE.array.set(L.subarray(16, 20), k * 4); sl.dirty = true; } } };
       const flush = P => { for (const sl of P.all) { const im = sl.m.instanceMatrix, pre = sl.full || !sl.pre ? 0 : sl.pre; sl.m.count = sl.tot = sl.n; sl.full = false;
-          if (sl.n > pre) { im.updateRange.offset = pre * 16; im.updateRange.count = pre ? (sl.n - pre) * 16 : -1; im.needsUpdate = true; } if (sl.dirty) { for (const k in sl.A) sl.A[k].needsUpdate = true; sl.dirty = false; } sl.n = 0; } };
+          if (sl.n > pre) { im.updateRange.offset = pre * 16; im.updateRange.count = pre ? (sl.n - pre) * 16 : -1; im.needsUpdate = true; } if (sl.n) sl.F.needsUpdate = true; if (sl.dirty) { for (const k in sl.A) sl.A[k].needsUpdate = true; sl.dirty = false; } sl.n = 0; } };
 
       // ---------- posing: a canonical pose per figure -> 9 matrices ----------
       const V = new THREE.Vector3(), V2 = new THREE.Vector3(), V3 = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), QX = new THREE.Quaternion(), EU = new THREE.Euler();
@@ -8129,8 +8136,8 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
 
       // ---------- the pools ----------
       const root = new THREE.Group(); root.userData.keep = true; root.userData.noHit = true; studentsG.add(root);
-      const N = HS.figs.length, CAPN = coarse ? 14 : 28;
-      const MAIN = pool(N, CAPN, mainMat, root, true, true);
+      const N = HS.figs.length, CAPN = coarse ? 36 : 56;
+      const MAIN = pool(N, CAPN + 16, mainMat, root, true, true);
       let MIR = null;
       if (dRefl && dancers.length) { const mm = mainMat.clone(); Object.assign(mm, { stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 1, stencilWriteMask: 0 }); mm.color.multiplyScalar(0.8); hook(mm, 'hs-crowd-mirror', false);
         const g = new THREE.Group(); dRefl.add(g); MIR = pool(dancers.length + passers.length, dancers.length + passers.length, mm, g, false, false); MIR.mat = mm; MIR.list = [...dancers, ...passers];
@@ -8141,43 +8148,53 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       const FR = new THREE.Frustum(), PMX = new THREE.Matrix4(), SPH = new THREE.Sphere(), CP = new THREE.Vector3();
       let acc = 0, mode = 'new', frameT = 0, lastFrame = -1;
       NAV.hooks.push(dt => { acc += dt; frameT++; });
-      const NEAR_IN = coarse ? 11 : 15, NEAR_OUT = NEAR_IN + 2;
-      // the standing / sitting students go first in every instanced list and are rewritten only when one of them changes
-      // (shown or not, near or far, moved); the moving ones follow, posed every frame while on screen (every second frame when far)
+      // detail by size on screen (it does not matter how far the camera is, only how big the student looks): the detailed body from about
+      // 40 CSS px tall, kept until below about 30 px; if more want it than there are places (CAPN), the largest win.
+      // The change is a 0.25 s dissolve (both bodies drawn, each keeping a dithered share of its pixels), so nothing pops in.
+      const PX_IN = 40, PX_OUT = 30, FADE = 4, CAND = [], bySize = (x, y) => y.size - x.size;
       const STAT = HS.figs.filter(f => f.stat), DYN = HS.figs.filter(f => !f.stat);
       let sDirty = true;
+      const drawFig = (P, f) => { if (f.fade < 1) for (const sl of P.far) put(sl, f, 1 - f.fade); if (f.fade > 0 && P.near[0].n < P.near[0].cap) for (const sl of P.near) put(sl, f, f.fade); };
       function update(force) {
         if (mode === 'old' || HS.dead) return; if (!force && lastFrame === frameT) return; lastFrame = frameT;
         const t0 = performance.now(), dt = Math.min(0.1, acc); acc = 0;
         camera.updateMatrixWorld(); PMX.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); FR.setFromProjectionMatrix(PMX); CP.setFromMatrixPosition(camera.matrixWorld);
-        let outside = false, nNear = 0, shown = 0; const P = MAIN;
-        for (const f of STAT) { const v = f.vis(); let st = 0;
-          if (v) { const p = f.g.position; if (!f.ok || p.x !== f.px || p.y !== f.py || p.z !== f.pz || f.g.rotation.y !== f.ry) { f.read(0); sDirty = true; }
-            const m = f.M, dx = m[12] - CP.x, dy = m[13] + 0.8 - CP.y, dz = m[14] - CP.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz), nr = HS.lod !== 'far' && (f.near ? d < NEAR_OUT : d < NEAR_IN) && nNear < CAPN; f.near = nr; if (nr) nNear++; st = nr ? 2 : 1; shown++; }
-          else f.near = false;
-          if (st !== f.st) { f.st = st; sDirty = true; } }
+        const pxK = 1.49 * innerHeight / (2 * Math.tan(camera.fov * PI / 360)), farOnly = HS.lod === 'far';
+        let outside = false, nNear = 0, shown = 0; const P = MAIN; CAND.length = 0;
+        // who is shown, and how tall on screen (the standing ones are always drawn; the moving ones only on screen, posed first)
+        for (const f of STAT) { f.on = f.vis(); if (!f.on) continue;
+          const p = f.g.position; if (!f.ok || p.x !== f.px || p.y !== f.py || p.z !== f.pz || f.g.rotation.y !== f.ry) { f.read(0); sDirty = true; }
+          const m = f.M, dx = m[12] - CP.x, dy = m[13] + 0.8 - CP.y, dz = m[14] - CP.z; f.size = f.sc * pxK / Math.max(0.3, Math.sqrt(dx * dx + dy * dy + dz * dz)); shown++;
+          f.want = !farOnly && f.size >= (f.wantP ? PX_OUT : PX_IN); if (f.want) CAND.push(f); }
+        for (const f of DYN) { f.on = false; if (!f.vis()) continue;
+          if (!studentsG.visible) outside = true;
+          const m = f.W.elements; SPH.center.set(m[12], m[13] + 0.8, m[14]); SPH.radius = 2.6;
+          if (f.ok && !FR.intersectsSphere(SPH)) continue;
+          const d = Math.max(0.3, SPH.center.distanceTo(CP));
+          if (!f.ok || d < 45 || ((frameT + f.uid) & 1)) { f.read(f.ok ? dt + (f.skip || 0) : 0); f.ok = true; f.skip = 0; } else f.skip = dt;
+          f.on = true; shown++; f.size = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]) * pxK / d;
+          f.want = !farOnly && f.size >= (f.wantP ? PX_OUT : PX_IN); if (f.want) CAND.push(f); }
+        if (CAND.length > CAPN) { CAND.sort(bySize); for (let i = CAPN; i < CAND.length; i++) CAND[i].want = false; }
+        // the dissolve (a student coming onto the screen takes its body at once)
+        for (const f of HS.figs) {
+          if (!f.on) { f.fade = 0; f.wantP = false; f.near = false; f.wasOn = false; if (f.stat && f.st !== 0) { f.st = 0; sDirty = true; } continue; }
+          const tg = f.want ? 1 : 0; f.wantP = f.want;
+          if (force || !f.wasOn) f.fade = tg; else if (f.fade !== tg) f.fade = tg > f.fade ? Math.min(1, f.fade + dt * FADE) : Math.max(0, f.fade - dt * FADE);
+          f.wasOn = true; f.near = f.fade > 0; if (f.near) nNear++;
+          if (f.stat) { const st = f.fade === 0 ? 1 : f.fade === 1 ? 2 : 3; if (st !== f.st || st === 3) { f.st = st; sDirty = true; } } }
+        // the standing / sitting students go first in every list and are rewritten only when one of them changed; the moving ones follow
         if (sDirty || force) { for (const sl of P.all) sl.n = 0;
-          for (const f of STAT) { if (f.st === 1) for (const sl of P.far) put(sl, f); else if (f.st === 2) for (const sl of P.near) put(sl, f); }
+          for (const f of STAT) if (f.on) drawFig(P, f);
           for (const sl of P.all) { sl.pre = sl.n; sl.full = true; } sDirty = false; }
         else for (const sl of P.all) sl.n = sl.pre;
-        for (const f of DYN) {
-          if (!f.vis()) { f.near = false; continue; }
-          if (!studentsG.visible) outside = true;
-          // the root position from the last pose: cheap culling before posing
-          const m = f.W.elements; SPH.center.set(m[12], m[13] + 0.8, m[14]); SPH.radius = 2.6;
-          if (f.ok && !FR.intersectsSphere(SPH)) { f.near = false; continue; }
-          const d = SPH.center.distanceTo(CP);
-          if (!f.ok || d < 45 || ((frameT + f.uid) & 1)) { f.read(f.ok ? dt + (f.skip || 0) : 0); f.ok = true; f.skip = 0; } else f.skip = dt;
-          const nr = HS.lod !== 'far' && (f.near ? d < NEAR_OUT : d < NEAR_IN) && nNear < CAPN; f.near = nr;
-          if (nr) { nNear++; for (const sl of P.near) put(sl, f); } else for (const sl of P.far) put(sl, f);
-          shown++; }
-        // the near students' shadows: simple bodies after the far ones (drawn only in the shadow pass)
+        for (const f of DYN) if (f.on) drawFig(P, f);
+        // the shadows of the students drawn with the detailed body: simple bodies after the far ones (drawn only in the shadow pass)
         for (const sl of P.far) sl.main = sl.n;
-        for (const f of HS.figs) if (f.near && f.ok) for (const sl of P.far) put(sl, f);
+        for (const f of HS.figs) if (f.on && f.fade === 1) for (const sl of P.far) put(sl, f, 1);
         flush(P);
         // the volleyball game moves its players out of studentsG: if the Students box is off, draw from the scene instead
         if (outside !== (root.parent === scene)) (outside ? scene : studentsG).add(root);
-        if (MIR && MIR.all[0].m.parent.parent && MIR.all[0].m.parent.parent.visible) { for (const f of MIR.list) { if (!f.vis() || !f.ok) continue; for (const sl of MIR.near) put(sl, f); } flush(MIR); }
+        if (MIR && MIR.all[0].m.parent.parent && MIR.all[0].m.parent.parent.visible) { for (const f of MIR.list) { if (!f.vis() || !f.ok) continue; for (const sl of MIR.near) put(sl, f, 1); } flush(MIR); }
         HS.n = shown; HS.near = nNear; HS.ms += (performance.now() - t0 - HS.ms) * 0.05; }
       const prevOBR = scene.onBeforeRender;
       scene.onBeforeRender = function (rnd, sc, cam) { if (prevOBR) prevOBR.apply(this, arguments); try { update(false); } catch (e) { if (!HS.err) { HS.err = String(e && e.stack || e); console.warn('hs', e); try { hsUndo(); } catch (er) {} } } };
