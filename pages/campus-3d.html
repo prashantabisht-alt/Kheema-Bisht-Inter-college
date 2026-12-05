@@ -2509,7 +2509,19 @@
         return { g: d, x, y0: y, z, rot0: rot, stand: S.g, hdS: S.hd, tailS: S.tail, lie: L && L.g, hdL: L && L.hd, tailL: L && L.tail }; };
       const roof = dog(-1.8, window.__nb.lift + (PL + 0.02) * window.__nb.sy, 22.75 + CW, Math.PI + 0.15, 1.25, { body: BK, ear: BK, chest: WH, sock: WH, tip: WH, muz: WH, blaze: true });
       const yard = dog(12.0, 0.02, 9.9, 1.2, 0.85, { body: WH, ear: BK, chest: WH, sock: WH, tip: BK, muz: WH, patch: true }, true);
-      window.__dogTail = roof.tailS; window.__dogs = { roof, yard }; }
+      window.__dogTail = roof.tailS; window.__dogs = { roof, yard };
+      // the Principal's black dog: now and then it trots behind her for a while, then rests where it is
+      const pdO = dog(0, 0.02, 0, 0, 0.8, { body: BK, ear: BK, chest: WH, sock: WH, tip: WH, muz: WH, blaze: true }, false), pdog = pdO.g; scene.add(pdog); pdog.visible = false;
+      { let on = false, tl = 6, init = false, mv = 0; const tw = pdO.tailS;
+        window.__pdogTick = (dt, now) => { const pr = NAV.principal; if (!pr || !pr.state) return; const P = pr.state; if (!isFinite(P.x) || !isFinite(P.z)) return;
+          if (!init) { if ((P.y || 0) > 0.3) return; init = true; pdog.position.set(P.x + 1.2, 0.02, P.z + 0.6); pdog.visible = true; on = true; tl = 25; }
+          tl -= dt; if (tl <= 0) { on = !on; tl = on ? 20 + Math.random() * 12 : 35 + Math.random() * 45; }
+          const dx = P.x - pdog.position.x, dz = P.z - pdog.position.z, d = Math.hypot(dx, dz); let sp = 0;
+          if (on && (P.y || 0) < 0.3 && d > 1.4 && d < 40) { sp = Math.min(d - 1.3, dt * (d > 4 ? 3.2 : 1.9)); pdog.position.x += dx / d * sp; pdog.position.z += dz / d * sp; }
+          if (d > 0.05 && (on || sp > 0)) { const ty = Math.atan2(dx, dz); let dr = ty - pdog.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); pdog.rotation.y += dr * Math.min(1, dt * 6); }
+          mv += (Math.min(1, sp / Math.max(dt, 1e-3) / 2) - mv) * Math.min(1, dt * 8);
+          pdog.position.y = 0.02 + Math.abs(Math.sin(now * 0.014)) * 0.035 * mv;
+          if (tw) tw.rotation.y = Math.sin(now * (on ? 0.02 : 0.009)) * (on ? 0.75 : 0.4); }; } }
     for (let x = -1.0; x < 66.2 + NBL; x += 0.85) { if (x < -0.9) continue; const r = 0.42 + Math.random() * 0.22; const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), hedgeM[Math.floor(Math.random() * 3)]); m.position.set(x, r * 0.85, 21.45 + CW); m.castShadow = true; H.add(m); }
     const nb = window.__nb, Wn = y => nb.lift + y * nb.sy, potC = [mat(0xd35400), mat(0xc0392b), mat(0xf2c200)];
     for (let x = -3; x < 66 + NBL; x += 2.2) { if (x < -0.9) continue; cyl(x, Wn(PL) + 0.38, 22.12 + CW, 0.15, 0.25, potC[Math.floor(Math.random() * 3)], H, 8); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), hedgeM[1]); l.position.set(x, Wn(PL) + 0.8, 22.12 + CW); H.add(l); }
@@ -9233,7 +9245,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
       else if (NAV.bb && NAV.bb.on) NAV.bb.step(dt);
       else if (walk.on) { walkStep(dt, now); if (!anim) { const off = camera.position.clone().sub(controls.target); off.setLength(walk.camDist); camera.position.copy(controls.target).add(off); } }
       else glide(dt);
-      wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6;
+      wander(dt); flyBirds(dt, now * 0.001); if (window.__dogTail) window.__dogTail.rotation.y = Math.sin(now * 0.011) * 0.6; if (window.__pdogTick) try { window.__pdogTick(Math.min(dt, 0.1), now); } catch (e) { window.__pdogTick = null; }
       if ((clockT -= dt) <= 0) { clockT = 1; if (state.after) drawClock(); }
       for (const h of NAV.hooks) h(dt, now);
     };
