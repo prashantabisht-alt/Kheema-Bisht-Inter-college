@@ -2496,33 +2496,38 @@
       // dogs modelled on the real Jacky (big black Labrador: broad head, floppy ears, tongue out, glossy coat, otter tail) and Jimmy (white Indian Spitz: thick fluffy coat and ruff, cream-tinted pointed ears, plume tail curled over the back)
       const S1 = new THREE.SphereGeometry(1, 16, 12), CY = new THREE.CylinderGeometry(1, 0.8, 1, 10);
       const leg = (par, mm, x, z, top, r, paw, fz = 0) => { const g = new THREE.Group(); g.position.set(x, top, z); par.add(g); const h = top - 0.04; add(g, CY, mm, 0, -h / 2 + 0.0, 0, r, h, r); add(g, S1, mm, 0, 0.04 - top, 0.025 + fz, paw * 0.85, paw * 0.72, paw * 1.15); (par.userData.legs || (par.userData.legs = [])).push(g); return g; };
+      // one smooth sculpted body: a sphere stretched along the spine by a profile of [u, centre height, half width, half height] (u = 0 rump end, 1 chest end)
+      const loft = (par, mm, z0, z1, prof) => { const g = new THREE.SphereGeometry(1, 30, 22); g.rotateX(Math.PI / 2); const P = g.attributes.position;
+        const at = u => { let i = 0; while (i < prof.length - 2 && prof[i + 1][0] < u) i++; const a = prof[i], b = prof[i + 1], t = Math.min(1, Math.max(0, (u - a[0]) / (b[0] - a[0]))), k = t * t * (3 - 2 * t); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k]; };
+        for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), u = (z + 1) / 2, [c, w, h] = at(u); P.setXYZ(i, x * w, c + y * h, z0 + u * (z1 - z0)); }
+        g.computeVertexNormals(); const o = new THREE.Mesh(g, mm); o.castShadow = true; o.userData.keep = true; o.userData.noHit = true; par.add(o); return o; };
       const breedDog = (x, y, z, rot, kind, lying) => { const d = new THREE.Group(); d.position.set(x, y, z); d.rotation.y = rot; H.add(d); const tp = new THREE.Group(); d.add(tp); d.userData.tail = tp;
         const E = mat(0x1a0e08, { roughness: 0.15 }), N = mat(0x050505, { roughness: 0.25 }), G = mat(0xffffff, { roughness: 0.1 });
         if (kind === 'lab') { const B = mat(0x18181d, { roughness: 0.68 }), MO = mat(0x2a1216, { roughness: 0.6 }), TG = mat(0xe36f84, { roughness: 0.45 });
-          add(d, S1, B, 0, 0.57, -0.05, 0.225, 0.2, 0.37); add(d, S1, B, 0, 0.54, 0.16, 0.22, 0.25, 0.2); add(d, S1, B, 0, 0.58, -0.28, 0.215, 0.21, 0.2); add(d, S1, B, 0, 0.47, 0.02, 0.17, 0.1, 0.22);
+          loft(d, B, -0.52, 0.36, [[0, 0.58, 0.2, 0.2], [0.18, 0.585, 0.215, 0.215], [0.48, 0.6, 0.2, 0.165], [0.76, 0.55, 0.225, 0.25], [1, 0.6, 0.2, 0.22]]);
           add(d, S1, B, 0, 0.74, 0.27, 0.165, 0.22, 0.17, -0.5);
           add(d, S1, B, 0, 0.912, 0.4, 0.172, 0.135, 0.175); add(d, S1, B, 0, 0.952, 0.39, 0.152, 0.058, 0.15);
           for (const sd of [-1, 1]) { add(d, S1, B, sd * 0.062, 0.938, 0.5, 0.056, 0.034, 0.046); add(d, S1, B, sd * 0.08, 0.872, 0.48, 0.086, 0.08, 0.1); add(d, S1, B, sd * 0.048, 0.842, 0.612, 0.056, 0.06, 0.13); }
           add(d, S1, B, 0, 0.874, 0.6, 0.094, 0.072, 0.158); add(d, S1, N, 0, 0.888, 0.748, 0.05, 0.038, 0.033);
           add(d, S1, MO, 0, 0.808, 0.585, 0.086, 0.036, 0.122); add(d, S1, TG, 0, 0.788, 0.648, 0.048, 0.016, 0.088, 0.35);
-          for (const sd of [-1, 1]) { add(d, S1, E, sd * 0.075, 0.924, 0.53, 0.02, 0.022, 0.015); add(d, S1, G, sd * 0.07, 0.932, 0.542, 0.006, 0.006, 0.005);
+          const EB = mat(0x5a3317, { roughness: 0.08 }); for (const sd of [-1, 1]) { add(d, S1, EB, sd * 0.076, 0.925, 0.535, 0.025, 0.026, 0.017); add(d, S1, N, sd * 0.078, 0.926, 0.548, 0.011, 0.012, 0.006); add(d, S1, G, sd * 0.07, 0.936, 0.551, 0.008, 0.008, 0.005);
             add(d, S1, B, sd * 0.168, 0.852, 0.428, 0.026, 0.13, 0.095, 0.1, sd * 0.1);
             add(d, S1, B, sd * 0.115, 0.56, 0.19, 0.085, 0.15, 0.1); leg(d, B, sd * 0.11, 0.19, 0.55, 0.056, 0.066);
             add(d, S1, B, sd * 0.12, 0.52, -0.29, 0.11, 0.17, 0.14); add(d, S1, B, sd * 0.122, 0.3, -0.34, 0.06, 0.12, 0.07); leg(d, B, sd * 0.124, -0.35, 0.3, 0.05, 0.064); }
           tp.position.set(0, 0.62, -0.44); add(tp, CY, B, 0, 0.07, -0.12, 0.058, 0.3, 0.058, -0.75); add(tp, CY, B, 0, 0.2, -0.2, 0.034, 0.12, 0.034, -0.35); add(d, S1, mat(0xe8e4dc, { roughness: 0.9 }), 0, 0.6, 0.355, 0.035, 0.03, 0.012, -0.4); d.userData.mouth = [0.66, 0.81]; d.userData.top = 1.25; }
         else { const W = mat(0xf7f4ee, { roughness: 1 }), CR = mat(0xead6b0, { roughness: 1 }), PK = mat(0xf0b8b0, { roughness: 0.8 }), TG = mat(0xe8788a, { roughness: 0.5 });
           const hy = lying ? 0.34 : 0.6, hz = lying ? 0.3 : 0.27;
-          if (lying) { add(d, S1, W, 0, 0.17, -0.04, 0.21, 0.16, 0.33); add(d, S1, W, 0, 0.25, 0.17, 0.2, 0.19, 0.16);
+          if (lying) { loft(d, W, -0.36, 0.28, [[0, 0.17, 0.18, 0.13], [0.25, 0.17, 0.22, 0.155], [0.6, 0.18, 0.21, 0.155], [1, 0.22, 0.2, 0.17]]); add(d, S1, W, 0, 0.25, 0.17, 0.2, 0.19, 0.16);
             for (const sd of [-1, 1]) { add(d, S1, W, sd * 0.075, 0.055, 0.37, 0.048, 0.045, 0.14); add(d, S1, W, sd * 0.075, 0.04, 0.5, 0.042, 0.03, 0.056); add(d, S1, W, sd * 0.13, 0.13, -0.2, 0.085, 0.12, 0.14); }
             tp.position.set(0.12, 0.2, -0.3); add(tp, S1, W, 0, 0.03, 0, 0.09, 0.09, 0.13); add(tp, S1, W, -0.03, 0.08, 0.1, 0.07, 0.07, 0.08); }
-          else { add(d, S1, W, 0, 0.36, -0.03, 0.2, 0.19, 0.31); add(d, S1, W, 0, 0.42, 0.16, 0.21, 0.22, 0.17); add(d, S1, W, 0, 0.5, 0.2, 0.18, 0.18, 0.15);
+          else { loft(d, W, -0.34, 0.27, [[0, 0.38, 0.17, 0.17], [0.2, 0.38, 0.2, 0.2], [0.5, 0.39, 0.19, 0.18], [0.8, 0.41, 0.21, 0.22], [1, 0.45, 0.19, 0.2]]); add(d, S1, W, 0, 0.5, 0.19, 0.19, 0.19, 0.15); add(d, S1, W, 0, 0.36, 0.2, 0.15, 0.14, 0.1);
             const pv = (x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); d.add(g); (d.userData.legs || (d.userData.legs = [])).push(g); return g; };
             for (const sd of [-1, 1]) { const f = pv(sd * 0.08, 0.32, 0.14); add(f, S1, W, 0, -0.12, 0, 0.048, 0.17, 0.052); add(f, S1, W, 0, -0.285, 0.02, 0.042, 0.028, 0.058);
               add(d, S1, W, sd * 0.085, 0.29, -0.19, 0.085, 0.13, 0.115); const r = pv(sd * 0.085, 0.24, -0.22); add(r, S1, W, 0, -0.1, -0.01, 0.045, 0.13, 0.05); add(r, S1, W, 0, -0.205, 0.01, 0.042, 0.028, 0.058); }
             tp.position.set(0, 0.45, -0.3); add(tp, S1, W, 0, 0.1, -0.03, 0.1, 0.12, 0.1); add(tp, S1, W, 0, 0.2, 0.06, 0.11, 0.1, 0.13); add(tp, S1, W, 0, 0.2, 0.17, 0.08, 0.07, 0.08); }
           add(d, S1, W, 0, hy, hz, 0.13, 0.12, 0.13); add(d, S1, W, 0, hy - 0.04, hz + 0.14, 0.06, 0.05, 0.1); add(d, S1, mat(0x5e4040, { roughness: 0.35 }), 0, hy - 0.03, hz + 0.235, 0.028, 0.023, 0.021); add(d, S1, mat(0x2a1618, { roughness: 0.6 }), 0, hy - 0.078, hz + 0.16, 0.05, 0.014, 0.05, 0.25); for (const sd of [-1, 1]) add(d, S1, W, sd * 0.07, hy - 0.035, hz + 0.07, 0.075, 0.075, 0.08);
           add(d, S1, TG, 0, hy - 0.083, hz + 0.18, 0.026, 0.008, 0.035, 0.3);
-          for (const sd of [-1, 1]) { add(d, S1, E, sd * 0.055, hy + 0.025, hz + 0.1, 0.019, 0.02, 0.014); add(d, S1, G, sd * 0.05, hy + 0.032, hz + 0.111, 0.006, 0.006, 0.004);
+          for (const sd of [-1, 1]) { add(d, S1, mat(0x2a1a14, { roughness: 0.5 }), sd * 0.056, hy + 0.025, hz + 0.097, 0.026, 0.02, 0.014); add(d, S1, mat(0x3a2414, { roughness: 0.08 }), sd * 0.056, hy + 0.026, hz + 0.104, 0.019, 0.017, 0.012); add(d, S1, G, sd * 0.051, hy + 0.033, hz + 0.114, 0.006, 0.006, 0.004);
             add(d, coneG, CR, sd * 0.078, hy + 0.15, hz - 0.02, 0.82, 0.75, 0.48, -0.1, -sd * 0.32); add(d, coneG, PK, sd * 0.078, hy + 0.14, hz + 0.0, 0.5, 0.58, 0.22, -0.1, -sd * 0.32); }
           d.userData.mouth = [hz + 0.17, hy - 0.06]; d.userData.top = lying ? 0.72 : 0.95; }
         return d; };
@@ -9273,9 +9278,10 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           const startFollow = () => { TR.length = 0; TL.length = 0; tLen = 0; TR.push(new THREE.Vector3(J.position.x, jk.by - 0.02, J.position.z)); TL.push(0); jk.s = 0; jk.v = 0; jk.mode = 'follow'; jk.ft = 25 + Math.random() * 20; jk.sniff = 0; jk.t = 10 + Math.random() * 10; };
           const home = GR && GR.nodes.find(n => n.n === 'g1');
           const restAt = () => { jk.mode = 'rest'; jk.t = 40 + Math.random() * 35; };
+          const rs = home ? (() => { const dx = mHome.x - home.x, dz = mHome.z - home.z, L = Math.hypot(dx, dz) || 1; return [home.x + dx / L * 1.2, home.z + dz / L * 1.2]; })() : null;
           if (GR && home && P && isFinite(P.x)) {
             const py = isFinite(P.y) ? P.y : 0;
-            if (jk.mode === 'start') { J.position.set(home.x, home.y + 0.02, home.z); jk.by = home.y + 0.02; J.rotation.y = Math.atan2(mHome.x - home.x, mHome.z - home.z); jk.mode = 'rest'; jk.t = 6 + Math.random() * 8; }
+            if (jk.mode === 'start') { J.position.set(rs[0], home.y + 0.02, rs[1]); jk.by = home.y + 0.02; J.rotation.y = Math.atan2(mHome.x - home.x, mHome.z - home.z); jk.mode = 'rest'; jk.t = 6 + Math.random() * 8; }
             else if (jk.mode === 'follow') {
               const lp = TR[TR.length - 1], dd = Math.hypot(P.x - lp.x, P.z - lp.z) + Math.abs(py - lp.y);
               if (dd > 0.12) { tLen += dd; TR.push(new THREE.Vector3(P.x, py, P.z)); TL.push(tLen); if (TR.length > 600) { const cut = TR.length - 450; TR.splice(0, cut); TL.splice(0, cut); if (jk.s < TL[0]) jk.s = TL[0]; } }
@@ -9283,6 +9289,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
               const want = Math.max(TL[0], tLen - (jk.sniff ? 6 : jk.lag)), gap = want - jk.s;
               jk.v = (jk.v || 0) + ((jk.sniff ? 0 : Math.min(3.6, Math.max(0, gap) * 1.7)) - (jk.v || 0)) * Math.min(1, dt * 4); const sp = Math.max(0, Math.min(gap, jk.v * dt));
               if (sp > 0.0005) jk.s += sp;
+              { const dH = Math.hypot(P.x - J.position.x, P.z - J.position.z); if (dH < 1.15 && Math.abs(py - (jk.by - 0.02)) < 0.6 && jk.s > TL[0]) { jk.s = Math.max(TL[0], jk.s - dt * 2.4); jk.v = 0; } }
               if (trailAt(jk.s, jT)) { J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02;
                 if (sp > 0.0005 && trailAt(jk.s + 0.5, jA) && Math.hypot(jA.x - jT.x, jA.z - jT.z) > 0.05) face(J, jA.x, jA.z, dt, 6); else face(J, P.x, P.z, dt, 2.5); }
               if (sp / dt > 0.25) { Jf.run = 1; Jf.spd = sp / dt; }
@@ -9298,14 +9305,14 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
                 while (sg && jk.d >= sg.L) { jk.d -= sg.L; jk.si++; sg = jk.segs[jk.si]; }
                 if (sg) { J.position.x = sg.ax + sg.ux * jk.d; J.position.z = sg.az + sg.uz * jk.d; jk.by = GR.yOn(sg, jk.d) + 0.02; face(J, sg.bx, sg.bz, dt, 7); Jf.run = 1; Jf.spd = 1.9; }
                 else { const nd = GR.nodes[jk.at]; J.position.x = nd.x; J.position.z = nd.z; jk.by = nd.y + 0.02;
-                  if (jk.next === 'rest') restAt();
+                  if (jk.next === 'rest') jk.mode = 'toHome';
                   else { const hs = P.segs && P.segs[P.gi], dH = Math.hypot(P.x - J.position.x, P.z - J.position.z);
                     if ((Math.abs(py - nd.y) < 0.35 && dH < 3.5) || (P.mode === 'walk' && hs && hs.e && hs.from === jk.at)) startFollow();
                     else if (!goRoute(jk.at, herNode(), 'seek')) { jk.mode = 'wait'; jk.t = 1.5; } } } } }
             else if (jk.mode === 'wait') { jk.t -= dt; face(J, P.x, P.z, dt, 2); if (jk.t <= 0) { const n = nodeNear(J.position.x, jk.by - 0.02, J.position.z, 1.5); if (!(n >= 0 && goRoute(n, herNode(), 'seek'))) jk.t = 2; } }
             else if (jk.mode === 'rest') { jk.t -= dt;
               if (jm.mode === 'lie' && now - jk.lastPlay > 30000 && jk.t < 30 && jk.t > 10 && Math.random() < dt / 6) { jk.mode = 'play'; jk.play = 0; jk.lastPlay = now; standJimmy(); jm.mode = 'play'; woof(250, 2); setTimeout(() => woof(480, 2), 300); }
-              else { face(J, mHome.x, mHome.z, dt, 2); if (jk.t <= 0 && !goRoute(home.i, herNode(), 'seek')) jk.t = 3; } }
+              else { face(J, mHome.x, mHome.z, dt, 2); if (jk.t <= 0) { if (goRoute(home.i, herNode(), 'seek')) jk.lead = [home.x, home.z]; else jk.t = 3; } } }
             else if (jk.mode === 'play') {   // chase round and round on the grass, Jacky after Jimmy
               jk.play += dt; const cx = (home.x + mHome.x) / 2, cz = (home.z + mHome.z) / 2, rr0 = 1.45, w = 1.7, th = jk.play * w, ease = Math.min(1, jk.play / 0.8);
               const pos = (g, a) => { const tx = cx + Math.cos(a) * rr0, tz = cz + Math.sin(a) * rr0, nx = g.position.x + (tx - g.position.x) * (ease < 1 ? dt * 5 : 1), nz = g.position.z + (tz - g.position.z) * (ease < 1 ? dt * 5 : 1);
@@ -9314,7 +9321,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
               else { pos(J, th); pos(JS, th + 1.9); jk.by = 0.02;
                 if (Math.random() < dt / 1.4) happy(Math.random() < 0.5 ? J : JS);
                 if (jk.play > 9) { jm.mode = 'home'; jk.mode = 'toHome'; woof(480, 1); } } }
-            else if (jk.mode === 'toHome') { face(J, home.x, home.z, dt, 8); if (step(J, home.x, home.z, dt * 1.6, 0.02)) { restAt(); jk.t = 25 + Math.random() * 25; } else { Jf.run = 1; Jf.spd = 1.6; } }
+            else if (jk.mode === 'toHome') { face(J, rs[0], rs[1], dt, 8); if (step(J, rs[0], rs[1], dt * 1.6, 0.02)) restAt(); else { Jf.run = 1; Jf.spd = 1.6; } }
           }
           // ---- Jimmy ----
           if (jm.mode === 'chase') { jm.bt += dt; const T = 0.9, u = Math.min(1, jm.bt / T);
