@@ -9286,12 +9286,16 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
               const lp = TR[TR.length - 1], dd = Math.hypot(P.x - lp.x, P.z - lp.z) + Math.abs(py - lp.y);
               if (dd > 0.12) { tLen += dd; TR.push(new THREE.Vector3(P.x, py, P.z)); TL.push(tLen); if (TR.length > 600) { const cut = TR.length - 450; TR.splice(0, cut); TL.splice(0, cut); if (jk.s < TL[0]) jk.s = TL[0]; } }
               jk.t -= dt; if (jk.t <= 0) { if (jk.sniff > 0) { jk.sniff = 0; jk.t = 15 + Math.random() * 15; } else { jk.sniff = 1; jk.t = 3 + Math.random() * 3; } }
-              const want = Math.max(TL[0], tLen - (jk.sniff ? 6 : jk.lag)), gap = want - jk.s;
-              jk.v = (jk.v || 0) + ((jk.sniff ? 0 : Math.min(3.6, Math.max(0, gap) * 1.7)) - (jk.v || 0)) * Math.min(1, dt * 4); const sp = Math.max(0, Math.min(gap, jk.v * dt));
-              if (sp > 0.0005) jk.s += sp;
-              { const dH = Math.hypot(P.x - J.position.x, P.z - J.position.z); if (dH < 1.15 && Math.abs(py - (jk.by - 0.02)) < 0.6 && jk.s > TL[0]) { jk.s = Math.max(TL[0], jk.s - dt * 2.4); jk.v = 0; } }
-              if (trailAt(jk.s, jT)) { J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02;
-                if (sp > 0.0005 && trailAt(jk.s + 0.5, jA) && Math.hypot(jA.x - jT.x, jA.z - jT.z) > 0.05) face(J, jA.x, jA.z, dt, 6); else face(J, P.x, P.z, dt, 2.5); }
+              // the place on her trail to aim for: the lag behind her, moved further back until it is at least 1.3 m from her in a straight line (her trail loops when she turns on the spot)
+              let want = Math.max(TL[0], tLen - (jk.sniff ? 6 : jk.lag)), okW = false;
+              for (let k = 0; k < 80; k++) { if (trailAt(want, jA) && Math.hypot(jA.x - P.x, jA.z - P.z) >= 1.3) { okW = true; break; } if (want <= TL[0]) break; want = Math.max(TL[0], want - 0.2); }
+              const gap = want - jk.s;
+              jk.v = (jk.v || 0) + ((jk.sniff ? 0 : Math.min(3.6, Math.max(0, gap) * 1.7)) - (jk.v || 0)) * Math.min(1, dt * 4);
+              let sp = gap >= 0 ? Math.max(0, Math.min(gap, jk.v * dt)) : Math.max(gap, -dt * 2.4); if (!okW) sp = 0;
+              jk.s += sp;
+              if (okW && trailAt(jk.s, jT) && Math.hypot(jT.x - P.x, jT.z - P.z) >= 1.05) { J.position.x = jT.x; J.position.z = jT.z; jk.by = jT.y + 0.02;
+                if (sp > 0.0005 && trailAt(jk.s + 0.5, jA) && Math.hypot(jA.x - jT.x, jA.z - jT.z) > 0.05) face(J, jA.x, jA.z, dt, 6); else face(J, P.x, P.z, dt, 2.5); } else face(J, P.x, P.z, dt, 2.5);
+              sp = Math.abs(sp);
               if (sp / dt > 0.25) { Jf.run = 1; Jf.spd = sp / dt; }
               jk.ft -= dt; if (jk.ft <= 0 && !jk.sniff) jk.mode = 'back'; }
             else if (jk.mode === 'back') {   // retrace Ma'am's footsteps until a path crossing, then take the paths home
@@ -9301,6 +9305,7 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
                 if (jk.s <= TL[0] + 1e-3) { const m = nodeNear(J.position.x, jk.by - 0.02, J.position.z, 6); if (!(m >= 0 && goRoute(m, home.i, 'rest'))) startFollow(); } } }
             else if (jk.mode === 'route') {   // walk the school's paths (stairs included)
               if (jk.lead) { const [lx, lz] = jk.lead; face(J, lx, lz, dt, 8); if (step(J, lx, lz, dt * 1.7, 0.02)) jk.lead = null; Jf.run = 1; Jf.spd = 1.7; }
+              else if (Math.hypot(P.x - J.position.x, P.z - J.position.z) < 1.6 && Math.abs(py - (jk.by - 0.02)) < 0.6) { if (jk.next === 'seek') startFollow(); else face(J, P.x, P.z, dt, 3); }
               else { let sg = jk.segs[jk.si]; jk.d += dt * 1.9;
                 while (sg && jk.d >= sg.L) { jk.d -= sg.L; jk.si++; sg = jk.segs[jk.si]; }
                 if (sg) { J.position.x = sg.ax + sg.ux * jk.d; J.position.z = sg.az + sg.uz * jk.d; jk.by = GR.yOn(sg, jk.d) + 0.02; face(J, sg.bx, sg.bz, dt, 7); Jf.run = 1; Jf.spd = 1.9; }
@@ -9335,6 +9340,11 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           else if (jm.mode === 'wait') { jm.t -= dt; const p = me(); if (p) face(JS, p.x, p.z, dt, 3); if (jm.t <= 0) { jm.mode = 'home'; ball.visible = false; } }
           else if (jm.mode === 'home') { face(JS, mHome.x, mHome.z, dt); const there = step(JS, mHome.x, mHome.z, dt * 1.8, 0.05); fx.get(JS).run = there ? 0 : 1; fx.get(JS).spd = there ? 0 : 1.8;
             if (there) { JL.position.copy(mHome); JL.rotation.y = mRot; JL.visible = true; JS.visible = false; jm.mode = 'lie'; } }
+          // ---- Jacky never stands inside Ma'am: when she comes within 1.1 m (any mode) he steps aside, only onto the same floor ----
+          if (P && isFinite(P.x) && J.visible) { const py2 = isFinite(P.y) ? P.y : 0, dx = J.position.x - P.x, dz = J.position.z - P.z, dH = Math.hypot(dx, dz);
+            if (dH < 1.1 && Math.abs(py2 - (jk.by - 0.02)) < 0.6) { const ux = dH > 1e-3 ? dx / dH : Math.sin(J.rotation.y), uz = dH > 1e-3 ? dz / dH : Math.cos(J.rotation.y), m = Math.min(1.1 - dH, dt * 3.2);
+              for (const [ax, az] of [[ux, uz], [uz, -ux], [-uz, ux]]) { const nx = J.position.x + ax * m, nz = J.position.z + az * m, gy = NAV.groundAt ? NAV.groundAt(nx, nz, jk.by + 0.5) : jk.by;
+                if (Math.abs(gy - (jk.by - 0.02)) < 0.12) { J.position.x = nx; J.position.z = nz; Jf.run = 1; Jf.spd = Math.max(Jf.spd || 0, 1.2); break; } } } }
           // ---- the dogs are solid: walking students step round them ----
           if (!jk.wan) { jk.wan = []; try { for (const w of wanderers) if (w.g && w.kind !== 'jump') jk.wan.push(w); } catch (e) {} const LP = window.__lvPeople; if (LP && LP.AG) for (const a of LP.AG) if (a.g && a.kind !== 'jump') jk.wan.push(a); }
           for (const w of jk.wan) { const q = w.g.position;
