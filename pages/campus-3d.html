@@ -1460,8 +1460,8 @@
       g.traverse(o => { if (o.isMesh) o.castShadow = true; }); studentsG.add(g); return g;
     };
     const rnd = (a, b) => a + Math.random() * (b - a);
-    for (let i = 0; i < 34; i++) { let x, z; do { x = rnd(2, 62 + CL); z = rnd(2.5, 20.5 + CW); } while ((x > 27 + SC && x < 37 + SC && z < 10) || (x > 28.5 && x < 35.5 && z > 9.5 + BZ && z < 22 + BZ) || (x < 24.8 && z > 6.3 && z < 7.6) || (x < 2.4 && z > 9 && z < 21 + CW) || (x > 0.2 && x < 3.7 && z > 16.6 + CW) || (x > 11.8 && x < 15.2 && z > 10.3 && z < 13.3)); person(x, 0, z, rnd(0, Math.PI * 2), { walk: true }); }
-    for (let i = 0; i < 9; i++) person(rnd(51 + CL, 67 + CL), 0, rnd(6 + CH, 16 + CH), rnd(0, Math.PI * 2), { walk: true, uniform: i % 2 ? 1 : 2, raise: i === 0 });
+    for (let i = 0; i < 34; i++) { let x, z; do { x = rnd(2, 62 + CL); z = rnd(2.5, 20.5 + CW); } while ((x > 27 + SC && x < 37 + SC && z < 10) || (x > 28.5 && x < 35.5 && z > 9.5 + BZ && z < 22 + BZ) || (x < 24.8 && z > 6.3 && z < 7.6) || (x < 2.4 && z > 9 && z < 21 + CW) || (x > 0.2 && x < 3.7 && z > 16.6 + CW) || (x > 11.8 && x < 15.2 && z > 10.3 && z < 13.3) || (x > 47 + CL && x < 71 + CL && z > 1.6 + CH && z < 20.4 + CH) || (x > 14.6 && x < 22.6 && z > 10.6 + CH && z < 18.4 + CH) || (x > SX2 - 2.4 && x < SX2 + 2.4 && z > SZ2 + 0.6 && z < SZ2 + 4.6)); person(x, 0, z, rnd(0, Math.PI * 2), { walk: true }); }   // lv2: the last three boxes are the basketball court, the PT class and the skipping rope
+    for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1; person(50 + CL + i * 2 + rnd(0.2, 1.4), 0, 11 + CH + s * rnd(7.9, 8.5), (s > 0 ? Math.PI : 0) + rnd(-0.5, 0.5), { uniform: i % 2 ? 1 : 2, raise: i < 2 }); }   // lv2: watching the basketball game
     window.__bgStatics = [person(32, 0, 12.2 + BZ, 0, { uniform: 3, raise: true }), person(32, 0, 19.2 + BZ, Math.PI, { uniform: 2, raise: true })]; window.__bgStatics.forEach(g => g.traverse(o => { o.userData.keep = true; }));
     for (let i = 0; i < 4; i++) person(27.8, 0, 12 + BZ + i * 2, Math.PI / 2, {});
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; person(10 + Math.cos(a) * 2.2, 0, 17.5 + Math.sin(a) * 2.2, -a - Math.PI / 2, { sit: true }); }
@@ -1474,7 +1474,7 @@
     for (let i = 0; i < 10; i++) person(rnd(-3, 62 + NBL), Wn(PL), rnd(22.6 + CW, 24.4 + CW), rnd(0, Math.PI * 2), { walk: true });
     for (let i = 0; i < 7; i++) person(rnd(-3, 66 + NBL), Wn(F2), rnd(22.6 + CW, 24.4 + CW), rnd(0, Math.PI * 2), { walk: true });
     for (let i = 0; i < 5; i++) person(rnd(5, 45), 0, rnd(27 + CW, 32 + CW), rnd(0, Math.PI * 2), { walk: true });
-    for (let i = 0; i < 4; i++) person(rnd(-1.3 - 4 * WZ / 59, -0.95 - 4 * WZ / 59), 0, rnd(14.6 + WZ, 19.6 + WZ), -Math.PI / 2, {});
+    // lv2: the students at the water cooler are animated now (see the lv2 block)
     person(-2, 0, 5, Math.PI / 2, { teacher: true }); person(36.5 + SC, 0.45, 6.5, Math.PI / 2, { teacher: true }); person(30 + SC, PL, -1.6, 0, { teacher: true }); person(46 + CL, 0, 18 + CH, Math.PI, { teacher: true });
   }
   document.getElementById('optStudents').addEventListener('change', e => { studentsG.visible = e.target.checked; });
@@ -3428,6 +3428,299 @@
         }
       });
       flag(studio); flag(dFar); dFar.castShadow = false;
+    }
+    {
+      // Living campus, second round (lv2): a basketball game on the courtyard court, a morning PT class on the grass ground,
+      // students drinking at the water cooler, and two girls turning a skipping rope for a third.
+      // Every place below is written with the same expressions the campus uses (CL, CH, CW, WZ, SX2, SZ2), so it follows when the sizes change.
+      // The 34 random standing students, the 9 on the court and the 4 at the cooler were moved out of these places where they are made (search "lv2").
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, LP = window.__lvPeople;
+      const rr = (a, b) => a + Math.random() * (b - a), clamp = THREE.MathUtils.clamp, sstep = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+      const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+      // ---------- the places ----------
+      const CT = { x0: 48 + CL, x1: 70 + CL, z0: 4 + CH, z1: 18 + CH, cz: 11 + CH, y: 0.03 };                                // basketball court (its painted lines)
+      const HOOP = [[47.3 + CL, 1], [70.7 + CL, -1]].map(([x, f]) => ({ x: x + f * 0.45, y: 3.05, z: 11 + CH, f }));      // the two rings (posts at 47.3 + CL and 70.7 + CL)
+      const PT = { x: 19.5, z: 14.5 + CH, y: 0.02, dx: 1.5, dz: 1.4 };                                                       // centre of the PT class on the grass ground
+      const WC = { x: -3.8 + 0.55 - 4 * WZ / 59, z1: 13.4 + WZ, z2: 16.4 + WZ };                                             // front edge of the water-cooler counters, ends of the room
+      const SK = { x: SX2, z: SZ2 + 2.8, y: 0.02 };                                                                           // skipping rope, in front of the stage's east end
+      // ---------- one instanced crowd for every figure of this block (3 draw calls + 3 shadow calls) ----------
+      const F = [], fig = o => { const f = Object.assign({ x: 0, y: 0, z: 0, yaw: 0, s: 1, bx: 0, bz: 0, lg: [0, 0, 0, 0], am: [0, -0.06, 0, 0.06], hide: false, top: 0xf4f4f4, bot: 0x46505d }, o); f.i = F.length; F.push(f); return f; };
+      // basketball: 3 in orange bibs against 3 in sky blue (the uniforms watching are maroon and navy)
+      const BB = { P: [], T: [[], []], ph: 'bring', t: 0, dur: 1, off: 0, h: null, recv: null, passer: null, passes: 0, wait: 0, hold: false, ballH: 0.5, chase: 0, inb: { x: 0, z: 0 }, made: [0, 0] };
+      for (let i = 0; i < 6; i++) { const team = i < 3 ? 0 : 1, f = fig({ top: team ? 0x2f86d6 : 0xf08a1c, bot: 0x2a2a2a, s: rr(0.98, 1.08), y: CT.y });
+        Object.assign(f, { team, k: i % 3, vx: 0, vz: 0, tx: 0, tz: 0, ph: rr(0, 6), fx: NaN, fz: 0, pose: 'run', pt: 0, jump: 0, jt: -1, spot: 0, sp: 0 }); BB.P.push(f); BB.T[team].push(f); }
+      // PT: a teacher in front of 3 rows of 5
+      const PTT = fig({ top: 0xe9e9e9, bot: 0x1f2f6b, s: 1.04, x: PT.x - 3.8, z: PT.z, y: PT.y, yaw: Math.PI / 2 }), PTS = [];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) PTS.push(Object.assign(fig({ top: 0xf4f4f4, bot: 0x1f2f6b, s: rr(0.8, 0.92), x: PT.x + (r - 1) * PT.dx + rr(-0.06, 0.06), z: PT.z + (c - 2) * PT.dz + rr(-0.06, 0.06), y: PT.y, yaw: -Math.PI / 2 + rr(-0.05, 0.05) }), { lag: rr(0, 0.12), amp: rr(0.85, 1.05) }));
+      // water cooler: three students take turns at the two taps
+      const WOUT = [[0xf4f4f4, 0x46505d], [0x1f6f3a, 0x1f6f3a], [0x8e1b1b, 0x8e1b1b]];
+      const WAY = [[WC.x + 3.6, WC.z1 - 4.6], [WC.x + 2.2, WC.z1 - 2.4], [WC.x + 1.3, WC.z2 + 2.8], [WC.x + 4.3, WC.z1 - 1.2]];
+      const WT = [{ x: WC.x + 0.3, z: WC.z1 + 0.6, who: null }, { x: WC.x + 0.3, z: WC.z2 - 0.6, who: null }], WQ = { x: WC.x + 1.45, z: (WC.z1 + WC.z2) / 2, who: null };
+      const WK = WOUT.map((o, i) => { const f = fig({ top: o[0], bot: o[1], s: rr(0.86, 1.0), x: WAY[i][0], z: WAY[i][1], yaw: rr(0, 6.28) }); return { f, st: 'idle', t: i === 0 ? 0.5 : rr(2, 7), tx: f.x, tz: f.z, goal: null, ph: rr(0, 6), sw: 0, way: i, ty: f.yaw }; });
+      // skipping rope: two turners and a jumper
+      const SKA = fig({ top: 0x1f2f6b, bot: 0x1f2f6b, s: 0.86, x: SK.x - 1.45, z: SK.z, y: SK.y, yaw: Math.PI / 2 }), SKB = fig({ top: 0x8e1b1b, bot: 0x8e1b1b, s: 0.84, x: SK.x + 1.45, z: SK.z, y: SK.y, yaw: -Math.PI / 2 });
+      const SKJ = fig({ top: 0xf4f4f4, bot: 0x1f2f6b, s: 0.8, x: SK.x, z: SK.z, y: SK.y, yaw: 0.25 });
+      // geometry: the same shapes as the first round's walkers, with lighter heads
+      const SENT = [1, 0, 1], col = new THREE.Color();
+      const merge = parts => { const Pp = [], Nn = [], Cc = [];
+        for (const [g0, hex] of parts) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal; let c = SENT; if (hex !== null) { col.set(hex).convertSRGBToLinear(); c = [col.r, col.g, col.b]; }
+          for (let i = 0; i < p.count; i++) { Pp.push(p.getX(i), p.getY(i), p.getZ(i)); Nn.push(n.getX(i), n.getY(i), n.getZ(i)); Cc.push(c[0], c[1], c[2]); } }
+        const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); return out; };
+      const box = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
+      const ball = (r, x, y, z, half) => { const g = half ? new THREE.SphereGeometry(r, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.SphereGeometry(r, 8, 6); g.translate(x, y, z); return g; };
+      const gBody = merge([[box(0.36, 0.52, 0.2, 0, 0.98, 0), null], [ball(0.11, 0, 1.38, 0), 0xb9805a], [ball(0.115, 0, 1.39, 0, true), 0x18120e]]);
+      const gLeg = merge([[box(0.11, 0.72, 0.13, 0, -0.36, 0), null], [box(0.12, 0.06, 0.2, 0, -0.69, 0.03), 0x111111]]);
+      const gArm = merge([[box(0.09, 0.42, 0.1, 0, -0.21, 0), null], [box(0.08, 0.09, 0.09, 0, -0.46, 0), 0xb9805a]]);
+      let pm = LP && LP.imB && LP.imB.material;
+      if (!pm) { pm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: 0.22 });
+        pm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <color_vertex>',
+          '#if defined( USE_COLOR ) && defined( USE_INSTANCING_COLOR )\n\tvColor = ( color.r > 0.99 && color.g < 0.01 && color.b > 0.99 ) ? instanceColor.rgb : color.rgb;\n#else\n#include <color_vertex>\n#endif'); };
+        pm.customProgramCacheKey = () => 'lv-people'; }
+      const N = F.length, imB = new THREE.InstancedMesh(gBody, pm, N), imL = new THREE.InstancedMesh(gLeg, pm, N * 2), imA = new THREE.InstancedMesh(gArm, pm, N * 2);
+      F.forEach((f, i) => { col.set(f.top).convertSRGBToLinear(); imB.setColorAt(i, col); imA.setColorAt(2 * i, col); imA.setColorAt(2 * i + 1, col); col.set(f.bot).convertSRGBToLinear(); imL.setColorAt(2 * i, col); imL.setColorAt(2 * i + 1, col); });
+      for (const im of [imB, imL, imA]) { im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.frustumCulled = false; im.castShadow = true; im.userData.keep = true; im.userData.noHit = true; studentsG.add(im); }
+      // the basketball and the skipping rope (no shadows: both are thin or small)
+      const bTex = tex(canvas(128, 64, (g, w, h) => { g.fillStyle = '#d4651f'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2a1a10'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2);
+        for (const x of [w / 4, 3 * w / 4]) { g.moveTo(x, 0); g.lineTo(x, h); } g.stroke(); }));
+      const ballM = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), mat(0xffffff, { map: bTex, roughness: 0.7 }));
+      const ropeLen = 2 * (1.45 - 0.3), ropeSag = 0.74, ropeC = new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => { const u = i / 8 * 2 - 1; return new THREE.Vector3(u * ropeLen / 2, -ropeSag * (1 - u * u), 0); }));
+      const rope = new THREE.Mesh(new THREE.TubeGeometry(ropeC, 20, 0.016, 4, false), mat(0xf2f2f2, { roughness: 0.6 }));
+      rope.position.set(SK.x, SK.y + 0.75, SK.z);
+      for (const o of [ballM, rope]) { o.userData.keep = true; o.userData.noHit = true; o.castShadow = false; studentsG.add(o); }
+      // ---------- writing the figures into the instanced meshes ----------
+      const M0 = new THREE.Matrix4(), M1 = new THREE.Matrix4(), MR = new THREE.Matrix4(), MW = new THREE.Matrix4(), EU = new THREE.Euler(), QU = new THREE.Quaternion(), VP = new THREE.Vector3(), VS = new THREE.Vector3(), ZM = new THREE.Matrix4().makeScale(0, 0, 0);
+      const limb = (base, px, py, ax, az, im, k) => { EU.set(ax, 0, az); MR.makeRotationFromEuler(EU); MR.elements[12] = px; MR.elements[13] = py; MR.elements[14] = 0; MW.multiplyMatrices(base, MR); im.setMatrixAt(k, MW); };
+      const put = f => { const i = f.i;
+        if (f.hide) { imB.setMatrixAt(i, ZM); for (let s = 0; s < 2; s++) { imL.setMatrixAt(2 * i + s, ZM); imA.setMatrixAt(2 * i + s, ZM); } return; }
+        EU.set(0, f.yaw, 0); QU.setFromEuler(EU); VP.set(f.x, f.y, f.z); VS.setScalar(f.s); M0.compose(VP, QU, VS);
+        // the upper body bends at the hips (y 0.72): T(hip) * R * T(-hip)
+        EU.set(f.bx, 0, f.bz); MR.makeRotationFromEuler(EU); const e = MR.elements; e[12] = -0.72 * e[4]; e[13] = 0.72 - 0.72 * e[5]; e[14] = -0.72 * e[6]; M1.multiplyMatrices(M0, MR); imB.setMatrixAt(i, M1);
+        limb(M0, -0.08, 0.72, f.lg[0], f.lg[1], imL, 2 * i); limb(M0, 0.08, 0.72, f.lg[2], f.lg[3], imL, 2 * i + 1);
+        limb(M1, -0.23, 1.2, f.am[0], f.am[1], imA, 2 * i); limb(M1, 0.23, 1.2, f.am[2], f.am[3], imA, 2 * i + 1); };
+      const walkLimbs = (f, sw) => { f.lg[0] = sw; f.lg[1] = 0; f.lg[2] = -sw; f.lg[3] = 0; f.am[0] = -sw * 0.8; f.am[1] = -0.07; f.am[2] = sw * 0.8; f.am[3] = 0.07; };
+
+      // ================= basketball =================
+      const SPOT = [[6.6, 0], [5.0, -4.0], [5.0, 4.0], [1.0, -5.4], [1.0, 5.4], [2.6, -2.3], [2.6, 2.3]], SPI = [1, 2, 3, 4, 5, 6];
+      const att = t => HOOP[t === 0 ? 1 : 0];   // team 0 (red) attacks the east ring, team 1 (blue) the west ring
+      const toSpot = (p, k) => { const H = att(p.team); p.spot = k; p.tx = H.x + H.f * SPOT[k][0]; p.tz = clamp(H.z + SPOT[k][1], CT.z0 + 0.6, CT.z1 - 0.6); };
+      const assign = () => { for (let i = SPI.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), q = SPI[i]; SPI[i] = SPI[j]; SPI[j] = q; }
+        let n = 0; for (const p of BB.T[BB.off]) toSpot(p, p === BB.h ? 0 : SPI[n++]); };
+      const freeSpot = p => { for (let tries = 0; tries < 8; tries++) { const k = 1 + Math.floor(Math.random() * 6); let used = false; for (const q of BB.T[p.team]) if (q !== p && q.spot === k) used = true; if (!used && k !== p.spot) return k; } return p.spot; };
+      const B = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, mode: 'held', dph: 0, sx: 0, sy: 0, sz: 0, ex: 0, ey: 0, ez: 0, T: 1, ft: 0, A: 0, kind: '' };
+      const fly = (ex, ey, ez, T, A, kind) => { B.sx = B.x; B.sy = B.y; B.sz = B.z; B.ex = ex; B.ey = ey; B.ez = ez; B.T = T; B.ft = 0; B.A = A; B.kind = kind; B.mode = 'fly'; };
+      const handY = (p, a) => p.y + (1.2 - 0.46 * Math.cos(a) + 0.07) * p.s, handF = (p, a) => (0.46 * Math.sin(-a) + 0.1) * p.s;
+      const give = p => { BB.h = p; p.pose = 'hold'; p.pt = 0; B.mode = 'held'; };
+      const begin = (ph, dur) => { BB.ph = ph; BB.t = 0; BB.dur = dur || 0; };
+      // start: red brings the ball up from its own half
+      { let n = 0; for (const p of BB.P) { const H = att(p.team), Hd = att(1 - p.team); p.x = (Hd.x + H.x) / 2 - H.f * (2 + n % 3 * 1.6); p.z = CT.cz + (n % 3 - 1) * 3.2; p.yaw = H.f > 0 ? Math.PI / 2 : -Math.PI / 2; p.tx = p.x; p.tz = p.z; n++; }
+        give(BB.T[0][0]); assign(); begin('bring', 6); }
+      const shoot = p => { p.pose = 'shoot'; p.pt = 0; p.jt = -1; p.tx = p.x; p.tz = p.z; begin('shoot'); BB.passes = 0; };
+      const pass = (from, to) => { const d = Math.hypot(to.x - from.x, to.z - from.z); from.pose = 'pass'; from.pt = 0; BB.recv = to; BB.passer = from; to.pose = 'catch'; to.tx = to.x; to.tz = to.z;
+        fly(to.x - Math.sin(to.yaw) * 0.1, to.y + 1.0 * to.s, to.z - Math.cos(to.yaw) * 0.1, 0.2 + d / 10, 0.12 + d * 0.03, 'pass'); BB.h = null; BB.passes++; begin('pass'); };
+      const crash = () => { const H = att(BB.off); for (const p of BB.P) if (p !== BB.h && p.pose !== 'shoot') { const dfn = p.team !== BB.off; p.tx = H.x + H.f * (dfn ? rr(1.0, 2.2) : rr(1.8, 3.4)); p.tz = H.z + rr(-2.6, 2.6); } };
+      const atCourt = (x, z, m) => x > CT.x0 - m && x < CT.x1 + m && z > CT.z0 - m && z < CT.z1 + m;
+      const nearest = (team, x, z, not) => { let best = null, bd = 1e9; for (const p of BB.T[team]) { if (p === not) continue; const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
+      const bbStep = dt => {
+        const H = att(BB.off), P = BB.P; BB.t += dt;
+        // the visitor walks onto the court: hold the ball, stop and look until they leave
+        const vis = walk.on && atCourt(walk.pos.x, walk.pos.z, 1.0) && walk.pos.y < 1;
+        if (vis && BB.h && (BB.ph === 'bring' || BB.ph === 'set')) BB.hold = true; else if (!vis && BB.hold) { BB.hold = false; begin('set', rr(0.6, 1.2)); }
+        if (BB.hold) { for (const p of P) { p.tx = p.x; p.tz = p.z; p.fx = walk.pos.x; p.fz = walk.pos.z; if (p.pose !== 'hold') p.pose = 'run'; } BB.h.pose = 'hold'; }
+        else {
+          // the defenders stay between their player and the ring
+          for (const d of BB.T[1 - BB.off]) { const o = BB.T[BB.off][d.k];
+            if (BB.ph === 'reb' || BB.ph === 'score' || BB.ph === 'inb' || BB.ph === 'air' || BB.ph === 'shoot') { d.fx = B.x; d.fz = B.z; continue; }
+            const dx = H.x - o.x, dz = H.z - o.z, L = Math.hypot(dx, dz) || 1, gap = o === BB.h ? 1.0 : 1.7; d.tx = o.x + dx / L * gap; d.tz = o.z + dz / L * gap; d.fx = o.x; d.fz = o.z; d.pose = 'def'; }
+          for (const o of BB.T[BB.off]) if (o !== BB.h) { o.fx = B.x; o.fz = B.z; if (o.pose === 'def') o.pose = 'run'; } else { o.fx = H.x; o.fz = H.z; }
+          const h = BB.h;
+          switch (BB.ph) {
+            case 'bring': h.pose = 'dribble'; if (Math.hypot(h.tx - h.x, h.tz - h.z) < 0.8 || BB.t > 7) begin('set', rr(0.5, 1.3)); break;
+            case 'set': h.pose = BB.t < BB.dur * 0.5 ? 'hold' : 'dribble'; h.tx = h.x; h.tz = h.z;
+              if (BB.t > BB.dur) { const r = Math.random(), dh = Math.hypot(H.x - h.x, H.z - h.z);
+                if (BB.passes < 1 || (r < 0.5 && BB.passes < 4)) { let to = null, best = -1; for (const o of BB.T[BB.off]) if (o !== h) { const d = BB.T[1 - BB.off][o.k], open = Math.hypot(d.x - o.x, d.z - o.z) + Math.random() * 1.5; if (open > best) { best = open; to = o; } } pass(h, to); }
+                else if (r < 0.8 && dh > 3) { h.tx = H.x + H.f * rr(1.4, 2.4); h.tz = H.z + rr(-1.4, 1.4); begin('drive'); }
+                else shoot(h); }
+              break;
+            case 'drive': h.pose = 'dribble'; if (Math.hypot(h.tx - h.x, h.tz - h.z) < 0.5 || BB.t > 4) shoot(h); break;
+            case 'shoot': { const p = h; p.pt += dt; p.jump = 0.42 * Math.sin(Math.PI * clamp(p.pt / 0.62, 0, 1)); p.fx = H.x; p.fz = H.z; p.yaw += turn(p.yaw, Math.atan2(H.x - p.x, H.z - p.z)) * Math.min(1, dt * 12);
+              if (p.pt >= 0.31 && B.mode === 'held') { const d = Math.hypot(H.x - p.x, H.z - p.z), make = Math.random() < (d < 2.8 ? 0.55 : d < 5.5 ? 0.38 : 0.3);
+                const ux = (H.x - p.x) / (d || 1), uz = (H.z - p.z) / (d || 1), off = make ? 0 : (Math.random() < 0.5 ? -1 : 1) * 0.31;
+                fly(H.x + ux * off, H.y + (make ? 0.04 : 0.06), H.z + uz * off + (make ? 0 : rr(-0.08, 0.08)), 0.75 + d * 0.07, 0.9 + d * 0.13, make ? 'make' : 'miss'); BB.h = null; BB.shooter = p; crash(); begin('air'); }
+              break; }
+            case 'air': { const p = BB.shooter; if (p && p.pose === 'shoot') { p.pt += dt; p.jump = 0.42 * Math.sin(Math.PI * clamp(p.pt / 0.62, 0, 1)); if (p.pt > 0.62) { p.jump = 0; p.pose = 'run'; } } break; }
+            case 'reb': case 'score': {
+              // the nearest players go for the loose ball; after a basket only the team that takes it out goes
+              const team = BB.ph === 'score' ? 1 - BB.off : -1;
+              for (const q of P) q.chase = false;
+              if (BB.ph === 'reb' || BB.t > 0.7) for (let tm = 0; tm < 2; tm++) { if (team >= 0 && tm !== team) continue; const c = nearest(tm, B.x, B.z, null); if (c) { c.tx = B.x + B.vx * 0.25; c.tz = B.z + B.vz * 0.25; c.chase = true; } }
+              for (const p of P) if (p.chase && B.y < (BB.ph === 'score' ? 1.0 : 2.4) && Math.hypot(p.x - B.x, p.z - B.z) < 0.7) {
+                for (const q of P) q.chase = false; const high = B.y > 1.3;
+                if (BB.ph === 'score') { BB.off = 1 - BB.off; give(p); const Hd = att(1 - BB.off); BB.inb.x = Hd.f > 0 ? CT.x0 + 0.35 : CT.x1 - 0.35; BB.inb.z = CT.cz + (Math.random() < 0.5 ? -1 : 1) * rr(1.3, 2.6);
+                  p.tx = BB.inb.x; p.tz = BB.inb.z; const r = nearest(BB.off, BB.inb.x, BB.inb.z, p); BB.recv = r; r.tx = Hd.x + Hd.f * 4.6; r.tz = CT.cz - Math.sign(BB.inb.z - CT.cz) * 1.5;
+                  for (const o of BB.T[BB.off]) if (o !== p && o !== r) { o.tx = (HOOP[0].x + HOOP[1].x) / 2 - att(BB.off).f * 1.5; o.tz = CT.cz + rr(-4, 4); } begin('inb'); }
+                else if (p.team === BB.off) { give(p); const d = Math.hypot(H.x - p.x, H.z - p.z); if (d < 3.4 && Math.random() < 0.55) shoot(p); else { assign(); toSpot(p, 0); p.tx = p.x; p.tz = p.z; begin('set', rr(0.6, 1.2)); } }
+                else { BB.off = p.team; give(p); BB.passes = 0; assign(); begin('bring'); }
+                if (high && p.jt < 0 && BB.ph !== 'shoot') { p.jt = 0; p.pose = 'reb'; }
+                break; }
+              break; }
+            case 'inb': { const p = BB.h; p.pose = 'hold'; const there = Math.hypot(p.tx - p.x, p.tz - p.z) < 0.35;
+              if (there) { p.fx = BB.recv.x; p.fz = BB.recv.z; BB.dur += dt; if (BB.dur > 0.8 && Math.hypot(BB.recv.tx - BB.recv.x, BB.recv.tz - BB.recv.z) < 0.6) { pass(p, BB.recv); BB.passes = 0; } } else { p.fx = NaN; p.pose = 'hold'; }
+              break; }
+          }
+        }
+        // the ball
+        if (B.mode === 'fly') { B.ft += dt; const u = Math.min(1, B.ft / B.T); B.x = B.sx + (B.ex - B.sx) * u; B.z = B.sz + (B.ez - B.sz) * u; B.y = B.sy + (B.ey - B.sy) * u + 4 * B.A * u * (1 - u); ballM.rotation.x += dt * 9;
+          if (u >= 1) { const vx = (B.ex - B.sx) / B.T, vz = (B.ez - B.sz) / B.T, vy = (B.ey - B.sy - 4 * B.A) / B.T;
+            if (B.kind === 'pass') { const r = BB.recv, Ha = att(BB.off); give(r); if (Math.hypot(Ha.x - r.x, Ha.z - r.z) > 8.5) { assign(); begin('bring'); } else { r.tx = r.x; r.tz = r.z; begin('set', rr(0.4, 1.0)); } }
+            else if (B.kind === 'make') { const Ha = att(BB.off); B.mode = 'loose'; B.vx = Ha.f * rr(0.4, 0.9); B.vz = vz * 0.1; B.vy = Math.min(-1.5, vy * 0.5); BB.made[BB.off]++;
+              for (const p of P) { p.chase = false; if (p.team === BB.off && p.pose !== 'shoot') { p.tx = (HOOP[0].x + HOOP[1].x) / 2 + Ha.f * rr(1, 5); p.tz = CT.cz + rr(-4, 4); } } begin('score'); }
+            else { B.mode = 'loose'; const L = Math.hypot(vx, vz) || 1, ux = vx / L, uz = vz / L, k = rr(0.7, 2.6), s = rr(-1.6, 1.6); B.vx = -ux * k - uz * s; B.vz = -uz * k + ux * s; B.vy = rr(2.0, 3.4); for (const p of P) p.chase = false; begin('reb'); } } }
+        else if (B.mode === 'loose') { B.vy -= 9.8 * dt; B.x += B.vx * dt; B.y += B.vy * dt; B.z += B.vz * dt; ballM.rotation.x += Math.hypot(B.vx, B.vz) * dt * 8;
+          if (B.y < CT.y + 0.12) { B.y = CT.y + 0.12; if (B.vy < -0.7) { B.vy = -B.vy * 0.6; B.vx *= 0.8; B.vz *= 0.8; } else { B.vy = 0; const fr = Math.max(0, 1 - dt * 1.4); B.vx *= fr; B.vz *= fr; } }
+          // the people standing round the court stop a ball that rolls away
+          if ((B.x < CT.x0 - 0.3 && B.vx < 0) || (B.x > CT.x1 + 0.3 && B.vx > 0)) B.vx *= -0.4; if ((B.z < CT.z0 - 0.4 && B.vz < 0) || (B.z > CT.z1 + 0.4 && B.vz > 0)) B.vz *= -0.4; }
+        // the players move
+        for (const p of P) {
+          const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz), run = p === BB.h ? (BB.ph === 'drive' ? 4.0 : 3.3) : p.chase ? 4.6 : p.pose === 'def' ? 4.4 : 3.8;
+          let wx = 0, wz = 0; if (d > 0.04 && p.pose !== 'shoot' && p.pose !== 'catch') { const sp = Math.min(run, d * 2.4); wx = dx / d * sp; wz = dz / d * sp; }
+          const k = Math.min(1, dt * 5); p.vx += (wx - p.vx) * k; p.vz += (wz - p.vz) * k; p.x += p.vx * dt; p.z += p.vz * dt; }
+        for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) { const a = P[i], b = P[j], dx = b.x - a.x, dz = b.z - a.z, d2 = dx * dx + dz * dz; if (d2 < 0.49 && d2 > 1e-6) { const d = Math.sqrt(d2), m = (0.7 - d) / 2; a.x -= dx / d * m; a.z -= dz / d * m; b.x += dx / d * m; b.z += dz / d * m; } }
+        for (const p of P) {
+          if (vis) { const dx = p.x - walk.pos.x, dz = p.z - walk.pos.z, d2 = dx * dx + dz * dz; if (d2 < 0.49 && d2 > 1e-6) { const d = Math.sqrt(d2); p.x = walk.pos.x + dx / d * 0.7; p.z = walk.pos.z + dz / d * 0.7; } }
+          p.x = clamp(p.x, CT.x0 - 0.2, CT.x1 + 0.2); p.z = clamp(p.z, CT.z0 - 0.3, CT.z1 + 0.3);
+          if (p.pose === 'pass' && (p.pt += dt) > 0.35) { p.pose = 'run'; if (p.team === BB.off) toSpot(p, freeSpot(p)); }
+          const sp = Math.hypot(p.vx, p.vz); p.ph += sp * dt * 3.0;
+          let ty = p.yaw; if (p.fx === p.fx && (sp < 2.2 || p.pose === 'def' || p.pose === 'catch')) ty = Math.atan2(p.fx - p.x, p.fz - p.z); else if (sp > 0.3) ty = Math.atan2(p.vx, p.vz);
+          p.yaw += turn(p.yaw, ty) * Math.min(1, dt * 9);
+          if (p.jt >= 0) { p.jt += dt; p.jump = 0.36 * Math.sin(Math.PI * Math.min(1, p.jt / 0.5)); if (p.jt > 0.5) { p.jt = -1; p.jump = 0; if (p.pose === 'reb') p.pose = p === BB.h ? 'hold' : 'run'; } }
+          const sw = Math.sin(p.ph) * Math.min(0.95, sp * 0.27); walkLimbs(p, sw); p.bx = Math.min(0.2, sp * 0.045); p.bz = 0; p.y = CT.y + p.jump;
+          switch (p.pose) {
+            case 'dribble': p.am[2] = -0.45 - 0.5 * (1 - BB.ballH); p.am[3] = 0.16; break;
+            case 'hold': case 'catch': p.am[0] = p.am[2] = p.pose === 'hold' ? -1.15 : -1.35; p.am[1] = 0.28; p.am[3] = -0.28; break;
+            case 'pass': p.am[0] = p.am[2] = -1.5; p.am[1] = 0.12; p.am[3] = -0.12; break;
+            case 'shoot': { const a = -1.15 - 1.8 * sstep(p.pt / 0.3); p.am[0] = p.am[2] = a; p.am[1] = 0.18; p.am[3] = -0.18; if (p.pt > 0.31) { p.am[0] = -2.6; p.am[2] = -2.95; } p.lg[0] = p.lg[2] = 0; p.bx = 0; break; }
+            case 'reb': p.am[0] = p.am[2] = -2.8; p.am[1] = -0.15; p.am[3] = 0.15; break;
+            case 'def': if (sp < 2.6) { p.am[0] = -0.3; p.am[1] = -0.85; p.am[2] = -0.3; p.am[3] = 0.85; p.lg[1] -= 0.1; p.lg[3] += 0.1; p.bx = 0.2; } break;
+          }
+        }
+        // the ball in the hands
+        const h = BB.h;
+        if (h && B.mode === 'held') { const sn = Math.sin(h.yaw), cs = Math.cos(h.yaw);
+          if (h.pose === 'dribble') { const sp = Math.hypot(h.vx, h.vz); B.dph += dt * (2.2 + sp * 0.25); const c = Math.abs(Math.cos(B.dph * Math.PI)); BB.ballH = c;
+            B.x = h.x + (cs * 0.3 + sn * (0.26 + sp * 0.05)) * h.s; B.z = h.z + (-sn * 0.3 + cs * (0.26 + sp * 0.05)) * h.s; B.y = CT.y + 0.12 + (0.66 * h.s - 0.12) * c; }
+          else { const a = h.am[2], f = handF(h, a); B.x = h.x + sn * f; B.z = h.z + cs * f; B.y = handY(h, a) + (a < -2 ? 0.05 : -0.03); } }
+        ballM.position.set(B.x, B.y, B.z);
+      };
+
+      // ================= PT on the grass ground =================
+      const PROG = [['ready', 4], ['arms', 16], ['ready', 4], ['bend', 16], ['ready', 4], ['jacks', 16], ['ready', 4], ['march', 16]], CNT = 0.62;
+      let PTLEN = 0; for (const p of PROG) PTLEN += p[1];
+      let ptT = 0, ptSeg = -1, whistleT = -60;
+      const ptPose = (f, ex, k, n, amp, mir) => {
+        const w = sstep(k / 0.7) * sstep((n - k) / 0.7), L = f.lg, A = f.am; let y = 0, bz = 0;
+        L[0] = L[1] = L[2] = L[3] = 0; A[0] = A[2] = 0; A[1] = -0.06; A[3] = 0.06;
+        if (ex === 'arms') { const p = k % 4, key = [0, -1.57, -2.95, -1.57, 0], i = Math.floor(p), u = sstep(p - i), a = key[i] + (key[i + 1] - key[i]) * u; A[0] = A[2] = a * amp * w; y = 0.045 * Math.max(0, -a - 1.6) / 1.35 * w; }
+        else if (ex === 'bend') { const p = k % 4, s = Math.sin(p * Math.PI / 2), up = Math.abs(s); bz = 0.38 * s * amp * w;
+          A[1] = (-0.55 - (s < 0 ? 1.95 * up : 0)) * w; A[3] = (0.55 + (s > 0 ? 1.95 * up : 0)) * w; A[0] = A[2] = -0.2 * w; }
+        else if (ex === 'jacks') { const p = k % 2, o = (0.5 - 0.5 * Math.cos(Math.PI * p)) * w; y = 0.11 * Math.abs(Math.sin(Math.PI * p)) * w * amp;
+          L[1] = -0.22 * o; L[3] = 0.22 * o; A[1] = -0.06 - 2.7 * o * amp; A[3] = 0.06 + 2.7 * o * amp; }
+        else if (ex === 'march') { const s = Math.sin(Math.PI * (k % 2)) * w; L[0] = -0.55 * Math.max(0, s) * amp; L[2] = -0.55 * Math.max(0, -s) * amp; A[0] = 0.5 * s; A[2] = -0.5 * s; y = 0.015 * Math.abs(s); }
+        if (mir) { let q = L[0]; L[0] = L[2]; L[2] = q; q = L[1]; L[1] = -L[3]; L[3] = -q; q = A[0]; A[0] = A[2]; A[2] = q; q = A[1]; A[1] = -A[3]; A[3] = -q; bz = -bz; }
+        f.bz = bz; f.bx = 0; f.y = PT.y + y; };
+      const ptStep = dt => {
+        ptT += dt; const tc = ptT / CNT;
+        let pos = tc % PTLEN, seg = 0; while (pos >= PROG[seg][1]) { pos -= PROG[seg][1]; seg++; }
+        if (seg !== ptSeg) { ptSeg = seg; if (PROG[seg][0] !== 'ready' && ptT - whistleT > 90 && !walk.on && camera.position.distanceTo(PTC) < 30) { whistleT = ptT; try { NAV.sfx && NAV.sfx('whistle'); } catch (e) {} } }
+        const ex = PROG[seg][0], n = PROG[seg][1];
+        for (const f of PTS) { let k = pos - f.lag; if (k < 0) k = 0; ptPose(f, ex, k, n, f.amp, false); }
+        ptPose(PTT, ex, pos, n, 1, true);
+        // the teacher blows the whistle while the class gets ready
+        if (ex === 'ready') { const u = sstep(pos / 0.6) * sstep((n - pos - 1.2) / 0.6); PTT.am[2] = -2.25 * u; PTT.am[3] = -0.45 * u; }
+      };
+
+      // ================= the water cooler =================
+      const wSpeed = 1.15;
+      const freeTap = () => (!WT[0].who ? WT[0] : !WT[1].who ? WT[1] : null);
+      const wGo = (a, x, z, goal) => { a.tx = x; a.tz = z; a.goal = goal; a.st = 'go'; };
+      const wStep = dt => {
+        for (const a of WK) { const f = a.f; let sp = 0;
+          if (a.st === 'idle') { a.t -= dt; if (a.t <= 0) { const free = freeTap(); if (free) { free.who = a; wGo(a, free.x, free.z, free); } else if (!WQ.who) { WQ.who = a; wGo(a, WQ.x, WQ.z, WQ); } else a.t = rr(2, 4); } }
+          else if (a.st === 'go') { const dx = a.tx - f.x, dz = a.tz - f.z, d = Math.hypot(dx, dz);
+            if (d < 0.05) { f.x = a.tx; f.z = a.tz; if (a.goal === WQ) { a.st = 'queue'; a.ty = -Math.PI / 2 + 0.25; } else if (a.goal) { a.st = 'drink'; a.t = 0; a.ty = -Math.PI / 2; } else { a.st = 'idle'; a.t = rr(5, 12); a.ty = rr(0, 6.28); } }
+            else { const st = Math.min(d, wSpeed * dt); f.x += dx / d * st; f.z += dz / d * st; sp = st / Math.max(dt, 1e-4); a.ty = Math.atan2(dx, dz); a.ph += st * 3.6; } }
+          else if (a.st === 'queue') { const free = freeTap(); if (free) { free.who = a; WQ.who = null; wGo(a, free.x, free.z, free); } }
+          else if (a.st === 'drink') { a.t += dt; const t = a.t;
+            if (t > 4.7) { a.goal.who = null; let k = a.way; while (k === a.way) k = Math.floor(Math.random() * WAY.length); a.way = k; wGo(a, WAY[k][0] + rr(-0.3, 0.3), WAY[k][1] + rr(-0.3, 0.3), null); } }
+          // walking students step round each other; the ones standing still are not pushed
+          if (a.st === 'go') { for (const b of WK) if (b !== a) { const dx = f.x - b.f.x, dz = f.z - b.f.z, d2 = dx * dx + dz * dz; if (d2 < 0.36 && d2 > 1e-6) { const d = Math.sqrt(d2); f.x = b.f.x + dx / d * 0.6; f.z = b.f.z + dz / d * 0.6; } }
+            if (walk.on && walk.pos.y < 1) { const dx = f.x - walk.pos.x, dz = f.z - walk.pos.z, d2 = dx * dx + dz * dz; if (d2 < 0.42 && d2 > 1e-6) { const d = Math.sqrt(d2); f.x = walk.pos.x + dx / d * 0.65; f.z = walk.pos.z + dz / d * 0.65; } }
+            // never into the counters or the bushes across the path
+            if (f.z > WC.z1 - 0.4 && f.z < WC.z2 + 0.4) f.x = Math.max(f.x, WC.x + 0.28); if (f.z > WC.z1 + 1.0 && f.z < WC.z2 + 1.8) f.x = Math.min(f.x, WC.x + 2.5); }
+          f.yaw += turn(f.yaw, a.ty) * Math.min(1, dt * 7);
+          a.sw = sp > 0.1 ? Math.sin(a.ph) * 0.55 : a.sw * Math.max(0, 1 - dt * 8); walkLimbs(f, a.sw); f.bx = 0; f.y = 0;
+          if (a.st === 'drink') { const t = a.t, b = sstep(t / 0.6) * sstep((4.2 - t) / 0.6), wipe = t > 4.1 ? Math.sin(Math.PI * clamp((t - 4.1) / 0.6, 0, 1)) : 0;
+            f.bx = 0.64 * b; f.am[2] = -0.95 * b - 2.0 * wipe; f.am[3] = 0.1 - 0.35 * wipe; f.am[0] = -0.25 * b; }
+        }
+      };
+
+      // ================= the skipping rope =================
+      let skA = rr(0, 6.28);
+      const SKT = [SKA, SKB];
+      const skStep = dt => {
+        skA += dt * Math.PI * 2 * 1.15; const th = skA % (Math.PI * 2);
+        rope.rotation.x = th;                                  // 0: the rope passes under the jumper's feet
+        const c = Math.cos(th), s = Math.sin(th);
+        for (const f of SKT) { walkLimbs(f, 0); f.am[2] = -0.71 + 0.22 * c; f.am[3] = 0.12 + 0.15 * s; }
+        const up = Math.pow(Math.max(0, c), 3);
+        SKJ.y = SK.y + 0.2 * up; walkLimbs(SKJ, 0); SKJ.lg[0] = SKJ.lg[2] = -0.12 * up; SKJ.am[0] = SKJ.am[2] = -0.35; SKJ.am[1] = -0.45; SKJ.am[3] = 0.45;
+      };
+
+      // ================= when, where and how often =================
+      const box3 = (x0, x1, z0, z1, y1) => new THREE.Box3(new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, y1, z1));
+      const ACT = [
+        { box: box3(CT.x0 - 1, CT.x1 + 1, CT.z0 - 1, CT.z1 + 1, 4.5), c: new THREE.Vector3(CT.x0 / 2 + CT.x1 / 2, 1, CT.cz), figs: BB.P, step: bbStep, on: true, acc: 0, seen: true, d: 0, extra: ballM },
+        { box: box3(PT.x - 4.5, PT.x + 2.5, PT.z - 3.6, PT.z + 3.6, 2.5), c: new THREE.Vector3(PT.x - 1, 1, PT.z), figs: [PTT, ...PTS], step: ptStep, on: true, acc: 0, seen: true, d: 0, extra: null },
+        { box: box3(WC.x - 0.5, WC.x + 5, WC.z1 - 5.5, WC.z2 + 3.5, 2.2), c: new THREE.Vector3(WC.x + 2, 1, (WC.z1 + WC.z2) / 2), figs: WK.map(a => a.f), step: wStep, on: true, acc: 0, seen: true, d: 0, extra: null },
+        { box: box3(SK.x - 2, SK.x + 2, SK.z - 1.3, SK.z + 1.3, 2.2), c: new THREE.Vector3(SK.x, 1, SK.z), figs: [SKA, SKB, SKJ], step: skStep, on: true, acc: 0, seen: true, d: 0, extra: rope }];
+      const PTC = ACT[1].c, FR = new THREE.Frustum(), PM = new THREE.Matrix4();
+      // a ball game and PT belong to the day; at Diwali night only the water cooler stays busy
+      const wanted = (k, night, eve) => k === 0 ? !night : k === 1 ? !night && !eve : k === 3 ? !night : true;
+      // walkers of the first round (and the older wanderers) whose zone is now used: those on the court walk beside it,
+      // the others keep the largest part of their zone that is clear of the court and its watchers, the PT class and the skipping rope
+      { const N1 = [48 + CL, 62 + CL, 1.4, 4 + CH - 2.2], S1 = [48 + CL, 68 + CL, 18 + CH + 2.4, 20.2 + CW], strips = [N1, S1].filter(r => r[3] - r[2] > 1.0), n = { v: 0 };
+        if (!strips.length) strips.push(N1[3] - N1[2] > S1[3] - S1[2] ? N1 : S1);
+        const busy = [[CT.x0 - 1, CT.x1 + 1, CT.z0 - 1.9, CT.z1 + 1.9], ...ACT.slice(1).map(A => [A.box.min.x, A.box.max.x, A.box.min.z, A.box.max.z])];
+        const inside = (x, z, r) => x > r[0] && x < r[1] && z > r[2] && z < r[3], hit = (r, b) => r[0] < b[1] && r[1] > b[0] && r[2] < b[3] && r[3] > b[2];
+        for (const a of new Set([...wanderers, ...(LP ? LP.moving : [])])) { if (!a.r || !a.g) continue; let r = a.r, moved = false;
+          if (atCourt((r[0] + r[1]) / 2, (r[2] + r[3]) / 2, 0)) { r = strips[n.v++ % strips.length]; moved = true; }
+          for (const b of busy) if (hit(r, b)) { const cand = [[r[0], r[1], r[2], b[2] - 0.4], [r[0], r[1], b[3] + 0.4, r[3]], [r[0], b[0] - 0.4, r[2], r[3]], [b[1] + 0.4, r[1], r[2], r[3]]];
+            let best = 0, nr = null; for (const c of cand) { const ar = Math.max(0, c[1] - c[0]) * Math.max(0, c[3] - c[2]); if (ar > best) { best = ar; nr = c; } } if (nr) { r = nr; moved = true; } }
+          if (moved) { a.r = r; const p = a.g.position; if (!inside(p.x, p.z, r)) { p.x = rr(r[0], r[1]); p.z = rr(r[2], r[3]); } a.tx = p.x; a.tz = p.z; } } }
+      // reduced motion: one still moment of each scene
+      const still = k => { if (k === 0) for (let i = 0; i < 120; i++) bbStep(1 / 30); else if (k === 1) ptStep(CNT * 6); else if (k === 3) { skA = 0; skStep(0); }
+        else { for (let i = 0; i < 2; i++) { const a = WK[i], q = WT[i]; q.who = a; a.goal = q; a.st = 'drink'; a.t = 1.5 + i; a.f.x = q.x; a.f.z = q.z; a.ty = a.f.yaw = -Math.PI / 2; } wStep(0); } };
+      let modeT = 0, night = false, eve = false, shadowNear = true, first = true;
+      const L2 = window.__lv2 = { F, BB, B, ACT, WK, ms: 0, prof: false, get pt() { return { t: ptT, seg: ptSeg }; }, set ptT(v) { ptT = v; } };
+      const tick = dt => {
+        const t0 = L2.prof ? performance.now() : 0;
+        if (!studentsG.visible || (NAV.bg && NAV.bg.on) || (NAV.vb && NAV.vb.on)) return;
+        if ((modeT -= dt) <= 0 || first) { modeT = 0.3; night = lightsG.visible; eve = scene.background === SKIES.evening; }
+        camera.updateMatrixWorld(); PM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); FR.setFromProjectionMatrix(PM);
+        let dmin = 1e9, dirty = false;
+        for (let k = 0; k < ACT.length; k++) { const A = ACT[k], want = wanted(k, night, eve);
+          if (want !== A.on || first) { A.on = want; for (const f of A.figs) { f.hide = !want; put(f); } if (A.extra) A.extra.visible = want; dirty = true; }
+          if (!A.on) continue;
+          A.d = camera.position.distanceTo(A.c); A.seen = FR.intersectsBox(A.box); if (A.seen && A.d < dmin) dmin = A.d;
+          if (RM) { if (first) { still(k); for (const f of A.figs) put(f); dirty = true; } continue; }
+          // far away the figures move 20 times a second; out of view only the game keeps going (no matrices are written)
+          A.acc += dt; const every = A.d > 90 ? 0.05 : 0; if (A.acc < every) continue; const st = Math.min(A.acc, 0.1); A.acc = 0;
+          A.step(st); if (A.seen) { for (const f of A.figs) put(f); dirty = true; } }
+        if (dirty) imB.instanceMatrix.needsUpdate = imL.instanceMatrix.needsUpdate = imA.instanceMatrix.needsUpdate = true;
+        const sh = dmin < 75; if (sh !== shadowNear) { shadowNear = sh; imB.castShadow = imL.castShadow = imA.castShadow = sh; }
+        first = false;
+        if (L2.prof) L2.ms += (performance.now() - t0 - L2.ms) * 0.05;
+      };
+      NAV.hooks.push(tick);
     }
     //@slot-js
     let clockT = 0;
