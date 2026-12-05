@@ -210,6 +210,13 @@
   #sndBtn.pulse { animation: sndPulse 1.3s ease-out 2; }
   @keyframes sndPulse { from { box-shadow: 0 0 0 0 rgba(242,194,0,0.85), 0 4px 14px rgba(0,0,0,0.25); } to { box-shadow: 0 0 0 16px rgba(242,194,0,0), 0 4px 14px rgba(0,0,0,0.25); } }
   @media (prefers-reduced-motion: reduce) { #sndBtn.pulse { animation: none; } }
+  #dcBtn[hidden] { display: none !important; }
+  #dcBtn { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom, 0px)); font: 700 15px/1 var(--font); color: #fff; background: #8e2a6b; border: 2px solid #fff; border-radius: 999px; padding: 13px 20px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); white-space: nowrap; touch-action: manipulation; }
+  #dcBtn.dcOn { background: #1f2d3a; }
+  @media (max-width: 700px) { #dcBtn { left: auto; right: 14px; transform: none; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
+  body.bg #dcBtn { display: none !important; }
+  body.dcShow #toast { bottom: calc(166px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 700px) { body.dcShow #toast { bottom: calc(212px + env(safe-area-inset-bottom, 0px)); } }
   /*@slot-css*/
   .touchOnly { display: none; } @media (hover: none), (pointer: coarse) { .touchOnly { display: inline; } .mouseOnly { display: none; } }
   #labels, #mapWrap, #nfOptions { display: none !important; }
@@ -233,6 +240,7 @@
   <div class="row group" id="views">
     <button type="button" id="walkBtn">🚶 Walk as a student</button>
     <button type="button" id="bgDock">🏸 Play badminton</button>
+    <button type="button" data-view="dance">💃 Dance class</button>
     <button type="button" id="vbDock">🏐 Play volleyball</button>
     <button type="button" data-view="campus" class="on">Whole campus</button>
     <button type="button" data-view="front">Front</button>
@@ -273,6 +281,7 @@
 <div id="phFlash" hidden></div>
 <div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
 <button type="button" id="sndBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn it off" title="Turn sound off">🔊</button>
+<button type="button" id="dcBtn" hidden>💃 Join the dance</button>
 <!--@slot-html-->
 <script src="../assets/js/vendor/three-0.128/three.min.js"></script>
 <script src="../assets/js/vendor/three-0.128/OrbitControls.js"></script>
@@ -1065,7 +1074,7 @@
   bus(110, -17.5, 0); car(118, -16.5, 0, 0xf1f1f1);
   { const lb1 = bus(108, -38.5, 0); lb1.scale.set(1.3, 1.05, 1.02); const lb2 = bus(108, -42, 0); lb2.scale.set(1.3, 1.05, 1.02); }
   car(120, -39.5, Math.PI / 2, 0x1d1f22);
-  bus(81.5, 8.7, Math.PI); bus(81.5, 14.3, Math.PI); bus(81.5, 20.1, Math.PI); suv(90.9, 8.7, Math.PI); car(91.3, 21.0, Math.PI, 0xe8e8e8);
+  bus(110, -20.9, 0); bus(110, -14.1, 0); bus(116.6, -39.3, Math.PI / 2); suv(118.2, -20.6, 0); car(102.8, -17.5, Math.PI / 2, 0xe8e8e8);
   { const vStripe = tex(canvas(16, 128, (g, w, h) => { for (let y = 0; y < 8; y++) { g.fillStyle = y % 2 ? '#1f1f1f' : '#f4f4f4'; g.fillRect(0, y * 16, w, 16); } }), 1, 3);
     for (const x of [74, 86]) cyl(x, 0, -10, 0.08, 2.9, mat(0xffffff, { map: vStripe }), campus);
     for (const [xa, xb, ha, hb] of [[74, 80, 1.1, 0.75], [81.5, 87, 1.0, 0.6]]) { const sb = mat(0xffffff, { map: vStripe }); bar([xa, ha, -19.3], [xb, hb, -19.3], 0.04, sb, campus); for (let i = 0; i < 4; i++) { const t = i / 3; cyl(xa + (xb - xa) * t, 0, -19.3, 0.035, ha + (hb - ha) * t, sb, campus, 6); } }
@@ -1761,6 +1770,7 @@
     
     { p: [83, 3.2, -10], t: 'Volleyball ground', g: 'ctx' }, { p: [86, 4.2, 30], t: 'Home garden (banana, trees)', g: 'ctx' },
     { p: [111, 3.6, -28], t: 'Bus parking', g: 'ctx' },
+    { p: [85, 3.0, 14.3], t: 'Dance class', g: 'ctx' },
     { p: [-5.8, 7.4, 5.75], t: 'Main gate', g: 'ctx' },
     { p: [-5, 4.4, 14.9], t: 'Water cooler room', g: 'ctx' }, { p: [-2.45, 4.6, 19.6], t: 'Office stairs', g: 'ctx' }, { p: [5.8, 10.4, 8.4], t: 'Big tree', g: 'ctx' },
     { p: [32, 1.2, 17.5], t: 'Badminton', g: 'ctx' },
@@ -2055,6 +2065,7 @@
       if (inR(28, 36, 3.9, 9.6) && y > 0.2) return 'Stage';
       if (inR(66.7, 70.9, 22.2, 24.6) && y > 0.1) return 'New building stair';
       if (inR(-4, 66.9, 21.7, 37.2)) { if (y > 9) return 'New building roof'; if (y > 5.3) return 'New building, 2nd floor'; if (y > 2.2) return 'New building, 1st floor'; return 'Cycle parking'; }
+      if (inR(h.FX - 0.3, h.BX, h.Z0, h.Z3) && y < 2.5) return 'Dance class';
       if (inR(h.FX - 1.5, h.BX + 0.6, h.Z0 - 1.3, h.Z3 + 1.3)) return '';
       if (inR(-4.4, 0, -14.3, 0.3)) return 'Nursery play area';
       if (inR(0, 10, -21, -14.1)) return 'Nursery class yard';
@@ -3114,6 +3125,307 @@
         if (!lvRM) lvHooks.push(dt => { for (const c of cs) { c.a += dt * 0.0045; c.s.position.x = 40 + Math.cos(c.a) * c.r; c.s.position.z = Math.sin(c.a) * c.r; } });
       }
       NAV.hooks.push((dt, now) => { if (!lvRM) lvT.value += dt; for (const h of lvHooks) h(dt, now); });
+    }
+    {
+      // Dance class in the open ground floor of the home building (east side of the campus).
+      // A mirror on the back wall, a teacher and a class of students doing a looping routine in front of it.
+      // The mirror is faked in the same render pass: the glass marks the stencil buffer, and a reflected copy of the room,
+      // the dancers and the walking student is drawn only inside the marked pixels. So the copies can never show outside.
+      const h = window.__home, FLOOR = 0.3, CEIL = 3.35, STEN_OK = !!(renderer.getContext().getContextAttributes() || {}).stencil;
+      // ---- the mirror wall: change only this block to move the mirror (F = unit vector from the room into the mirror)
+      const MIR = { F: new THREE.Vector3(1, 0, 0), O: new THREE.Vector3(h.BX - 0.27, FLOOR, 14.3), W: 9.8, Y1: 0.42, Y2: 2.92 };
+      const F = MIR.F, Lv = new THREE.Vector3(-F.z, 0, F.x), YAW0 = Math.atan2(F.x, F.z);
+      const at = (d, l, y = FLOOR) => new THREE.Vector3(MIR.O.x - F.x * d + Lv.x * l, y, MIR.O.z - F.z * d + Lv.z * l);
+      const dO = MIR.O.dot(F), RM = new THREE.Matrix4().set(
+        1 - 2 * F.x * F.x, -2 * F.x * F.y, -2 * F.x * F.z, 2 * dO * F.x,
+        -2 * F.y * F.x, 1 - 2 * F.y * F.y, -2 * F.y * F.z, 2 * dO * F.y,
+        -2 * F.z * F.x, -2 * F.z * F.y, 1 - 2 * F.z * F.z, 2 * dO * F.z, 0, 0, 0, 1);
+      const mkRefl = parent => { const g = new THREE.Group(); g.matrixAutoUpdate = false; g.matrix.copy(RM); g.visible = false; parent.add(g); return g; };
+      const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; if (m.isMesh || m.isSprite) { m.castShadow = false; m.receiveShadow = false; } }); return o; };
+      const STEN = { stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 1, stencilWriteMask: 0 };
+      const withSten = (m, dim) => { const c = m.clone(); Object.assign(c, STEN); if (dim != null && c.color) c.color.multiplyScalar(dim); return c; };
+      // ---- small geometry helpers (vertex-coloured merges, like the walking students)
+      const col = new THREE.Color();
+      const merge = parts => { const Pp = [], Nn = [], Cc = [];
+        for (const [g0, hex] of parts) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.attributes.position, n = g.attributes.normal; col.set(hex).convertSRGBToLinear(); for (let i = 0; i < p.count; i++) { Pp.push(p.getX(i), p.getY(i), p.getZ(i)); Nn.push(n.getX(i), n.getY(i), n.getZ(i)); Cc.push(col.r, col.g, col.b); } }
+        const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); return out; };
+      const bxg = (w, hh, d, x, y, z, rz = 0) => { const g = new THREE.BoxGeometry(w, hh, d); if (rz) g.rotateZ(rz); g.translate(x, y, z); return g; };
+      const ext = (x1, x2, y1, y2, z1, z2) => bxg(Math.abs(x2 - x1), Math.abs(y2 - y1), Math.abs(z2 - z1), (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+      const sph = (r, x, y, z, half, sy = 1) => { const g = half ? new THREE.SphereGeometry(r, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.SphereGeometry(r, 12, 9); if (sy !== 1) g.scale(1, sy, 1); g.translate(x, y, z); return g; };
+      const cylg = (rt, rb, hh, x, y, z, seg = 12) => { const g = new THREE.CylinderGeometry(rt, rb, hh, seg); g.translate(x, y, z); return g; };
+      // a box given in the studio frame: d = distance from the mirror, l = sideways, sizes along (d, y, l)
+      const sbox = (d1, d2, y1, y2, l1, l2) => { const a = at(d1, l1), b = at(d2, l2); return ext(a.x, b.x, y1, y2, a.z, b.z); };
+      const geoMerge = list => { const Pp = [], Nn = [], Cc = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
+        for (const [g, m4] of list) { const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color; nm.getNormalMatrix(m4);
+          for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m4); Pp.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); Nn.push(v.x, v.y, v.z); Cc.push(c.getX(i), c.getY(i), c.getZ(i)); } }
+        const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); return out; };
+
+      // ---- groups: things that are not students live in `studio`; dancers and their copies live under studentsG
+      const studio = new THREE.Group(); scene.add(studio);
+      const fx = new THREE.Group(); fx.visible = false; studio.add(fx);              // stencil mask, depth punch, depth restore
+      const roomR = mkRefl(studio);                                                   // reflected room, speaker, visitor, passers-by
+      const skel = new THREE.Group(); skel.visible = false; scene.add(skel);           // jointed figures, never drawn: they only pose the instances
+      const dReal = new THREE.Group(); studentsG.add(dReal);
+      const dRefl = mkRefl(studentsG);
+      const vcM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, envMapIntensity: 0.22 });
+      const vcR = withSten(vcM, 0.8);                                                 // dancers in the mirror: a little dimmer
+      let floorM;
+      const roomM = withSten(vcM, 0.62);                                              // the reflected room (it stands in the sun outside, so darker)
+
+      // ---- the glass: stencil mask, then a depth punch, then (after the copies) a depth restore, then a light glossy sheet
+      const GW = MIR.W, GH = MIR.Y2 - MIR.Y1, gC = at(0, 0, (MIR.Y1 + MIR.Y2) / 2), glassG = new THREE.PlaneGeometry(GW, GH);
+      const glassQuad = (m, ro, dd = 0) => { const q = new THREE.Mesh(glassG, m); q.position.copy(gC).addScaledVector(F, -dd); q.rotation.y = YAW0 + Math.PI; q.renderOrder = ro; q.frustumCulled = false; return q; };
+      fx.add(glassQuad(new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }), 1));
+      fx.add(glassQuad(new THREE.ShaderMaterial({ uniforms: { c: { value: scene.fog.color } }, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.99999; }',
+        fragmentShader: 'uniform vec3 c; void main() { gl_FragColor = vec4(c, 1.0); }', depthFunc: THREE.AlwaysDepth, depthWrite: true, ...STEN }), 2));
+      fx.add(glassQuad(new THREE.MeshBasicMaterial({ colorWrite: false, depthFunc: THREE.AlwaysDepth, depthWrite: true, ...STEN }), 9));
+      const sheenT = tex(canvas(512, 128, (g, w, hh) => { g.fillStyle = 'rgba(200,226,242,0.30)'; g.fillRect(0, 0, w, hh);
+        for (const [x0, ww, a] of [[60, 70, 0.16], [150, 26, 0.12], [300, 90, 0.13], [420, 30, 0.1]]) { const gr = g.createLinearGradient(x0, 0, x0 + ww, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.save(); g.transform(1, 0, -0.45, 1, 0, 0); g.fillRect(x0, 0, ww + 60, hh); g.restore(); } }));
+      const sheenM = new THREE.MeshStandardMaterial({ map: sheenT, color: 0xffffff, transparent: true, roughness: 0.12, metalness: 0.6, envMapIntensity: 1.1, depthWrite: true });
+      studio.add(glassQuad(sheenM, 0, 0.006));
+      // frame, panel seams, skirting, barre, ceiling tube lights, sign rods: one merged mesh
+      const ALU = 0xc4c9ce, WOOD = 0x8a5a32, half = GW / 2, fParts = [];
+      fParts.push([sbox(-0.01, 0.05, MIR.Y1 - 0.06, MIR.Y1, -half - 0.05, half + 0.05), ALU], [sbox(-0.01, 0.05, MIR.Y2, MIR.Y2 + 0.06, -half - 0.05, half + 0.05), ALU]);
+      for (const s of [-1, 1]) fParts.push([sbox(-0.01, 0.05, MIR.Y1, MIR.Y2, s * half, s * (half + 0.05)), ALU]);
+      for (let i = 1; i < 8; i++) { const l = -half + i * GW / 8; fParts.push([sbox(-0.01, 0.018, MIR.Y1, MIR.Y2, l - 0.008, l + 0.008), 0x7d858c]); }
+      fParts.push([sbox(-0.01, 0.06, FLOOR, MIR.Y1 - 0.06, -half - 0.05, half + 0.05), 0x5b4636]);
+      const barreD = 0.26, barreY = 1.02;
+      { const a = at(barreD, -half + 0.2, barreY), b = at(barreD, half - 0.2, barreY), g = new THREE.CylinderGeometry(0.03, 0.03, a.distanceTo(b), 10); g.rotateX(Math.PI / 2); if (Math.abs(F.x) > 0.5) g.rotateY(0); else g.rotateY(Math.PI / 2); g.translate((a.x + b.x) / 2, barreY, (a.z + b.z) / 2); fParts.push([g, WOOD]); }
+      for (let i = 0; i < 5; i++) { const l = -half + 0.5 + i * (GW - 1) / 4; fParts.push([sbox(0, barreD, barreY - 0.02, barreY + 0.02, l - 0.02, l + 0.02), ALU]); }
+      const TUBES = []; for (const d of [2.2, 5.6, 9.0]) for (const l of [-2.6, 2.6]) TUBES.push([d, l]);
+      for (const [d, l] of TUBES) fParts.push([sbox(d - 0.07, d + 0.07, CEIL - 0.06, CEIL, l - 0.7, l + 0.7), 0xf2f2f2]);
+      const SIGN = { d: MIR.O.x - (h.FX + 0.95), y: 3.0, w: 1.9, hh: 0.5 };
+      for (const s of [-0.7, 0.7]) fParts.push([sbox(SIGN.d - 0.012, SIGN.d + 0.012, SIGN.y + SIGN.hh / 2, CEIL, s - 0.012, s + 0.012), 0x333333]);
+      const fixtures = new THREE.Mesh(merge(fParts), vcM); studio.add(fixtures);
+      const tubeGeo = merge(TUBES.map(([d, l]) => [sbox(d - 0.06, d + 0.06, CEIL - 0.09, CEIL - 0.055, l - 0.66, l + 0.66), 0xffffff]));
+      const tubeM = new THREE.MeshBasicMaterial({ color: 0xfff3dc }), tubeMs = [tubeM]; studio.add(new THREE.Mesh(tubeGeo, tubeM));
+      // the "Dance class" sign hanging inside the front opening
+      { const st = tex(canvas(512, 140, (g, w, hh) => { g.fillStyle = '#7a1f3a'; g.fillRect(0, 0, w, hh); g.strokeStyle = '#f2c200'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, hh - 10);
+          g.fillStyle = '#ffffff'; g.font = '800 58px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('DANCE CLASS', w / 2, hh / 2 + 3); g.fillStyle = '#f2c200'; g.font = '700 40px Arial'; g.fillText('♪', 32, hh / 2 + 2); g.fillText('♫', w - 32, hh / 2 + 2); }));
+        const plain = new THREE.MeshStandardMaterial({ color: 0x7a1f3a, roughness: 0.8 }), face = new THREE.MeshStandardMaterial({ map: st, roughness: 0.7 });
+        const sg = new THREE.Mesh(new THREE.BoxGeometry(0.04, SIGN.hh, SIGN.w), [face, face, plain, plain, plain, plain]);
+        sg.position.copy(at(SIGN.d, 0, SIGN.y)); sg.rotation.y = YAW0 - Math.PI / 2; studio.add(sg); }
+
+      // ---- the reflected room (drawn only inside the mirror): floor, ceiling, walls, columns, front opening, courtyard, sky
+      { const rp = [], C = 0xd9d4c8, WALLC = 0xe4dcae, TEAL = 0x2f6f6a, STONE = 0x8c9196, X0 = h.FX, X1 = h.BX;
+        rp.push([ext(X0 + 0.6, X1 - 0.25, CEIL, CEIL + 0.05, h.Z0, h.Z3), C]);
+        rp.push([ext(X0 + 0.1, X1, FLOOR, CEIL, h.Z0, h.Z0 + 0.25), WALLC], [ext(X0 + 0.1, X1, FLOOR, CEIL, h.Z3 - 0.25, h.Z3), WALLC]);
+        rp.push([ext(X0 + 6.5 - 4, X0 + 6.5 + 4, 0.6, 2.9, h.Z0 + 0.25, h.Z0 + 0.27), 0x9fb3c0]);
+        for (const z of [h.Z0 + 0.25, h.Z1, h.Z2, h.Z3 - 0.25]) rp.push([ext(X0 + 0.1, X0 + 0.6, FLOOR, CEIL, z - 0.25, z + 0.25), TEAL]);
+        for (const x of [82, 88.3]) for (const z of [h.Z0 + 0.25, h.Z1, h.Z2, h.Z0 + 15.5, h.Z3 - 0.25]) rp.push([ext(x - 0.22, x + 0.22, FLOOR, CEIL, z - 0.22, z + 0.22), TEAL]);
+        for (const z of [h.Z1, h.Z2]) rp.push([ext(X0 - 0.45, X0 + 0.1, 0, 4.4, z - 0.28, z + 0.28), STONE]);
+        rp.push([ext(X0 - 1.18, X0 + 0.6, 3.48, 3.62, h.Z0 - 1, h.Z3 + 1), 0x6f201e], [ext(X0 - 0.02, X0, 0, FLOOR, h.Z0, h.Z3), 0x9b3b36]);
+        rp.push([ext(30, X0 - 0.02, -0.02, 0, -30, 60), 0xa9a59b]);
+        { const a = at(barreD, -half + 0.2, barreY), b = at(barreD, half - 0.2, barreY); rp.push([ext(Math.min(a.x, b.x) - 0.03, Math.max(a.x, b.x) + 0.03, barreY - 0.03, barreY + 0.03, Math.min(a.z, b.z) - 0.03, Math.max(a.z, b.z) + 0.03), WOOD]); }
+        for (const [d, l] of TUBES) rp.push([sbox(d - 0.07, d + 0.07, CEIL - 0.06, CEIL, l - 0.7, l + 0.7), 0xf2f2f2]);
+        rp.push([sbox(SIGN.d - 0.02, SIGN.d + 0.02, SIGN.y - SIGN.hh / 2, SIGN.y + SIGN.hh / 2, -SIGN.w / 2, SIGN.w / 2), 0x7a1f3a]);
+        roomR.add(new THREE.Mesh(merge(rp), roomM));
+        const tubeR = withSten(tubeM); roomR.add(new THREE.Mesh(tubeGeo, tubeR)); tubeMs.push(tubeR);
+        const chk = tex(canvas(128, 128, (g) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? '#9b3b36' : '#e8dcc4'; g.fillRect(x * 32, y * 32, 32, 32); } }), 9, 9);
+        floorM = withSten(new THREE.MeshStandardMaterial({ map: chk, color: 0xffffff, roughness: 0.88, envMapIntensity: 0.22 }), 0.7);
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(h.BX - h.FX, h.Z3 - h.Z0), floorM); fl.rotation.x = -Math.PI / 2; fl.position.set((h.FX + h.BX) / 2, FLOOR + 0.001, (h.Z0 + h.Z3) / 2); roomR.add(fl);
+        // far courtyard and sky behind the open front, unlit, tinted by the fog colour of the current time of day
+        const sky = new THREE.PlaneGeometry(1, 1, 1, 4), sp = sky.attributes.position, sc = []; for (let i = 0; i < sp.count; i++) { const y = sp.getY(i) + 0.5; col.set(y < 0.3 ? 0xb3ae9f : y < 0.55 ? 0xc9d2d6 : 0xffffff); sc.push(col.r, col.g, col.b); } sky.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+        sky.scale(140, 30, 1); sky.rotateY(Math.PI / 2); sky.translate(30, 15 - 3, 14);
+        roomR.add(new THREE.Mesh(sky, Object.assign(new THREE.MeshBasicMaterial({ vertexColors: true, color: scene.fog.color, fog: false }), STEN)));
+        roomR.children[roomR.children.length - 1].material.color = scene.fog.color;
+        roomR.children.forEach(m => { m.renderOrder = 3; }); }
+
+      // ---- the dancers: simple jointed figures (hips, knees bend by squash, shoulders, elbows) in school uniforms
+      const SKIN = 0xb9805a, HAIR = 0x18120e, SHOE = 0x111111, HIP = 0.72;
+      const WH = 0xf4f4f4, GR = 0x46505d, MA = 0x8e1b1b, NV = 0x1f2f6b, GN = 0x1f6f3a;
+      const VARS = [{ top: WH, bot: GR }, { top: WH, bot: NV, girl: 1, skirt: 1, sash: 0xf28c28 }, { top: MA, bot: MA }, { top: MA, bot: MA, girl: 1, sash: 0xf2c200, sleeve: MA },
+        { top: NV, bot: NV, girl: 1, sleeve: NV }, { top: GN, bot: GN, sleeve: GN }, { top: WH, bot: NV, girl: 1, skirt: 1, sash: 0xe0428e }, { teacher: 1, top: 0xb03060, bot: 0xd9a520, girl: 1, sleeve: 0xb03060 }];
+      const gc = new Map(), cg = (k, fn) => { let g = gc.get(k); if (!g) gc.set(k, g = fn()); return g; };
+      const kit = V => ({
+        body: cg('b' + VARS.indexOf(V), () => { const p = [[bxg(0.3, 0.16, 0.18, 0, 0, 0), V.bot], [bxg(0.34, 0.48, 0.19, 0, 0.3, 0), V.top], [cylg(0.045, 0.05, 0.08, 0, 0.58, 0), SKIN], [sph(0.105, 0, 0.7, 0.005, false, 1.08), SKIN], [sph(0.113, 0, 0.716, -0.008, true), HAIR]];
+          if (V.girl && !V.teacher) p.push([bxg(0.05, 0.34, 0.05, 0, 0.52, -0.1), HAIR], [sph(0.03, 0, 0.36, -0.1), 0xc0392b]);
+          if (V.skirt) p.push([cylg(0.17, 0.26, 0.34, 0, -0.1, 0, 14), V.bot]);
+          if (V.sash) p.push([bxg(0.075, 0.6, 0.215, 0, 0.3, 0, 0.62), V.sash]);
+          if (V.teacher) p.push([cylg(0.19, 0.3, 0.8, 0, -0.33, 0, 16), V.bot], [bxg(0.09, 0.64, 0.214, 0, 0.3, 0, -0.62), V.bot], [bxg(0.2, 0.5, 0.025, 0.05, 0.25, -0.11), V.bot], [sph(0.065, 0, 0.72, -0.115), HAIR]);
+          return merge(p); }),
+        leg: cg('l' + V.bot, () => merge([[bxg(0.115, 0.7, 0.13, 0, -0.35, 0), V.bot], [bxg(0.12, 0.06, 0.21, 0, -0.69, 0.035), SHOE]])),
+        upper: cg('u' + V.top, () => merge([[bxg(0.085, 0.27, 0.095, 0, -0.125, 0), V.top]])),
+        fore: cg('f' + (V.sleeve || SKIN), () => merge([[bxg(0.075, 0.21, 0.085, 0, -0.1, 0), V.sleeve || SKIN], [bxg(0.08, 0.085, 0.07, 0, -0.245, 0), SKIN]]))
+      });
+      function rig(parent, K, m, pos, k) {
+        const root = new THREE.Group(); root.position.copy(pos); root.rotation.y = YAW0; root.scale.setScalar(k); parent.add(root);
+        const P = new THREE.Group(); P.position.y = HIP; root.add(P);
+        const legs = [-1, 1].map(sd => { const o = new THREE.Mesh(K.leg, m); o.position.x = sd * 0.085; P.add(o); return o; });
+        const B = new THREE.Group(); P.add(B); B.add(new THREE.Mesh(K.body, m));
+        const sh = [], el = [];
+        for (const sd of [-1, 1]) { const s = new THREE.Group(); s.position.set(sd * 0.215, 0.5, 0); B.add(s); s.add(new THREE.Mesh(K.upper, m)); const e = new THREE.Group(); e.position.y = -0.26; s.add(e); e.add(new THREE.Mesh(K.fore, m)); sh.push(s); el.push(e); }
+        flag(root); return { root, P, B, legs, sh, el };
+      }
+      // places: [distance from the mirror, sideways, outfit]; the back row keeps one free place for the visitor
+      const SPOTS = [[1.9, 0, 7], [3.65, -3.3, 1], [3.65, -1.7, 2], [3.65, 1.7, 3], [3.65, 3.3, 4], [5.15, -3.7, 5], [5.15, -1.75, 6], [5.15, 0, 0], [5.15, 1.75, 1], [5.15, 3.7, 3],
+        [7.15, -2.9, 2], [7.15, -1.0, 4], [7.15, 2.9, 6]];
+      const FREE = at(7.15, 0.85);
+      let seed = 7; const rr = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const rigs = SPOTS.map(([d, l, vi], i) => { const V = VARS[vi], K = kit(V), k = V.teacher ? 1.04 : 0.9 + rr() * 0.1, p = at(d, l);
+        const r = rig(skel, K, vcM, p, k); r.off = i ? (rr() - 0.5) * 0.14 : 0; r.amp = i ? 0.86 + rr() * 0.22 : 1.12; r.arm = i ? (rr() - 0.5) * 0.16 : 0; return r; });
+      // one instanced mesh per body part shape: the class costs ~23 draw calls, and its mirror image ~23 more (same matrices, reflected group)
+      const inst = [];
+      { const byGeo = new Map(); skel.traverse(o => { if (o.isMesh) { let a = byGeo.get(o.geometry); if (!a) byGeo.set(o.geometry, a = []); a.push(o); } });
+        for (const [g, list] of byGeo) { const real = new THREE.InstancedMesh(g, vcM, list.length), copy = new THREE.InstancedMesh(g, vcR, list.length);
+          real.instanceMatrix.setUsage(THREE.DynamicDrawUsage); copy.instanceMatrix = real.instanceMatrix; real.frustumCulled = copy.frustumCulled = false; copy.renderOrder = 3;
+          dReal.add(real); dRefl.add(copy); inst.push({ list, real }); } }
+      const syncInst = () => { skel.updateMatrixWorld(true); for (const s of inst) { for (let i = 0; i < s.list.length; i++) s.real.setMatrixAt(i, s.list[i].matrixWorld); s.real.instanceMatrix.needsUpdate = true; } };
+      flag(dReal); flag(dRefl); flag(skel);
+
+      // ---- the routine: 4 moves x 8 counts at 104 beats a minute = 18.5 s, then it loops
+      const BEAT = 60 / 104, COUNTS = 32, LOOP = BEAT * COUNTS, PA = new Float32Array(18), PB = new Float32Array(18), TAU = Math.PI * 2;
+      const ease = t => t * t * (3 - 2 * t);
+      // pose: 0 sideways shift, 1 knee dip, 2 turn, 3 sway, 4 shoulder twist, 5 lean, 6-9 legs (fwd, out) right/left, 10-17 arms (fwd, out, elbow fwd, elbow in) right/left
+      function move(m, k, o) {
+        o.fill(0); const fr = k - Math.floor(k), bounce = 0.5 - 0.5 * Math.cos(TAU * k);
+        if (m === 0) {           // side step, touch, clap
+          const q = k % 4, A = 0.22, s = Math.sin(Math.PI * fr);
+          o[0] = q < 1 ? -A + 2 * A * ease(q) : q < 2 ? A : q < 3 ? A - 2 * A * ease(q - 2) : -A; o[1] = 0.03 * bounce; o[3] = -o[0] * 0.35;
+          if (q < 1) o[9] = 0.3 * s; else if (q >= 2 && q < 3) o[7] = 0.3 * s; else if (q < 2) o[6] = -0.2 * s; else o[8] = -0.2 * s;
+          const hc = Math.pow(0.5 + 0.5 * Math.cos(Math.PI * q), 3);
+          for (let i = 0; i < 2; i++) { o[10 + 4 * i] = -1.2 - 0.15 * hc; o[11 + 4 * i] = 0.22 - 0.64 * hc; o[12 + 4 * i] = -0.55 + 0.25 * hc; }
+        } else if (m === 1) {    // arms up and sway
+          const s = Math.sin(Math.PI * k / 2), w = Math.sin(Math.PI * k);
+          o[0] = 0.09 * s; o[3] = 0.2 * s; o[1] = 0.035 * bounce; o[7] = 0.07 + 0.07 * Math.max(0, -s); o[9] = 0.07 + 0.07 * Math.max(0, s);
+          for (let i = 0; i < 2; i++) { o[10 + 4 * i] = -0.15; o[11 + 4 * i] = 2.55 + 0.1 * w; o[12 + 4 * i] = -0.2 - 0.3 * (0.5 + 0.5 * w); }
+        } else if (m === 2) {    // a turn with open arms, then a see-saw of the arms with heel taps
+          if (k < 4) { o[2] = TAU * ease(k / 4); const st = Math.sin(Math.PI * k); o[6] = -0.3 * Math.max(0, st); o[8] = -0.3 * Math.max(0, -st); o[1] = 0.03 * bounce;
+            for (let i = 0; i < 2; i++) { o[10 + 4 * i] = -0.1; o[11 + 4 * i] = 1.4 + 0.08 * Math.sin(Math.PI * k); o[12 + 4 * i] = -0.15; } }
+          else { const c = Math.cos(Math.PI * (k - 4)), j = Math.floor(k) % 2; o[11] = 1.3 - 0.45 * c; o[15] = 1.3 + 0.45 * c; o[10] = o[14] = -0.15; o[12] = o[16] = -0.2; o[3] = 0.1 * c; o[1] = 0.04 * bounce; o[6 + 2 * j] = -0.35 * Math.sin(Math.PI * fr); }
+        } else {                 // hands on hips, bounce, heel taps, shoulder shimmy
+          for (let i = 0; i < 2; i++) { o[10 + 4 * i] = 0.25; o[11 + 4 * i] = 0.62; o[13 + 4 * i] = 1.75; }
+          const j = Math.floor(k) % 2, tap = Math.sin(Math.PI * fr); o[1] = 0.06 * bounce; o[4] = 0.2 * Math.sin(Math.PI * k); o[5] = 0.05 * bounce; o[6 + 2 * j] = -0.42 * tap; o[7 + 2 * j] = 0.12 * tap;
+        }
+      }
+      function routine(c, o) {
+        const m = Math.floor(c / 8) % 4, k = c - Math.floor(c / 8) * 8; move(m, k, o);
+        if (k > 7.4) { move((m + 1) % 4, 0, PB); const w = ease((k - 7.4) / 0.6); for (let i = 0; i < 18; i++) o[i] += (PB[i] - o[i]) * w; }
+      }
+      function applyPose(r, o, amp, arm) {
+        r.root.rotation.y = YAW0 + o[2]; const hy = HIP - o[1] * amp; r.P.position.set(o[0] * amp, hy, 0);
+        for (let i = 0; i < 2; i++) { const sd = i ? 1 : -1, L = r.legs[i]; L.rotation.set(o[6 + 2 * i], 0, sd * o[7 + 2 * i]); L.scale.y = hy / HIP;
+          r.sh[i].rotation.set(o[10 + 4 * i], 0, sd * (o[11 + 4 * i] + arm)); r.el[i].rotation.set(o[12 + 4 * i], 0, -sd * o[13 + 4 * i]); }
+        r.B.rotation.set(o[5], o[4], o[3] * amp);
+      }
+      // far away: one merged, still mesh of the class instead of 13 jointed figures
+      move(1, 1, PA); for (const r of rigs) applyPose(r, PA, r.amp, r.arm);
+      skel.updateMatrixWorld(true); syncInst();
+      const farList = []; skel.traverse(o => { if (o.isMesh) farList.push([o.geometry, o.matrixWorld.clone()]); });
+      const dFar = new THREE.Mesh(geoMerge(farList), vcM); dFar.visible = false; studentsG.add(dFar);
+
+      // ---- speaker with beat bars and a pulsing woofer, plus music notes floating up
+      const barG = new THREE.BoxGeometry(0.06, 1, 0.05); barG.translate(0, 0.5, 0);
+      { const pc = barG.attributes.position, cc = []; for (let i = 0; i < pc.count; i++) { col.set(pc.getY(i) > 0.5 ? 0xffd400 : 0x35d04f); cc.push(col.r, col.g, col.b); } barG.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); }
+      const disc = (r, y, z) => { const g = new THREE.CylinderGeometry(r, r, 0.02, 20); g.rotateX(Math.PI / 2); g.translate(0, y, z); return g; };
+      const spkGeo = merge([[bxg(0.46, 0.86, 0.44, 0, 0.43, 0), 0x1d1f22], [bxg(0.4, 0.04, 0.38, 0, 0.88, 0), 0x2b2e33], [disc(0.15, 0.36, 0.225), 0x3a3d42], [disc(0.07, 0.68, 0.225), 0x3a3d42]]);
+      spkGeo.computeBoundingSphere();
+      const ringG = new THREE.RingGeometry(0.1, 0.135, 24);
+      const noteTex = ['♪', '♫', '♪'].map((ch, i) => tex(canvas(64, 64, (g, w, hh) => { g.clearRect(0, 0, w, hh); g.font = '700 52px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 6; g.strokeStyle = 'rgba(40,20,40,0.85)'; g.strokeText(ch, w / 2, hh / 2 + 2); g.fillStyle = ['#ffd400', '#ff6fb5', '#7fe0ff'][i]; g.fillText(ch, w / 2, hh / 2 + 2); })));
+      const SPK = at(0.62, -3.65);
+      function speaker(parent, sten) {
+        const g = new THREE.Group(); g.position.copy(SPK); g.rotation.y = YAW0 + Math.PI; parent.add(g);
+        const bm = new THREE.MeshBasicMaterial({ vertexColors: true }), rm = new THREE.MeshBasicMaterial({ color: 0x7fe0ff });
+        g.add(new THREE.Mesh(spkGeo, sten ? roomM : vcM));
+        const bars = [0, 1, 2, 3].map(i => { const b = new THREE.Mesh(barG, sten ? withSten(bm) : bm); b.position.set(-0.105 + i * 0.07, 0.9, 0); g.add(b); return b; });
+        const ring = new THREE.Mesh(ringG, sten ? withSten(rm) : rm); ring.position.set(0, 0.36, 0.237); g.add(ring);
+        const notes = noteTex.map(t => { const s = new THREE.Sprite(new THREE.SpriteMaterial(Object.assign({ map: t, alphaTest: 0.4, transparent: false }, sten ? STEN : {}))); s.scale.setScalar(0.001); g.add(s); return s; });
+        flag(g); if (sten) g.traverse(o => { if (o.isMesh || o.isSprite) o.renderOrder = 3; }); return { g, bars, ring, notes };
+      }
+      const spk = [speaker(studio, false), speaker(roomR, true)];
+
+      // ---- the walking student and the passers-by in front of the studio also show in the mirror
+      const avR = (() => { const root = new THREE.Group(); roomR.add(root);
+        const bake = (grp, skip) => { const parts = []; grp.updateMatrix(); grp.traverse(o => { if (!o.isMesh || o === AV.marker) return; for (let p = o.parent; p && p !== grp; p = p.parent) if (skip.includes(p)) return; if (skip.includes(o)) return;
+          const m4 = new THREE.Matrix4(); for (let p = o; p && p !== grp; p = p.parent) { p.updateMatrix(); m4.premultiply(p.matrix); } const g = o.geometry.clone().applyMatrix4(m4); parts.push([g, '#' + o.material.color.getHexString()]); }); return merge(parts); };
+        const body = new THREE.Group(); root.add(body); body.add(new THREE.Mesh(bake(AV.body, AV.arms), vcR));
+        const arms = AV.arms.map(a => { const p = new THREE.Group(); p.position.copy(a.position); body.add(p); p.add(new THREE.Mesh(bake(a, []), vcR)); return p; });
+        const legs = AV.legs.map(a => { const p = new THREE.Group(); p.position.copy(a.position); root.add(p); p.add(new THREE.Mesh(bake(a, []), vcR)); return p; });
+        flag(root); root.traverse(o => { if (o.isMesh || o.isSprite) o.renderOrder = 3; }); root.visible = false; return { root, body, arms, legs }; })();
+      const passR = wanderers.filter(w => w.r[0] > 70 && w.r[0] < 75).map(w => { const g = new THREE.Group(); roomR.add(g);
+        const parts = w.g.children.map(o => { const m = new THREE.Mesh(o.geometry, vcR); m.position.copy(o.position); g.add(m); return m; }); flag(g); g.traverse(o => { if (o.isMesh || o.isSprite) o.renderOrder = 3; }); return { w, g, parts }; });
+
+      // ---- visitor: "Join the dance"
+      const btn = $('dcBtn'), D = { on: false, t: 0 };
+      const inStudio = (x, y, z) => x > h.FX - 0.3 && x < h.BX && z > h.Z0 && z < h.Z3 && y < 2.5;
+      function resetAV() { AV.body.position.set(0, 0, 0); AV.body.rotation.set(0, 0, 0); for (const a of AV.arms) a.rotation.set(0, 0, 0); for (const l of AV.legs) l.rotation.set(0, 0, 0); avatar.rotation.y = walk.yaw; avatar.position.set(walk.pos.x, walk.avY, walk.pos.z); }
+      function stopDance() { if (!D.on) return; D.on = false; resetAV(); btn.classList.remove('dcOn'); btn.textContent = '💃 Join the dance'; }
+      function joinDance() {
+        if (D.on || !walk.on || (NAV.bg && NAV.bg.on)) return;
+        keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0; $('joyKnob').style.transform = '';
+        const gy = groundAt(FREE.x, FREE.z, 1.6); walk.pos.set(FREE.x, gy, FREE.z); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.jump = false; walk.yaw = YAW0;
+        avatar.position.set(FREE.x, gy, FREE.z); avatar.rotation.y = YAW0; D.on = true; btn.classList.add('dcOn'); btn.textContent = '⏹ Stop dancing';
+        const head = new THREE.Vector3(FREE.x, gy + EYE, FREE.z), cp = head.clone().addScaledVector(F, -4.4); cp.y += 1.05;
+        anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: cp }, t0: performance.now(), dur: 1100, arc: 0 };
+        showToast(coarse ? 'You joined the dance class! Follow the teacher. Move the circle to stop.' : 'You joined the dance class! Follow the teacher. Press any key to stop.', 5000);
+        if (NAV.sfx) try { NAV.sfx('dance'); } catch (e) {}
+        try { gtag('event', 'dance_join'); } catch (e) {}
+      }
+      btn.addEventListener('click', () => { if (D.on) stopDance(); else joinDance(); });
+      addEventListener('keydown', e => { if (D.on && e.target !== btn && !['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) stopDance(); });
+      // after "Dance class" view, "Walk as a student" starts inside the studio instead of at the gate
+      { let fromStudio = false; const wb = $('walkBtn'), tg = controls.target;
+        wb.addEventListener('click', () => { fromStudio = !walk.on && inStudio(tg.x, 0, tg.z); }, true);
+        wb.addEventListener('click', () => { if (!fromStudio || !walk.on) return; fromStudio = false; const p = at(10.5, 0.2), gy = groundAt(p.x, p.z, 1.6);
+          walk.pos.set(p.x, gy, p.z); walk.avY = gy; walk.yaw = YAW0; avatar.position.set(p.x, gy, p.z); avatar.rotation.y = YAW0;
+          const head = new THREE.Vector3(p.x, gy + EYE, p.z); anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: head.clone().addScaledVector(F, -5.0).add(new THREE.Vector3(0, 0.9, 0)) }, t0: performance.now(), dur: 1000, arc: 0 }; }); }
+
+      // ---- a view in the dock (portrait phones get a closer view from inside the front)
+      const VL = { pos: [68.6, 2.6, 14.3], target: [89.5, 1.3, 14.3] }, VP = { pos: [79.0, 2.9, 14.6], target: [92, 0.25, 14.2] };
+      Object.defineProperty(VIEWS, 'dance', { get: () => (innerWidth < innerHeight ? VP : VL), enumerable: true });
+
+      // ---- Diwali night: warm tube light, warm glow on the dancers and in the mirror
+      const glowT = tex(canvas(128, 128, (g, w, hh) => { const gr = g.createRadialGradient(w / 2, hh / 2, 4, w / 2, hh / 2, w / 2); gr.addColorStop(0, 'rgba(255,170,80,0.75)'); gr.addColorStop(0.6, 'rgba(255,140,60,0.32)'); gr.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, hh); }));
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(13, 11), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      glow.rotation.x = -Math.PI / 2; glow.position.copy(at(4.6, 0, FLOOR + 0.012)); glow.visible = false; studio.add(glow);
+      let lastNight = null;
+      const setNight = n => { lastNight = n; for (const m of tubeMs) m.color.setHex(n ? 0xffd9a0 : 0xfff3dc); for (const m of [vcM, vcR, roomM, floorM]) m.emissive.setHex(n ? 0x2a1606 : 0x000000);
+        sheenM.color.setHex(n ? 0xffe2b8 : 0xffffff); glow.visible = n; };
+
+      // ---- visibility: the mirror pixels exist only on screen (never in an offscreen render such as the map)
+      let near = true, refl = false;
+      const mirrorVis = v => { fx.visible = roomR.visible = dRefl.visible = v; };
+      const prevOBR = scene.onBeforeRender;
+      scene.onBeforeRender = function (rnd, sc, cam, rt) { if (prevOBR) prevOBR.apply(this, arguments); mirrorVis(refl && !rt && cam === camera); };
+      const V3 = new THREE.Vector3(), CEN = at(4.5, 0, 1.2), FR = new THREE.Frustum(), PM = new THREE.Matrix4(), BOX = new THREE.Box3(new THREE.Vector3(h.FX - 0.5, 0, h.Z0), new THREE.Vector3(h.BX, CEIL, h.Z3));
+      NAV.dance = { get on() { return D.on; }, join: joinDance, stop: stopDance, get t() { return D.t; }, set t(v) { D.t = v; }, rigs, MIR, info: () => ({ near, refl, stencil: STEN_OK }), dbg: { roomR, avR, dRefl, fx } };
+      NAV.hooks.push(dt => {
+        D.t += dt; if (D.t > LOOP * 500) D.t -= LOOP * 500;
+        const cp = camera.position, dc = cp.distanceTo(CEN);
+        near = near ? dc < 62 : dc < 55;
+        camera.updateMatrixWorld(); PM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); FR.setFromProjectionMatrix(PM); const seen = FR.intersectsBox(BOX);
+        dReal.visible = spk[0].g.visible = near && seen; dFar.visible = !near;
+        refl = STEN_OK && seen && (refl ? dc < 50 : dc < 45) && V3.subVectors(cp, MIR.O).dot(F) < -0.05;
+        if (lightsG.visible !== lastNight) setNight(lightsG.visible);
+        // the visitor
+        if (D.on && (!walk.on || (NAV.bg && NAV.bg.on) || walk.joy.active || keys.size || Math.hypot(walk.pos.x - FREE.x, walk.pos.z - FREE.z) > 0.35)) stopDance();
+        const show = walk.on && !(NAV.bg && NAV.bg.on) && (D.on || inStudio(walk.pos.x, walk.pos.y, walk.pos.z));
+        if (btn.hidden === show) { btn.hidden = !show; document.body.classList.toggle('dcShow', show); }
+        if (!(near && seen) && !D.on) return;
+        const beat = D.t / BEAT;
+        if (studentsG.visible && near && seen) { for (const r of rigs) { routine(((beat + r.off / BEAT) % COUNTS + COUNTS) % COUNTS, PA); applyPose(r, PA, r.amp, r.arm); } syncInst(); }
+        if (D.on) {
+          routine(beat % COUNTS, PA); const yaw = YAW0 + PA[2], dx = PA[0] * 0.9;
+          avatar.rotation.y = yaw; avatar.position.set(FREE.x + Math.cos(yaw) * dx, walk.avY, FREE.z - Math.sin(yaw) * dx);
+          AV.body.position.set(0, -PA[1] * 0.9, 0); AV.body.rotation.set(PA[5], PA[4], PA[3]);
+          for (let i = 0; i < 2; i++) { const sd = i ? 1 : -1; AV.legs[i].rotation.set(PA[6 + 2 * i], 0, sd * PA[7 + 2 * i]);
+            AV.arms[i].rotation.set(PA[10 + 4 * i] + 0.5 * PA[12 + 4 * i], 0, sd * (PA[11 + 4 * i] - 0.15 * PA[13 + 4 * i])); }
+        }
+        // speaker and notes
+        const ph = beat - Math.floor(beat), kick = Math.exp(-ph * 6), bi = Math.floor(beat);
+        for (const s of spk) { if (s.g.parent === roomR && !refl) continue;
+          for (let j = 0; j < 4; j++) s.bars[j].scale.y = 0.05 + 0.2 * (0.35 + 0.65 * Math.abs(Math.sin(bi * 1.7 + j * 2.3))) * (0.55 + 0.45 * kick);
+          s.ring.scale.setScalar(1 + 0.35 * kick);
+          for (let j = 0; j < 3; j++) { const u = ((D.t / 2.6 + j / 3) % 1), sp = s.notes[j]; sp.position.set(Math.sin(u * 6 + j * 2) * 0.12, 1.15 + u * 1.3, 0.1); sp.scale.setScalar(u < 0.12 ? u / 0.12 * 0.22 : u > 0.8 ? (1 - u) / 0.2 * 0.22 : 0.22); } }
+        // the mirror image of the walking student and the passers-by
+        if (refl) {
+          const a = avR, vis = walk.on && avatar.visible; a.root.visible = vis;
+          if (vis) { a.root.position.copy(avatar.position); a.root.rotation.copy(avatar.rotation); a.body.position.copy(AV.body.position); a.body.rotation.copy(AV.body.rotation);
+            for (let i = 0; i < 2; i++) { a.arms[i].rotation.copy(AV.arms[i].rotation); a.legs[i].rotation.copy(AV.legs[i].rotation); } }
+          for (const p of passR) { p.g.visible = studentsG.visible; p.g.position.copy(p.w.g.position); p.g.rotation.copy(p.w.g.rotation); p.g.scale.copy(p.w.g.scale); for (let i = 0; i < p.parts.length; i++) p.parts[i].rotation.copy(p.w.g.children[i].rotation); }
+        }
+      });
+      flag(studio); flag(dFar); dFar.castShadow = false;
     }
     //@slot-js
     let clockT = 0;
