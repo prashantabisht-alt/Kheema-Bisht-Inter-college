@@ -9057,6 +9057,116 @@ void main() { vec3 c = clamp( abs( mod( ( 1.0 - vR ) * 0.78 + vec3( 0.0, 0.667, 
           card.insertBefore(b, tb); } }
       window.__kbicIntro = I; I.pose = (t, P, T) => pose(t, P, T); I.FULL = FULL; I.SHORT = SHORT; I.start = start; I.skipNow = skip;
     }
+    // ---------- Birdsong: bulbul, sparrows, koel, a tiny sunbird (Web Audio only, no files) ----------
+    // Short-lived oscillators per phrase into NAV.snd.master (so mute, first tap and hidden tab apply). Day lively, evening fewer, night and rain silent.
+    {
+      const BDS = { ctx: null, eng: null, t: 0, next: 2, alive: 0, chk: 0, mode: 'day', rain: false, koel: 25 };
+      const bR = (a, b) => a + Math.random() * (b - a);
+      const birdEngine = (ctx, out) => {
+        // shared air: a soft high-shelf cut above 7 kHz and a small dark echo at -18 dB, so the birds sit in the space
+        const bus = ctx.createGain(), shelf = ctx.createBiquadFilter(), dl = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain(), dlp = ctx.createBiquadFilter();
+        shelf.type = 'highshelf'; shelf.frequency.value = 7000; shelf.gain.value = -9; bus.connect(shelf); shelf.connect(out);
+        dl.delayTime.value = 0.13; fb.gain.value = 0.28; dlp.type = 'lowpass'; dlp.frequency.value = 4200; wet.gain.value = 0.126;
+        bus.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(wet); wet.connect(out);
+        const E = { alive: 0 };
+        // one voice: oscillator -> envelope gain -> pan -> bus; everything disconnected when it ends
+        const voice = (type, t, pan, amp, wetMore) => {
+          const o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          o.type = type; g.gain.setValueAtTime(0, t); o.connect(g);
+          const vol = ctx.createGain(); vol.gain.value = amp; g.connect(vol);
+          if (p) { p.pan.value = Math.max(-0.9, Math.min(0.9, pan)); vol.connect(p); p.connect(bus); } else vol.connect(bus);
+          let xs = null; if (wetMore) { xs = ctx.createGain(); xs.gain.value = wetMore; vol.connect(xs); xs.connect(dl); }
+          E.alive++;
+          o.onended = () => { E.alive--; try { o.disconnect(); g.disconnect(); vol.disconnect(); if (p) p.disconnect(); if (xs) xs.disconnect(); } catch (e) {} };
+          return { o, g };
+        };
+        // one note: soft attack (8-12 ms), a liquid glide f0 -> f1, a smooth fall to silence
+        const note = (V, t, f0, f1, d, a) => {
+          const at = bR(0.008, 0.012), f = V.o.frequency, gg = V.g.gain;
+          f.setValueAtTime(f0, t); f.exponentialRampToValueAtTime(f1, t + d);
+          gg.setValueAtTime(0, t); gg.linearRampToValueAtTime(a, t + at); gg.setTargetAtTime(a * 0.75, t + at, d * 0.5); gg.linearRampToValueAtTime(0, t + d);
+        };
+        // red-vented bulbul: a cheerful 3-5 note whistled phrase, 1.5-3.5 kHz, with slides
+        E.bulbul = (t, pan, amp) => {
+          const V = voice('sine', t, pan, amp, 0), n = 3 + Math.floor(Math.random() * 3), k = bR(0.92, 1.1), sp = bR(0.9, 1.12);
+          let tt = t, f = bR(1700, 2300) * k;
+          for (let i = 0; i < n; i++) {
+            const d = bR(0.09, 0.17) * sp, up = Math.random() < 0.55, f1 = Math.max(1500, Math.min(3500, f * (up ? bR(1.12, 1.35) : bR(0.78, 0.9))));
+            note(V, tt, f, f1, d, i === n - 1 ? 0.8 : 1); tt += d + bR(0.035, 0.08) * sp;
+            f = Math.max(1500, Math.min(3300, f1 * bR(0.85, 1.12)));
+          }
+          V.o.start(t); V.o.stop(tt + 0.05); return tt - t;
+        };
+        // house sparrow: little "chirrup" pairs (down then up), 2-4 kHz, in a small burst
+        E.sparrow = (t, pan, amp) => {
+          const V = voice('sine', t, pan, amp, 0), n = 2 + Math.floor(Math.random() * 4), k = bR(0.9, 1.1);
+          let tt = t;
+          for (let i = 0; i < n; i++) {
+            const a = bR(0.75, 1);
+            note(V, tt, 3500 * k, 2500 * k, 0.045, a); note(V, tt + 0.055, 2600 * k, 3700 * k, 0.05, a * 0.85);
+            tt += 0.105 + bR(0.11, 0.26);
+          }
+          V.o.start(t); V.o.stop(tt + 0.05); return tt - t;
+        };
+        // Asian koel, far away: a rising two-note "ku-oo", 3-5 times, each a little higher
+        E.koel = (t, pan, amp) => {
+          const V = voice('sine', t, pan, amp, 1.4), n = 3 + Math.floor(Math.random() * 3), gap = bR(0.5, 0.7);
+          let tt = t, f = bR(1000, 1080);
+          for (let i = 0; i < n; i++) {
+            note(V, tt, f * 0.97, f * 1.03, 0.16, 0.85); note(V, tt + 0.2, f * 1.08, f * 1.2, 0.34, 1);
+            tt += 0.54 + gap; f = Math.min(1450, f * bR(1.04, 1.07));
+          }
+          V.o.start(t); V.o.stop(tt + 0.05); return tt - t;
+        };
+        // purple sunbird: a tiny high trill, 4-6 kHz with a fast 6-8 Hz wobble, very quiet
+        E.sunbird = (t, pan, amp) => {
+          const V = voice('sine', t, pan, amp, 0), d = bR(0.6, 1.0), f0 = bR(4600, 5400), lfo = ctx.createOscillator(), dep = ctx.createGain();
+          lfo.frequency.value = bR(6, 8); dep.gain.value = bR(350, 600); lfo.connect(dep); dep.connect(V.o.frequency);
+          V.o.frequency.setValueAtTime(f0, t); V.o.frequency.linearRampToValueAtTime(f0 * 1.06, t + d);
+          V.g.gain.setValueAtTime(0, t); V.g.gain.linearRampToValueAtTime(1, t + 0.015); V.g.gain.setValueAtTime(1, t + d - 0.08); V.g.gain.linearRampToValueAtTime(0, t + d);
+          V.o.start(t); V.o.stop(t + d + 0.03); lfo.start(t); lfo.stop(t + d + 0.03); lfo.onended = () => { try { lfo.disconnect(); dep.disconnect(); } catch (e) {} };
+          return d;
+        };
+        return E;
+      };
+      // trees that birds sing from (the same places the trees are built), y = a little up in the canopy
+      const BTREES = [[5.8, 7, 8.4], [12, 4, 7.6], [20, 4, 7.6], [63 + CL, 4, -12], [60, 4, 34 + CW], [-6, 4, 30 + CW], [95 + CL, 4, 33 + CW], [64 + CL, 4, -17.5]];
+      // peak gains into the master for a bird about 4 m away (birds peak about 10-12 dB under the music peak), and the far "bed" floor
+      const BAMP = { bulbul: 0.088, sparrow: 0.062, koel: 0.048, sunbird: 0.018 }, BREF = 4, BMAX = 40, BBED = 0.14;
+      const bPlace = (x, y, z) => { // loudness 1/d out to 40 m (eased), never below a soft bed; pan from the camera's right
+        const L = NAV.walking() ? walk.pos : camera.position, dx = x - L.x, dy = y - L.y, dz = z - L.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        const u = Math.max(0, Math.min(1, (BMAX - d) / (BMAX * 0.4))), near = Math.min(1, BREF / Math.max(d, 1)) * u * u * (3 - 2 * u);
+        const e = camera.matrixWorld.elements, h = Math.hypot(dx, dz) || 1, a = Math.max(BBED, near);
+        return { a, p: (dx * e[0] + dz * e[2]) / h * (near > BBED ? 0.8 : 0.45) };
+      };
+      const bChoose = () => { // a nearer tree more often, any tree sometimes
+        const L = NAV.walking() ? walk.pos : camera.position;
+        if (Math.random() < 0.5) { let best = BTREES[0], bd = 1e9; for (const T of BTREES) { const d = Math.hypot(T[0] - L.x, T[2] - L.z) * bR(0.7, 1.3); if (d < bd) { bd = d; best = T; } } return best; }
+        return BTREES[Math.floor(Math.random() * BTREES.length)];
+      };
+      NAV.hooks.push(dt => {
+        BDS.t += dt;
+        if ((BDS.chk -= dt) <= 0) { BDS.chk = 1; // time of day and weather, once a second
+          const tb = document.querySelector('[data-time].on'), wb = document.querySelector('[data-weather].on');
+          BDS.mode = tb ? tb.dataset.time : 'day'; BDS.rain = (wb && wb.dataset.weather === 'rain') || !!(NAV.weather && NAV.weather.rain > 0.3);
+        }
+        if (BDS.t < BDS.next) return;
+        const s = NAV.snd, ok = !!(s && s.ctx && s.master && s.live && !s.muted && s.ctx.state === 'running' && !document.hidden);
+        if (!ok || BDS.mode === 'night' || BDS.rain) { BDS.next = BDS.t + 2; return; }      // ~0 cost: nothing is made
+        if (BDS.ctx !== s.ctx) { BDS.ctx = s.ctx; try { BDS.eng = birdEngine(s.ctx, s.master); } catch (e) { BDS.eng = null; } }
+        const E = BDS.eng; if (!E) { BDS.next = BDS.t + 5; return; }
+        const eve = BDS.mode === 'evening';
+        BDS.next = BDS.t + (eve ? bR(5, 11) : bR(1.5, 4));
+        if (E.alive >= 6) return;
+        let sp;
+        if (BDS.t > BDS.koel) { sp = 'koel'; BDS.koel = BDS.t + bR(40, 90); }
+        else { const r = Math.random(); sp = eve ? (r < 0.7 ? 'sparrow' : 'bulbul') : (r < 0.45 ? 'bulbul' : r < 0.88 ? 'sparrow' : 'sunbird'); }
+        const T = sp === 'koel' ? BTREES[3 + Math.floor(Math.random() * 5)] : bChoose(), P = bPlace(T[0], T[1], T[2]);
+        const a = BAMP[sp] * (sp === 'koel' ? Math.max(0.6, P.a) : P.a) * (eve ? 0.6 : 1);
+        try { E[sp](s.ctx.currentTime + 0.03, P.p, a); } catch (e) {}
+      });
+      window.__kbBirds = { birdEngine, BAMP, st: BDS, snd: () => NAV.snd };
+    }
     //@slot-js
     let clockT = 0;
     NAV.walking = () => walk.on; NAV.stopWalk = stopWalk; NAV.startWalk = startWalk; NAV.walk = walk; NAV.makeMap = makeMap; NAV.flyTo = flyTo; NAV.pickAt = pickAt;
