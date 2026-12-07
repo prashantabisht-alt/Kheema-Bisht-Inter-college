@@ -229,7 +229,7 @@
   body.bg #wxPill, body.vb #wxPill, body.phOpen #wxPill { display: none !important; }
   @media (max-height: 640px) { #wxPill { top: clamp(84px, calc(50% - 80px), calc(100% - 400px)); transform: none; } #wxPill .wxB { width: 36px; height: 36px; } #walkBar:not([hidden]) ~ #wxPill { display: none; } }
   /* ===== bb: basketball (HUD in the UI's navy glass and cream text; gold only for the shoot pad, Play again and the floating Play button) ===== */
-  #bbBtn[hidden], #bbHud[hidden], #bbBar[hidden], #bbMsg[hidden], #bbEnd[hidden], #bgEnd[hidden], #bbAgain[hidden], #bbPad[hidden], #bbPull[hidden], #bbHint[hidden], #bbPops small[hidden] { display: none !important; }
+  #bbBtn[hidden], #bbHud[hidden], #bbBar[hidden], #bbMsg[hidden], #bbEnd[hidden], #vbEnd[hidden], #bgEnd[hidden], #bbAgain[hidden], #bbPad[hidden], #bbPull[hidden], #bbHint[hidden], #bbPops small[hidden] { display: none !important; }
   #bbBtn { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: auto; bottom: calc(118px + var(--u-sb)); width: max-content; height: 50px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 9px;
     padding: 0 22px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.75); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); font: 700 15px/1 var(--font);
     white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(242, 194, 0, 0.22); animation: uiPop 0.35s var(--u-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -283,17 +283,23 @@
   @keyframes bbHint { 0% { opacity: 0; transform: translateY(24px); } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
   /* the end of a round */
   #bbEnd , /* the end of a round */
+  #vbEnd, /* the end of a round */
   #bgEnd{ position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: 50%; transform: translateY(-55%); width: min(320px, calc(100vw - 40px)); box-sizing: border-box; padding: 16px 20px 18px; border-radius: 22px;
     text-align: center; pointer-events: none; background: rgba(19, 29, 40, 0.9); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7); animation: uiIn 0.3s var(--u-ease); }
-  #bbEndT , #bgEndT{ font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--u-mute); }
-  #bbEndS , #bgEndS{ font: 800 60px/1 var(--font); letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
-  #bbStars , #bgStars{ display: flex; justify-content: center; gap: 6px; margin: 2px 0 8px; }
-  #bbStars svg , #bgStars svg{ width: 34px; height: 34px; fill: none; stroke: rgba(255, 244, 222, 0.4); stroke-width: 1.6; stroke-linejoin: round; }
-  #bbStars svg.on , #bgStars svg.on{ fill: var(--u-gold); stroke: var(--u-gold2); animation: bbStar 0.45s var(--u-ease) both; }
-  #bbStars svg.on:nth-child(2) , #bgStars svg.on:nth-child(2){ animation-delay: 0.15s; } #bbStars svg.on:nth-child(3) , #bgStars svg.on:nth-child(3){ animation-delay: 0.3s; }
+  #bbEndT , #vbEndT, #bgEndT{ font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--u-mute); }
+  #bbEndS , #vbEndS, #bgEndS{ font: 800 60px/1 var(--font); letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  #bbStars , #vbStars, #bgStars{ display: flex; justify-content: center; gap: 6px; margin: 2px 0 8px; }
+  #bbStars svg , #vbStars svg, #bgStars svg{ width: 34px; height: 34px; fill: none; stroke: rgba(255, 244, 222, 0.4); stroke-width: 1.6; stroke-linejoin: round; }
+  #bbStars svg.on , #vbStars svg.on, #bgStars svg.on{ fill: var(--u-gold); stroke: var(--u-gold2); animation: bbStar 0.45s var(--u-ease) both; }
+  #bbStars svg.on:nth-child(2) , #vbStars svg.on:nth-child(2), #bgStars svg.on:nth-child(2){ animation-delay: 0.15s; } #bbStars svg.on:nth-child(3) , #vbStars svg.on:nth-child(3), #bgStars svg.on:nth-child(3){ animation-delay: 0.3s; }
   @keyframes bbStar { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } to { transform: none; } }
-  #bbEndL , #bgEndL{ font: 600 14px/1.45 var(--font); color: var(--u-ink); }
-  #bbEndB , #bgEndB{ font: 600 13px/1.4 var(--font); color: var(--u-selink); margin-top: 4px; }
+  #bbEndL , #vbEndL, #bgEndL{ font: 600 14px/1.45 var(--font); color: var(--u-ink); }
+  #bbEndB , #vbEndB, #bgEndB{ font: 600 13px/1.4 var(--font); color: var(--u-selink); margin-top: 4px; }
+  /* vb-polish: volleyball end card (same card rules), score bump */
+  #vbEnd[hidden] { display: none !important; }
+  #vbEndS { word-spacing: 0.12em; }
+  #vbScore.vbBump { animation: bgBump 0.42s var(--u-ease); }
+  body.vbOver #vbMsg { display: none !important; }
   /* bg-polish: badminton end card (shares the basketball card rules), score bump, smash streak dots */
   #bgEnd[hidden] { display: none !important; }
   #bgEndS { word-spacing: 0.12em; }
@@ -303,17 +309,17 @@
   body.bgOver #bgMsg { display: none !important; }
   /* bb-polish: the shot chart, the share button, the score bump on a make, the streak dots */
   #bbChart { display: block; width: 260px; max-width: 100%; height: auto; aspect-ratio: 520 / 232; margin: 8px auto 2px; }
-  #bbShare , #bgShare{ pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px;
+  #bbShare , #vbShare, #bgShare{ pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px;
     font: 700 15px/1 var(--font); color: var(--u-gink); border: 1px solid rgba(255, 230, 140, 0.8); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
     -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.12s var(--u-ease); }
-  #bbShare .uiI , #bgShare .uiI{ width: 20px; height: 20px; }
-  #bbShare:active , #bgShare:active{ transform: scale(0.96); }
-  #bbShare:focus-visible , #bgShare:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
-  #bbShare[hidden] , #bgShare[hidden]{ display: none !important; }
+  #bbShare .uiI , #vbShare .uiI, #bgShare .uiI{ width: 20px; height: 20px; }
+  #bbShare:active , #vbShare:active, #bgShare:active{ transform: scale(0.96); }
+  #bbShare:focus-visible , #vbShare:focus-visible, #bgShare:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+  #bbShare[hidden] , #vbShare[hidden], #bgShare[hidden]{ display: none !important; }
   #bbPts.bbBump b { display: inline-block; animation: bbBump 0.42s var(--u-ease); }
   @keyframes bbBump { 0% { transform: scale(1); } 35% { transform: scale(1.35); color: #ffd640; } 100% { transform: scale(1); } }
   #bbSub i { font-style: normal; letter-spacing: 1px; color: #ffb347; }
-  @media (max-height: 500px) { #bbEnd , #bgEnd{ transform: translateY(-62%); padding: 10px 16px 12px; } #bbEndS , #bgEndS{ font-size: 44px; margin: 2px 0; } #bbStars , #bgStars{ margin: 0 0 4px; } #bbStars svg , #bgStars svg{ width: 26px; height: 26px; } #bbChart { display: none; } #bbShare , #bgShare{ margin-top: 8px; height: 40px; } }
+  @media (max-height: 500px) { #bbEnd , #vbEnd, #bgEnd{ transform: translateY(-62%); padding: 10px 16px 12px; } #bbEndS , #vbEndS, #bgEndS{ font-size: 44px; margin: 2px 0; } #bbStars , #vbStars, #bgStars{ margin: 0 0 4px; } #bbStars svg , #vbStars svg, #bgStars svg{ width: 26px; height: 26px; } #bbChart { display: none; } #bbShare , #vbShare, #bgShare{ margin-top: 8px; height: 40px; } }
   #bbConf i { position: fixed; z-index: 13; top: -16px; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; transform: rotate(var(--r)); animation-name: bbFall; animation-timing-function: linear; animation-fill-mode: forwards; }
   @keyframes bbFall { to { transform: translate(var(--dx), 112vh) rotate(var(--r2)); } }
   @media (hover: hover) and (pointer: fine) { #bbHud, #bbQuit { -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); } }
@@ -322,7 +328,7 @@
     #bbScore { justify-content: flex-start; gap: 10px; font-size: 16px; } #bbPts b { font-size: 21px; }
     #bbMsg { top: calc(104px + var(--u-st)); font-size: 23px; }
   }
-  @media (prefers-reduced-motion: reduce) { #bbBtn, #bbBar button, #bbClock, #bbHint, #bbEnd, #bgEnd, #bbStars svg , #bgStars svg{ animation: none !important; transition: none !important; } #bbPops span.bbGo { animation-duration: 0.01s; } }
+  @media (prefers-reduced-motion: reduce) { #bbBtn, #bbBar button, #bbClock, #bbHint, #bbEnd, #vbEnd, #bgEnd, #bbStars svg , #vbStars svg, #bgStars svg{ animation: none !important; transition: none !important; } #bbPops span.bbGo { animation-duration: 0.01s; } }
   /* the bottom bar gets a fifth tile (Basketball): on a phone "Walk as a student" takes its own row above the four games; wider screens use the short names */
   @media (max-width: 599px) {
     #views .uiActs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -893,14 +899,14 @@
 
   /* --- glass panels (each blurs what is behind it; the small ones keep blur even in lite mode) --- */
   #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #funStop, #mapToggle, #dcBtn.dcOn, #bgQuit, #vbQuit, #bbQuit, #vbSteps,
-  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #joy, #uiDock::before, #loading .ld {
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #vbEnd, #bgEnd, #funDone, #phPanel, #joy, #uiDock::before, #loading .ld {
     background-color: var(--g-fill); background-image: var(--g-px), var(--g-sheen); background-attachment: fixed, scroll; color: var(--g-ink); border: 1px solid var(--g-edge);
     box-shadow: inset 0 1px 0 var(--g-rim), inset 0 0 18px var(--g-glow), var(--g-shadow); text-shadow: var(--g-tsh);
     -webkit-backdrop-filter: var(--g-blur-s); backdrop-filter: var(--g-blur-s);
   }
-  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #uiDock::before, #loading .ld { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #vbEnd, #bgEnd, #funDone, #phPanel, #uiDock::before, #loading .ld { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
   #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #walkBar, #bgHud, #vbHud, #bbHud, #uiDock::before, #uiOpts { transition: background-color 0.45s var(--g-out), color 0.45s var(--g-out), border-color 0.45s var(--g-out), box-shadow 0.45s var(--g-out); }
-  #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #loading .ld { background-color: var(--g-sheet); }
+  #uiOpts, #bbEnd, #vbEnd, #bgEnd, #funDone, #phPanel, #loading .ld { background-color: var(--g-sheet); }
   #phSheet { background: rgba(6, 10, 16, 0.5); }
   /* the bar: its glass lives on a layer behind it, so the Options sheet above it can blur the campus too */
   #uiDock { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 30px; isolation: isolate; color: var(--g-ink); }
@@ -1042,13 +1048,13 @@
   #vbSteps span.vbNow { background: var(--g-gold); color: var(--g-gink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); }
   #vbSteps span.vbOk { background: rgba(52, 199, 89, 0.55); color: #fff; }
   #vbSteps span.vbTop { background: #6ee07f; color: #0b2410; }
-  #bbEnd, #bgEnd, #funDone { border-radius: 30px; }
-  #bbEndT , #bgEndT{ color: var(--g-mute); text-shadow: none; }
-  #bbEndS , #bgEndS{ color: var(--g-ink); }
-  #bbStars svg , #bgStars svg{ stroke: var(--g-mute); }
-  #bbStars svg.on , #bgStars svg.on{ fill: #f2c200; stroke: #e0a800; }
-  #bbEndL, #bgEndL, .funDoneT { color: var(--g-ink); }
-  #bbEndB , #bgEndB{ color: #ffd640; }
+  #bbEnd, #vbEnd, #bgEnd, #funDone { border-radius: 30px; }
+  #bbEndT , #vbEndT, #bgEndT{ color: var(--g-mute); text-shadow: none; }
+  #bbEndS , #vbEndS, #bgEndS{ color: var(--g-ink); }
+  #bbStars svg , #vbStars svg, #bgStars svg{ stroke: var(--g-mute); }
+  #bbStars svg.on , #vbStars svg.on, #bgStars svg.on{ fill: #f2c200; stroke: #e0a800; }
+  #bbEndL, #vbEndL, #bgEndL, .funDoneT { color: var(--g-ink); }
+  #bbEndB , #vbEndB, #bgEndB{ color: #ffd640; }
   .funDoneS { color: var(--g-mute); text-shadow: none; }
   #funClose { background-color: var(--g-tile); color: var(--g-ink); border: 1px solid var(--g-edge); box-shadow: inset 0 1px 0 var(--g-rim); }
   #funClose:hover { background-color: var(--g-tile2); }
@@ -1147,6 +1153,7 @@
 <button type="button" id="vbBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span>Play volleyball</span></button>
 <div id="vbHud" hidden role="status"><div id="vbScore"></div><div id="vbSub"></div></div>
 <div id="vbMsg" hidden></div>
+<div id="vbEnd" hidden role="status"><div id="vbEndT"></div><div id="vbEndS"></div><div id="vbStars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg></div><div id="vbEndL"></div><div id="vbEndB"></div><button type="button" id="vbShare" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span>Share my score</span></button></div>
 <div id="vbBar" hidden><div id="vbSteps" aria-hidden="true"><span>Bump</span><span>Set</span><span>Spike</span></div><button type="button" id="vbAgain" hidden>Play again</button><button type="button" id="vbQuit"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-exit"/></svg><span>Leave game</span></button></div>
 <button type="button" id="phBtn" aria-label="Take a photo of this view"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-camera"/></svg><span>Photo</span></button>
 <div id="phFlash" hidden></div>
@@ -4100,7 +4107,7 @@
       // Every rally has three touches: tap when the ball is in the ring to bump, to set, and to spike. Aim the spike by where you tap,
       // away from the red block. The other team digs, sets and spikes back by itself. First to 7 points.
       const NETZ = -10, WIN = 7, YB = 0.13, W0 = coarse ? 0.27 : 0.22, PERF = 0.09, LANES = [77.6 + CL, 80 + CL, 82.4 + CL];
-      const V = { on: false, phase: 'idle', me: 0, opp: 0, streak: 0, best: 0, rally: 0, timer: 0, msgT: 0, fl: null, lock: 0, q: [false, false, false], serveUs: false, block: 1, hx: 81 + CL, fov: 50, tips: 0, overT: 0, tall: null, left: 0, need: '', W: 0, touches: 0, why: '', log: [] };
+      const V = { on: false, phase: 'idle', me: 0, opp: 0, streak: 0, best: 0, rally: 0, timer: 0, msgT: 0, fl: null, lock: 0, q: [false, false, false], serveUs: false, block: 1, hx: 81 + CL, fov: 50, tips: 0, overT: 0, tall: null, left: 0, need: '', W: 0, touches: 0, why: '', log: [], perf: 0, sup: 0, round: 0, card: null, trail: false };
       try { V.best = Number(localStorage.getItem('kbic-volleyball-best')) || 0; } catch (e) {}
       const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; }); return o; };
       const rnd = (a, b) => a + Math.random() * (b - a);
@@ -4137,6 +4144,72 @@
         g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 5); g.fillRect(0, 36, 512, 4); return new THREE.CanvasTexture(c); })();
       const net = new THREE.Mesh(new THREE.PlaneGeometry(12, 0.92), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide, depthWrite: false })); net.position.set(80 + CL, 2.35, NETZ + 0.02); net.visible = false; net.renderOrder = 1; scene.add(net); flag(net);
       const B = new THREE.Vector3(), T1 = new THREE.Vector3(), T2 = new THREE.Vector3(), PV = new THREE.Vector3(), camP = new THREE.Vector3(), camT = new THREE.Vector3();
+      // vb-polish: sparks on perfect touches and points, a trail behind a spike, the score bump, the end card with Share my score
+      const vRM = matchMedia('(prefers-reduced-motion: reduce)');
+      const vGlow = tex(canvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,240,170,1)'); gr.addColorStop(0.4, 'rgba(255,190,60,0.7)'); gr.addColorStop(1, 'rgba(255,140,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
+      const VSN = 18, vsP = new Float32Array(VSN * 3), vsV = new Float32Array(VSN * 3), vsG = new THREE.BufferGeometry(); vsG.setAttribute('position', new THREE.BufferAttribute(vsP, 3));
+      const vsM = new THREE.PointsMaterial({ map: vGlow, size: 0.3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd640 });
+      const vSparks = new THREE.Points(vsG, vsM); vSparks.frustumCulled = false; vSparks.visible = false; vSparks.renderOrder = 6; scene.add(vSparks); flag(vSparks); let vsT = 0;
+      const vBurst = (k, col) => { if (vRM.matches) return; vsT = 0.75; vSparks.visible = true; vsM.color.setHex(col); vsM.size = 0.22 + 0.14 * k;
+        for (let i = 0; i < VSN; i++) { const a = i / VSN * Math.PI * 2 + rnd(-0.2, 0.2), r = rnd(1.0, 2.6) * k; vsP[i * 3] = B.x; vsP[i * 3 + 1] = B.y; vsP[i * 3 + 2] = B.z; vsV[i * 3] = Math.cos(a) * r; vsV[i * 3 + 1] = rnd(0.8, 2.8) * k; vsV[i * 3 + 2] = Math.sin(a) * r * 0.7; }
+        vsG.attributes.position.needsUpdate = true; };
+      const VTN = 10, vtP = new Float32Array(VTN * 3), vtG = new THREE.BufferGeometry(); vtG.setAttribute('position', new THREE.BufferAttribute(vtP, 3));
+      const vTrail = new THREE.Points(vtG, new THREE.PointsMaterial({ map: vGlow, size: 0.3, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffa040 })); vTrail.frustumCulled = false; vTrail.visible = false; vTrail.renderOrder = 5; scene.add(vTrail); flag(vTrail);
+      const vBump = () => { const e = $('vbScore'); e.classList.remove('vbBump'); void e.offsetWidth; e.classList.add('vbBump'); };
+      const vConfetti = () => { const ce = $('bbConf'); if (!ce || vRM.matches) return; ce.textContent = ''; const C = ['#f2c200', '#ffd640', '#e5372b', '#2f86d6', '#35d04f', '#f08a1c', '#ffffff'];
+        for (let i = 0; i < 40; i++) { const el = document.createElement('i'), st = el.style; st.left = rnd(2, 98) + 'vw'; st.background = C[i % C.length]; st.setProperty('--dx', rnd(-18, 18) + 'vw'); st.setProperty('--r', rnd(0, 360) + 'deg'); st.setProperty('--r2', rnd(360, 1080) + 'deg');
+          st.animationDuration = rnd(1.8, 3.2) + 's'; st.animationDelay = rnd(0, 0.6) + 's'; ce.appendChild(el); }
+        clearTimeout(vConfetti.t); vConfetti.t = setTimeout(() => { ce.textContent = ''; }, 4200); };
+      const vStars = () => { const m = V.me - V.opp; return V.me > V.opp ? (m >= 5 ? 3 : m >= 3 ? 2 : 1) : 0; };
+      const vStat = () => 'Best streak ' + V.mbest + ' · ' + V.perf + ' perfect' + (V.sup ? ' · ' + V.sup + (V.sup === 1 ? ' super spike' : ' super spikes') : '');
+      function vShowEnd() {
+        const won = V.me > V.opp, st = vStars(); document.body.classList.add('vbOver');
+        $('vbEndT').textContent = won ? 'You won!' : 'Match over'; $('vbEndS').textContent = V.me + ' – ' + V.opp;
+        [...$('vbStars').children].forEach((el, i) => el.classList.toggle('on', i < st)); $('vbEndL').textContent = vStat();
+        $('vbEndB').textContent = V.mbest > V.best0 && V.mbest > 0 ? 'New best streak: ' + V.mbest + ' points in a row!' : won ? (st < 3 ? 'Win by ' + (st === 1 ? 3 : 5) + ' for ' + (st + 1) + ' stars' : 'A perfect match!') : 'Win a match to earn stars';
+        $('vbEnd').hidden = false; $('vbShare').hidden = true; if (won) vConfetti(); vPrep();
+      }
+      const vHideEnd = () => { $('vbEnd').hidden = true; $('vbShare').hidden = true; document.body.classList.remove('vbOver'); V.card = null; };
+      // the share picture is made when the match ends, so a tap can open the phone's share sheet at once (iPhones allow sharing only straight from the tap)
+      const V_URL = 'https://kheemabishtintercollege.in/pages/campus-3d.html';
+      function vStar(g, x, y, r, on) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath();
+        if (on) { g.fillStyle = '#f2c200'; g.fill(); } g.strokeStyle = on ? '#ffd640' : 'rgba(255, 244, 222, 0.45)'; g.lineWidth = 4; g.stroke(); }
+      async function vMakeCard() {
+        try { await Promise.race([Promise.all([document.fonts.load('700 40px "Noto Sans Devanagari"', 'खीमा'), document.fonts.load('800 60px Inter'), document.fonts.load('600 30px Inter')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+        const W2 = 1080, H2 = 1350, PH = 680, c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d'), F2 = '"Inter", -apple-system, "Segoe UI", sans-serif';
+        g.fillStyle = '#2b4361'; g.fillRect(0, 0, W2, PH);
+        // the picture: a wide view from high behind your team, whatever the screen shape (the card crops the middle), then the camera goes back
+        { const q0 = camera.quaternion.clone(), p0 = camera.position.clone(), f0 = camera.fov, mk = AV.marker.visible;
+          try { AV.marker.visible = false; const asp = renderer.domElement.width / Math.max(1, renderer.domElement.height), HF = 58 * Math.PI / 180;
+            camera.fov = 2 * Math.atan(Math.tan(HF / 2) / Math.min(asp, W2 / PH)) * 180 / Math.PI; camera.updateProjectionMatrix(); camera.position.set(80 + CL + 2.2, 7.4, 3.2); camera.lookAt(80 + CL, 0.9, -10.6);
+            renderer.render(scene, camera); const src = renderer.domElement, k = Math.max(W2 / src.width, PH / src.height), dw = src.width * k, dh = src.height * k; g.drawImage(src, (W2 - dw) / 2, (PH - dh) * 0.5, dw, dh); } catch (e) {}
+          camera.position.copy(p0); camera.quaternion.copy(q0); camera.fov = f0; camera.updateProjectionMatrix(); AV.marker.visible = mk; }
+        const gr = g.createLinearGradient(0, PH - 260, 0, PH); gr.addColorStop(0, 'rgba(19, 32, 45, 0)'); gr.addColorStop(1, 'rgba(19, 32, 45, 1)'); g.fillStyle = gr; g.fillRect(0, PH - 260, W2, 260);
+        g.fillStyle = '#13202d'; g.fillRect(0, PH, W2, H2 - PH); g.textAlign = 'center';
+        g.fillStyle = '#f2c25a'; g.font = '700 46px "Noto Sans Devanagari", ' + F2; g.fillText('खीमा बिष्ट सरस्वती मंदिर इण्टर कॉलेज', W2 / 2, PH - 10);
+        g.fillStyle = 'rgba(251, 245, 230, 0.78)'; g.font = '600 28px ' + F2; g.fillText('Kheema Bisht Saraswati Mandir Inter College · Khatima', W2 / 2, PH + 36);
+        g.fillStyle = 'rgba(251, 245, 230, 0.62)'; g.font = '700 26px ' + F2; try { g.letterSpacing = '6px'; } catch (e) {} g.fillText('3D CAMPUS VOLLEYBALL', W2 / 2, PH + 98); try { g.letterSpacing = '0px'; } catch (e) {}
+        g.fillStyle = '#fbf5e6'; g.font = '800 190px ' + F2; g.fillText(V.me + ' – ' + V.opp, W2 / 2, PH + 284);
+        g.fillStyle = 'rgba(251, 245, 230, 0.7)'; g.font = '700 34px ' + F2; g.fillText('My team won the match!', W2 / 2, PH + 338);
+        const st = vStars(); for (let i = 0; i < 3; i++) vStar(g, W2 / 2 + (i - 1) * 84, PH + 402, 30, i < st);
+        g.fillStyle = '#fbf5e6'; g.font = '600 34px ' + F2; g.fillText(vStat(), W2 / 2, PH + 472);
+        g.fillStyle = '#ffd640'; g.font = '800 50px ' + F2; g.fillText('Can you beat me?', W2 / 2, PH + 548);
+        g.fillStyle = 'rgba(251, 245, 230, 0.6)'; g.font = '600 26px ' + F2; g.fillText('kheemabishtintercollege.in  ›  3D tour', W2 / 2, H2 - 36);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9)); c.width = c.height = 0; if (!blob) throw new Error('no picture');
+        const name = 'kbic-volleyball-' + V.me + '-' + V.opp + '.jpg', text = 'My team won ' + V.me + '–' + V.opp + ' at volleyball on the 3D campus of Kheema Bisht Saraswati Mandir Inter College. Can you beat me? ' + V_URL;
+        let file = null; try { file = new File([blob], name, { type: 'image/jpeg', lastModified: Date.now() }); } catch (e) {}
+        return { blob, file, name, text, score: V.me - V.opp };
+      }
+      function vSend(cd) {
+        let can = false; try { can = !!(cd.file && navigator.share && navigator.canShare && navigator.canShare({ files: [cd.file] })); } catch (e) {}
+        const ev = m => { try { gtag('event', 'score_shared', { game: 'volleyball', score: cd.score, method: m }); } catch (e) {} };
+        if (can) { let pr; try { pr = navigator.share({ files: [cd.file], text: cd.text }); } catch (e) { return; } Promise.resolve(pr).then(() => ev('share'), () => {}); return; }
+        const url = URL.createObjectURL(cd.blob), a = document.createElement('a'); a.href = url; a.download = cd.name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); ev('save');
+      }
+      function vPrep() { const r = ++V.round; V.card = null; if (!(V.me > V.opp)) return;
+        setTimeout(() => { if (!V.on || V.phase !== 'over' || V.round !== r) return; vMakeCard().then(cd => { if (V.on && V.phase === 'over' && V.round === r) { V.card = cd; $('vbShare').hidden = false; } }).catch(() => {}); }, 700); }
+      $('vbShare').addEventListener('click', e => { e.stopPropagation(); if (V.on && V.phase === 'over' && V.card) vSend(V.card); });
+      $('vbShare').addEventListener('pointerdown', e => e.stopPropagation());
       // one flight at a time: a parabola from p0 to p1 in T seconds with extra height h. 'need' = the touch you must time at the end.
       const F = { p0: new THREE.Vector3(), p1: new THREE.Vector3(), T: 1, h: 1, t: 0, need: '', W: 0, end: null, jumper: null, jh: 1 };
       const at = (u, out) => out.set(F.p0.x + (F.p1.x - F.p0.x) * u, F.p0.y + (F.p1.y - F.p0.y) * u + 4 * F.h * u * (1 - u), F.p0.z + (F.p1.z - F.p0.z) * u);
@@ -4152,7 +4225,7 @@
       const home = () => { for (const P of team) { P.tx = P.hx; P.tz = P.hz; } };
       // the other team plays its three touches by itself
       function theirDig() {
-        act(Q0, 'bump', 0.4); V.rally++; home(); T1.set(79.2 + CL, 1.85, -11.75); if (Q1) { Q1.tx = 79.2 + CL; Q1.tz = -12.05; }
+        V.trail = false; act(Q0, 'bump', 0.4); V.rally++; home(); T1.set(79.2 + CL, 1.85, -11.75); if (Q1) { Q1.tx = 79.2 + CL; Q1.tz = -12.05; }
         fly(T1, 0.95 / speed() + 0.1, 2.0, '', 0, theirSet);
       }
       function theirSet() {
@@ -4178,14 +4251,14 @@
         else { const sx = Q0 ? Q0.x : 80 + CL; B.set(sx, 2.0, (Q0 ? Q0.z : -18) + 0.35); act(Q0, 'set', 0.45); incoming(1.55, 2.6); if (Q0) { Q0.tx = Q0.hx; Q0.tz = Q0.hz; } }
       }
       function point(mine, why) {
-        V.need = ''; ring.visible = false; lanes.forEach(l => { l.visible = false; });
-        if (mine) { V.me++; V.streak++; if (V.streak > V.best) { V.best = V.streak; try { localStorage.setItem('kbic-volleyball-best', String(V.best)); } catch (e) {} } } else { V.opp++; V.streak = 0; }
+        V.need = ''; ring.visible = false; lanes.forEach(l => { l.visible = false; }); V.trail = false; vTrail.visible = false;
+        if (mine) { V.me++; V.streak++; vBump(); if (V.streak > V.mbest) V.mbest = V.streak; if (V.streak > V.best) { V.best = V.streak; try { localStorage.setItem('kbic-volleyball-best', String(V.best)); } catch (e) {} } } else { V.opp++; V.streak = 0; }
         try { NAV.sfx && NAV.sfx('point'); } catch (e) {} V.serveUs = mine; V.why = (mine ? '+ ' : '- ') + why; V.log.push(V.why); hud(); steps(-1);
         // the dead ball hops once and rolls a little
         T2.set(F.p1.x - F.p0.x, 0, F.p1.z - F.p0.z); if (T2.lengthSq() > 1e-6) T2.setLength(0.9); T1.set(B.x + T2.x, YB, B.z + T2.z); fly(T1, 0.55, 0.32);
         if (V.me >= WIN || V.opp >= WIN) {
           const won = V.me > V.opp; V.phase = 'over'; V.overT = 0.9; if (won) { try { NAV.sfx && NAV.sfx('win'); } catch (e) {} } home(); $('vbAgain').hidden = false; $('vbSteps').hidden = true;
-          say(won ? 'You won ' + V.me + ' – ' + V.opp + '! 🏆' : 'They won ' + V.opp + ' – ' + V.me + '.', 0, won ? 'Your team played well.' : 'Tap to try again.');
+          say(''); vShowEnd();
           for (const P of (won ? [P0, P1, ME] : [Q0, Q1, Q2])) act(P, 'cheer', 2.6);
           try { gtag('event', 'volleyball_match_end', { won: won ? 1 : 0, best_streak: V.best }); } catch (e) {}
         } else { V.phase = 'pause'; V.timer = 1.7; say(why, 1.5); home(); if (mine) act(ME, 'cheer', 0.8);
@@ -4195,11 +4268,11 @@
       function touch(kind, perfect, lane) {
         V.touches++;
         if (kind === 'bump') {
-          act(P0, 'bump', 0.4); V.q[0] = perfect; V.marks[0] = perfect ? 'vbTop' : 'vbOk'; steps(1); say(perfect ? 'Perfect bump!' : 'Bump!', 0.6);
+          act(P0, 'bump', 0.4); if (perfect) { V.perf++; vBurst(0.6, 0xffd640); } V.q[0] = perfect; V.marks[0] = perfect ? 'vbTop' : 'vbOk'; steps(1); say(perfect ? 'Perfect bump!' : 'Bump!', 0.6);
           T1.set(80.1 + CL, 1.85, -8.45); fly(T1, perfect ? 1.0 : 1.15, 2.1, 'set', W0 * (perfect ? 1 : 0.8));
           V.hx = Math.random() < 0.5 ? 78.9 + CL : 81.2 + CL; ME.tx = V.hx + 0.3; ME.tz = -7.2;
         } else if (kind === 'set') {
-          act(P1, 'set', 0.45); V.q[1] = perfect; V.marks[1] = perfect ? 'vbTop' : 'vbOk'; steps(2); say(perfect ? 'Perfect set!' : 'Set!', 0.6);
+          act(P1, 'set', 0.45); if (perfect) { V.perf++; vBurst(0.6, 0xffd640); } V.q[1] = perfect; V.marks[1] = perfect ? 'vbTop' : 'vbOk'; steps(2); say(perfect ? 'Perfect set!' : 'Set!', 0.6);
           V.block = Math.floor(Math.random() * 3); if (Q2) { Q2.tx = LANES[V.block]; Q2.tz = -10.75; }
           lanes.forEach((l, i) => { l.visible = true; laneM[i].color.setHex(i === V.block ? 0xe5372b : 0x35d04f); laneM[i].opacity = i === V.block ? 0.42 : 0.22; });
           T1.set(V.hx - 0.2, 3.2, -9.45); fly(T1, 0.95, 1.5, 'spike', W0 * (perfect ? 1.15 : 0.85), null, ME, 1.15);
@@ -4208,7 +4281,8 @@
         } else {
           B.copy(F.p1); // the spike always starts from the hitter's hand, so even a late tap clears the net
           act(ME, 'spike', 0.35); V.q[2] = perfect; V.marks[2] = perfect ? 'vbTop' : 'vbOk'; steps(-1); lanes.forEach(l => { l.visible = false; });
-          const power = (V.q[0] ? 1 : 0) + (V.q[1] ? 1 : 0) + (perfect ? 1 : 0), lx = LANES[lane];
+          const power = (V.q[0] ? 1 : 0) + (V.q[1] ? 1 : 0) + (perfect ? 1 : 0), lx = LANES[lane]; if (perfect) V.perf++;
+          if (power === 3) { V.sup++; vBurst(1.2, 0xff9a2e); } else if (perfect) vBurst(0.7, 0xffd640); V.trail = lane !== V.block;
           if (Q2) jump(Q2, 0.6, 1.05); act(Q2, 'block', 0.6);
           if (lane === V.block) {
             if (Math.random() < 0.15 + 0.1 * power) { say('Off the block!', 0.9); T1.set(lx + (lane === 0 ? -3.5 : 3.5), YB, -19.5); fly(T1, 0.9, 1.6, '', 0, () => point(true, 'Off the block! Point')); }
@@ -4226,10 +4300,10 @@
         for (let i = 0; i < 3; i++) { PV.set(LANES[i], 0.5, -14.5).project(camera); const sx = r.left + (PV.x + 1) / 2 * r.width, d = Math.abs(sx - cx); if (d < bd) { bd = d; best = i; } }
         return best;
       }
-      function again() { V.log.length = 0; $('vbSteps').hidden = false; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.serveUs = false; $('vbAgain').hidden = true; hud(); steps(-1); say('Get ready…', 1.2); V.phase = 'pause'; V.timer = 1.3; home(); if (Q0) { Q0.tx = 80.4 + CL; Q0.tz = -18.2; } }
+      function again() { vHideEnd(); V.perf = V.sup = V.mbest = 0; V.best0 = V.best; V.log.length = 0; $('vbSteps').hidden = false; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.serveUs = false; $('vbAgain').hidden = true; hud(); steps(-1); say('Get ready…', 1.2); V.phase = 'pause'; V.timer = 1.3; home(); if (Q0) { Q0.tx = 80.4 + CL; Q0.tz = -18.2; } }
       function tap(cx, lane) {
         if (!V.on) return;
-        if (V.phase === 'over') { if (V.overT <= 0) again(); return; }
+        if (V.phase === 'over') { if (V.overT <= 0 && cx < 0) again(); return; }   // after a match only Play again (or a key) starts the next one
         if (V.phase !== 'play' || V.fl !== F || !F.need || V.lock > 0) return;
         const d = F.t - F.T;
         if (d < -F.W) { V.lock = 0.35; say('Too early!', 0.6); return; }
@@ -4237,17 +4311,17 @@
         const kind = F.need; F.need = V.need = ''; ring.visible = false; touch(kind, Math.abs(d) < PERF, lane);
       }
       function key(k, e) {
-        if (!V.on) return false;
+        if (!V.on) return false; if ((k === ' ' || k === 'enter') && document.activeElement === $('vbShare')) return false;
         const lane = (k === ' ' || k === 'enter') ? 1 : (k === 'arrowleft' || k === 'a') ? 0 : (k === 'arrowright' || k === 'd') ? 2 : -1;
         if (lane < 0) return false; e.preventDefault(); if (!e.repeat) tap(-1, lane); return true;
       }
       const pose = () => { const tall = innerWidth < innerHeight; if (tall === V.tall) return; V.tall = tall;
-        camera.fov = tall ? 60 : 52; camera.updateProjectionMatrix(); if (tall) { camP.set(80 + CL, 10, 3); camT.set(80 + CL, 0.3, -9); } else { camP.set(80 + CL, 6, 3); camT.set(80 + CL, 0, -11); } };
+        camera.fov = tall ? 60 : 52; camera.updateProjectionMatrix(); if (tall) { camP.set(80 + CL, 8.6, 0.4); camT.set(80 + CL, 0.5, -10.3); /* vb-polish: closer on phones, so the bottom of the screen is not empty sand */ } else { camP.set(80 + CL, 6, 3); camT.set(80 + CL, 0, -11); } };
       function start() {
         if (V.on) return; if (NAV.bg && NAV.bg.on) NAV.bg.end(true);
         if (!walk.on) startWalk(); if (!walk.on) return;
         V.on = true; document.body.classList.add('vb'); $('vbHud').hidden = false; $('vbBar').hidden = false; $('vbAgain').hidden = true; $('vbSteps').hidden = false;
-        V.log.length = 0; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.fl = null; V.need = ''; V.lock = 0; V.tips = 0; V.serveUs = false; V.phase = 'pause'; V.timer = 2.8; hud(); steps(-1);
+        vHideEnd(); V.perf = V.sup = V.mbest = 0; V.best0 = V.best; V.log.length = 0; V.me = V.opp = 0; V.streak = 0; V.rally = 0; V.fl = null; V.need = ''; V.lock = 0; V.tips = 0; V.serveUs = false; V.phase = 'pause'; V.timer = 2.8; hud(); steps(-1);
         say(coarse ? 'Tap when the ball is in the ring' : 'Click, or press Space, when the ball is in the ring', 2.6, 'Three touches: bump, set, spike!');
         figs.forEach(g => { scene.add(g); }); if (figs[2]) figs[2].visible = false; if (sball) sball.visible = false;
         for (const P of team) { P.x = P.tx = P.hx; P.z = P.tz = P.hz; P.act = ''; P.at = P.jt = 0; P.y0 = P === ME ? groundAt(P.hx, P.hz, 2.2) : rest[0].y; }
@@ -4261,7 +4335,7 @@
       }
       function end(fromStop) {
         if (!V.on) return; V.on = false; V.phase = 'idle'; V.fl = null; V.need = ''; document.body.classList.remove('vb'); $('vbHud').hidden = true; $('vbBar').hidden = true; say('');
-        ball.visible = spot.visible = ring.visible = net.visible = false; lanes.forEach(l => { l.visible = false; });
+        ball.visible = spot.visible = ring.visible = net.visible = false; lanes.forEach(l => { l.visible = false; }); vSparks.visible = vTrail.visible = false; vsT = 0; V.trail = false; vHideEnd(); V.round++;
         figs.forEach((g, i) => { studentsG.add(g); g.visible = true; g.position.set(rest[i].x, rest[i].y, rest[i].z); g.rotation.set(0, rest[i].r, 0); });
         for (const P of team) { for (const l of P.legs) l.rotation.x = 0; for (const a of P.arms) a.rotation.x = 0; }
         if (sball) sball.visible = true;
@@ -4303,6 +4377,9 @@
           } else if (u >= 1) { const e = F.end; V.fl = null; if (e) e(); }
         } else spot.visible = false;
         for (const P of team) moveP(P, dt);
+        if (V.trail && ball.visible) { if (!vTrail.visible) { for (let i = 0; i < VTN; i++) { vtP[i * 3] = B.x; vtP[i * 3 + 1] = B.y; vtP[i * 3 + 2] = B.z; } vTrail.visible = true; }
+          for (let i = VTN - 1; i > 0; i--) { vtP[i * 3] = vtP[i * 3 - 3]; vtP[i * 3 + 1] = vtP[i * 3 - 2]; vtP[i * 3 + 2] = vtP[i * 3 - 1]; } vtP[0] = B.x; vtP[1] = B.y; vtP[2] = B.z; vtG.attributes.position.needsUpdate = true; } else if (vTrail.visible) vTrail.visible = false;
+        if (vsT > 0) { vsT -= dt; if (vsT <= 0) vSparks.visible = false; else { for (let i = 0; i < VSN; i++) { vsV[i * 3 + 1] -= 6 * dt; vsP[i * 3] += vsV[i * 3] * dt; vsP[i * 3 + 1] += vsV[i * 3 + 1] * dt; vsP[i * 3 + 2] += vsV[i * 3 + 2] * dt; } vsM.opacity = Math.min(1, vsT / 0.3); vsG.attributes.position.needsUpdate = true; } }
         walk.pos.x = ME.x; walk.pos.z = ME.z; avatar.visible = true;
         if (!anim) { camera.position.copy(camP); controls.target.copy(camT); }
       }
