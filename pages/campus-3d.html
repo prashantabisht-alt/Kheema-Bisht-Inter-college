@@ -229,7 +229,7 @@
   body.bg #wxPill, body.vb #wxPill, body.phOpen #wxPill { display: none !important; }
   @media (max-height: 640px) { #wxPill { top: clamp(84px, calc(50% - 80px), calc(100% - 400px)); transform: none; } #wxPill .wxB { width: 36px; height: 36px; } #walkBar:not([hidden]) ~ #wxPill { display: none; } }
   /* ===== bb: basketball (HUD in the UI's navy glass and cream text; gold only for the shoot pad, Play again and the floating Play button) ===== */
-  #bbBtn[hidden], #bbHud[hidden], #bbBar[hidden], #bbMsg[hidden], #bbEnd[hidden], #bbAgain[hidden], #bbPad[hidden], #bbPull[hidden], #bbHint[hidden], #bbPops small[hidden] { display: none !important; }
+  #bbBtn[hidden], #bbHud[hidden], #bbBar[hidden], #bbMsg[hidden], #bbEnd[hidden], #bgEnd[hidden], #bbAgain[hidden], #bbPad[hidden], #bbPull[hidden], #bbHint[hidden], #bbPops small[hidden] { display: none !important; }
   #bbBtn { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: auto; bottom: calc(118px + var(--u-sb)); width: max-content; height: 50px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 9px;
     padding: 0 22px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 230, 140, 0.75); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); color: var(--u-gink); font: 700 15px/1 var(--font);
     white-space: nowrap; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(242, 194, 0, 0.22); animation: uiPop 0.35s var(--u-ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -282,30 +282,38 @@
   #bbHint .uiI { width: 34px; height: 34px; color: var(--u-gold2); stroke-width: 2.6; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7)); }
   @keyframes bbHint { 0% { opacity: 0; transform: translateY(24px); } 25% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
   /* the end of a round */
-  #bbEnd { position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: 50%; transform: translateY(-55%); width: min(320px, calc(100vw - 40px)); box-sizing: border-box; padding: 16px 20px 18px; border-radius: 22px;
+  #bbEnd , /* the end of a round */
+  #bgEnd{ position: fixed; z-index: 9; left: 0; right: 0; margin: 0 auto; top: 50%; transform: translateY(-55%); width: min(320px, calc(100vw - 40px)); box-sizing: border-box; padding: 16px 20px 18px; border-radius: 22px;
     text-align: center; pointer-events: none; background: rgba(19, 29, 40, 0.9); color: var(--u-ink); border: 1px solid var(--u-line); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7); animation: uiIn 0.3s var(--u-ease); }
-  #bbEndT { font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--u-mute); }
-  #bbEndS { font: 800 60px/1 var(--font); letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
-  #bbStars { display: flex; justify-content: center; gap: 6px; margin: 2px 0 8px; }
-  #bbStars svg { width: 34px; height: 34px; fill: none; stroke: rgba(255, 244, 222, 0.4); stroke-width: 1.6; stroke-linejoin: round; }
-  #bbStars svg.on { fill: var(--u-gold); stroke: var(--u-gold2); animation: bbStar 0.45s var(--u-ease) both; }
-  #bbStars svg.on:nth-child(2) { animation-delay: 0.15s; } #bbStars svg.on:nth-child(3) { animation-delay: 0.3s; }
+  #bbEndT , #bgEndT{ font: 700 13px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--u-mute); }
+  #bbEndS , #bgEndS{ font: 800 60px/1 var(--font); letter-spacing: -0.02em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  #bbStars , #bgStars{ display: flex; justify-content: center; gap: 6px; margin: 2px 0 8px; }
+  #bbStars svg , #bgStars svg{ width: 34px; height: 34px; fill: none; stroke: rgba(255, 244, 222, 0.4); stroke-width: 1.6; stroke-linejoin: round; }
+  #bbStars svg.on , #bgStars svg.on{ fill: var(--u-gold); stroke: var(--u-gold2); animation: bbStar 0.45s var(--u-ease) both; }
+  #bbStars svg.on:nth-child(2) , #bgStars svg.on:nth-child(2){ animation-delay: 0.15s; } #bbStars svg.on:nth-child(3) , #bgStars svg.on:nth-child(3){ animation-delay: 0.3s; }
   @keyframes bbStar { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } to { transform: none; } }
-  #bbEndL { font: 600 14px/1.45 var(--font); color: var(--u-ink); }
-  #bbEndB { font: 600 13px/1.4 var(--font); color: var(--u-selink); margin-top: 4px; }
+  #bbEndL , #bgEndL{ font: 600 14px/1.45 var(--font); color: var(--u-ink); }
+  #bbEndB , #bgEndB{ font: 600 13px/1.4 var(--font); color: var(--u-selink); margin-top: 4px; }
+  /* bg-polish: badminton end card (shares the basketball card rules), score bump, smash streak dots */
+  #bgEnd[hidden] { display: none !important; }
+  #bgEndS { word-spacing: 0.12em; }
+  #bgScore.bgBump { animation: bgBump 0.42s var(--u-ease); }
+  @keyframes bgBump { 0% { transform: scale(1); } 35% { transform: scale(1.14); color: #ffd640; } 100% { transform: scale(1); } }
+  #bgSub i { font-style: normal; letter-spacing: 1px; color: #ffb347; }
+  body.bgOver #bgMsg { display: none !important; }
   /* bb-polish: the shot chart, the share button, the score bump on a make, the streak dots */
   #bbChart { display: block; width: 260px; max-width: 100%; height: auto; aspect-ratio: 520 / 232; margin: 8px auto 2px; }
-  #bbShare { pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px;
+  #bbShare , #bgShare{ pointer-events: auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px;
     font: 700 15px/1 var(--font); color: var(--u-gink); border: 1px solid rgba(255, 230, 140, 0.8); background: linear-gradient(180deg, var(--u-gold2), var(--u-gold)); box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55);
     -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.12s var(--u-ease); }
-  #bbShare .uiI { width: 20px; height: 20px; }
-  #bbShare:active { transform: scale(0.96); }
-  #bbShare:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  #bbShare[hidden] { display: none !important; }
+  #bbShare .uiI , #bgShare .uiI{ width: 20px; height: 20px; }
+  #bbShare:active , #bgShare:active{ transform: scale(0.96); }
+  #bbShare:focus-visible , #bgShare:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+  #bbShare[hidden] , #bgShare[hidden]{ display: none !important; }
   #bbPts.bbBump b { display: inline-block; animation: bbBump 0.42s var(--u-ease); }
   @keyframes bbBump { 0% { transform: scale(1); } 35% { transform: scale(1.35); color: #ffd640; } 100% { transform: scale(1); } }
   #bbSub i { font-style: normal; letter-spacing: 1px; color: #ffb347; }
-  @media (max-height: 500px) { #bbEnd { transform: translateY(-62%); padding: 10px 16px 12px; } #bbEndS { font-size: 44px; margin: 2px 0; } #bbStars { margin: 0 0 4px; } #bbStars svg { width: 26px; height: 26px; } #bbChart { display: none; } #bbShare { margin-top: 8px; height: 40px; } }
+  @media (max-height: 500px) { #bbEnd , #bgEnd{ transform: translateY(-62%); padding: 10px 16px 12px; } #bbEndS , #bgEndS{ font-size: 44px; margin: 2px 0; } #bbStars , #bgStars{ margin: 0 0 4px; } #bbStars svg , #bgStars svg{ width: 26px; height: 26px; } #bbChart { display: none; } #bbShare , #bgShare{ margin-top: 8px; height: 40px; } }
   #bbConf i { position: fixed; z-index: 13; top: -16px; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; transform: rotate(var(--r)); animation-name: bbFall; animation-timing-function: linear; animation-fill-mode: forwards; }
   @keyframes bbFall { to { transform: translate(var(--dx), 112vh) rotate(var(--r2)); } }
   @media (hover: hover) and (pointer: fine) { #bbHud, #bbQuit { -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); } }
@@ -314,7 +322,7 @@
     #bbScore { justify-content: flex-start; gap: 10px; font-size: 16px; } #bbPts b { font-size: 21px; }
     #bbMsg { top: calc(104px + var(--u-st)); font-size: 23px; }
   }
-  @media (prefers-reduced-motion: reduce) { #bbBtn, #bbBar button, #bbClock, #bbHint, #bbEnd, #bbStars svg { animation: none !important; transition: none !important; } #bbPops span.bbGo { animation-duration: 0.01s; } }
+  @media (prefers-reduced-motion: reduce) { #bbBtn, #bbBar button, #bbClock, #bbHint, #bbEnd, #bgEnd, #bbStars svg , #bgStars svg{ animation: none !important; transition: none !important; } #bbPops span.bbGo { animation-duration: 0.01s; } }
   /* the bottom bar gets a fifth tile (Basketball): on a phone "Walk as a student" takes its own row above the four games; wider screens use the short names */
   @media (max-width: 599px) {
     #views .uiActs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -885,14 +893,14 @@
 
   /* --- glass panels (each blurs what is behind it; the small ones keep blur even in lite mode) --- */
   #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #funStop, #mapToggle, #dcBtn.dcOn, #bgQuit, #vbQuit, #bbQuit, #vbSteps,
-  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #funDone, #phPanel, #joy, #uiDock::before, #loading .ld {
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #joy, #uiDock::before, #loading .ld {
     background-color: var(--g-fill); background-image: var(--g-px), var(--g-sheen); background-attachment: fixed, scroll; color: var(--g-ink); border: 1px solid var(--g-edge);
     box-shadow: inset 0 1px 0 var(--g-rim), inset 0 0 18px var(--g-glow), var(--g-shadow); text-shadow: var(--g-tsh);
     -webkit-backdrop-filter: var(--g-blur-s); backdrop-filter: var(--g-blur-s);
   }
-  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #funDone, #phPanel, #uiDock::before, #loading .ld { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+  #walkBar, #bgHud, #vbHud, #bbHud, #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #uiDock::before, #loading .ld { -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
   #card.card, #siteBack, #phBtn, #sndBtn, #toast#toast, #placeChip, #funChip, #walkBar, #bgHud, #vbHud, #bbHud, #uiDock::before, #uiOpts { transition: background-color 0.45s var(--g-out), color 0.45s var(--g-out), border-color 0.45s var(--g-out), box-shadow 0.45s var(--g-out); }
-  #uiOpts, #bbEnd, #funDone, #phPanel, #loading .ld { background-color: var(--g-sheet); }
+  #uiOpts, #bbEnd, #bgEnd, #funDone, #phPanel, #loading .ld { background-color: var(--g-sheet); }
   #phSheet { background: rgba(6, 10, 16, 0.5); }
   /* the bar: its glass lives on a layer behind it, so the Options sheet above it can blur the campus too */
   #uiDock { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 30px; isolation: isolate; color: var(--g-ink); }
@@ -1034,13 +1042,13 @@
   #vbSteps span.vbNow { background: var(--g-gold); color: var(--g-gink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); }
   #vbSteps span.vbOk { background: rgba(52, 199, 89, 0.55); color: #fff; }
   #vbSteps span.vbTop { background: #6ee07f; color: #0b2410; }
-  #bbEnd, #funDone { border-radius: 30px; }
-  #bbEndT { color: var(--g-mute); text-shadow: none; }
-  #bbEndS { color: var(--g-ink); }
-  #bbStars svg { stroke: var(--g-mute); }
-  #bbStars svg.on { fill: #f2c200; stroke: #e0a800; }
-  #bbEndL, .funDoneT { color: var(--g-ink); }
-  #bbEndB { color: #ffd640; }
+  #bbEnd, #bgEnd, #funDone { border-radius: 30px; }
+  #bbEndT , #bgEndT{ color: var(--g-mute); text-shadow: none; }
+  #bbEndS , #bgEndS{ color: var(--g-ink); }
+  #bbStars svg , #bgStars svg{ stroke: var(--g-mute); }
+  #bbStars svg.on , #bgStars svg.on{ fill: #f2c200; stroke: #e0a800; }
+  #bbEndL, #bgEndL, .funDoneT { color: var(--g-ink); }
+  #bbEndB , #bgEndB{ color: #ffd640; }
   .funDoneS { color: var(--g-mute); text-shadow: none; }
   #funClose { background-color: var(--g-tile); color: var(--g-ink); border: 1px solid var(--g-edge); box-shadow: inset 0 1px 0 var(--g-rim); }
   #funClose:hover { background-color: var(--g-tile2); }
@@ -1134,6 +1142,7 @@
 <button type="button" id="bgBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span>Play badminton</span></button>
 <div id="bgHud" hidden role="status"><div id="bgScore"></div><div id="bgSub"></div></div>
 <div id="bgMsg" hidden></div>
+<div id="bgEnd" hidden role="status"><div id="bgEndT"></div><div id="bgEndS"></div><div id="bgStars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg><svg viewBox="0 0 24 24"><use href="#bb-i-star"/></svg></div><div id="bgEndL"></div><div id="bgEndB"></div><button type="button" id="bgShare" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span>Share my score</span></button></div>
 <div id="bgBar" hidden><button type="button" id="bgHit">Hit</button><button type="button" id="bgQuit"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-exit"/></svg><span>Leave game</span></button></div>
 <button type="button" id="vbBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span>Play volleyball</span></button>
 <div id="vbHud" hidden role="status"><div id="vbScore"></div><div id="vbSub"></div></div>
@@ -1715,7 +1724,10 @@
   flat(-4, -21, 0, 38 + CW, M.ground, 0.006); flat(-4, -21, 70 + CL, -14, dirtMat, 0.008);
   lines(29.2, 9.8 + BZ, 34.8, 21.6 + BZ, (g, w, h) => { const m = h / 11.8; g.strokeRect(2, 2, w - 4, h - 4); g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.moveTo(0, h / 2 - 1.98 * m); g.lineTo(w, h / 2 - 1.98 * m); g.moveTo(0, h / 2 + 1.98 * m); g.lineTo(w, h / 2 + 1.98 * m); g.moveTo(w / 2, 2); g.lineTo(w / 2, h / 2 - 1.98 * m); g.moveTo(w / 2, h / 2 + 1.98 * m); g.lineTo(w / 2, h - 2); g.moveTo(0.46 * m, 0); g.lineTo(0.46 * m, h); g.moveTo(w - 0.46 * m, 0); g.lineTo(w - 0.46 * m, h); g.stroke(); });
   for (const x of [29.2, 34.8]) cyl(x, 0, 15.7 + BZ, 0.04, 1.55, M.rail, campus, 6);
-  { const net = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); net.position.set(32, 1.2, 15.7 + BZ); campus.add(net); }
+  { // bg-polish: a real badminton net: a dark cord mesh you can see through, with the white tape along the top (same place and size as before)
+    const nt = tex(canvas(64, 64, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(28, 32, 36, 1)'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 2.5); g.lineTo(w, 2.5); g.moveTo(2.5, 0); g.lineTo(2.5, h); g.stroke(); }), 30, 4);
+    const net = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 0.7), new THREE.MeshBasicMaterial({ map: nt, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide })); net.position.set(32, 1.2, 15.7 + BZ); campus.add(net);
+    boxAt(29.2, 34.8, 1.5, 1.56, 15.7 + BZ - 0.012, 15.7 + BZ + 0.012, M.white, campus, false); }
   {
     const NB_LIFT = 2.4, NB_SY = 0.85, nbG = new THREE.Group(); nbG.position.y = NB_LIFT; nbG.position.z = CW; nbG.scale.y = NB_SY; campus.add(nbG); window.__nb = { lift: NB_LIFT, sy: NB_SY };
     const NX1 = -4, NX2 = 66.74 + NBL, NZF = 22, NZB = 37, NV = 2.7, NR = 7.9, NG = nbG;
@@ -3524,7 +3536,7 @@
     addEventListener('keydown', e => {
       if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      if (NAV.bg && NAV.bg.on && (k === ' ' || k === 'enter')) { e.preventDefault(); if (!e.repeat) NAV.bg.swing(); return; }
+      if (NAV.bg && NAV.bg.on && (k === ' ' || k === 'enter') && document.activeElement !== document.getElementById('bgShare')) { e.preventDefault(); if (!e.repeat) NAV.bg.swing(); return; }
       if (NAV.vb && NAV.vb.on && NAV.vb.key(k, e)) return;
       if (NAV.bb && NAV.bb.on && NAV.bb.key(k, e)) return;
       if (k === 'escape' && walk.on) { stopWalk(); return; }
@@ -3894,7 +3906,7 @@
       // Badminton on the courtyard court. You stand on the stage side (z < net), the other student on the far side.
       // One button: press when the falling shuttle reaches your racket. First to 7 points.
       const CX = 32, NETZ = 15.7 + BZ, WIN = 7, UH = 0.84, HALF = coarse ? 0.27 : 0.23, PERF = 0.09;
-      const G = { on: false, phase: 'idle', me: 0, opp: 0, rally: 0, best: 0, timer: 0, fl: null, swing: 0, oswing: 0, px: CX, pz: 12.3 + BZ, ox: CX, oz: 19.0 + BZ, tx: CX, tz: 12.3 + BZ, otx: CX, otz: 19.0 + BZ, ph: 0, oph: 0, fov: camera.fov, msgT: 0 };
+      const G = { on: false, phase: 'idle', me: 0, opp: 0, rally: 0, best: 0, timer: 0, fl: null, swing: 0, oswing: 0, px: CX, pz: 12.3 + BZ, ox: CX, oz: 19.0 + BZ, tx: CX, tz: 12.3 + BZ, otx: CX, otz: 19.0 + BZ, ph: 0, oph: 0, fov: camera.fov, msgT: 0, pstreak: 0, perf: 0, sm: 0, long: 0, best0: 0, round: 0, card: null };
       try { G.best = Number(localStorage.getItem('kbic-badminton-best')) || 0; } catch (e) {}
       const flag = o => { o.traverse(m => { m.userData.keep = true; m.userData.noHit = true; if (m.isMesh) m.castShadow = true; }); return o; };
       const std = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
@@ -3923,7 +3935,79 @@
       const spot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false })); spot.rotation.x = -Math.PI / 2; spot.visible = false; spot.renderOrder = 2; scene.add(spot); flag(spot); spot.castShadow = false;
       const P = new THREE.Vector3(), Pn = new THREE.Vector3(), camP = new THREE.Vector3(), camT = new THREE.Vector3();
       const rnd = (a, b) => a + Math.random() * (b - a), GY = 0.03;
-      const hud = () => { $('bgScore').textContent = 'You ' + G.me + '  :  ' + G.opp + ' Student'; $('bgSub').textContent = 'Rally ' + G.rally + ' · Best rally ' + G.best + ' · First to ' + WIN; };
+      // bg-polish: sparks on a perfect hit or a smash, a light trail behind the shuttle, the score bump, the end card with Share my score
+      const bgRM = matchMedia('(prefers-reduced-motion: reduce)'), bgSfx = n => { try { if (NAV.sfx) NAV.sfx(n); } catch (e) {} };
+      const bgGlow = tex(canvas(64, 64, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,240,170,1)'); gr.addColorStop(0.4, 'rgba(255,190,60,0.7)'); gr.addColorStop(1, 'rgba(255,140,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }));
+      const SKN = 16, skP = new Float32Array(SKN * 3), skV = new Float32Array(SKN * 3), skG = new THREE.BufferGeometry(); skG.setAttribute('position', new THREE.BufferAttribute(skP, 3));
+      const skM = new THREE.PointsMaterial({ map: bgGlow, size: 0.22, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd640 });
+      const sparks = new THREE.Points(skG, skM); sparks.frustumCulled = false; sparks.visible = false; sparks.renderOrder = 6; scene.add(sparks); flag(sparks); sparks.castShadow = false; let skT = 0;
+      const burst = (at0, k, col) => { if (bgRM.matches) return; skT = 0.7; sparks.visible = true; skM.color.setHex(col); skM.size = 0.16 + 0.1 * k;
+        for (let i = 0; i < SKN; i++) { const a = i / SKN * Math.PI * 2 + rnd(-0.2, 0.2), r = rnd(0.8, 2.2) * k; skP[i * 3] = at0.x; skP[i * 3 + 1] = at0.y; skP[i * 3 + 2] = at0.z; skV[i * 3] = Math.cos(a) * r; skV[i * 3 + 1] = rnd(0.6, 2.4) * k; skV[i * 3 + 2] = Math.sin(a) * r * 0.6; }
+        skG.attributes.position.needsUpdate = true; };
+      const TRN = 9, trP = new Float32Array(TRN * 3), trG = new THREE.BufferGeometry(); trG.setAttribute('position', new THREE.BufferAttribute(trP, 3));
+      const trM = new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.55, depthWrite: false });
+      const trail = new THREE.Points(trG, trM); trail.frustumCulled = false; trail.visible = false; trail.renderOrder = 5; scene.add(trail); flag(trail); trail.castShadow = false; let trOn = false;
+      const bumpEl = () => { const e = $('bgScore'); e.classList.remove('bgBump'); void e.offsetWidth; e.classList.add('bgBump'); };
+      const confetti = () => { const ce = $('bbConf'); if (!ce || bgRM.matches) return; ce.textContent = ''; const C = ['#f2c200', '#ffd640', '#e5372b', '#2f86d6', '#35d04f', '#f08a1c', '#ffffff'];
+        for (let i = 0; i < 40; i++) { const el = document.createElement('i'), st = el.style; st.left = rnd(2, 98) + 'vw'; st.background = C[i % C.length]; st.setProperty('--dx', rnd(-18, 18) + 'vw'); st.setProperty('--r', rnd(0, 360) + 'deg'); st.setProperty('--r2', rnd(360, 1080) + 'deg');
+          st.animationDuration = rnd(1.8, 3.2) + 's'; st.animationDelay = rnd(0, 0.6) + 's'; ce.appendChild(el); }
+        clearTimeout(confetti.t); confetti.t = setTimeout(() => { ce.textContent = ''; }, 4200); };
+      const starsOf = () => { const m = G.me - G.opp; return G.me > G.opp ? (m >= 5 ? 3 : m >= 3 ? 2 : 1) : 0; };
+      const statLine = () => 'Longest rally ' + G.long + ' · ' + G.perf + ' perfect' + (G.sm ? ' · ' + G.sm + (G.sm === 1 ? ' smash' : ' smashes') : '');
+      function showEnd() {
+        const won = G.me > G.opp, st = starsOf(); document.body.classList.add('bgOver');
+        $('bgEndT').textContent = won ? 'You won!' : 'Match over'; $('bgEndS').textContent = G.me + ' – ' + G.opp;
+        [...$('bgStars').children].forEach((el, i) => el.classList.toggle('on', i < st)); $('bgEndL').textContent = statLine();
+        $('bgEndB').textContent = G.long > G.best0 && G.long > 0 ? 'New best rally: ' + G.long + '!' : won ? (st < 3 ? 'Win by ' + (st === 1 ? 3 : 5) + ' for ' + (st + 1) + ' stars' : 'A perfect match!') : 'Win a match to earn stars' + (G.best ? ' · Best rally ' + G.best : '');
+        $('bgEnd').hidden = false; $('bgShare').hidden = true; if (won) confetti(); prepCard();
+      }
+      const hideEnd = () => { $('bgEnd').hidden = true; $('bgShare').hidden = true; document.body.classList.remove('bgOver'); G.card = null; };
+      // the share picture is made when the match ends, so a tap can open the phone's share sheet at once (iPhones allow sharing only straight from the tap)
+      const TOUR_URL = 'https://kheemabishtintercollege.in/pages/campus-3d.html';
+      function star5(g, x, y, r, on) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath();
+        if (on) { g.fillStyle = '#f2c200'; g.fill(); } g.strokeStyle = on ? '#ffd640' : 'rgba(255, 244, 222, 0.45)'; g.lineWidth = 4; g.stroke(); }
+      async function makeCard() {
+        try { await Promise.race([Promise.all([document.fonts.load('700 40px "Noto Sans Devanagari"', 'खीमा'), document.fonts.load('800 60px Inter'), document.fonts.load('600 30px Inter')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+        const W2 = 1080, H2 = 1350, PH = 680, c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d'), F = '"Inter", -apple-system, "Segoe UI", sans-serif';
+        g.fillStyle = '#2b4361'; g.fillRect(0, 0, W2, PH);
+        // the picture: a wide view from high behind your side of the court (the game camera is too close for a photo), then the camera goes back
+        { const q0 = camera.quaternion.clone(), p0 = camera.position.clone(), f0 = camera.fov, mk = AV.marker.visible;
+          try { AV.marker.visible = false; const asp = renderer.domElement.width / Math.max(1, renderer.domElement.height), HF = 56 * Math.PI / 180;   // a 56 degree wide picture whatever the screen shape (the card crops the middle)
+            camera.fov = 2 * Math.atan(Math.tan(HF / 2) / Math.min(asp, W2 / PH)) * 180 / Math.PI; camera.updateProjectionMatrix(); camera.position.set(CX + 1.6, 6.0, NETZ - 11.5); camera.lookAt(CX, 0.8, NETZ + 0.8);
+            renderer.render(scene, camera); const src = renderer.domElement, k = Math.max(W2 / src.width, PH / src.height), dw = src.width * k, dh = src.height * k; g.drawImage(src, (W2 - dw) / 2, (PH - dh) * 0.5, dw, dh); } catch (e) {}
+          camera.position.copy(p0); camera.quaternion.copy(q0); camera.fov = f0; camera.updateProjectionMatrix(); AV.marker.visible = mk; }
+        const gr = g.createLinearGradient(0, PH - 260, 0, PH); gr.addColorStop(0, 'rgba(19, 32, 45, 0)'); gr.addColorStop(1, 'rgba(19, 32, 45, 1)'); g.fillStyle = gr; g.fillRect(0, PH - 260, W2, 260);
+        g.fillStyle = '#13202d'; g.fillRect(0, PH, W2, H2 - PH); g.textAlign = 'center';
+        g.fillStyle = '#f2c25a'; g.font = '700 46px "Noto Sans Devanagari", ' + F; g.fillText('खीमा बिष्ट सरस्वती मंदिर इण्टर कॉलेज', W2 / 2, PH - 10);
+        g.fillStyle = 'rgba(251, 245, 230, 0.78)'; g.font = '600 28px ' + F; g.fillText('Kheema Bisht Saraswati Mandir Inter College · Khatima', W2 / 2, PH + 36);
+        g.fillStyle = 'rgba(251, 245, 230, 0.62)'; g.font = '700 26px ' + F; try { g.letterSpacing = '6px'; } catch (e) {} g.fillText('3D CAMPUS BADMINTON', W2 / 2, PH + 98); try { g.letterSpacing = '0px'; } catch (e) {}
+        g.fillStyle = '#fbf5e6'; g.font = '800 190px ' + F; g.fillText(G.me + ' – ' + G.opp, W2 / 2, PH + 284);
+        g.fillStyle = 'rgba(251, 245, 230, 0.7)'; g.font = '700 34px ' + F; g.fillText('I won the match!', W2 / 2, PH + 338);
+        const st = starsOf(); for (let i = 0; i < 3; i++) star5(g, W2 / 2 + (i - 1) * 84, PH + 402, 30, i < st);
+        g.fillStyle = '#fbf5e6'; g.font = '600 34px ' + F; g.fillText(statLine(), W2 / 2, PH + 472);
+        g.fillStyle = '#ffd640'; g.font = '800 50px ' + F; g.fillText('Can you beat me?', W2 / 2, PH + 548);
+        g.fillStyle = 'rgba(251, 245, 230, 0.6)'; g.font = '600 26px ' + F; g.fillText('kheemabishtintercollege.in  ›  3D tour', W2 / 2, H2 - 36);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9)); c.width = c.height = 0; if (!blob) throw new Error('no picture');
+        const name = 'kbic-badminton-' + G.me + '-' + G.opp + '.jpg', text = 'I won ' + G.me + '–' + G.opp + ' at badminton on the 3D campus of Kheema Bisht Saraswati Mandir Inter College. Can you beat me? ' + TOUR_URL;
+        let file = null; try { file = new File([blob], name, { type: 'image/jpeg', lastModified: Date.now() }); } catch (e) {}
+        return { blob, file, name, text, score: G.me - G.opp };
+      }
+      function sendCard(cd) {
+        let can = false; try { can = !!(cd.file && navigator.share && navigator.canShare && navigator.canShare({ files: [cd.file] })); } catch (e) {}
+        const ev = m => { try { gtag('event', 'score_shared', { game: 'badminton', score: cd.score, method: m }); } catch (e) {} };
+        if (can) { let pr; try { pr = navigator.share({ files: [cd.file], text: cd.text }); } catch (e) { say('Sharing did not work here', 1.6); return; }
+          Promise.resolve(pr).then(() => ev('share'), e => { if (!e || e.name !== 'AbortError') say('Sharing did not work here', 1.6); }); return; }
+        const url = URL.createObjectURL(cd.blob), a = document.createElement('a'); a.href = url; a.download = cd.name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+        ev('save');
+      }
+      function prepCard() { const r = ++G.round; G.card = null; if (!(G.me > G.opp)) return;
+        setTimeout(() => { if (!G.on || G.phase !== 'over' || G.round !== r) return; makeCard().then(cd => { if (G.on && G.phase === 'over' && G.round === r) { G.card = cd; $('bgShare').hidden = false; } }).catch(() => {}); }, 700); }
+      $('bgShare').addEventListener('click', e => { e.stopPropagation(); if (G.on && G.phase === 'over' && G.card) sendCard(G.card); });
+      $('bgShare').addEventListener('pointerdown', e => e.stopPropagation());
+      const hud = () => { $('bgScore').textContent = 'You ' + G.me + '  :  ' + G.opp + ' Student'; const sb = $('bgSub');
+        // bg-polish: perfect hits in a row light the dots; three = the next hit is a smash
+        if (G.pstreak > 0 && G.phase === 'play') { sb.textContent = 'Rally ' + G.rally + ' · '; const i = document.createElement('i'); i.textContent = G.pstreak >= 3 ? '\u26A1 Smash ready' : '\u25CF'.repeat(G.pstreak) + '\u25CB'.repeat(3 - G.pstreak); sb.appendChild(i); }
+        else sb.textContent = 'Rally ' + G.rally + ' · Best rally ' + G.best + ' · First to ' + WIN; };
       const say = (t, sec) => { const m = $('bgMsg'); m.textContent = t; m.hidden = !t; G.msgT = sec || 0; };
       const at = (f, u, out) => { const s = 1 - Math.pow(1 - u, 1.5); return out.set(f.p0.x + (f.p1.x - f.p0.x) * s, f.p0.y + (f.p1.y - f.p0.y) * u + 4 * f.h * u * (1 - u), f.p0.z + (f.p1.z - f.p0.z) * s); };
       const launch = (from, to, T, h, toMe) => { const f = G.fl = { p0: from.clone(), p1: to.clone(), T, h, t: 0, toMe, miss: false, hit: new THREE.Vector3() }; at(f, UH, f.hit); return f; };
@@ -3934,28 +4018,32 @@
       }
       function serve() { G.phase = 'play'; G.rally = 0; hud(); say(''); shuttle.visible = true; oppHits(new THREE.Vector3(G.ox - 0.27, 2.0, G.oz - 0.3), true); }
       function point(mine, why) {
-        G.fl = null; ring.visible = false; if (mine) G.me++; else G.opp++;
+        G.fl = null; ring.visible = false; trOn = false; trail.visible = false; if (mine) G.me++; else G.opp++; if (G.rally > G.long) G.long = G.rally; if (mine) bumpEl(); if (!mine) { G.pstreak = 0; G.lostAt = performance.now(); }
         if (G.rally > G.best) { G.best = G.rally; try { localStorage.setItem('kbic-badminton-best', String(G.best)); } catch (e) {} }
         hud();
-        if (G.me >= WIN || G.opp >= WIN) { G.phase = 'over'; say(G.me > G.opp ? 'You won ' + G.me + ' – ' + G.opp + '! 🏆' : 'The student won ' + G.opp + ' – ' + G.me + '. Try again!'); $('bgHit').textContent = 'Play again';
+        if (G.me >= WIN || G.opp >= WIN) { G.phase = 'over'; say(''); showEnd(); $('bgHit').textContent = 'Play again';
           try { gtag('event', 'badminton_match_end', { won: G.me > G.opp ? 1 : 0, best_rally: G.best }); } catch (e) {} }
         else { G.phase = 'pause'; G.timer = 1.6; say(why || (mine ? 'Point to you!' : 'Missed!'), 1.4); G.tx = CX; G.tz = 12.8 + BZ; G.otx = CX; G.otz = 19.0 + BZ; }
       }
       function swing() {
         if (!G.on) return;
-        if (G.phase === 'over') { G.me = G.opp = 0; G.rally = 0; $('bgHit').textContent = 'Hit'; hud(); say('Get ready…'); G.phase = 'pause'; G.timer = 1.2; return; }
+        if (G.phase === 'over') { hideEnd(); G.me = G.opp = 0; G.rally = 0; G.pstreak = G.perf = G.sm = G.long = 0; G.best0 = G.best; $('bgHit').textContent = 'Hit'; hud(); say('Get ready…'); G.phase = 'pause'; G.timer = 1.2; return; }
+        if (G.phase === 'pause' && performance.now() - (G.lostAt || 0) < 600) { say('Too late!', 0.9); return; }   // bg-polish: a tap just after the shuttle came down
         if (G.swing > 0) return; G.swing = 0.42;
         const f = G.fl; if (G.phase !== 'play' || !f || !f.toMe) return;
-        const d = f.t - UH * f.T; if (Math.abs(d) > HALF) { if (d < 0) say('Too early!', 0.7); return; }
-        const perfect = Math.abs(d) < PERF; G.rally++; hud(); say(perfect ? 'Perfect!' : '', 0.6);
+        const d = f.t - UH * f.T; if (Math.abs(d) > HALF) { if (d < 0) say('Too early!', 0.7); else { f.late = true; say('Too late!', 0.7); } return; }
+        const perfect = Math.abs(d) < PERF, smash = perfect && G.pstreak >= 3; G.rally++;
+        if (smash) { G.pstreak = 0; G.sm++; G.perf++; } else if (perfect) { G.pstreak++; G.perf++; } else G.pstreak = 0;
+        hud(); say(smash ? 'SMASH!' : perfect ? (G.pstreak >= 3 ? 'Perfect! Smash ready' : 'Perfect!') : '', smash ? 0.9 : 0.6);
         at(f, Math.min(0.98, f.t / f.T), P); const tgt = new THREE.Vector3(CX + rnd(-1.7, 1.7), GY, rnd(17.6 + BZ, 19.6 + BZ));
-        const nf = launch(P, tgt, perfect ? 0.95 : 1.25, perfect ? 2.3 : 3.1, false); nf.miss = Math.random() < Math.min(0.6, 0.05 + 0.03 * G.rally + (perfect ? 0.22 : 0));
+        const nf = launch(P, tgt, smash ? 0.62 : perfect ? 0.95 : 1.25, smash ? 0.9 : perfect ? 2.3 : 3.1, false); nf.miss = smash ? Math.random() < 0.8 : Math.random() < Math.min(0.6, 0.05 + 0.03 * G.rally + (perfect ? 0.22 : 0));
+        if (perfect) { burst(P, smash ? 1.3 : 0.8, smash ? 0xff9a2e : 0xffd640); } trOn = perfect;
         G.otx = nf.hit.x + 0.27 + (nf.miss ? (Math.random() < 0.5 ? -1.1 : 1.1) : 0); G.otz = nf.hit.z + 0.32; ring.visible = false;
       }
       function start() {
         if (G.on) return; if (!walk.on) startWalk(); if (!walk.on) return;
         G.on = true; document.body.classList.add('bg'); $('bgHud').hidden = false; $('bgBar').hidden = false; $('bgHit').textContent = 'Hit';
-        G.me = G.opp = 0; G.rally = 0; G.fl = null; G.swing = G.oswing = 0; G.px = G.tx = CX; G.pz = G.tz = 12.8 + BZ; G.ox = G.otx = CX; G.oz = G.otz = 19.0 + BZ; G.phase = 'pause'; G.timer = 2.6; hud();
+        G.me = G.opp = 0; G.rally = 0; G.pstreak = G.perf = G.sm = G.long = 0; G.best0 = G.best; hideEnd(); G.fl = null; G.swing = G.oswing = 0; G.px = G.tx = CX; G.pz = G.tz = 12.8 + BZ; G.ox = G.otx = CX; G.oz = G.otz = 19.0 + BZ; G.phase = 'pause'; G.timer = 2.6; hud();
         say(coarse ? 'Tap when the shuttle reaches your racket' : 'Press Space or click when the shuttle reaches your racket');
         const gy = groundAt(CX, 12.8 + BZ, 2.2); walk.pos.set(G.px, gy, G.pz); walk.avY = gy; walk.vy = 0; walk.grounded = true; walk.yaw = 0; keys.clear(); walk.joy.active = false; walk.joy.x = walk.joy.y = 0;
         avatar.position.set(G.px, gy, G.pz); avatar.rotation.y = 0; avatar.visible = true; AV.marker.visible = false; AV.body.rotation.x = 0; AV.body.position.y = 0; myRacket.visible = true;
@@ -3967,7 +4055,7 @@
       }
       function end(fromStop) {
         if (!G.on) return; G.on = false; G.phase = 'idle'; G.fl = null; document.body.classList.remove('bg'); $('bgHud').hidden = true; $('bgBar').hidden = true; say('');
-        shuttle.visible = ring.visible = spot.visible = opp.visible = false; myRacket.visible = false; (window.__bgStatics || []).forEach(g => { g.visible = true; });
+        shuttle.visible = ring.visible = spot.visible = opp.visible = false; myRacket.visible = false; sparks.visible = trail.visible = false; skT = 0; trOn = false; hideEnd(); G.round++; (window.__bgStatics || []).forEach(g => { g.visible = true; });
         camera.fov = G.fov; camera.updateProjectionMatrix(); controls.enabled = !drawing(); walk.pos.x = G.px; walk.pos.z = G.pz; walk.place = ''; walk.placeT = 0;
         if (!fromStop) { walk.camDist = 6.6; const head = new THREE.Vector3(G.px, walk.pos.y + EYE, G.pz); anim = { from: { p: camera.position.clone(), t: controls.target.clone() }, to: { t: head, p: head.clone().add(new THREE.Vector3(0, 2.0, -6.2)) }, t0: performance.now(), dur: 800, arc: 0 }; }
       }
@@ -3990,14 +4078,18 @@
           f.t += dt; const u = Math.min(1, f.t / f.T); at(f, u, P); at(f, Math.min(1, u + 0.02), Pn); shuttle.position.copy(P); if (Pn.distanceToSquared(P) > 1e-8) shuttle.lookAt(Pn);
           spot.visible = true; spot.position.set(P.x, GY + 0.01, P.z);
           if (f.toMe) { const left = UH * f.T - f.t, inWin = Math.abs(left) <= HALF; ring.visible = true; ring.position.set(f.hit.x, GY + 0.02, f.hit.z); ring.scale.setScalar(1 + Math.max(0, left) * 2.2); ringM.color.setHex(inWin ? 0x35d04f : 0xffd400);
-            if (u >= 1) point(false, 'Missed!'); }
+            if (u >= 1) point(false, f.late ? 'Too late!' : 'Missed! Tap on green'); }
           else { ring.visible = false;
             if (!f.miss && f.t >= UH * f.T) { G.oswing = 0.42; oppHits(P, false); }
             else if (u >= 1) point(true, 'Point to you!'); }
         } else { spot.visible = false; if (G.phase !== 'play') shuttle.visible = false; }
+        if (trOn && G.fl && shuttle.visible) { if (!trail.visible) { for (let i = 0; i < TRN; i++) { trP[i * 3] = P.x; trP[i * 3 + 1] = P.y; trP[i * 3 + 2] = P.z; } trail.visible = true; }
+          for (let i = TRN - 1; i > 0; i--) { trP[i * 3] = trP[i * 3 - 3]; trP[i * 3 + 1] = trP[i * 3 - 2]; trP[i * 3 + 2] = trP[i * 3 - 1]; } trP[0] = P.x; trP[1] = P.y; trP[2] = P.z; trG.attributes.position.needsUpdate = true; }
+        else if (trail.visible) trail.visible = false;
+        if (skT > 0) { skT -= dt; if (skT <= 0) sparks.visible = false; else { for (let i = 0; i < SKN; i++) { skV[i * 3 + 1] -= 6 * dt; skP[i * 3] += skV[i * 3] * dt; skP[i * 3 + 1] += skV[i * 3 + 1] * dt; skP[i * 3 + 2] += skV[i * 3 + 2] * dt; } skM.opacity = Math.min(1, skT / 0.3); skG.attributes.position.needsUpdate = true; } }
         if (!anim) { camP.x += ((CX + (G.px - CX) * 0.55) - camP.x) * Math.min(1, dt * 4); camT.x = camP.x; camera.position.copy(camP); controls.target.copy(camT); }
       }
-      renderer.domElement.addEventListener('pointerdown', e => { if (G.on && e.isPrimary !== false) swing(); });
+      renderer.domElement.addEventListener('pointerdown', e => { if (G.on && e.isPrimary !== false && G.phase !== 'over') swing(); });   // after a match only Play again (or Space) starts the next one
       $('bgHit').addEventListener('click', swing); $('bgQuit').addEventListener('click', () => end(false));
       $('bgBtn').addEventListener('click', start); $('bgDock').addEventListener('click', start);
       NAV.bg = { get on() { return G.on; }, step, swing, start, end, G };
