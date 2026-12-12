@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Voice Box | Kheema Bisht Inter College</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="voice.css">
+<script defer src="../assets/js/fx/galaxy.js"></script>
+<script defer src="../assets/js/fx/starfield.js"></script>
+<script defer src="../assets/js/fx/constellation.js"></script>
+<script defer src="voice.js"></script>
+<script defer src="flight.js"></script>
+<link rel="stylesheet" href="/assets/js/fx/transitions.css">
+<script src="/assets/focus.js" defer></script>
+</head>
+<body>
+<div class="scene">
+<div class="sky" aria-hidden="true">
+<picture><source type="image/webp" srcset="campus-dusk.webp"><img class="campus" src="campus-dusk.png" width="1254" height="1254" alt="" fetchpriority="high"></picture>
+<div class="veil"></div>
+<div class="starlight">
+  <i data-fx="galaxy" data-fx-shoot="2.5,6" data-fx-density="1.08" data-fx-nebula="0.75" data-fx-band="0.8" data-fx-spiral="true" data-fx-z="0"></i>
+  <i data-fx="starfield" data-fx-links="false" data-fx-band="0,1" data-fx-density="1.55" data-fx-size="1.18" data-fx-speed="0.45" data-fx-twinkle="1" data-fx-radius="250" data-fx-swirl="0.9" data-fx-z="0"></i>
+  <i data-fx="constellation" data-fx-band="0,1" data-fx-line="1.6" data-fx-size="0.75" data-fx-opacity="0.8" data-fx-density="0.65" data-fx-draw="1.9" data-fx-hold="5" data-fx-gap="0.4" data-fx-avoid="h1, .intro p, .quiet, .plane, .brand, nav, .card, .school-back" data-fx-z="0"></i>
+</div>
+</div>
+<a class="school-back" href="/"><span aria-hidden="true">←</span> <span data-t="home"></span></a><header>
+<a class="brand" href="/"><img src="crest.png" width="54" height="54" alt=""><span data-t="school"></span></a>
+<nav>
+<div class="langs"><button lang="en" id="en">EN</button><button lang="hi" id="hi">हिंदी</button></div></nav>
+</header>
+<main id="visitor">
+<section class="intro">
+<div class="plane"><button id="fly" type="button" aria-haspopup="dialog"><span data-t="fly"></span></button>
+<svg class="hero-plane" viewBox="0 0 380 225" aria-hidden="true">
+<defs>
+<linearGradient id="paper" x2="0" y2="100%"><stop stop-color="#fffbcd"/><stop offset="1" stop-color="#ffc153"/></linearGradient>
+<linearGradient id="paper2" x2="95%" y2="65%"><stop stop-color="#fff0ab"/><stop offset="1" stop-color="#ffaf40"/></linearGradient>
+</defs>
+<path d="M64 215 C100 194 144 202 178 165 C222 117 155 94 145 132 C130 190 230 150 264 85" fill="none" stroke="#ffdf9c" stroke-linecap="round" stroke-dasharray="5 9" stroke-width="2"/>
+<g class="fold" transform="translate(203 7) rotate(-7 80 60)">
+<path fill="#bd671f" d="M49 69 149 4 64 111Z"/>
+<path fill="#f39d36" d="M64 111 71 78 113 69Z"/>
+<path fill="url(#paper)" d="M2 41 149 4 49 69Z"/>
+<path fill="url(#paper2)" d="M149 4 64 77 125 117Z"/>
+<path fill="#fff7cf" d="M2 41 149 4 18 41 48 68ZM149 4 69 77 125 117 64 77Z"/>
+</g>
+<path fill="#ffe1a6" d="M187 28q1 13 10 14-9 1-10 14-1-13-10-14 9-1 10-14M348 122q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10"/>
+</svg></div>
+<h1 data-t="headline"></h1>
+<p data-t="sub"></p>
+
+</section>
+<section class="card" id="panel">
+<h2 data-t="title">Contact the school</h2>
+<p class="bodycopy" data-t="purpose">Use the contact form to send a complaint, a suggestion or a thank-you message.</p>
+<p class="notice" data-t="identity">The form requires your name and email address. Anonymous messages and private replies are unavailable.</p>
+<a class="primary contact-link" href="contact#contact-form" data-t="contact">Open the contact form</a>
+<p class="note" data-t="urgent">In immediate danger? Tell a trusted adult now. Do not wait for a reply.</p>
+</section>
+</main>
+</div>
+<dialog id="flight" aria-labelledby="flightTitle">
+  <div class="flight-night">
+    <div class="fly-head">
+      <div><h2 id="flightTitle" data-t="flightTitle"></h2><p id="flightHint" aria-live="polite"></p></div>
+      <button id="land" type="button">×</button>
+    </div>
+    <div class="routes" id="routes"></div>
+    <div class="air" id="air">
+      <svg viewBox="0 0 360 230" preserveAspectRatio="none" aria-hidden="true">
+        <g id="guides"></g><g id="trail"></g>
+      </svg>
+      <div id="lights"></div>
+      <svg id="glider" viewBox="0 0 60 50" aria-hidden="true">
+        <path fill="#ffefac" d="M0 18 58 1 19 29Z"/><path fill="#bb6b29" d="M19 29 58 1 24 44Z"/><path fill="#ffbd4e" d="M58 1 24 32 49 48Z"/><path fill="#fffada" d="M24 32 58 1 27 32 49 48Z"/>
+      </svg>
+    </div>
+    <div class="landing"><button id="replay" hidden></button><button id="again"></button><button id="finish"></button></div>
+  </div>
+</dialog>
+</body>
+</html>

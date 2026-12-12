@@ -1,0 +1,90 @@
+/* Retain the existing phone layout. Keep the photograph and ridge in one frame. */
+@media screen and (min-width:960px){
+  .home .hero{
+    --sky:clamp(212px,calc(25svh + 16px),284px);
+    min-height:0;
+    height:auto;container-type:inline-size;
+  }
+  .home .hero .hero-frame{
+    /* Anchor the frame to the front bumper. When space is tight, use
+       the top of the photograph as the limit to avoid an empty band. */
+    inset:auto 0 max(calc(21px - 10.44cqw),calc(100% - 74.175824cqw));width:100cqw;height:auto;aspect-ratio:1456/1080;translate:none;
+    mask-image:none;
+  }
+  .home .hero .hero-grid{padding-top:clamp(10px,1.6svh,20px);padding-bottom:calc(35.2cqw + 34px + clamp(48px,7.1cqw,132px))}
+  .home .hero .school-intro .badge{margin-bottom:3px;min-height:32px;font-size:.98rem}
+  .home .hero .school-intro .h1-lead{font-size:clamp(18px,2.45svh,25px);margin-bottom:1px}
+  .home .hero .school-intro .h1-name{font-size:clamp(51px,min(5.12vw,8.2svh),82px);line-height:1.04}
+  .home .hero .school-intro .hero-tagline{font-size:clamp(18px,2.35svh,23px);margin-top:4px}
+  .home .hero .hero-row{margin-top:clamp(9px,1.5svh,16px)}
+  .home .hero .hero-media::after{height:calc(var(--sky) + 74px);background:linear-gradient(#061432a8,#0a18399c 49%,#0a173977 70%,transparent)}
+  .home .hero .hero-actions .launch{background-color:#0a173b9c}
+  .home .hero .hero-actions .launch:hover{background-color:#132751ed}
+  .home .hero .hero-sky:not(.hero-con):not(.hero-con-sky){height:var(--sky)}
+}
+@media screen and (min-width:960px){
+ .home .hero .hero-actions .launch{font-size:16px}
+ /* Two dedicated patches of sky: the lines stay out of the lettering. */
+ .home .hero .hero-sky:is(.hero-con-sky,.hero-con){
+   height:var(--sky)!important;top:0!important;bottom:auto!important;
+   width:clamp(13%,calc(50% - min(33.6vw,54svh) - 13px),18.5%);left:auto!important;right:0!important;mask-image:none;opacity:.94;
+ }
+ .home .hero .hero-sky.hero-con-sky{left:0!important;right:auto!important}
+ .home .hero .school-intro .h1-name:lang(en){
+   letter-spacing:.005em;
+   word-spacing:.045em;
+ }
+ .home .hero .hero-sky:is([data-fx=galaxy],[data-fx=starfield]){
+   mask-image:linear-gradient(90deg,black 10%,#0003 25% 75%,black 90%),linear-gradient(black 65%,transparent);
+   mask-composite:intersect;
+ }
+ .home .hero .school-intro .h1-name{text-shadow:0 2px 13px #051533a8}
+}
+
+/* Laptop: use the actual photo from edge to edge. Keep the original 1456:1080 ratio.
+   The painted sign begins near y=420 and the bumper ends at y=927.
+   Reserve the full court and an extra 7.1% of the width above it for the two wings.
+   Clip only excess sky and empty pavement. */
+@media screen and (min-width:960px){
+ .home .hero .hero-frame .hero-photo img{object-fit:contain;filter:none}
+ .home .hero .hero-frame .hero-grade{background:none}
+ .home .hero .hero-media::after{
+   height:calc(var(--sky) + 70px);
+   background:linear-gradient(#0a1739f5,#0b2046c9 42%,#0a183987 68%,transparent);
+ }
+ .home .hero .hero-actions .launch{background-color:#081936b5}
+ .home .hero .edge-hero{height:15px}
+}
+
+/* Star dust can fill the upper sky. Only the main text needs a quiet area. */
+.home .hero .hero-sky[data-fx="galaxy"]{
+  mask-image:radial-gradient(ellipse 39% 49% at 50% 52%,#0003 34%,#0006 62%,#000 98%),linear-gradient(#000 81%,transparent 100%);
+  mask-composite:intersect;
+}
+.home .hero .hero-sky[data-fx="starfield"]{
+  mask-image:linear-gradient(90deg,#000 13%,#0005 28% 72%,#000 87%),linear-gradient(#000 80%,transparent);
+  mask-composite:intersect;
+}
+@media screen and (min-width:960px){
+ .home .hero .hero-sky:is(.hero-con-sky,.hero-con){opacity:.92}
+}
+@media screen and (max-width:959px){
+ /* The upper right is set aside for one small shape; keep lines off the facade. */
+ .home .hero .hero-sky.hero-con{display:none}
+ .home .hero .hero-sky.hero-con-sky{
+   width:19%!important;left:auto!important;right:1%!important;
+   height:88px!important;top:0!important;bottom:auto!important;
+   mask-image:none;opacity:.9
+ }
+ .home .hero .hero-sky[data-fx="galaxy"]{
+   mask-image:linear-gradient(90deg,black 10%,#0006 30% 70%,black 90%),linear-gradient(#000 74%,transparent 100%);
+   mask-composite:intersect;
+ }
+}
+@media screen and (min-width:600px) and (max-width:959px){
+ .home .hero .hero-sky.hero-con-sky{width:15%!important;height:76px!important;right:2%!important}
+}
+
+@media screen and (max-width:360px){
+ .home .hero .hero-sky.hero-con-sky{width:16%!important;right:1%!important;height:79px!important}
+}

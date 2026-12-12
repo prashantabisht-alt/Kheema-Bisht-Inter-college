@@ -41,6 +41,7 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner pg-gallery">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -65,6 +66,7 @@
         <a href="news">News</a>
         <a href="contact">Contact</a>
         <a href="faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -99,7 +101,15 @@
     <!-- Photos -->
     <section class="section gallery-panel gal-photos" id="panel-photos" role="tabpanel" aria-labelledby="tab-photos">
       <div class="container">
-        <div
+        <div id="album-pick" hidden>
+      <div class="album-field">
+        <label for="pick-album"><span data-family-hi="एल्बम">Album</span></label>
+        <select id="pick-album" aria-controls="photo-album"></select>
+        <svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <button type="button" data-album-prev aria-label="Previous album"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" data-album-next aria-label="Next album"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div><div
           id="gallery-root"
           class="gallery-root"
           data-fx="grow" data-fx-thumb=".gallery-photo-btn" data-fx-lightbox="#lightbox" data-fx-image=".lightbox-img" data-fx-close=".lightbox-close" data-fx-prev=".lightbox-prev" data-fx-next=".lightbox-next" data-fx-open-class="open"
@@ -279,7 +289,7 @@
     <button class="lightbox-prev"  aria-label="Previous photo"     type="button">‹</button>
     <button class="lightbox-next"  aria-label="Next photo"         type="button">›</button>
     <figure class="lightbox-figure">
-      <img class="lightbox-img" src="" alt="" />
+      <img class="lightbox-img" alt="" />
       <figcaption class="lightbox-caption"></figcaption>
     </figure>
     <p class="lightbox-counter" aria-live="polite"></p>
@@ -325,6 +335,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -353,21 +365,22 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/gallery.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g2.js?v=20261206a" defer></script>
-  <script>/* video posters: the Videos tab is hidden at load, so its 8 posters (about 850 KB) are set once the page and its on-screen photos have loaded, or at once when a video comes near the screen */
-  (function () { var vs = [].slice.call(document.querySelectorAll("video[data-poster]")), io;
-    function set(v) { var p = v.getAttribute("data-poster"); if (p) { v.setAttribute("poster", p); v.removeAttribute("data-poster"); } }
-    if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }); }, { rootMargin: "800px 0px" }); vs.forEach(function (v) { io.observe(v); }); }
-    function all() { vs.forEach(set); }
-    /* after the load event, wait (at most 12 s) until the photos on and near the screen have arrived, so the posters never compete with them */
-    function near() { var h = innerHeight * 2; return [].slice.call(document.images).every(function (im) { var r = im.getBoundingClientRect(); return im.complete || !r.width || r.top > h || r.bottom < -h; }); }
-    function wait(t0) { if (near() || Date.now() - t0 > 12000) all(); else setTimeout(function () { wait(t0); }, 400); }
-    function go() { setTimeout(function () { wait(Date.now()); }, 600); }
-    if (document.readyState === "complete") go(); else addEventListener("load", go);
-  })();</script>
+  <script>
+    (function(){
+      const tab=document.getElementById('tab-videos');
+      function posters(){
+        document.querySelectorAll('#panel-videos video[data-poster]').forEach(function(v){
+          v.poster=v.dataset.poster;
+          v.removeAttribute('data-poster');
+        });
+      }
+      tab.addEventListener('click',posters,{once:true});
+    })();
+  </script>
   <script src="../assets/js/dusk/viewer.js?v=20261206a" defer></script>
   <script>
     /* Gallery Photos / Videos toggle */
@@ -448,5 +461,7 @@
   </script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script src="/assets/albums.js" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>

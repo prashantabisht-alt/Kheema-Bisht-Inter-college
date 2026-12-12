@@ -73,6 +73,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><script src="/assets/focus.js" defer></script>
+<link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner page-contact">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -97,6 +99,7 @@
         <a href="news">News</a>
         <a class="active" aria-current="page" href="contact">Contact</a>
         <a href="faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -108,7 +111,7 @@
       <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture><source type="image/avif" media="(max-width: 720px)" srcset="../assets/images/gallery/campus/campus-view-4-480.avif 480w, ../assets/images/gallery/campus/campus-view-4-960.avif 960w, ../assets/images/gallery/campus/campus-view-4-1536.avif 1536w" sizes="(max-width: 420px) 125vw, 100vw" width="1536" height="1024" /><source media="(max-width: 720px)" srcset="../assets/images/gallery/campus/campus-view-4.jpg" width="1536" height="1024" /><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-3-480.avif 480w, ../assets/images/gallery/campus/campus-view-3-960.avif 960w, ../assets/images/gallery/campus/campus-view-3-1536.avif 1536w" sizes="(max-width: 1100px) 120vw, 100vw" /><img src="../assets/images/gallery/campus/campus-view-3.jpg" alt="" width="1536" height="589" loading="eager" fetchpriority="high" decoding="async" /></picture></div>
       <div class="container">
         <h1 data-i18n="contactPageTitle" data-fx-vt="title">Contact Us</h1>
-        <p data-i18n="contactPageSubtitle">Reach out to us with your questions and feedback</p>
+        <p data-i18n="contactPageSubtitle">Reach out to us with your questions and feedback</p><div class="family-actions"><a class="family-link primary" href="#visit"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-family-hi="आने की जानकारी">Plan your visit</span></a><a class="family-link " href="#contact-form"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9Z"/></svg><span data-family-hi="संदेश लिखें">Send a message</span></a></div>
       </div>
     </section>
 
@@ -121,9 +124,13 @@
             <p class="reach-wa"><a class="btn btn-wa js-whatsapp-link js-whatsapp-admissions" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Admissions</a></p>
           </article>
           <div class="reach-side">
-            <article class="reach-item" data-reveal>
+            <article class="reach-item" data-reveal id="visit" tabindex="-1">
               <h2 class="reach-label" data-kb-rule data-i18n="contactAddress">Address</h2>
-              <address class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</address>
+              <address class="js-address">Gaujhariya, Khatima, Udham Singh Nagar, Uttarakhand 262308, India</address><div class="visit-hours"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 6v6l4 2"/></svg><span data-family-hi="कार्य दिवस पर सुबह 9 से दोपहर 3 बजे तक आएं। पहले से समय लेने की ज़रूरत नहीं है।">Visits on working days, 9 am to 3 pm. No appointment needed.</span></div>
+    <div class="visit-links">
+      <a class="family-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kheema+Bisht+Inter+College+Gaujhariya+Khatima+Udham+Singh+Nagar+Uttarakhand+262308" rel="noopener noreferrer" target="_blank"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-family-hi="रास्ता देखें">Get directions</span></a>
+      <button type="button" id="copy-school-address" class="family-link"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9ZM15 5V3H3v12h2"/></svg><span data-family-hi="पता कॉपी करें">Copy address</span></button>
+    </div><div id="address-result" role="status"></div>
             </article>
             <article class="reach-item" data-reveal>
               <h2 class="reach-label" data-kb-rule data-i18n="contactEmail">Email</h2>
@@ -137,13 +144,18 @@
     <section class="section contact-map-section" id="map">
       <div class="container">
         <div class="embed contact-map" data-kb-marks>
-          <iframe
-            src="https://maps.google.com/maps?q=Kheema+Bisht+Inter+College+Gaujhariya+Khatima+Udham+Singh+Nagar+Uttarakhand+262308&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          <div class="map-cover">
+      <div class="map-copy">
+        <h2 data-family-hi="गौझरिया, खटीमा">Gaujhariya, Khatima</h2>
+        <button type="button" class="family-link primary" id="show-location"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-family-hi="गूगल मानचित्र देखें">Show Google map</span></button>
+      </div>
+    </div><iframe hidden tabindex="0"
+            data-map-url="https://maps.google.com/maps?q=Kheema+Bisht+Inter+College+Gaujhariya+Khatima+Udham+Singh+Nagar+Uttarakhand+262308&t=&z=15&ie=UTF8&iwloc=&output=embed"
             width="100%"
             height="350"
             allowfullscreen=""
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerpolicy="no-referrer"
             title="School Location Map"></iframe>
         </div>
       </div>
@@ -159,10 +171,10 @@
             <h2 data-i18n="contactFormHeading">Send a Message</h2>
             <form id="contact-form" class="form form-grid" action="#" method="post">
               <input type="hidden" name="form_type" value="contact" />
-              <input type="text" name="name" placeholder="Your Name" data-i18n-placeholder="contactFormName" aria-label="Your Name" autocomplete="name" required />
-              <input type="email" name="email" placeholder="Your Email" data-i18n-placeholder="contactFormEmail" aria-label="Your Email" autocomplete="email" required />
-              <input class="full" type="tel" name="phone" placeholder="Phone Number" data-i18n-placeholder="contactFormPhone" aria-label="Phone Number" autocomplete="tel" />
-              <textarea name="message" placeholder="Write your message" data-i18n-placeholder="contactFormMsg" aria-label="Write your message" required></textarea>
+              <div class="family-field"><label for="contact-form-name"><span data-family-hi="आपका नाम">Your name</span></label><input type="text" id="contact-form-name" aria-describedby="contact-form-name-hint" placeholder=" " name="name" autocomplete="name" required /><span class="input-error" role="alert" id="contact-form-name-hint" hidden></span></div>
+              <div class="family-field"><label for="contact-form-email"><span data-family-hi="ईमेल पता">Email address</span></label><input type="email" id="contact-form-email" aria-describedby="contact-form-email-hint" placeholder=" " name="email" autocomplete="email" required /><span class="input-error" role="alert" id="contact-form-email-hint" hidden></span></div>
+              <div class="family-field full"><label for="contact-form-phone"><span data-family-hi="फ़ोन नंबर">Phone number</span><small data-family-hi="वैकल्पिक">Optional</small></label><input class="full" type="tel" id="contact-form-phone" aria-describedby="contact-form-phone-hint" placeholder=" " name="phone" autocomplete="tel" /><span class="input-error" role="alert" id="contact-form-phone-hint" hidden></span></div>
+              <div class="family-field full"><label for="contact-form-message"><span data-family-hi="आपका संदेश">Your message</span></label><textarea id="contact-form-message" aria-describedby="contact-form-message-hint" placeholder=" " name="message" required></textarea><span class="input-error" role="alert" id="contact-form-message-hint" hidden></span></div>
               <button class="btn btn-primary" type="submit" data-i18n="sendMessage" data-fx="magnetic" data-fx-pull="6" data-fx-reach="70" data-fx-sweep="rgba(255,255,255,.22)">Send Message</button>
               <p class="form-status"><span data-i18n="pb_contact_reply">We'll respond within 24 hours</span></p>
             </form>
@@ -212,6 +224,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -240,12 +254,13 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/people.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/forms.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g3.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kheema Bisht Inter College | Board Results &amp; State Merit List</title>
-  <meta name="description" content="16 state top-25 merit list placements in 3 years. See the full Uttarakhand Board results of Kheema Bisht Inter College — names, photos, percentages, and state ranks." />
+  <meta name="description" content="Kheema Bisht Inter College earned 20 places in the Uttarakhand Board state top 25 across four sessions, from 2022–23 to 2025–26. See scores and state ranks for Classes X and XII." />
   <meta name="keywords" content="KBIC results, Uttarakhand Board merit list, Kheema Bisht Inter College toppers, UK Board top 25, Khatima school results" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kheema Bisht Inter College" />
   <meta property="og:title" content="Board Results &amp; State Merit — Kheema Bisht Inter College" />
-  <meta property="og:description" content="16 students in the Uttarakhand Board state top 25 in just 3 years. See the proof." />
+  <meta property="og:description" content="Kheema Bisht Inter College earned 20 places in the Uttarakhand Board state top 25 across four sessions, from 2022–23 to 2025–26. See scores and state ranks for Classes X and XII." />
   <meta property="og:image" content="https://kheemabishtintercollege.in/assets/images/share/kbic-share-2026.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -42,6 +42,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><script src="/assets/focus.js" defer></script>
+<link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner page-results">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -66,6 +68,7 @@
         <a href="news">News</a>
         <a href="contact">Contact</a>
         <a href="faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -79,7 +82,7 @@
         <div class="rs-hero-copy">
           <p class="kicker" data-i18n="resultsHeroEyebrow">Uttarakhand Board &middot; State Merit List</p>
           <h1 data-i18n="resultsPageTitle" data-fx-vt="title">Our Students Don't Just Pass.<br>They Rank in the <span class="gold">Top 25 of the Entire State.</span></h1>
-          <p data-i18n="resultsPageSubtitle">20 state merit placements across 4 consecutive sessions. Not coaching-centre kids — students from Gaujhariya, Khatima who studied right here.</p>
+          <p data-i18n="resultsPageSubtitle">See the marks and state ranks for Classes X and XII across four sessions.</p><div class="family-actions result-actions"><a class="family-link primary" href="#at-a-glance"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l6 6"/></svg><span data-family-hi="मेरिट सूची खोजें">Search merit list</span></a><a class="family-link " href="results-2026"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21H18M12 21V15M6 3H18V9A6 6 0 0 1 6 9ZM6 6H2Q2 12 7 12M18 6H22Q22 12 17 12"/></svg><span data-family-hi="2026 के परिणाम">2026 results</span></a></div>
         </div>
 
         <div class="rs-figures">
@@ -381,7 +384,16 @@
           <h2 data-i18n="rf_res_glance">At a Glance</h2>
           <p class="rs-legend" data-i18n-html="rf_res_legend"><span class="rs-star">&#9733;</span> = placed in both HS &amp; Intermediate &nbsp;&middot;&nbsp; <span class="rs-dot">&#9679;</span> = Block Topper</p>
         </div>
-        <div class="rs-ledger" data-kb-marks>
+        <div id="merit-tools" class="merit-tools" hidden>
+      <label><span data-family-hi="विद्यार्थी का नाम">Student name</span><input type="search" id="merit-search" autocomplete="off" spellcheck="false" /></label>
+      <label><span data-family-hi="कक्षा">Class</span><select id="merit-class">
+        <option data-family-hi="सभी कक्षाएं" value="">All classes</option>
+        <option data-family-hi="कक्षा 10" value="rf_classX">Class X</option>
+        <option data-family-hi="कक्षा 12" value="rf_classXII">Class XII</option>
+      </select></label>
+      <label><span data-family-hi="सत्र">Session</span><select id="merit-year"><option data-family-hi="सभी सत्र" value="">All sessions</option></select></label>
+      <div class="filter-summary"><span role="status" id="match-count"></span><button type="button" id="clear-merit"><span data-family-hi="फ़िल्टर हटाएं">Clear filters</span></button></div>
+    </div><div class="rs-ledger" data-kb-marks>
         <div class="table-wrap rs-table-wrap">
           <table class="table rs-table">
             <thead>
@@ -557,6 +569,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -585,11 +599,12 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/results-faq.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/fame.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>

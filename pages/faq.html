@@ -135,6 +135,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><script src="/assets/focus.js" defer></script>
+<link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner page-faq">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -158,6 +160,7 @@
         <a href="gallery">Gallery</a>
         <a href="news">News</a>
         <a href="contact">Contact</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -179,7 +182,11 @@
             <picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-1-480.avif 480w, ../assets/images/gallery/campus/campus-view-1-960.avif 960w, ../assets/images/gallery/campus/campus-view-1-1536.avif 1536w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 60vw" /><img src="../assets/images/gallery/campus/campus-view-1.jpg" alt="" width="1536" height="1024" loading="lazy" decoding="async" /></picture>
           </figure>
         </div>
-        <div class="faq-list">
+        <div class="faq-list"><div class="question-search" hidden>
+      <label for="question"><span data-family-hi="प्रश्न और उत्तर खोजें">Search questions and answers</span></label>
+      <div><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l6 6"/></svg><input type="search" id="question" autocomplete="off" spellcheck="false"/></div>
+      <div class="filter-summary"><span role="status" id="faq-count"></span><button type="button" id="clear-search"><span data-family-hi="खोज हटाएं">Clear search</span></button></div>
+    </div>
               <details class="faq-item" id="faq-1">
                 <summary><span data-i18n="rf_faq_q1">What classes does Kheema Bisht Inter College offer?</span></summary>
                 <div class="faq-body" data-i18n="rf_faq_a1">Kheema Bisht Inter College offers complete schooling from Nursery through Class XII. At the senior secondary level (Class XI–XII), both Science and Arts streams are available under the Uttarakhand Board of School Education (UBSE).</div>
@@ -282,6 +289,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -310,7 +319,7 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/results-faq.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g1.js?v=20261206a" defer></script>
@@ -329,5 +338,6 @@
   </script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>

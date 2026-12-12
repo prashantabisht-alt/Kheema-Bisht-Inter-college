@@ -8,6 +8,18 @@
       "Time: 7:30 AM to 11:00 AM",
       "All parents are requested to attend and make the meeting a success",
       "Issued by: Principal"
+    ],
+    "details_en": [
+      "Parent–teacher meeting on Sunday, 24 May 2026.",
+      "7:30 am to 11 am.",
+      "The school invited all parents to attend.",
+      "Issued by the Principal."
+    ],
+    "details_hi": [
+      "शिक्षक-अभिभावक बैठक रविवार, 24 मई 2026 को थी।",
+      "सुबह 7:30 से 11 बजे तक।",
+      "स्कूल ने सभी अभिभावकों को आमंत्रित किया था।",
+      "प्रधानाचार्य द्वारा जारी।"
     ]
   },
   {
@@ -18,6 +30,18 @@
       "भास्कर खोलिया — हिंदुस्तान ओलंपियाड (जनपद स्तर) में प्रथम स्थान",
       "District Topper, Rank 1 — Hindustan Olympiad 2025",
       "Cash Prize: ₹3,100",
+      "हार्दिक बधाई एवं शुभकामनाएं!"
+    ],
+    "details_en": [
+      "Bhaskar Kholia secured first place in the district.",
+      "Hindustan Olympiad 2025.",
+      "He won a cash prize of ₹3,100.",
+      "Congratulations, Bhaskar!"
+    ],
+    "details_hi": [
+      "भास्कर खोलिया ने जनपद में प्रथम स्थान प्राप्त किया।",
+      "हिंदुस्तान ओलंपियाड 2025।",
+      "उन्हें ₹3,100 का नकद पुरस्कार मिला।",
       "हार्दिक बधाई एवं शुभकामनाएं!"
     ]
   },
@@ -30,6 +54,18 @@
       "School reopens as usual on Saturday, 2 May 2026",
       "Class 10 & 12 Monthly Exams begin 5 May 2026",
       "Nursery to Class 9 Monthly Exams begin 8 May 2026"
+    ],
+    "details_en": [
+      "The school announced a holiday for Buddha Purnima on Friday, 1 May 2026.",
+      "Classes were due to resume on Saturday, 2 May.",
+      "The monthly exam schedule started on 5 May for Classes 10 and 12.",
+      "The start date for Nursery to Class 9 was 8 May."
+    ],
+    "details_hi": [
+      "बुद्ध पूर्णिमा पर शुक्रवार, 1 मई 2026 को अवकाश की घोषणा हुई थी।",
+      "शनिवार, 2 मई से कक्षाएं सामान्य समय पर शुरू होनी थीं।",
+      "कक्षा 10 और 12 की मासिक परीक्षाएं 5 मई से निर्धारित थीं।",
+      "नर्सरी से कक्षा 9 तक की मासिक परीक्षाएं 8 मई से निर्धारित थीं।"
     ]
   },
   {
@@ -44,7 +80,21 @@
       "Jay Bashera — State Rank 22 in Class X (466/500)",
       "100% Pass — Class 10 & Class 12 Both"
     ],
-    "link": "results-2026.html"
+    "link": "results-2026.html",
+    "details_en": [
+      "Daksh Kumar Arya ranked 19th in the state and first in the block with 468/500.",
+      "Chandani Kholiya ranked 23rd in the state and scored 100/100 in Chemistry.",
+      "Abhay Singh Rana ranked 25th in the state with 462/500.",
+      "Jay Bashera ranked 22nd in the state in Class X with 466/500.",
+      "All students in Classes 10 and 12 passed."
+    ],
+    "details_hi": [
+      "Daksh Kumar Arya ने 468/500 अंक के साथ राज्य में 19वां और ब्लॉक में पहला स्थान प्राप्त किया।",
+      "Chandani Kholiya को राज्य में 23वां स्थान और रसायन विज्ञान में 100/100 अंक मिले।",
+      "Abhay Singh Rana ने 462/500 अंक के साथ राज्य में 25वां स्थान प्राप्त किया।",
+      "Jay Bashera ने कक्षा 10 में 466/500 अंक के साथ राज्य में 22वां स्थान प्राप्त किया।",
+      "कक्षा 10 और 12 के सभी विद्यार्थी उत्तीर्ण हुए।"
+    ]
   },
   {
     "date": "08 Apr 2026",
@@ -55,6 +105,18 @@
       "Nursery to UKG: dismissal 1:05 PM",
       "Class 1–5: dismissal 1:15 PM",
       "Class 6–8: dismissal 1:30 PM"
+    ],
+    "details_en": [
+      "The summer schedule listed a 7:30 am start.",
+      "Nursery to UKG finished at 1:05 pm.",
+      "Classes 1 to 5 finished at 1:15 pm.",
+      "Classes 6 to 8 finished at 1:30 pm."
+    ],
+    "details_hi": [
+      "गर्मी की समय-सारणी में स्कूल का समय सुबह 7:30 बजे से था।",
+      "नर्सरी से यूकेजी तक की छुट्टी दोपहर 1:05 बजे थी।",
+      "कक्षा 1 से 5 तक की छुट्टी दोपहर 1:15 बजे थी।",
+      "कक्षा 6 से 8 तक की छुट्टी दोपहर 1:30 बजे थी।"
     ]
   },
   {
@@ -64,6 +126,14 @@
     "details": [
       "विद्यालय में अवकाश रहेगा (Tuesday, 14 April 2026)",
       "School reopens as usual on Wednesday, 15 April 2026"
+    ],
+    "details_en": [
+      "The school announced a holiday for Tuesday, 14 April 2026.",
+      "Classes were due to resume on Wednesday, 15 April."
+    ],
+    "details_hi": [
+      "मंगलवार, 14 अप्रैल 2026 को अवकाश की घोषणा हुई थी।",
+      "बुधवार, 15 अप्रैल से कक्षाएं सामान्य समय पर शुरू होनी थीं।"
     ]
   },
   {
@@ -73,6 +143,14 @@
     "details": [
       "Performances, Awards & Celebrations",
       "Monday, 30 March 2026 at 8:30 AM"
+    ],
+    "details_en": [
+      "The programme included performances and awards.",
+      "Monday, 30 March 2026 at 8:30 am."
+    ],
+    "details_hi": [
+      "कार्यक्रम में प्रस्तुतियां और पुरस्कार वितरण शामिल थे।",
+      "सोमवार, 30 मार्च 2026 को सुबह 8:30 बजे।"
     ]
   },
   {

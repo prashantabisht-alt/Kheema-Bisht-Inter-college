@@ -261,7 +261,7 @@
       facilitiesCareStaffTitle: "Care & Cleaning Staff",
       facilitiesCareStaffDesc: "Dedicated ayahs for nursery children, sweepers for daily cleaning, and maintenance staff for hygienic campus upkeep.",
       resultsPageTitle: "Board Results & Merit List",
-      resultsPageSubtitle: "Our students' achievements in the Uttarakhand Board examinations.",
+      resultsPageSubtitle: "See the marks and state ranks for Classes X and XII across four sessions.",
       resultsHeroEyebrow: "Board Results",
       feesPageTitle: "How to Pay Fees",
       feesPageSubtitle: "Two simple ways to pay school fees.",
@@ -564,7 +564,7 @@
       facilitiesCareStaffTitle: "देखभाल और सफ़ाई कर्मचारी",
       facilitiesCareStaffDesc: "नर्सरी के बच्चों की देखभाल के लिए आयाएं, रोज़ की सफ़ाई के लिए सफ़ाई कर्मचारी, और कैंपस को साफ़-सुथरा रखने के लिए रखरखाव स्टाफ।",
       resultsPageTitle: "बोर्ड परिणाम और मेरिट सूची",
-      resultsPageSubtitle: "उत्तराखंड बोर्ड परीक्षाओं में हमारे छात्रों की उपलब्धियां।",
+      resultsPageSubtitle: "चार सत्रों के लिए कक्षा 10 और 12 के अंक और राज्य रैंक देखें।",
       resultsHeroEyebrow: "बोर्ड परिणाम",
       feesPageTitle: "शुल्क कैसे जमा करें",
       feesPageSubtitle: "स्कूल शुल्क जमा करने के दो आसान तरीके।",
@@ -643,8 +643,8 @@
   };
 
   const currentLang = (() => {
-    const saved = localStorage.getItem("site-lang");
-    if (saved && t[saved]) return saved;
+    let saved; try { saved = localStorage.getItem("site-lang"); } catch {}
+    if (saved === "hi" || saved === "en") return saved;
     return cfg.defaultLanguage === "hi" ? "hi" : "en";
   })();
 
@@ -795,7 +795,7 @@
     wrapper.querySelectorAll("button").forEach((btn) => {
       btn.addEventListener("click", () => {
         const lang = btn.getAttribute("data-lang") || "en";
-        localStorage.setItem("site-lang", lang);
+        try { localStorage.setItem("site-lang", lang); } catch {}
         applyLanguage(lang);
         wrapper.querySelectorAll("button").forEach((b) => {
           b.classList.toggle("active", b.getAttribute("data-lang") === lang);
@@ -818,7 +818,7 @@
 
   const getAttribution = () => {
     const url = new URL(window.location.href);
-    const stored = JSON.parse(localStorage.getItem("first_attribution") || "{}");
+    let stored = {}; try { stored = JSON.parse(localStorage.getItem("first_attribution") || "{}") || {}; } catch {}
     const fresh = {
       utm_source: url.searchParams.get("utm_source") || stored.utm_source || "direct",
       utm_medium: url.searchParams.get("utm_medium") || stored.utm_medium || "none",
@@ -826,7 +826,7 @@
         url.searchParams.get("utm_campaign") || stored.utm_campaign || "none",
       referrer: document.referrer || stored.referrer || "direct"
     };
-    localStorage.setItem("first_attribution", JSON.stringify(fresh));
+    try { localStorage.setItem("first_attribution", JSON.stringify(fresh)); } catch {}
     return fresh;
   };
 
@@ -1264,7 +1264,7 @@
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("no-scroll");
-      if (lbImg) lbImg.src = "";
+      if (lbImg) lbImg.removeAttribute("src");
     };
 
     const step = (delta) => openLightbox(currentIdx + delta);
@@ -1475,33 +1475,69 @@
     el.setAttribute("data-kb-en", en); el.setAttribute("data-kb-hi", hi);
     el.textContent = document.documentElement.lang === "hi" ? hi : en;
   }
-  const newsList = document.querySelector("#news-list");
-  const newsStatus = document.querySelector("#news-status");
-  if (newsList) {
-    const prefix = window.location.pathname.includes("/pages/") ? "../" : "./";
-    fetch(`${prefix}assets/data/news.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to load news.");
-        return res.json();
-      })
-      .then((items) => {
-        if (!Array.isArray(items)) throw new Error("Invalid news format.");
-        newsList.innerHTML = items.map(() => "<li><strong></strong> <span></span></li>").join("");
-        newsList.querySelectorAll("li").forEach((li, i) => {
-          const item = items[i];
-          kbPair(li.querySelector("strong"), `${item.date}:`, `${hiDate(item.date)}:`);
-          kbPair(li.querySelector("span"), item.title, item.title_hi || item.title);
-        });
-        if (newsStatus) newsStatus.textContent = "";
-      })
-      .catch(() => {
-        if (newsStatus) {
-          kbPair(newsStatus, "Could not load latest notices. Please check assets/data/news.json.",
-            "नवीनतम सूचनाएं लोड नहीं हो सकीं। कृपया थोड़ी देर बाद फिर देखें।");
-        }
-      });
+// Use the current public news source only once for the list and the update date.
+const newsList = document.getElementById('news-list');
+if (newsList) {
+  const status = document.getElementById('news-status');
+  const stamp = document.getElementById('news-last-updated');
+  const dates = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  function timestamp(value) {
+    const parts=/^(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})$/.exec(value);
+    if(parts&&Object.hasOwn(dates,parts[2]))return Date.UTC(+parts[3],dates[parts[2]],+parts[1]);
+    const iso=/^\d{4}-\d{2}-\d{2}$/.test(value)?Date.parse(value):0;
+    return Number.isFinite(iso)?iso:0;
   }
-
+  function element(parent,tag,english,hindi) {
+    const item=document.createElement(tag);
+    if(english)kbPair(item,english,hindi||english);
+    parent.append(item);
+    return item;
+  }
+  function render(item,fragment) {
+    const row=element(fragment,'li');
+    const date=element(row,'strong',item.date,hiDate(item.date));
+    date.className='news-date';
+    if(!Array.isArray(item.details)||!item.details.length){
+      element(row,'span',item.title,item.title_hi);
+      return;
+    }
+    const expander=element(row,'details');
+    const header=element(expander,'summary');
+    element(header,'span',item.title,item.title_hi);
+    const body=element(expander,'div');
+    body.className='notice-text';
+    item.details.forEach((line,i)=>{
+      if(typeof line==='string')element(body,'p',item.details_en?.[i]||line,item.details_hi?.[i]||line);
+    });
+    if(item.link==='results-2026.html'||item.link==='results-2026'){
+      const a=element(body,'a','See the 2026 board results','2026 के बोर्ड परिणाम देखें');
+      a.href='results-2026';
+    }
+  }
+  fetch('../assets/data/news.json').then(response=>{
+    if(!response.ok)throw new Error('Notice list unavailable');
+    return response.json();
+  }).then(data=>{
+    if(!Array.isArray(data))throw new Error('Invalid notices');
+    const items=data.filter(item=>item&&typeof item.title==='string'&&typeof item.date==='string')
+                    .sort((a,b)=>timestamp(b.date)-timestamp(a.date));
+    const fragment=document.createDocumentFragment();
+    for (const item of items)render(item,fragment);
+    newsList.replaceChildren(fragment);
+    if(status){
+      status.textContent='';
+      if(!items.length)kbPair(status,'There are no notices yet.','अभी कोई सूचना नहीं है।');
+    }
+    if(stamp){
+      if(items.length)kbPair(stamp,'Last notice · '+items[0].date,'अंतिम सूचना · '+hiDate(items[0].date));
+      else stamp.hidden=true;
+    }
+  }).catch(()=>{
+    newsList.replaceChildren();
+    if(stamp)stamp.hidden=true;
+    if(status)kbPair(status,'We could not load the notices. Try again later.','सूचनाएं लोड नहीं हो सकीं। कुछ देर बाद फिर प्रयास करें।');
+  });
+}
   if (window.location.pathname.includes("admission-success.html")) {
     trackEvent("admission_success_view", { page_path: window.location.pathname });
   }
@@ -1669,36 +1705,6 @@
       trackEvent("whatsapp_float_click", { page_path: window.location.pathname });
     });
   })();
-
-  // ---- News page: show "Last updated" from latest notice date ----
-  if (newsList) {
-    const lastUpdatedEl = document.getElementById("news-last-updated");
-    // Re-hook into the fetch result above by observing mutations OR re-fetch
-    // Simpler: re-run a lightweight fetch to get the latest date
-    const prefix = window.location.pathname.includes("/pages/") ? "../" : "./";
-    fetch(`${prefix}assets/data/news.json`)
-      .then((res) => (res.ok ? res.json() : []))
-      .then((items) => {
-        if (!Array.isArray(items) || items.length === 0) return;
-        // Find latest date (items may be unsorted, pick max)
-        const parseDate = (s) => {
-          const d = new Date(s);
-          return isNaN(d.getTime()) ? null : d;
-        };
-        const dates = items.map((i) => parseDate(i.date)).filter(Boolean);
-        if (!dates.length) return;
-        const latest = new Date(Math.max.apply(null, dates));
-        const formatted = latest.toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
-        if (lastUpdatedEl) {
-          kbPair(lastUpdatedEl, `Last updated: ${formatted}`, `अंतिम अपडेट: ${hiDate(formatted)}`);
-        }
-      })
-      .catch(() => {});
-  }
 
   // ====================================================================
   // Ken-burns hero background — inject an animated .hero-bg-image element

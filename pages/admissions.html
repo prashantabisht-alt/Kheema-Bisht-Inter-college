@@ -42,6 +42,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><script src="/assets/focus.js" defer></script>
+<link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner page-admissions">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -66,6 +68,7 @@
         <a href="news">News</a>
         <a href="contact">Contact</a>
         <a href="faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -77,7 +80,7 @@
       <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-1-480.avif 480w, ../assets/images/gallery/campus/campus-view-1-960.avif 960w, ../assets/images/gallery/campus/campus-view-1-1536.avif 1536w" sizes="(max-width: 420px) 125vw, (max-width: 800px) 120vw, (max-width: 1100px) 100vw, 100vw" /><img src="../assets/images/gallery/campus/campus-view-1.jpg" alt="" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async" /></picture></div>
       <div class="container">
         <h1 data-i18n="admissionsPageTitle" data-fx-vt="title">Admissions</h1>
-        <p data-i18n="ac_adm_hero_para">Join a school whose students consistently rank in the Uttarakhand Board state top 25 merit list.</p>
+        <p data-i18n="ac_adm_hero_para">Join a school whose students consistently rank in the Uttarakhand Board state top 25 merit list.</p><div class="family-actions"><a class="family-link primary" href="#admission-form"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9Z"/></svg><span data-family-hi="पूछताछ फ़ॉर्म">Enquiry form</span></a><a class="family-link " href="#documents"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M9 2h6v4H9zM8 14l3 3 6-7"/></svg><span data-family-hi="क्या साथ लाएं">What to bring</span></a></div>
       </div>
     </section>
 
@@ -92,22 +95,27 @@
           <article class="process-step" data-reveal>
             <div class="process-step-num" data-fx-stop>1</div>
             <h3 data-i18n="admStep1Title">Inquire</h3>
-            <p data-i18n="admStep1Desc">Fill the form below or WhatsApp our admissions team. We respond within 24 hours on school days.</p>
+            <p data-i18n="admStep1Desc">Fill the form below or WhatsApp our admissions team. We respond within 24 hours on school days.</p><a class="family-link inline-link" href="#admission-form"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9Z"/></svg><span data-family-hi="पूछताछ फ़ॉर्म">Enquiry form</span></a>
           </article>
           <article class="process-step" data-reveal>
             <div class="process-step-num" data-fx-stop>2</div>
             <h3 data-i18n="admStep2Title">Visit Campus</h3>
-            <p data-i18n="admStep2Desc">Walk in any working day between 9 AM and 3 PM &mdash; no appointment needed. Meet teachers, see classrooms, ask every question you have.</p>
+            <p data-i18n="admStep2Desc">Walk in any working day between 9 AM and 3 PM &mdash; no appointment needed. Meet teachers, see classrooms, ask every question you have.</p><a class="family-link inline-link" href="contact#visit"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span data-family-hi="आने की जानकारी">Plan your visit</span></a>
           </article>
           <article class="process-step" data-reveal>
             <div class="process-step-num" data-fx-stop>3</div>
             <h3 data-i18n="admStep3Title">Submit Documents</h3>
-            <p data-i18n="admStep3Desc">Student's birth certificate and Aadhar card, Aadhar card of both parents, and 2 passport-size photographs of the student. If your child is coming from another school, please also bring the previous report card.</p>
+            <p data-i18n="admStep3Desc">Student's birth certificate and Aadhar card, Aadhar card of both parents, and 2 passport-size photographs of the student. If your child is coming from another school, please also bring the previous report card.</p><details class="paper-list" id="documents">
+      <summary><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M9 2h6v4H9zM8 14l3 3 6-7"/></svg><span data-family-hi="क्या साथ लाएं">What to bring</span><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="paper-rows"><label><input type="checkbox" autocomplete="off"><span data-family-hi="विद्यार्थी का जन्म प्रमाण पत्र">Student’s birth certificate</span></label><label><input type="checkbox" autocomplete="off"><span data-family-hi="विद्यार्थी का आधार कार्ड">Student’s Aadhaar card</span></label><label><input type="checkbox" autocomplete="off"><span data-family-hi="माता और पिता के आधार कार्ड">Aadhaar cards of both parents</span></label><label><input type="checkbox" autocomplete="off"><span data-family-hi="विद्यार्थी की दो हाल की पासपोर्ट साइज़ फ़ोटो">Two recent passport-size photos of the student</span></label><label><input type="checkbox" autocomplete="off"><span data-family-hi="दूसरे स्कूल से आने पर पिछली कक्षा का रिपोर्ट कार्ड लाएं।">For a transfer, bring the previous school’s report card.</span></label>
+        <p data-family-hi="स्कूल आने से पहले यह सूची जाँच लें। यहाँ दस्तावेज़ अपलोड न करें।">Use this list to prepare for your visit. Do not upload documents here.</p>
+      </div>
+    </details>
           </article>
           <article class="process-step" data-reveal>
             <div class="process-step-num" data-fx-stop>4</div>
             <h3 data-i18n="admStep4Title">Confirm Seat</h3>
-            <p data-i18n="admStep4Desc">Collect the welcome kit and your child is officially part of the KBIC family. Any questions on timings, transport, or fees are answered by our office team in person.</p>
+            <p data-i18n="admStep4Desc">Collect the welcome kit and your child is officially part of the KBIC family. Any questions on timings, transport, or fees are answered by our office team in person.</p><a class="family-link inline-link" href="fees"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 9h14m-9-5c7 0 7 10-4 10l8 7"/></svg><span data-family-hi="फ़ीस कैसे दें">How to pay fees</span></a>
           </article>
         </div>
       </div>
@@ -129,16 +137,16 @@
           <div class="card adm-form-card" data-reveal>
             <form id="admission-form" class="form form-grid" action="#" method="post">
               <input type="hidden" name="form_type" value="admission" />
-              <input type="text" name="student_name" placeholder="Student Name" data-i18n-placeholder="admFormStudentName" aria-label="Student Name" required />
-              <select name="class" aria-label="Select Class" required>
+              <div class="family-field"><label for="admission-form-student_name"><span data-family-hi="विद्यार्थी का नाम">Student’s name</span></label><input type="text" id="admission-form-student_name" aria-describedby="admission-form-student_name-hint" placeholder=" " name="student_name" required /><span class="input-error" role="alert" id="admission-form-student_name-hint" hidden></span></div>
+              <div class="family-field"><label for="admission-form-class"><span data-family-hi="प्रवेश के लिए कक्षा">Class for admission</span></label><select id="admission-form-class" aria-describedby="admission-form-class-hint" name="class" required>
                 <option value="" data-i18n="admFormClass">Select Class</option>
                 <option>Nursery</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option>
                 <option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option>
-              </select>
-              <input type="text" name="parent_name" placeholder="Parent Name" data-i18n-placeholder="admFormParentName" aria-label="Parent Name" autocomplete="name" required />
-              <input type="tel" name="phone" placeholder="Phone Number" data-i18n-placeholder="admFormPhone" aria-label="Phone Number" autocomplete="tel" required />
-              <input class="full" type="email" name="email" placeholder="Email Address" data-i18n-placeholder="admFormEmail" aria-label="Email Address" autocomplete="email" />
-              <textarea name="message" placeholder="Message" data-i18n-placeholder="admFormMessage" aria-label="Message"></textarea>
+              </select><span class="input-error" role="alert" id="admission-form-class-hint" hidden></span></div>
+              <div class="family-field"><label for="admission-form-parent_name"><span data-family-hi="अभिभावक का नाम">Parent’s name</span></label><input type="text" id="admission-form-parent_name" aria-describedby="admission-form-parent_name-hint" placeholder=" " name="parent_name" autocomplete="name" required /><span class="input-error" role="alert" id="admission-form-parent_name-hint" hidden></span></div>
+              <div class="family-field"><label for="admission-form-phone"><span data-family-hi="फ़ोन नंबर">Phone number</span></label><input type="tel" id="admission-form-phone" aria-describedby="admission-form-phone-hint" placeholder=" " name="phone" autocomplete="tel" required /><span class="input-error" role="alert" id="admission-form-phone-hint" hidden></span></div>
+              <div class="family-field full"><label for="admission-form-email"><span data-family-hi="ईमेल पता">Email address</span><small data-family-hi="वैकल्पिक">Optional</small></label><input class="full" type="email" id="admission-form-email" aria-describedby="admission-form-email-hint" placeholder=" " name="email" autocomplete="email" /><span class="input-error" role="alert" id="admission-form-email-hint" hidden></span></div>
+              <div class="family-field full"><label for="admission-form-message"><span data-family-hi="आपका संदेश">Your message</span><small data-family-hi="वैकल्पिक">Optional</small></label><textarea id="admission-form-message" aria-describedby="admission-form-message-hint" placeholder=" " name="message"></textarea><span class="input-error" role="alert" id="admission-form-message-hint" hidden></span></div>
               <button class="btn btn-primary" type="submit" data-i18n="submitInquiry">Submit Inquiry</button>
               <p class="form-status" data-i18n="admFormResponse">Our admissions team will respond within 24 hours on school days.</p>
             </form>
@@ -154,7 +162,7 @@
       <div class="container">
         <div class="adm-why-head" data-reveal>
           <p class="kicker" data-i18n="admWhyHeading">Why KBIC</p>
-          <h2 id="adm-why-title" class="adm-why-title" data-kb-lens><span data-i18n="ac_adm_why_t1">20 Students in the State Top 25.</span> <span data-i18n="ac_adm_why_t2">5 Block Toppers.</span> <span data-i18n="ac_adm_why_t3">4 Consecutive Years.</span></h2>
+          <h2 id="adm-why-title" class="adm-why-title" data-kb-lens><span data-i18n="ac_adm_why_t1">20 State Top-25 Placements.</span> <span data-i18n="ac_adm_why_t2">5 Block Toppers.</span> <span data-i18n="ac_adm_why_t3">4 Consecutive Years.</span></h2>
         </div>
         <figure class="adm-why-photo" data-kb-shutter>
           <picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/events/award-1-480.avif 480w, ../assets/images/gallery/events/award-1-1280.avif 1280w" sizes="(max-width: 420px) 95vw, (max-width: 800px) 95vw, (max-width: 1100px) 95vw, 95vw" /><img src="../assets/images/gallery/events/award-1.jpg" alt="" width="1280" height="547" loading="lazy" decoding="async" /></picture>
@@ -214,6 +222,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -241,13 +251,14 @@
 
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
-  <script src="../assets/js/i18n/learning.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/i18n/learning.js?v=20261213" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/forms.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g3.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>

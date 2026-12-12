@@ -36,7 +36,8 @@
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026-1456.avif 1456w" imagesizes="(max-width: 959px) 140vw, 100vw" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/png" media="(min-width:960px)" href="assets/images/hero/campus-approved.png" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" media="(max-width:959px)" imagesrcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" imagesizes="(max-width: 959px) 140vw, 100vw" fetchpriority="high" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -86,8 +87,7 @@
       "openingHours": "Mo-Sa 09:00-15:00",
       "award": [
         "Pandit Deen Dayal Upadhyay Shaikshik Utkrishtata Puraskar (Academic Excellence Award) — conferred multiple times by the Government of Uttarakhand",
-        "20 students in UK Board State Top 25 Merit List across High School and Intermediate in the last 4 sessions (2022–23, 2023–24, 2024–25, 2025–26)",
-        "100% pass result in both Class 10 and Class 12, UBSE 2026",
+        "20 placements in the Uttarakhand Board State Top 25 Merit List across High School and Intermediate in the last 4 sessions (2022–23, 2023–24, 2024–25, 2025–26)",
         "100% pass result in both Class 10 and Class 12, UBSE 2026"
       ],
       "sameAs": [
@@ -104,6 +104,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>(function (d) { d.classList.add('c-wait', 'c-js'); setTimeout(function () { d.classList.remove('c-wait'); if (!d.classList.contains('c-live')) d.classList.remove('c-js'); }, 6000); })(document.documentElement);</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css">
+<link rel="stylesheet" href="/assets/css/laptop-frame.css">
 </head>
 <body class="dir-c home">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -128,6 +130,7 @@
         <a href="pages/news">News</a>
         <a href="pages/contact">Contact</a>
         <a href="pages/faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -145,8 +148,9 @@
       <div class="hero-media" id="kb-hero" data-fx-vt="hero" aria-hidden="true">
         <div class="hero-frame">
           <picture class="hero-photo">
-            <source type="image/avif" srcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026-1456.avif 1456w" sizes="(max-width: 959px) 140vw, 100vw" />
-            <img src="assets/images/hero/campus-hero-2026.jpg" srcset="assets/images/hero/campus-hero-2026-mobile.jpg 1080w, assets/images/hero/campus-hero-2026.jpg 1456w" sizes="(max-width: 959px) 140vw, 100vw" alt="" width="1456" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
+            <source media="(min-width:960px)" type="image/png" srcset="assets/images/hero/campus-approved.png" />
+            <source type="image/webp" srcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" sizes="(max-width: 959px) 140vw, 100vw" />
+            <img src="assets/images/hero/campus-lettering-1456.webp" srcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" sizes="(max-width: 959px) 140vw, 100vw" alt="" width="1456" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
           </picture>
           <span class="hero-dim"></span>
           <span class="hero-grade"></span>
@@ -165,7 +169,7 @@
           </svg>
         </div>
         <i class="hero-sky kb-deco" aria-hidden="true" data-fx="starfield" data-fx-links="false" data-fx-band="0,0.94" data-fx-density="1.9" data-fx-size="1.3" data-fx-speed="0.45" data-fx-twinkle="1" data-fx-radius="300" data-fx-swirl="0.9" data-fx-z="0" data-kb-star-base="1" data-kb-star-delay="1200"></i>
-        <i class="hero-sky kb-deco" aria-hidden="true" data-fx="galaxy" data-fx-shoot="2.5,6" data-fx-density="1.3" data-fx-nebula="0.5" data-fx-band="0.7" data-fx-spiral="false" data-fx-calm-level="1" data-fx-quiet-level="1"></i>
+        <i class="hero-sky kb-deco" aria-hidden="true" data-fx="galaxy" data-fx-shoot="2.2,4.7" data-fx-density="1.48" data-fx-nebula="0.66" data-fx-band="1.05" data-fx-spiral="false" data-fx-calm-level="1" data-fx-quiet-level="1"></i>
         <i class="hero-sky kb-deco hero-con-sky" aria-hidden="true" data-fx="constellation" data-fx-band="0,1" data-fx-count="3" data-fx-line="1.7" data-fx-size="1.2" data-fx-density="0.6" data-fx-draw="1.8" data-fx-hold="6" data-fx-fade="1.8" data-fx-gap="0.3" data-fx-seed="29" data-fx-click="false" data-fx-avoid="#hero-title, .hero .badge, .hero-tagline, .hero-actions .btn"></i>
         <i class="hero-sky hero-con kb-deco" aria-hidden="true" data-fx="constellation" data-fx-band="0,1" data-fx-count="4" data-fx-line="1.9" data-fx-size="1.3" data-fx-density="1.7" data-fx-intensity="1.6" data-fx-radius="280" data-fx-draw="2" data-fx-hold="7" data-fx-gap="0.6" data-fx-avoid="#hero-title, .hero .badge, .hero-tagline, .hero-actions .btn"></i>
         <svg class="ridge-edge edge-hero" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -176,21 +180,58 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="badge" data-i18n="heroAdmBadge">Admissions Open 2026-27</span>
-          <h1 id="hero-title" data-fx-vt="title"><span class="h1-lead">Build Future-Ready Learners at</span> <span class="js-school-name h1-name">Kheema Bisht Inter College</span></h1>
-          <div class="hero-row">
+          <div class="school-intro">
+            <a class="badge" data-i18n="heroAdmBadge" href="pages/admissions">Admissions Open 2026-27</a>
+            <h1 id="hero-title" data-fx-vt="title"><span class="h1-lead">Build Future-Ready Learners at</span> <span class="js-school-name h1-name">Kheema Bisht Inter College</span></h1>
             <p class="js-tagline hero-tagline">Education for All. Excellence for Each.</p>
-            <div class="button-row hero-actions">
-              <a class="btn btn-primary" href="pages/admissions">
+          </div>
+          <div class="hero-row">
+            <div class="button-row hero-actions" data-fx="magnetic" data-fx-target=".launch" data-fx-pull="4" data-fx-reach="40" data-fx-sweep="rgba(255,237,190,.10)">
+              <a class="launch apply btn" href="pages/admissions">
+                <i class="scene-icon" aria-hidden="true"></i>
                 <span data-i18n="hm_hero_apply">Apply / Enquire</span>
               </a>
-              <a class="btn btn-ghost" href="pages/contact" data-i18n="heroVisitBtn">Visit Campus</a>
-              <a class="btn btn-tour" href="pages/campus-3d"><span class="tour-play" aria-hidden="true">&#9654;&nbsp;</span><span data-i18n="campus3dBtn">Walk Through Our Campus in 3D</span></a>
+              <a class="launch visit btn" href="pages/contact">
+                <i class="scene-icon" aria-hidden="true"></i>
+                <span data-i18n="heroVisitBtn">Visit Campus</span>
+              </a>
+              <a class="launch tour btn" href="pages/campus-3d">
+                <i class="scene-icon" aria-hidden="true"></i>
+                <span data-kb-hi="3D कैंपस टूर">3D Campus Tour</span>
+              </a>
+              <a class="launch speak btn" href="/pages/voice-box">
+                <i class="scene-icon" aria-hidden="true"></i>
+                <span data-kb-hi="संदेश पेटी">Voice Box</span>
+              </a>
             </div>
           </div>
+
         </div>
       </div>
     </section>
+
+    <section class="home-letter" aria-labelledby="letter-title">
+  <i aria-hidden="true" data-fx="galaxy" data-fx-density=".8" data-fx-nebula=".45" data-fx-shoot="4,9" data-fx-spiral="false" data-fx-z="0"></i>
+  <div class="container">
+    <div class="letter-text">
+      <div class="letter-kicker" data-kb-hi="संदेश पेटी">Voice Box</div>
+      <h2 id="letter-title" data-kb-hi="आपकी बात ज़रूरी है।">Your voice matters.</h2>
+      <p data-kb-hi="अपनी परेशानी बताएं, सुझाव दें या किसी को धन्यवाद दें। संपर्क फ़ॉर्म में अपना नाम और ईमेल पता देना ज़रूरी है।">Tell us about a problem, share an idea or thank someone. The contact form requires your name and email address.</p>
+      <div class="letter-links">
+        <a class="btn btn-primary" href="/pages/contact#contact-form"><span data-kb-hi="संदेश लिखें">Write a message</span><span aria-hidden="true">→</span></a>
+        <a class="read-letter" href="/pages/voice-box"><span data-kb-hi="संदेश पेटी खोलें">Open Voice Box</span></a>
+      </div>
+    </div>
+    <svg class="delivery" viewBox="0 0 410 192" aria-hidden="true" fill="none">
+      <defs><linearGradient id="fold" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#fff7cf"/><stop offset="1" stop-color="#ffb73e"/></linearGradient></defs>
+      <path d="M4 174C72 134 157 186 190 107C204 64 149 64 142 104C130 179 259 120 294 75" stroke="#ffe1a0" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 9"/>
+      <g class="letter-plane" transform="translate(231 10) rotate(-6 80 60)">
+        <path fill="#bd671f" d="M49 69 149 4 64 111Z"/><path fill="#f39d36" d="M64 111 71 78 113 69Z"/><path fill="url(#fold)" d="M2 41 149 4 49 69Z M149 4 64 77 125 117Z"/><path fill="#fff7cf" d="M2 41 149 4 18 41 48 68ZM149 4 69 77 125 117 64 77Z"/>
+      </g>
+      <path fill="#ffe2a5" d="M214 24q1 14 12 15-11 1-12 15-1-14-12-15 11-1 12-15M384 107q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10"/>
+    </svg>
+  </div>
+</section>
 
     <!-- Numbers and quick facts, on the indigo below the ridge -->
     <section class="dusk-band" aria-label="Quick Information">
@@ -239,7 +280,7 @@
               <span class="info-icon" aria-hidden="true" data-kb-ink><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
               <span><strong class="info-label js-whatsapp-label">WhatsApp:</strong> <a class="js-whatsapp-link js-chat-admissions" href="#" target="_blank" rel="noopener noreferrer">Chat with Admissions</a></span>
             </li>
-          </ul>
+          <li><span class="info-icon"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 9h14m-9-5c7 0 7 10-4 10l8 7"/></svg></span><span><a class="family-link quiet-fees" href="pages/fees"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span data-family-hi="फ़ीस कैसे दें">How to pay fees</span></a></span></li></ul>
         </div>
       </div>
     </section>
@@ -565,7 +606,7 @@
           <picture class="principal-portrait" data-kb-shutter>
             <source type="image/avif" srcset="assets/images/portraits/principal-480.avif 480w, assets/images/portraits/principal-800.avif 800w" sizes="(max-width: 420px) 105vw, (max-width: 800px) 100vw, (max-width: 1100px) 50vw, 50vw" width="800" height="800" />
             <source srcset="assets/images/portraits/principal.jpg" width="800" height="800" />
-            <img src="assets/images/principal.jpg" alt="Mrs. Deepa Bisht, Principal" width="800" height="800" loading="lazy" onerror="this.style.display='none'" />
+            <img src="assets/images/portraits/principal.jpg" alt="Mrs. Deepa Bisht, Principal" width="800" height="800" loading="lazy" onerror="this.style.display='none'" />
           </picture>
           <div class="letter-body">
             <h2 data-i18n="principalMessage">Principal's Message</h2>
@@ -667,6 +708,8 @@
         <p><a href="pages/news">News &amp; Notices</a></p>
         <p><a href="pages/contact">Contact</a></p>
         <p><a href="pages/careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -695,7 +738,7 @@
   <script src="assets/js/site-config.js?v=20261206a" defer></script>
   <script src="assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="assets/js/i18n/home.js?v=20261206a" defer></script>
-  <script src="assets/js/main.js?v=20261206a" defer></script>
+  <script src="assets/js/main.js?v=20261213" defer></script>
   <script src="assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="assets/js/dusk/home.js?v=20261206a" defer></script>
@@ -797,7 +840,8 @@
     overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
   })();
   </script>
-<script src="assets/js/fx/galaxy.js?v=20261206a" defer></script>
-<script src="assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script src="assets/js/fx/home-galaxy.js" defer></script>
+<script src="assets/js/fx/home-constellation.js" defer></script>
+<script src="/assets/web-finish.js" defer></script><script defer src="/assets/family.js"></script>
 </body>
 </html>

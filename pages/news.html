@@ -40,6 +40,7 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
+<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css">
 </head>
 <body class="dir-c inner page-news">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -64,6 +65,7 @@
         <a class="active" aria-current="page" href="news">News</a>
         <a href="contact">Contact</a>
         <a href="faq">FAQ</a>
+        <a class="voice-menu" href="/pages/voice-box" data-kb-hi="संदेश पेटी">Voice Box</a>
       </nav>
     </div>
   </header>
@@ -74,7 +76,7 @@
       <i class="kb-sky-layer kb-deco" aria-hidden="true" data-fx="galaxy" data-fx-shoot="3,8" data-fx-density="0.8" data-fx-nebula="0.3" data-fx-band="0.4" data-fx-spiral="false" data-fx-calm-level="1" data-fx-quiet-level="1"></i>
       <div class="container">
         <h1 data-i18n="newsPageTitle" data-fx-vt="title">News & Notices</h1>
-        <p data-i18n="newsPageSubtitle">Latest announcements, events, and notices from Kheema Bisht Inter College.</p>
+        <p data-i18n="newsPageSubtitle">Latest announcements, events, and notices from Kheema Bisht Inter College.</p><div class="family-actions"><a class="family-link primary" href="#notices"><svg class="family-symbol" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9Z"/></svg><span data-family-hi="स्कूल की सूचनाएं">School notices</span></a></div>
       </div>
     </section>
 
@@ -89,7 +91,7 @@
             <h2 id="news-feature-title" data-i18n="pb_news_feature_h">Republic Day 2026 at KBIC</h2>
             <p class="video-lede" data-i18n-html="pb_news_lede">A glimpse of how 26<sup>th</sup> January was celebrated on campus this year &mdash; students, staff and community coming together for the flag hoisting and cultural programme.</p>
             <p class="video-meta" data-i18n-html="pb_news_meta"><strong>Event date:</strong> 26 January 2026<br><strong>Duration:</strong> 4 minutes 28 seconds</p>
-            <a class="btn btn-outline" href="gallery" data-i18n="pb_news_gallery_btn">See More Events in Gallery &rarr;</a>
+            <a class="btn btn-outline" href="gallery#album-events" data-i18n="pb_news_gallery_btn">See More Events in Gallery &rarr;</a>
           </div>
           <div class="video-stage">
             <div class="video-frame landscape">
@@ -111,7 +113,7 @@
       </div>
     </section>
 
-    <section class="section news-board">
+    <section class="section news-board" id="notices"><div class="container"><h2 data-family-hi="स्कूल की सूचनाएं" class="notice-heading">School notices</h2></div>
       <div class="container">
         <div class="news-board-grid" data-reveal>
           <div class="news-board-stamp">
@@ -170,6 +172,8 @@
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
+        <p><a href="/pages/fees" data-kb-hi="फ़ीस कैसे दें">How to pay fees</a></p>
+        <p><a href="/pages/voice-box" data-kb-hi="शिकायत और सुझाव पेटी">Complaints and suggestions</a></p>
       </section>
 
       <section class="footer-social">
@@ -198,11 +202,12 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/people.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261206a" defer></script>
+  <script src="../assets/js/main.js?v=20261213" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g3.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
+<script defer src="/assets/family.js"></script>
 </body>
 </html>
