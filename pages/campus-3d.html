@@ -1158,7 +1158,7 @@
 <button type="button" id="phBtn" aria-label="Take a photo of this view"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-camera"/></svg><span>Photo</span></button>
 <div id="phFlash" hidden></div>
 <div id="phSheet" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle"><div id="phPanel"><p id="phTitle">Your photo is ready</p><img id="phImg" alt="Your photo of the school"><div id="phRow"><button type="button" id="phShare">Share</button><button type="button" id="phSave">Save</button><button type="button" id="phClose">Close</button></div><p id="phHint"></p></div></div>
-<button type="button" id="sndBtn" aria-pressed="true" aria-label="Sound is on. Tap to turn it off" title="Turn sound off">🔊</button>
+<button type="button" id="sndBtn" class="off" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on">🔇</button>
 <button type="button" id="dcBtn" hidden>Join the dance</button>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="bb-i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2M3.4 12h17.2M6.3 5.7c2.2 1.7 3.4 3.8 3.4 6.3s-1.2 4.6-3.4 6.3M17.7 5.7c-2.2 1.7-3.4 3.8-3.4 6.3s1.2 4.6 3.4 6.3"/></symbol><symbol id="bb-i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></symbol></svg>
 <button type="button" id="bbBtn" hidden><svg class="uiI" aria-hidden="true" focusable="false"><use href="#bb-i-ball"/></svg><span>Play basketball</span></button>
@@ -4750,19 +4750,36 @@
       };
 
       const S = { dead: false, ctx: null, master: null, eng: null, live: false, mode: 'day', fx: {}, last: {}, starts: 0, st: 0, wake: false, lastT: -1, stuck: 0 };
-      const ui = () => { if (!sb) return; sb.textContent = muted ? '🔇' : '🔊'; sb.classList.toggle('off', muted); sb.setAttribute('aria-pressed', String(!muted));
-        sb.setAttribute('aria-label', muted ? 'Sound is off. Tap to turn on music and sounds' : 'Sound is on. Tap to turn it off'); sb.title = muted ? 'Turn sound on' : 'Turn sound off'; };
+      const playing = () => !muted && S.live && S.ctx.state === 'running';
+      const ui = () => {
+        if (!sb) return;
+        const on = playing();
+        sb.textContent = on ? '🔊' : '🔇';
+        sb.classList.toggle('off', !on);
+        sb.setAttribute('aria-pressed', String(on));
+        sb.title = on ? 'Turn sound off' : 'Turn sound on';
+        sb.setAttribute('aria-label', sb.title);
+      };
+      // Request media playback on supported iPhones. Release it when muted or hidden.
+      function playback(on) {
+        try {
+          const session = navigator.audioSession;
+          if (session) session.type = on ? 'playback' : 'auto';
+        } catch (_) { /* Optional browser feature. */ }
+      }
       const fadeTo = (v, len) => { const t = S.ctx.currentTime, p = S.master.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + len); };
       function sndStart() { // only ever called from a user gesture (or tab coming back)
         if (muted || !AC || document.hidden) return;
         if (S.dead) return;
-        if (!S.ctx) { try { S.ctx = new AC(); S.master = S.ctx.createGain(); S.master.gain.value = 0; S.master.connect(S.ctx.destination); S.eng = sndEngine(S.ctx, S.master, (Math.random() * 1e9) | 0); } catch (e) { S.dead = true; if (sb) sb.hidden = true; return; } }
+        playback(true);
+        if (!S.ctx) { try { S.ctx = new AC(); S.ctx.onstatechange = ui; S.master = S.ctx.createGain(); S.master.gain.value = 0; S.master.connect(S.ctx.destination); S.eng = sndEngine(S.ctx, S.master, (Math.random() * 1e9) | 0); } catch (e) { S.dead = true; playback(false); if (sb) sb.hidden = true; return; } }
         if (S.ctx.state !== 'running') q(S.ctx.resume());
         if (!S.live) { S.live = true; clearTimeout(S.st); fadeTo(VOL, 1.5); if (++S.starts === 1 && sb) sb.classList.add('pulse'); }
+        ui();
       }
       function setMuted(m) {
         muted = !!m; try { localStorage.setItem(SK, muted ? 'off' : 'on'); } catch (e) {} ui();
-        if (muted) { if (S.ctx && S.live) { S.live = false; fadeTo(0, 0.03); clearTimeout(S.st); S.st = setTimeout(() => { if (muted && S.ctx) q(S.ctx.suspend()); }, 90); } }
+        if (muted) { playback(false); if (S.ctx && S.live) { S.live = false; fadeTo(0, 0.03); clearTimeout(S.st); S.st = setTimeout(() => { if (muted && S.ctx) q(S.ctx.suspend()); }, 90); } }
         else sndStart();
       }
       const sfx = (name, o) => {
@@ -4778,10 +4795,10 @@
         sndStart();
       };
       ['pointerup', 'touchend', 'mousedown', 'click', 'keydown'].forEach(n => addEventListener(n, kick, { capture: true, passive: true }));
-      document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) q(S.ctx.suspend()); else if (!muted && S.live) { q(S.ctx.resume()); S.wake = true; } });
+      document.addEventListener('visibilitychange', () => { if (!S.ctx) return; if (document.hidden) { playback(false); q(S.ctx.suspend()); } else if (!muted && S.live) { playback(true); q(S.ctx.resume()); S.wake = true; } });
       addEventListener('pageshow', () => { if (S.ctx && !muted && S.live) S.wake = true; });
       if (sb) { sb.hidden = !AC; ui(); sb.addEventListener('animationend', () => sb.classList.remove('pulse'));
-        sb.addEventListener('click', () => { setMuted(!muted); sb.blur(); try { gtag('event', 'sound_toggle', { on: muted ? 0 : 1 }); } catch (e) {} }); }
+        sb.addEventListener('click', () => { setMuted(playing()); sb.blur(); try { gtag('event', 'sound_toggle', { on: muted ? 0 : 1 }); } catch (e) {} }); }
       // per frame: keep the music scheduled ~0.6 s ahead, follow the time of day, and turn what happens in the tour into sounds
       const O_SOFT = {}, O_HARD = { hard: 1 }, O_SOFT_RUN = { run: 1 }, O_HARD_RUN = { hard: 1, run: 1 };
       let sAcc = 0, sMode = 0, sStep = 0, sGap = 0, sWas = false, sBell = 1e9, sBellIn = -1, sAir = 0, sFl = null, sSc = 0, sDuck = false;
@@ -4793,7 +4810,7 @@
           if ((sMode -= dt) <= 0) { sMode = 0.3; const b = document.querySelector('[data-time].on'); S.mode = lightsG.visible ? 'night' : (b && b.dataset.time === 'evening' ? 'evening' : 'day'); }
           if ((sAcc -= dt) <= 0) { sAcc = 0.1; const now = S.ctx.currentTime; S.eng.tick(now, now + 0.6, S.mode); }
           if (bgOn !== sDuck) { sDuck = bgOn; const p = S.eng.music.gain, t = S.ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(bgOn ? 0.45 : 1, t, 0.4); }
-        } catch (e) { S.dead = true; S.live = false; q(S.ctx.close()); if (sb) sb.hidden = true; } // never let sound stop the tour
+        } catch (e) { S.dead = true; S.live = false; playback(false); q(S.ctx.close()); if (sb) sb.hidden = true; } // never let sound stop the tour
         else sBell = Math.min(sBell, 200);
         // footsteps: one per half swing of the legs (the same phase that moves the student's legs)
         const si = Math.floor(walk.phase / Math.PI);
