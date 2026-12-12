@@ -4760,12 +4760,31 @@
         sb.title = on ? 'Turn sound off' : 'Turn sound on';
         sb.setAttribute('aria-label', sb.title);
       };
-      // Request media playback on supported iPhones. Release it when muted or hidden.
+      // iOS can silence Web Audio even when the context is running. Start a
+      // silent media loop from the speaker tap so iOS uses media volume.
+      const appleTouch = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      let mediaLoop = null;
+      function iosPlayback(on) {
+        if (!appleTouch) return;
+        if (!on) { if (mediaLoop) mediaLoop.pause(); return; }
+        if (!mediaLoop) {
+          // One second of mono PCM silence, 8 kHz, 16 bit. No network request.
+          const header = atob('UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAA=');
+          const wav = new Uint8Array(44 + 16000);
+          for (let i = 0; i < header.length; i++) wav[i] = header.charCodeAt(i);
+          mediaLoop = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
+          mediaLoop.loop = true;
+          mediaLoop.setAttribute('playsinline', '');
+        }
+        if (mediaLoop.paused) q(mediaLoop.play());
+      }
       function playback(on) {
         try {
           const session = navigator.audioSession;
           if (session) session.type = on ? 'playback' : 'auto';
         } catch (_) { /* Optional browser feature. */ }
+        try { iosPlayback(on); } catch (_) { /* Keep normal Web Audio available. */ }
       }
       const fadeTo = (v, len) => { const t = S.ctx.currentTime, p = S.master.gain; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + len); };
       function sndStart() { // only ever called from a user gesture (or tab coming back)
@@ -4788,7 +4807,9 @@
       };
       NAV.sfx = sfx;
       const kick = e => {
-        if (muted || (S.live && S.ctx.state === 'running' && !S.wake)) return;
+        // Require an explicit speaker tap before playing over iPhone Silent Mode.
+        if (appleTouch && !S.live) return;
+        if (muted || (playing() && !S.wake && !(mediaLoop && mediaLoop.paused))) return;
         if (e.target && e.target.closest && e.target.closest('#sndBtn')) return;
         if (S.wake && S.ctx && !S.dead) { S.wake = false; S.stuck = 0; if (S.ctx.state === 'running') q(S.ctx.suspend()); q(S.ctx.resume()); }
         if (e.type === 'keydown' && (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Escape' || e.key === 'Tab' || e.key === 'Shift')) return;
