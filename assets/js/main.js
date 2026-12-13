@@ -878,6 +878,15 @@
   splitContacts(".js-email-link", cfg.email, (e) => `mailto:${e}`);
   splitContacts(".js-phone-link", cfg.phone, (n) => `tel:+91${n.replace(/\D/g, "").slice(-10)}`);
 
+  function displayPhone(value) {
+    const digits = value.replace(/\D/g, "");
+    const parts = /^(?:91)?([6-9]\d{4})(\d{5})$/.exec(digits);
+    return parts ? "+91 " + parts[1] + " " + parts[2] : value;
+  }
+  document.querySelectorAll("a.js-phone-link").forEach((a) => {
+    if (!a.children.length) a.textContent = displayPhone(a.textContent.trim());
+  });
+
   // Update copyright year automatically
   setText(".js-year", String(new Date().getFullYear()));
 
@@ -1300,13 +1309,15 @@
         fig.className = "gallery-photo";
         fig.innerHTML =
           `<button type="button" class="gallery-photo-btn" aria-label="${isHi() ? "फ़ोटो खोलें" : "Open photo"}: ${cap(item)}">` +
-          `<img src="${item.thumb}" alt="${cap(item)}" loading="lazy" decoding="async" />` +
+          `<img src="${item.grid}" alt="${cap(item)}" loading="lazy" decoding="async" />` +
           "</button>" +
           `<figcaption>${cap(item)}</figcaption>`;
         fig.querySelector("button").addEventListener("click", () => openLightbox(idx));
         // If a thumbnail fails to load, mark the card but keep layout stable.
         fig.querySelector("img").addEventListener("error", () => {
-          fig.classList.add("missing");
+          const img = fig.querySelector("img");
+          if (img.getAttribute("src") === item.grid) img.src = item.thumb;
+          else fig.classList.add("missing");
         });
         grid.appendChild(fig);
       });
@@ -1333,6 +1344,7 @@
             category: cat,
             slug: entry.slug,
             alt: entry.alt || "",
+            grid: `${basePath}/${cat}/${entry.slug}-grid.webp`,
             thumb: `${basePath}/${cat}/${entry.slug}-thumb.jpg`,
             full: `${basePath}/${cat}/${entry.slug}.jpg`
           }));
@@ -1563,8 +1575,11 @@ if (newsList) {
     const header = document.querySelector(".site-header");
     if (!header) return;
 
-    const phoneRaw = (cfg.phone || "").split(",")[0].replace(/\D/g, "");
-    const phoneDisplay = (cfg.phone || "").split(",")[0].trim();
+    const listedNumber = (cfg.phone || "").split(",")[0].trim();
+    const digits = listedNumber.replace(/\D/g, "");
+    const indian = /^(?:91)?([6-9]\d{4})(\d{5})$/.exec(digits);
+    const phoneRaw = indian ? "+91" + indian[1] + indian[2] : listedNumber.replace(/[^+0-9]/g, "");
+    const phoneDisplay = displayPhone(listedNumber);
     const email = cfg.email || "";
     const fb = cfg.facebookUrl || "";
     const ig = cfg.instagramUrl || "";

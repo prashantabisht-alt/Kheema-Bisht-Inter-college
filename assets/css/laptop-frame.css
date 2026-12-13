@@ -88,3 +88,27 @@
 @media screen and (max-width:360px){
  .home .hero .hero-sky.hero-con-sky{width:16%!important;right:1%!important;height:79px!important}
 }
+/* December mobile QA */
+@media(orientation:landscape) and (max-height:480px) and (min-width:550px){
+ .home .top-utility-bar{display:none}
+ .home .site-header .header-inner{min-height:50px}
+ .home .site-header .brand-mark{width:38px;height:38px}
+ .home .hero.hero-with-bg{height:calc(100svh - 100px);min-height:255px;display:grid;grid-template-columns:43% 57%;align-items:center;background:#101c39}
+ .home .hero .hero-media{position:absolute;inset:0 0 0 43%;height:100%;width:57%;overflow:hidden}
+ .home .hero .hero-frame{position:absolute;inset:0;translate:none;width:100%;height:100%;aspect-ratio:auto}
+ .home .hero .hero-frame img{object-fit:cover;object-position:50% 55%;filter:none}
+ .home .hero .hero-grid{display:block;position:relative;inset:auto;grid-column:1;width:100%;height:auto;min-height:0;margin:0;padding:8px 10px;box-sizing:border-box;background:none}
+ .home .hero .hero-copy,.home .hero .school-intro,.home .hero .hero-row{position:static;transform:none;translate:none;width:100%;margin:0;padding:0}
+ .home .hero .hero-row{margin-top:10px}
+ .home .hero .school-intro .badge{position:static;min-height:38px;font-size:13px;margin:0 0 5px;padding:4px 12px}
+ .home .hero .school-intro .h1-name{font-size:clamp(23px,3.1vw,31px);line-height:1.09}
+ .home .hero .school-intro .h1-lead,.home .hero .school-intro .hero-tagline{font-size:14px;line-height:1.15;margin:3px 0;white-space:normal}
+ .home .hero .hero-tagline::before,.home .hero .hero-tagline::after{display:none}
+ .home .hero .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .home .hero .hero-actions .launch{padding:3px;font-size:13px;line-height:1.15;min-height:44px;gap:4px}
+ .home .hero .hero-media::after,.home .hero .hero-grade{display:none}
+}
+
+/* Soft ridge highlight, while leaving the photograph and window light unchanged. */
+.home .hero-frame .ridge-glow{stroke:rgba(255,205,89,.08);stroke-width:3}
+.home .hero-frame .ridge-line{stroke:rgba(255,216,139,.42);stroke-width:1}

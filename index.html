@@ -24,9 +24,11 @@
   <meta name="author" content="Kheema Bisht Inter College" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kheemabishtintercollege.in/" />
+  <link rel="preload" as="image" type="image/avif" media="(min-width:960px)" href="assets/images/hero/campus-desktop-1456.avif" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/avif" media="(max-width:959px)" imagesrcset="assets/images/hero/campus-phone-768.avif 768w, assets/images/hero/campus-phone-1120.avif 1120w, assets/images/hero/campus-phone-1456.avif 1456w" imagesizes="100vw" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
   <link rel="stylesheet" href="assets/css/theme-c.css?v=20261206a" />
   <link rel="stylesheet" href="assets/js/fx/transitions.css?v=20261206a" />
   <link rel="stylesheet" href="assets/css/theme-c-fx.css?v=20261206a" />
@@ -36,8 +38,6 @@
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
-  <link rel="preload" as="image" type="image/png" media="(min-width:960px)" href="assets/images/hero/campus-approved.png" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" media="(max-width:959px)" imagesrcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" imagesizes="(max-width: 959px) 140vw, 100vw" fetchpriority="high" />
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
   <script>
@@ -104,8 +104,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>(function (d) { d.classList.add('c-wait', 'c-js'); setTimeout(function () { d.classList.remove('c-wait'); if (!d.classList.contains('c-live')) d.classList.remove('c-js'); }, 6000); })(document.documentElement);</script>
-<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css">
-<link rel="stylesheet" href="/assets/css/laptop-frame.css">
+<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css?v=49c33f15bc5a">
+<link rel="stylesheet" href="/assets/css/laptop-frame.css?v=e36d8fd89754">
 </head>
 <body class="dir-c home">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -148,9 +148,10 @@
       <div class="hero-media" id="kb-hero" data-fx-vt="hero" aria-hidden="true">
         <div class="hero-frame">
           <picture class="hero-photo">
-            <source media="(min-width:960px)" type="image/png" srcset="assets/images/hero/campus-approved.png" />
-            <source type="image/webp" srcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" sizes="(max-width: 959px) 140vw, 100vw" />
-            <img src="assets/images/hero/campus-lettering-1456.webp" srcset="assets/images/hero/campus-lettering-1456.webp 1456w, assets/images/hero/campus-lettering-3840.webp 3840w" sizes="(max-width: 959px) 140vw, 100vw" alt="" width="1456" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
+            <source media="(min-width:960px)" type="image/avif" srcset="assets/images/hero/campus-desktop-1456.avif" />
+            <source media="(min-width:960px)" type="image/webp" srcset="assets/images/hero/campus-desktop-1024.webp 1024w, assets/images/hero/campus-desktop-1456.webp 1456w" sizes="100vw" />
+            <source type="image/avif" srcset="assets/images/hero/campus-phone-768.avif 768w, assets/images/hero/campus-phone-1120.avif 1120w, assets/images/hero/campus-phone-1456.avif 1456w" sizes="100vw" />
+            <img src="assets/images/hero/campus-phone-1120.webp" srcset="assets/images/hero/campus-phone-768.webp 768w, assets/images/hero/campus-phone-1120.webp 1120w, assets/images/hero/campus-phone-1456.webp 1456w" sizes="100vw" alt="" width="1456" height="1080" loading="eager" fetchpriority="high" decoding="async" onload="document.documentElement.classList.remove('c-wait')" onerror="document.documentElement.classList.remove('c-wait')" />
           </picture>
           <span class="hero-dim"></span>
           <span class="hero-grade"></span>
@@ -737,7 +738,7 @@
   <script src="assets/js/site-config.js?v=20261206a" defer></script>
   <script src="assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="assets/js/i18n/home.js?v=20261206a" defer></script>
-  <script src="assets/js/main.js?v=20261213" defer></script>
+  <script src="assets/js/main.js?v=f43b68cbb431" defer></script>
   <script src="assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="assets/js/dusk/home.js?v=20261206a" defer></script>
@@ -841,6 +842,6 @@
   </script>
 <script src="assets/js/fx/home-galaxy.js" defer></script>
 <script src="assets/js/fx/home-constellation.js" defer></script>
-<script src="/assets/web-finish.js" defer></script><script defer src="/assets/family.js"></script>
+<script src="/assets/web-finish.js" defer></script><script defer src="/assets/family.js?v=9f007714cd1a"></script>
 </body>
 </html>

@@ -3,85 +3,91 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kheemabishtintercollege.in/</loc>
-    <lastmod>2026-04-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/about.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/about</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/academics.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/academics</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/admissions.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/admissions</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/facilities.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/facilities</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/campus-3d.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/campus-3d</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/staff.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/staff</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/results.html</loc>
-    <lastmod>2026-04-11</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/results</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/gallery.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/gallery</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/news.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/news</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/contact.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/contact</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/fees.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/fees</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/faq.html</loc>
-    <lastmod>2026-04-09</lastmod>
+    <loc>https://kheemabishtintercollege.in/pages/faq</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kheemabishtintercollege.in/pages/careers.html</loc>
+    <loc>https://kheemabishtintercollege.in/pages/careers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kheemabishtintercollege.in/pages/results-2026</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

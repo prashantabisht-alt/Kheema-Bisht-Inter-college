@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://kheemabishtintercollege.in/pages/gallery" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://kheemabishtintercollege.in/assets/images/share/kbic-share-2026.jpg" />
-  <link rel="canonical" href="https://kheemabishtintercollege.in/pages/gallery.html" />
+  <link rel="canonical" href="https://kheemabishtintercollege.in/pages/gallery" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
@@ -41,7 +41,7 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
-<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css">
+<link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css?v=49c33f15bc5a">
 </head>
 <body class="dir-c inner pg-gallery">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -365,7 +365,7 @@
   <script src="../assets/js/site-config.js?v=20261206a" defer></script>
   <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="../assets/js/i18n/gallery.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=20261213" defer></script>
+  <script src="../assets/js/main.js?v=f43b68cbb431" defer></script>
   <script src="../assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
   <script src="../assets/js/dusk/g2.js?v=20261206a" defer></script>
@@ -409,9 +409,6 @@
         if (vBtn) vBtn.click();
       }
 
-      /* Photo quality: main.js shows the small thumbnails; where a tile is
-         drawn larger than the thumbnail can fill (the lead tile, sharp screens),
-         the browser takes the original photo instead */
       var root = document.getElementById('gallery-root');
       if (!root || !('MutationObserver' in window)) return;
 
@@ -444,24 +441,12 @@
           }
         });
       }
-      var sharpen = function () {
-        var imgs = root.querySelectorAll('.gallery-photo-btn img:not([srcset])');
-        for (var i = 0; i < imgs.length; i++) {
-          var img = imgs[i];
-          var src = img.getAttribute('src') || '';
-          if (!/-thumb\.jpg$/.test(src)) continue;
-          var w = Math.ceil(img.parentNode.getBoundingClientRect().width) || 300;
-          img.sizes = w + 'px';
-          img.srcset = src + ' 600w, ' + src.replace(/-thumb\.jpg$/, '.jpg') + ' 1600w';
-        }
-      };
-      new MutationObserver(sharpen).observe(root, { childList: true, subtree: true });
-      sharpen();
+
     });
   </script>
   <script src="../assets/js/fx/galaxy.js?v=20261206a" defer></script>
 <script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
 <script src="/assets/albums.js" defer></script>
-<script defer src="/assets/family.js"></script>
+<script defer src="/assets/family.js?v=9f007714cd1a"></script>
 </body>
 </html>

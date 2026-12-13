@@ -278,3 +278,66 @@ body.inner .page-band.has-photo h1{text-shadow:0 1px 12px #12204399}
  .site-header .site-nav .voice-menu::before{background-size:200% 200%}
  .news-feature .video-caption{padding-right:15px}
 }
+/* December mobile QA */
+.paper-list .paper-rows label{min-height:46px;box-sizing:border-box;align-items:center}
+.paper-list .paper-rows input{margin-top:0}
+.page-faq .faq-body a,.page-faq main a[href^="#"],.page-faq main .filter-summary button{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:959px){
+ .top-utility-bar .top-utility-item{min-height:44px}
+ .top-utility-bar .top-utility-item-email{min-width:44px;justify-content:center;margin-inline:0}
+ .home .hero .school-intro .badge{min-height:44px;box-sizing:border-box}
+}
+@media(max-width:359px){
+ .site-header .header-inner{gap:5px;width:calc(100% - 16px)}
+ .site-header .brand{gap:5px;min-width:0}
+ .site-header .brand-mark{width:34px;height:34px}
+ .site-header .brand-text strong{font-size:15px;line-height:1.1;text-wrap:balance}
+ .site-header .lang-toggle button{min-width:36px;min-height:44px;padding:3px}
+ .site-header .menu-toggle{width:44px;min-width:44px;padding-inline:0}
+}
+
+@media(max-width:360px){
+ .home .hero .hero-media{--photo-height:346px;--kb-photo-gap:62px}
+}
+
+@media(max-width:389px){
+ .top-utility-bar .top-utility-contact{gap:0;white-space:nowrap}
+ .top-utility-bar .top-utility-inner{gap:0;width:calc(100% - 12px)}
+ .top-utility-contact .top-utility-item{font-size:12px;padding-inline:2px;margin:0;gap:3px}
+ .top-utility-contact .top-utility-item:first-child svg{display:none}
+ .top-utility-bar .top-utility-social{gap:3px}
+}
+/* Keep all contact targets separate even when the browser enlarges text. */
+.site-footer a:is(.js-phone-link,.js-email-link),main a:is(.js-phone-link,.js-email-link){
+ display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;
+}
+@media(max-width:959px){
+ :root{--utility-h:44px}
+ .top-utility-bar .container.top-utility-inner{height:auto;min-height:44px;flex-wrap:wrap;row-gap:0}
+ .top-utility-bar .top-utility-contact,.top-utility-bar .top-utility-social{flex:none;margin:0}
+ .top-utility-bar .top-utility-social{gap:0}
+ .top-utility-bar .top-utility-contact .top-utility-item{box-sizing:border-box;padding-inline:0;margin:0}
+ .top-utility-bar .top-social-link{width:44px;height:44px}
+ .site-header .brand-text,.hero .container,.home .hero .school-intro,.home .hero-media,.home .hero-frame{min-width:0}
+ main :is(h1,h2,h3,p,.btn,.badge,.info-label,.section-header-center){overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+ .home .hero,.home .voices-head,.home .ticker{overflow-x:clip}
+}
+@media(max-width:389px){
+ .top-utility-bar .container.top-utility-inner{width:calc(100% - 8px);padding:0;column-gap:0}
+ .top-utility-bar .top-utility-contact{gap:0}
+ .top-utility-bar .top-utility-contact .top-utility-item:first-child{font-size:12px}
+ .top-utility-bar .top-utility-contact .top-utility-item:first-child svg{display:none}
+}
+@media(max-width:1024px){.kb-news-glow{left:0;width:100%;max-width:100%}}
+@media(max-width:959px){
+ .top-utility-bar .container.top-utility-inner>div{min-height:44px;box-sizing:border-box}
+ .top-utility-bar .top-utility-social a.top-social-link{margin-block:0}
+ .home .fame .fame-inner,.home .fame-facts,.home .fame-facts .fact{min-width:0;max-width:100%;box-sizing:border-box}
+ .home .fame .fame-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
+ .home .fame-facts .fact :is(strong,span){min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
+
+@media(max-width:767px){
+ .top-utility-bar .top-utility-contact .top-utility-item-email{width:44px}
+ .page-faq .faq-body a{min-width:44px;justify-content:center}
+}

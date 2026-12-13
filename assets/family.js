@@ -213,7 +213,7 @@
   // Let the fixed contact controls yield when a field, table or action is underneath.
   const fixed=all('.back-to-top,.whatsapp-float');
   if(fixed.length && 'IntersectionObserver' in window){
-    const sensitive=all('main form,main .adm-steps,main .fee-way-action,main .family-actions,.paper-list,main .visit-links,.reach-wa,.rs-ledger,.merit-tools,.question-search,main .faq-list,main .letter-links,main #news-list,main #gallery-root,main .gal-videos .video-gallery-grid,main .gallery-load-more,main .table-wrap,main .button-row:not(.hero-actions)');
+    const sensitive=all('.nursery-slider,main form,main .adm-steps,main .fee-way-action,main .family-actions,.paper-list,main .visit-links,.reach-wa,.rs-ledger,.merit-tools,.question-search,main .faq-list,main .letter-links,main #news-list,main #gallery-root,main .gal-videos .video-gallery-grid,main .gallery-load-more,main .table-wrap,main .button-row:not(.hero-actions)');
     let observer,updateID;
     const reset=()=>{
       observer?.disconnect();

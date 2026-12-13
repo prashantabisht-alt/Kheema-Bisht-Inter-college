@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin-news
-Disallow: /pages/admin-news.html
+Disallow: /pages/admin-news
 
 # Block AI training crawlers if you prefer (uncomment to enable)
 # User-agent: GPTBot
