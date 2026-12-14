@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/theme-c-fx.css?v=20261206a" />
   <link rel="stylesheet" href="assets/css/theme-c-home-fx.css?v=20261206a" />
   <link rel="stylesheet" href="assets/css/theme-c-owner.css?v=20261206a" />
-  <script src="assets/js/fx/transitions.js?v=20261206a"></script>
+  <script defer fetchpriority="low" src="assets/js/fx/transitions.js?v=20261206a"></script>
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/images/brand/logo-192.png" type="image/png" sizes="192x192" />
@@ -105,7 +105,7 @@
   <meta name="theme-color" content="#262B52" />
   <script>(function (d) { d.classList.add('c-wait', 'c-js'); setTimeout(function () { d.classList.remove('c-wait'); if (!d.classList.contains('c-live')) d.classList.remove('c-js'); }, 6000); })(document.documentElement);</script>
 <link rel="stylesheet" href="/assets/voice-links.css"><link rel="stylesheet" href="/assets/family.css?v=49c33f15bc5a">
-<link rel="stylesheet" href="/assets/css/laptop-frame.css?v=e36d8fd89754">
+<link rel="stylesheet" href="/assets/css/laptop-frame.css?v=0fba355b773a">
 </head>
 <body class="dir-c home">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -736,12 +736,12 @@
   </footer>
 
   <script src="assets/js/site-config.js?v=20261206a" defer></script>
-  <script src="assets/js/fx/magnetic.js?v=20261206a" defer></script>
+  <script fetchpriority="low" src="assets/js/fx/magnetic.js?v=20261206a" defer></script>
   <script src="assets/js/i18n/home.js?v=20261206a" defer></script>
   <script src="assets/js/main.js?v=f43b68cbb431" defer></script>
   <script src="assets/js/theme-c.js?v=20261206a" defer></script>
   <script src="assets/js/dusk/core.js?v=20261206a" defer></script>
-  <script src="assets/js/dusk/home.js?v=20261206a" defer></script>
+  <script fetchpriority="low" src="assets/js/dusk/home.js?v=20261206a" defer></script>
   <script>
     /* Nursery Slideshow */
     document.addEventListener('DOMContentLoaded', function () {
@@ -840,8 +840,8 @@
     overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
   })();
   </script>
-<script src="assets/js/fx/home-galaxy.js" defer></script>
-<script src="assets/js/fx/home-constellation.js" defer></script>
+<script fetchpriority="low" src="assets/js/fx/home-galaxy.js?v=0a47fedcc87b" defer></script>
+<script fetchpriority="low" src="assets/js/fx/home-constellation.js?v=a0aaceaa4e49" defer></script>
 <script src="/assets/web-finish.js" defer></script><script defer src="/assets/family.js?v=9f007714cd1a"></script>
 </body>
 </html>

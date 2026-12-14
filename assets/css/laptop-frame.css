@@ -49,7 +49,7 @@
  .home .hero .hero-frame .hero-photo img{object-fit:contain;filter:none}
  .home .hero .hero-frame .hero-grade{background:none}
  .home .hero .hero-media::after{
-   height:calc(var(--sky) + 70px);
+   height:calc(100% - 40.8cqw - 18px);
    background:linear-gradient(#0a1739f5,#0b2046c9 42%,#0a183987 68%,transparent);
  }
  .home .hero .hero-actions .launch{background-color:#081936b5}
@@ -112,3 +112,13 @@
 /* Soft ridge highlight, while leaving the photograph and window light unchanged. */
 .home .hero-frame .ridge-glow{stroke:rgba(255,205,89,.08);stroke-width:3}
 .home .hero-frame .ridge-line{stroke:rgba(255,216,139,.42);stroke-width:1}
+
+/* Move the desktop links over the court without changing the photo crop. */
+@media screen and (min-width:960px){
+ .home .hero .hero-row{position:relative;top:8.5cqw}
+ .home .hero .hero-actions .launch{background-color:#081936de}
+}
+
+/* Let the campus photo finish before fetching the next section's backdrop. */
+.c-wait .home .home-letter::before{background-image:none}
+.home .hero .hero-dim{animation-duration:.55s}

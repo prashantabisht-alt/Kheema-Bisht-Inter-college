@@ -420,7 +420,7 @@
       if (!w2 || !h2) return;
       var i, n;
       if (W) for (i = 0; i < stars.length; i++) stars[i].x *= w2 / W;
-      W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, el.matches(".home .hero-sky") && w.innerWidth >= 960 ? 1.5 : 2); mob = W < 600 ? (phoneHdr ? 1.5 : 0.6) : 1; if (phoneHdr) { opt.calmLevel = Math.max(opt.calmLevel, 0.65); opt.quietLevel = Math.max(opt.quietLevel, 0.8); }  /* phones (owner, 3 Dec): a richer header sky */
+      W = w2; H = h2; dpr = Math.min(Math.sqrt(1600000 / (W * H)), w.devicePixelRatio || 1, el.matches(".home .hero-sky") && w.innerWidth >= 960 ? 1.5 : 2); mob = W < 600 ? (phoneHdr ? 1.5 : 0.6) : 1; if (phoneHdr) { opt.calmLevel = Math.max(opt.calmLevel, 0.65); opt.quietLevel = Math.max(opt.quietLevel, 0.8); }  /* phones (owner, 3 Dec): a richer header sky */
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       // a new width, or a taller band, needs a new sky; a shorter band only crops the one we have
       if (!back || Math.abs(W - Wb) > 0.5 || H > Ht || Math.abs(H - Hb) > 14) build(); else measure();
@@ -547,8 +547,10 @@
     }
 
     function tick(now) {
+      // Decorative backgrounds need only 30 updates per second.
+      if (now - last < 32) { raf = seen && !still && !d.hidden ? requestAnimationFrame(tick) : 0; return; }
       // Keep raf set while next() or shoot() can re-enter play().
-      var dt = Math.max(0, Math.min((now - last) / 1000, 0.034)); last = now;
+      var dt = Math.max(0, Math.min((now - last) / 1000, 0.066)); last = now;
       if(isPhone && seen && !d.hidden)drift(now);
       if (sh && t >= nextShot) { shoot(); nextShot = t + sh[0] + rnd() * (sh[1] - sh[0]); }
       if ((look += dt) > 1.2) { look = 0; measure(); } // the name changes width with the language
@@ -600,15 +602,18 @@
     }
     function onMq() { init(el, o); }
 
-    var ro = new ResizeObserver(function (es) { var c = es[es.length - 1].contentRect; size(c.width, c.height); }),
-      io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }),
+    var ro = new ResizeObserver(function (es) { var c = es[es.length - 1].contentRect; if (W !== c.width || H !== c.height) size(c.width, c.height); else play(); }),
+      io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting;
+        if (seen) ro.observe(cv);
+        else ro.unobserve(cv); }),
       evs = still ? [] : [[w, 'pointermove', onMove], [w, 'pointerdown', onDown], [w, 'blur', onOut], [d.documentElement, 'pointerleave', onOut],
         [w, 'touchstart', onTouch], [w, 'touchmove', onTouch], [w, 'touchend', onTouch], [w, 'touchcancel', onTouch], [d, 'visibilitychange', play]];
     if(isPhone)evs.push([w,'scroll',onScroll]);
     evs.forEach(function (v) { v[0].addEventListener(v[1], v[2], PASSIVE); });
 
     if (mq.addEventListener) mq.addEventListener('change', onMq);
-    ro.observe(cv); io.observe(cv);
+    // Let the intersection observer start sizing only visible skies.
+    io.observe(cv);
     // a still frame is measured once: do it again when the fonts and the page have settled
     function settle() { if (still && W && raf !== -1) { measure(); draw(0); } }
     if (still) { w.addEventListener('load', settle, { once: true }); if (d.fonts && d.fonts.ready) d.fonts.ready.then(settle); }

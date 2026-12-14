@@ -99,7 +99,7 @@
       if (!w2 || !h2) return;
       var i, n;
       if (W) for (i = 0; i < stars.length; i++) { stars[i].hx *= w2 / W; stars[i].hy *= h2 / H; }
-      W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, 2);
+      W = w2; H = h2; dpr = Math.min(Math.sqrt(1600000 / (W * H)), w.devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       n = Math.max(6, Math.round(Math.min(W < 600 ? 80 : W < 1100 ? 150 : 240, W * H * (b1 - b0) / 3000 * opt.density)));
       while (stars.length < n) stars.push(star());
@@ -188,8 +188,10 @@
     }
 
     function tick(now) {
+      // Decorative backgrounds need only 30 updates per second.
+      if (now - last < 32) { raf = seen && !still && !d.hidden ? requestAnimationFrame(tick) : 0; return; }
       raf = 0;
-      draw(Math.max(0, Math.min((now - last) / 1000, 0.034))); last = now;
+      draw(Math.max(0, Math.min((now - last) / 1000, 0.066))); last = now;
       play();
     }
     function play() { if (!raf && !still && seen && !d.hidden && W) raf = requestAnimationFrame(tick); }

@@ -303,7 +303,7 @@
     function size(w2, h2) {
       if (!w2 || !h2) return;
       var fresh = !W || Math.abs(w2 - W) > 0.5 || Math.abs(h2 - H) > 0.5;
-      W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, 2);
+      W = w2; H = h2; dpr = Math.min(Math.sqrt(1600000 / (W * H)), w.devicePixelRatio || 1, 2);
       y0 = b0 * H; y1 = b1 * H; yb = y1 - 0.2 * (y1 - y0);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       if (fresh) { if (hero) cons = []; makeSky(); cons = cons.filter(function (c) { return c.pts.every(function (p) { return p.x < W && p.y < yb; }); }); }
@@ -422,8 +422,10 @@
     }
 
     function tick(now) {
+      // Decorative backgrounds need only 30 updates per second.
+      if (now - last < 32) { raf = seen && !still && !d.hidden ? requestAnimationFrame(tick) : 0; return; }
       // Keep raf set while next() or shoot() can re-enter play().
-      var dt = Math.max(0, Math.min((now - last) / 1000, 0.034)), n = 0, i; last = now;
+      var dt = Math.max(0, Math.min((now - last) / 1000, 0.066)), n = 0, i; last = now;
       for (i = 0; i < cons.length; i++) if (hero || (!cons[i].out && !cons[i].click)) n++;
       if (n < maxCount() && (t >= nextAt || !n)) next();
       if ((look += dt) > 1.5) { look = 0; measure(); }
@@ -450,14 +452,17 @@
     }
     function onMq() { init(el, o); }
 
-    var ro = new ResizeObserver(function (es) { var c = es[es.length - 1].contentRect; size(c.width, c.height); }),
-      io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }),
+    var ro = new ResizeObserver(function (es) { var c = es[es.length - 1].contentRect; if (W !== c.width || H !== c.height) size(c.width, c.height); else play(); }),
+      io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting;
+        if (seen) ro.observe(cv);
+        else ro.unobserve(cv); }),
       evs = still ? [] : [[w, 'pointermove', onMove], [w, 'pointerdown', onDown], [w, 'blur', onOut], [d.documentElement, 'pointerleave', onOut],
         [w, 'touchstart', onTouch], [w, 'touchmove', onTouch], [w, 'touchend', onTouch], [w, 'touchcancel', onTouch], [d, 'visibilitychange', play]];
     evs.forEach(function (v) { v[0].addEventListener(v[1], v[2], PASSIVE); });
 
     if (mq.addEventListener) mq.addEventListener('change', onMq);
-    ro.observe(cv); io.observe(cv);
+    // Let the intersection observer start sizing only visible skies.
+    io.observe(cv);
     // the still constellation is placed once: place it again when the fonts and the page have settled
     function settle() { if (still && W && raf !== -1) size(W, H); }
     if (still) { w.addEventListener('load', settle, { once: true }); if (d.fonts && d.fonts.ready) d.fonts.ready.then(settle); }
