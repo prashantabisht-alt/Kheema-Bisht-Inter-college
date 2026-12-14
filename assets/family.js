@@ -5,6 +5,14 @@
   const lang=()=>d.documentElement.lang==='hi'?'hi':'en';
   const tr=(en,hi)=>lang()==='hi'?hi:en;
   const languageUpdates=[];
+  const voiceLinks=all('a[data-voice-box]');
+  if(voiceLinks.length){
+    const voiceURL=voiceLinks[0].href;
+    languageUpdates.push(()=>{
+      const href=voiceURL+(lang()==='hi'?'?lang=hi':'');
+      voiceLinks.forEach(link=>{if(link.href!==href)link.href=href});
+    });
+  }
   function translate(){
     all('[data-family-hi]').forEach(el=>{
       if(!el.dataset.familyEn)el.dataset.familyEn=el.textContent;

@@ -9,7 +9,18 @@
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#254477,#0c1933);color:white;font:1.1rem/1.6 system-ui;text-align:center}
 main{padding:1.5rem}h1{font:3rem Georgia,serif}a{display:inline-block;color:#ffdb8d;padding:.75rem;text-underline-offset:.3em}
 </style>
-<script defer src="/pages/voice.js?v=live1"></script>
+<script>
+// Forward only the language preference and the reply view.
+(() => {
+  const target = new URL('https://kbic-voice.prashantabisht.workers.dev/');
+  try {
+    if (new URLSearchParams(location.search).get('lang') === 'hi' || localStorage.getItem('site-lang') === 'hi') target.searchParams.set('lang', 'hi');
+  } catch {}
+  if (location.hash === '#reply') target.hash = 'reply';
+  location.replace(target.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://kbic-voice.prashantabisht.workers.dev/"></noscript>
 </head>
 <body><main>
 <h1>Voice Box</h1>
