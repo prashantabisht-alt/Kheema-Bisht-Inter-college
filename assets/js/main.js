@@ -708,7 +708,7 @@
       "fees.html": dict.fees
     };
 
-    document.querySelectorAll(".site-nav a").forEach((link) => {
+    document.querySelectorAll(".site-nav a:not([data-voice-box])").forEach((link) => {
       const href = (link.getAttribute("href") || "").split("/").pop().split(/[?#]/)[0];
       const key = navMap[href] ? href : `${href}.html`;
       if (navMap[key]) link.textContent = navMap[key];

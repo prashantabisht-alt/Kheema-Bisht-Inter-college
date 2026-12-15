@@ -113,12 +113,41 @@
 .home .hero-frame .ridge-glow{stroke:rgba(255,205,89,.08);stroke-width:3}
 .home .hero-frame .ridge-line{stroke:rgba(255,216,139,.42);stroke-width:1}
 
-/* Move the desktop links over the court without changing the photo crop. */
-@media screen and (min-width:960px){
- .home .hero .hero-row{position:relative;top:8.5cqw}
- .home .hero .hero-actions .launch{background-color:#081936de}
+/* Carry one dusk colour through the photo, mobile links and Voice Box. */
+.home .hero,.home .home-letter{background-color:#121d40}
+.home .hero .edge-hero{display:none}
+/* Ease both photographs into the same solid navy at the join. */
+.home .hero .hero-media{
+  --fade-depth:clamp(142px,13vw,240px);
+  mask-image:linear-gradient(to top,transparent 0%,#0000000b 12%,#00000033 26%,#0008 45%,#000c 62%,#000000f2 82%,black 100%),
+             linear-gradient(black,black);
+  mask-size:100% var(--fade-depth),100% calc(100% - var(--fade-depth) + 1px);
+  mask-position:bottom,top;
+  mask-repeat:no-repeat;
+}
+.home .home-letter{border:0;margin-top:-1px;box-shadow:0 -3px #121d40}
+.home .home-letter::after{
+  content:"";position:absolute;inset:0 0 auto;height:8px;pointer-events:none;
+  background:linear-gradient(#121d40 35%,transparent);
+}
+.home .home-letter::before,.home .home-letter>i{
+  mask-image:linear-gradient(transparent,#0000000b 6%,#0003 14%,#0008 24%,#000d 34%,black 48%,black 68%,#000d 79%,#0004 92%,transparent);
+}
+@media(max-width:959px){
+ .home .hero .hero-grid{background:#121d40}
+ .home .hero .hero-media{--fade-depth:clamp(86px,19vw,128px)}
 }
 
 /* Let the campus photo finish before fetching the next section's backdrop. */
 .c-wait .home .home-letter::before{background-image:none}
 .home .hero .hero-dim{animation-duration:.55s}
+
+/* Fade only the sky behind Quick Information. Keep the text above it. */
+.home .home-letter + .dusk-band::after{
+  content:"";position:absolute;inset:-1px 0 auto;z-index:0;pointer-events:none;
+  height:clamp(145px,15vw,240px);
+  background:linear-gradient(#121d40 2%,#121d40f5 13%,#121d40bf 32%,#121d4066 58%,#121d4017 82%,transparent);
+}
+.home .home-letter + .dusk-band > [data-fx="starfield"]{
+  top:-64px;z-index:1;mask-image:linear-gradient(transparent,black 128px);
+}
