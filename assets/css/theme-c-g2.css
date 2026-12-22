@@ -526,6 +526,18 @@ body.inner main > .gal-photos.section { padding-top: 0; }
   .gal-photos .gallery-grid > .gallery-photo:first-child figcaption { font-family: var(--f-latin); font-style: italic; font-size: 1.15rem; color: var(--fg); }
 }
 
+/* the staff group photo is wide: its tile shows every person, whole, instead of cutting the sides */
+.gal-photos .gallery-photo-btn img[src*="/staff/staff-2026"] { object-fit: contain; }
+@media (min-width: 1100px) {
+  .gal-photos .gallery-grid > .gallery-photo:nth-child(2):has(img[src*="/staff/staff-2026"]) { grid-column: span 2; }
+  .gal-photos .gallery-grid > .gallery-photo:nth-child(2):has(img[src*="/staff/staff-2026"]) .gallery-photo-btn { aspect-ratio: 2000 / 1056; }
+}
+@media (max-width: 720px) {
+  .gal-photos .gallery-grid:has(img[src*="/staff/staff-2026"]) { grid-auto-flow: dense; }
+  .gal-photos .gallery-photo:has(img[src*="/staff/staff-2026"]) { grid-column: 1 / -1; }
+  .gal-photos .gallery-photo:has(img[src*="/staff/staff-2026"]) .gallery-photo-btn { aspect-ratio: 2000 / 1056; }
+}
+
 /* videos: the screening room */
 .gal-videos { padding-block: clamp(56px, 7vw, 96px) clamp(64px, 8vw, 112px); }
 .gal-videos-head { max-width: 760px; margin-bottom: clamp(12px, 2vw, 24px); }

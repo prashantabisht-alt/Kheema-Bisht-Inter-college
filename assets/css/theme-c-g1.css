@@ -266,19 +266,18 @@
   box-decoration-break: clone;
 }
 
-/* the photo wall: native shapes, staggered like a contact sheet */
+/* one photo of the whole staff at its own shape (nobody is cropped), then the four groups in a row */
 .staff-wall {
   counter-reset: staff;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(48px, 5vw, 72px) clamp(24px, 3vw, 44px);
-  align-items: center;
+  gap: clamp(40px, 4vw, 56px) clamp(24px, 3vw, 44px);
+  align-items: start;
 }
-.staff-card { counter-increment: staff; min-width: 0; margin: 0; }
-.staff-card--m1 { grid-column: 1 / span 5; }
-.staff-card--f1 { grid-column: 6 / span 7; }
-.staff-card--m2 { grid-column: 1 / span 7; }
-.staff-card--f2 { grid-column: 8 / span 5; }
+.staff-card { min-width: 0; margin: 0; }
+.staff-card--team { grid-column: 1 / -1; }
+.staff-card--team figcaption { padding-top: 24px; font-size: 1.05rem; line-height: 1.5; color: var(--fg-soft); }
+.staff-card--note { counter-increment: staff; grid-column: span 3; }
 .staff-photo {
   margin: 0;
   overflow: hidden;
@@ -287,10 +286,8 @@
   outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   outline-offset: 8px;
 }
-.staff-card--portrait .staff-photo { aspect-ratio: 3 / 4; }
-.staff-card--f1 .staff-photo { aspect-ratio: 1280 / 828; }
-.staff-card--m2 .staff-photo { aspect-ratio: 16 / 9; }
-.staff-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.staff-photo { aspect-ratio: 2000 / 1056; }
+.staff-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .staff-card-body { position: relative; padding: clamp(22px, 2.4vw, 32px) 0 0 clamp(52px, 5vw, 72px); max-width: calc(52 * 0.575em); }
 .staff-card-body::before {
   content: counter(staff, decimal-leading-zero);
@@ -303,6 +300,9 @@
   line-height: 1;
   color: var(--accent);
   font-variant-numeric: lining-nums;
+}
+@media (min-width: 1100px) {
+  .staff-card-body { padding: 74px 0 0; border-top: 1px solid var(--hair); }
 }
 .staff-card-body h3 { color: var(--fg-strong); margin-bottom: 8px; }
 .staff-card-body p { color: var(--fg-soft); line-height: 1.65; }
@@ -327,14 +327,13 @@
 .staff-reach a:hover { color: var(--bus); }
 
 @media (max-width: 899px) {
-  .staff-wall { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .staff-card--m1, .staff-card--f1, .staff-card--m2, .staff-card--f2 { grid-column: 1; margin-top: 0; }
-  .staff-card--portrait .staff-photo { aspect-ratio: 4 / 5; }
-  .staff-card--m1 .staff-photo img { object-position: 50% 88%; }
-  .staff-card--f2 .staff-photo img { object-position: 50% 85%; }
   .staff-commitment-inner { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 1099px) { .staff-card--note { grid-column: span 6; } }
 @media (max-width: 599px) {
+  .staff-wall { row-gap: 20px; }
+  .staff-card--note { grid-column: 1 / -1; }
+  .staff-card--team figcaption { padding-top: 16px; font-size: 1rem; }
   .staff-photo { outline-offset: 5px; }
   .staff-card-body { padding-left: 44px; }
   .staff-card-body::before { font-size: 1.4rem; }
@@ -735,7 +734,7 @@
 /* mission, vision, values: the round icon frames take the rim light */
 .mvv-icon { position: relative; }
 
-/* ---------- STAFF: four lit windows ---------- */
+/* ---------- STAFF: the lit photo frame ---------- */
 /* the light is in the frame, never over the faces: the engine's lit rim moves
    from the whole card to the photo frame. Resting (and no script) = lit. */
 .staff-card[data-kb-lit] { box-shadow: none; }
