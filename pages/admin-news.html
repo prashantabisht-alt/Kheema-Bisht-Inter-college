@@ -15,8 +15,8 @@
     gtag('js', new Date());
     if (/(^|\.)kheemabishtintercollege\.in$/.test(location.hostname)) gtag('config', 'G-P15P9298G0');
   </script>
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/brand/logo-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/logo-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/brand/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/brand/icon-512.png" />
   <meta name="theme-color" content="#061a32" />
 </head>
 <body>
@@ -46,8 +46,8 @@
     </div>
   </header>
 
-  <main>
-    <section class="page-title">
+  <main id="main-content">
+    <section id="main" class="page-title">
       <div class="container">
         <h1>News Manager</h1>
         <p>Edit JSON and export file. Replace `/assets/data/news.json` with exported content.</p>
@@ -56,7 +56,7 @@
 
     <section class="section">
       <div class="container card">
-        <textarea id="news-json" style="min-height:320px"></textarea>
+        <textarea id="news-json" aria-label="News JSON" style="min-height:320px"></textarea>
         <div class="button-row">
           <button id="validate-btn" class="btn btn-outline" type="button">Validate JSON</button>
           <button id="download-btn" class="btn btn-primary" type="button">Download news.json</button>
@@ -67,7 +67,7 @@
   </main>
 
   <script src="../assets/js/site-config.js" defer></script>
-  <script src="../assets/js/main.js?v=4f9943f1881e" defer></script>
+  <script src="../assets/js/main.js?v=8eb3f7710a5b" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const area = document.getElementById("news-json");

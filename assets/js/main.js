@@ -781,7 +781,48 @@
       const key = el.getAttribute("data-i18n-placeholder");
       if (key && dict[key]) el.setAttribute("placeholder", dict[key]);
     });
+    labelLanguage(lang);
   };
+
+  // Button names and photo descriptions are read out in the chosen language too.
+  const labelHi = {
+    "School contact": "विद्यालय से संपर्क", "Call school": "विद्यालय को फ़ोन करें", "Email school": "विद्यालय को ईमेल करें",
+    "Social media": "सोशल मीडिया", Facebook: "फ़ेसबुक", Instagram: "इंस्टाग्राम", YouTube: "यूट्यूब", WhatsApp: "व्हाट्सऐप",
+    "Toggle menu": "मेनू खोलें या बंद करें", Breadcrumb: "आप यहाँ हैं", "Back to top": "ऊपर जाएँ", Close: "बंद करें", Dismiss: "बंद करें",
+    "Chat on WhatsApp": "व्हाट्सऐप पर बात करें", "WhatsApp quick reply": "व्हाट्सऐप पर तुरंत संदेश",
+    "Install this site as an app": "इस वेबसाइट को ऐप की तरह जोड़ें",
+    "School announcements": "विद्यालय की सूचनाएं", "Quick Information": "त्वरित जानकारी", "Quick admission action": "प्रवेश के लिए",
+    "Previous slide": "पिछली फ़ोटो", "Next slide": "अगली फ़ोटो", Slide: "फ़ोटो",
+    "Previous testimonial": "पिछला अनुभव", "Next testimonial": "अगला अनुभव", "Show testimonial": "अनुभव देखें",
+    "Kheema Bisht Inter College Logo": "खीमा बिष्ट इंटर कॉलेज का प्रतीक चिह्न", "School Logo": "विद्यालय का प्रतीक चिह्न",
+    "Nursery classroom — colourful walls, small tables, teachers with young learners": "नर्सरी कक्षा — रंगीन दीवारें, छोटी मेज़ें, छोटे बच्चों के साथ शिक्षिकाएं",
+    "Nursery classroom from a different angle — kids working at tables": "नर्सरी कक्षा का दूसरा दृश्य — मेज़ों पर काम करते बच्चे",
+    "Nursery play area — slides, tunnels, and children at play": "नर्सरी का खेल क्षेत्र — झूले, सुरंगें और खेलते बच्चे",
+    "Wide view of 'Learn With Fun' play zone with slides and swings": "'Learn With Fun' खेल क्षेत्र का पूरा दृश्य — फिसलपट्टी और झूले",
+    "Children on slides and see-saws in the nursery play zone": "नर्सरी के खेल क्षेत्र में फिसलपट्टी और सी-सॉ पर बच्चे",
+    "Full play zone — trampoline, slides, and colourful murals": "पूरा खेल क्षेत्र — ट्रैम्पोलिन, फिसलपट्टी और रंगीन चित्र",
+    "Teachers and staff of Kheema Bisht Inter College in front of the Annual Sports Day banner": "वार्षिक खेल दिवस के बैनर के सामने खीमा बिष्ट इंटर कॉलेज के शिक्षक और कर्मचारी",
+    "Nursery classroom walkthrough": "नर्सरी कक्षा का वीडियो", "Republic Day 2026 celebration": "गणतंत्र दिवस 2026 समारोह",
+    "Republic Day 2026 celebration at Kheema Bisht Inter College": "खीमा बिष्ट इंटर कॉलेज में गणतंत्र दिवस 2026 समारोह",
+    "Holi celebration on campus": "विद्यालय में होली", "Annual cultural programme performance": "वार्षिक सांस्कृतिक कार्यक्रम",
+    "Class XII farewell 2025": "कक्षा 12 का विदाई समारोह 2025", "Annual sports day at KBIC": "KBIC का वार्षिक खेल दिवस",
+    "Junior kids sports day": "छोटे बच्चों का खेल दिवस", "Summer Activity 2026 highlights": "ग्रीष्मकालीन गतिविधि 2026 की झलकियां"
+  };
+  function labelLanguage(lang) {
+    document.querySelectorAll("[aria-label], img[alt]").forEach((el) => {
+      if (el.hasAttribute("data-kb-hi-label")) return; // core.js owns these
+      ["aria-label", "alt"].forEach((name) => {
+        const now = el.getAttribute(name), keep = `data-en-${name}`;
+        if (lang !== "hi") {
+          if (el.hasAttribute(keep)) { el.setAttribute(name, el.getAttribute(keep)); el.removeAttribute(keep); }
+          return;
+        }
+        const part = now && now.match(/^(.*?)( \d+)?$/);
+        const hi = now && (labelHi[now] || (part[2] && labelHi[part[1]] ? labelHi[part[1]] + part[2] : ""));
+        if (hi) { el.setAttribute(keep, now); el.setAttribute(name, hi); }
+      });
+    });
+  }
 
   const injectLanguageToggle = () => {
     const headerInner = document.querySelector(".header-inner");
@@ -847,6 +888,12 @@
   }
 
   if (cfg.tagline) setText(".js-tagline", cfg.tagline);
+  // The pages carry both numbers and both email addresses, so the links work before this script does.
+  // The second one is folded away here and written again below, so site-config.js stays the one place to change them.
+  document.querySelectorAll("a.js-phone-link + br + a.js-phone-link, a.js-email-link + br + a.js-email-link").forEach((second) => {
+    second.previousElementSibling.remove();
+    second.remove();
+  });
   if (cfg.email) {
     setText(".js-email", cfg.email);
     setHref(".js-email-link", `mailto:${cfg.email}`);
@@ -894,11 +941,14 @@
   if (orgSchema) {
     try {
       const parsed = JSON.parse(orgSchema.textContent || "{}");
-      if (cfg.schoolName) parsed.name = cfg.schoolName;
-      if (cfg.address) parsed.address = cfg.address;
-      if (cfg.email) parsed.email = cfg.email;
-      if (cfg.phone) parsed.telephone = cfg.phone;
-      orgSchema.textContent = JSON.stringify(parsed);
+      // Only the school's own record: the FAQ page starts with a question list. Keep a structured address.
+      if (/School|Organization/.test(parsed["@type"])) {
+        if (cfg.schoolName) parsed.name = cfg.schoolName;
+        if (cfg.address && typeof parsed.address !== "object") parsed.address = cfg.address;
+        if (cfg.email) parsed.email = cfg.email;
+        if (cfg.phone) parsed.telephone = cfg.phone;
+        orgSchema.textContent = JSON.stringify(parsed);
+      }
     } catch (error) {
       // Ignore invalid JSON-LD and keep page rendering stable.
     }
@@ -909,12 +959,11 @@
   (function injectHeadResources() {
     const head = document.head;
     if (!head) return;
-    const inPages = window.location.pathname.includes("/pages/");
-    const root = inPages ? "../" : "./";
+    const root = "/"; // the page-not-found page is shown at any address, so these are named from the top
 
     const ensureLink = (rel, href, attrs) => {
       const existing = Array.from(head.querySelectorAll(`link[rel="${rel}"]`));
-      if (existing.some((l) => l.getAttribute("href") === href)) return;
+      if (existing.some((l) => l.href === new URL(href, window.location.href).href)) return;
       const link = document.createElement("link");
       link.setAttribute("rel", rel);
       link.setAttribute("href", href);
@@ -926,8 +975,8 @@
 
     ensureLink("manifest", `${root}manifest.json`);
     ensureLink("icon", `${root}favicon.svg`, { type: "image/svg+xml" });
-    ensureLink("icon", `${root}assets/images/brand/logo-192.png`, { type: "image/png", sizes: "192x192" });
-    ensureLink("apple-touch-icon", `${root}assets/images/brand/logo-192.png`);
+    ensureLink("icon", `${root}assets/images/brand/icon-192.png`, { type: "image/png", sizes: "192x192" });
+    ensureLink("apple-touch-icon", `${root}assets/images/brand/apple-touch-icon.png`);
     ensureLink("mask-icon", `${root}favicon.svg`, { color: "#04558a" });
 
     if (!head.querySelector('meta[name="theme-color"]')) {
@@ -973,7 +1022,8 @@
     if (path === "/" || /\/index\.html?$/.test(path)) return;
     if (main.querySelector(".breadcrumbs")) return;
 
-    const fileName = path.split("/").pop().replace(".html", "") ||
+    // The not-found page is shown at whatever address was asked for.
+    const fileName = main.querySelector(".notfound") ? "404" : path.split("/").pop().replace(".html", "") ||
       path.replace(/\//g, "") ||
       "page";
 
@@ -988,6 +1038,7 @@
       contact: "Contact",
       fees: "Fees",
       faq: "FAQ",
+      "results-2026": "Results 2026",
       "admission-success": "Submitted",
       "admin-news": "Admin",
       404: "Not Found"
@@ -1000,7 +1051,7 @@
     if (labelsHi[fileName]) t.hi["bc_" + fileName] = labelsHi[fileName];
 
     const inPages = path.includes("/pages/");
-    const homeHref = inPages ? "../" : "./";
+    const homeHref = fileName === "404" ? "/" : inPages ? "../" : "./";
     const baseUrl = "https://kheemabishtintercollege.in";
 
     const nav = document.createElement("nav");
@@ -1015,6 +1066,7 @@
     main.insertBefore(nav, main.firstChild);
 
     // BreadcrumbList JSON-LD for SEO
+    if (fileName === "404") return;
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
     ld.textContent = JSON.stringify({
@@ -1031,7 +1083,7 @@
           "@type": "ListItem",
           position: 2,
           name: label,
-          item: `${baseUrl}/${fileName}`
+          item: `${baseUrl}/pages/${fileName}`
         }
       ]
     });
@@ -1197,7 +1249,8 @@
 
   if (looksReal(cfg.siteUrl)) {
     const cleanBase = cfg.siteUrl.replace(/\/+$/, "");
-    const fullUrl = `${cleanBase}${window.location.pathname}`;
+    // One address per page: /pages/about.html and /index.html also open, but the clean links are the real ones.
+    const fullUrl = `${cleanBase}${window.location.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "")}`;
     const canonical = document.querySelector("link[rel='canonical']");
     if (canonical) canonical.setAttribute("href", fullUrl);
 
@@ -1291,6 +1344,14 @@
         if (e.key === "Escape") closeLightbox();
         else if (e.key === "ArrowLeft") step(-1);
         else if (e.key === "ArrowRight") step(1);
+        else if (e.key === "Tab") {
+          // Tab stays on the viewer's own buttons while it covers the page.
+          const stops = [lbClose, lbPrev, lbNext].filter((x) => x && x.offsetWidth);
+          if (!stops.length) return;
+          e.preventDefault();
+          const at = stops.indexOf(document.activeElement);
+          stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+        }
       });
     }
 
@@ -1324,8 +1385,9 @@
       return grid;
     };
 
-    hiReady.then(() => fetch(manifestUrl))
-      .then((res) => {
+    // Both lists are asked for at once; the grid waits for the pair.
+    Promise.all([fetch(manifestUrl), hiReady])
+      .then(([res]) => {
         if (!res.ok) throw new Error("manifest load failed: " + res.status);
         return res.json();
       })
@@ -1635,7 +1697,7 @@ if (newsList) {
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    requestAnimationFrame(onScroll);
   })();
 
   // ---- Back-to-top button ----
@@ -1659,7 +1721,7 @@ if (newsList) {
       btn.classList.toggle("is-visible", window.scrollY > 500);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    requestAnimationFrame(onScroll);
   })();
 
   // ---- Scroll progress bar (thin gold line at top) ----
@@ -1821,8 +1883,8 @@ if (newsList) {
     nextBtn.addEventListener("click", () => { next(); restartAuto(); });
     dots.forEach((d, i) => d.addEventListener("click", () => { go(i); restartAuto(); }));
 
-    const startAuto = () => { autoTimer = setInterval(next, AUTO_MS); };
     const stopAuto = () => { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } };
+    const startAuto = () => { stopAuto(); autoTimer = setInterval(next, AUTO_MS); };
     const restartAuto = () => { stopAuto(); startAuto(); };
 
     carousel.addEventListener("mouseenter", stopAuto);
@@ -1874,7 +1936,7 @@ if (newsList) {
       b.setAttribute("role", "dialog");
       b.setAttribute("aria-label", "Install this site as an app");
       b.innerHTML = `
-        <img src="${window.location.pathname.includes("/pages/") ? "../" : ""}assets/images/brand/logo-192.png" alt="" />
+        <img src="/assets/images/brand/logo-192.png" alt="" />
         <div class="pwa-install-banner-text">
           <p class="pwa-install-banner-title">Install Kheema Bisht Inter College</p>
           <p class="pwa-install-banner-sub">Quick access from your home screen — works even offline.</p>
@@ -2030,4 +2092,7 @@ if (newsList) {
       if (e.key === "Escape" && popup.classList.contains("is-open")) togglePopup(false);
     });
   })();
+
+  // parts added above, by theme-c.js and by the page itself, after the first switch
+  document.addEventListener("DOMContentLoaded", () => labelLanguage(document.documentElement.lang === "hi" ? "hi" : "en"));
 })();

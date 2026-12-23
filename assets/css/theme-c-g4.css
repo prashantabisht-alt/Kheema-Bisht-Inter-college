@@ -857,7 +857,7 @@ body.inner .rs26-stats-sec { padding-block: clamp(36px, 4.4vw, 60px); }
   border-radius: 999px 999px var(--radius) var(--radius);
   isolation: isolate;
 }
-.kb-halo > .rs26-lead-photo { display: block; width: 100%; outline-color: transparent; }
+.kb-halo > .rs26-lead-photo , .kb-halo > :where(.kb-pic) > .rs26-lead-photo { display: block; width: 100%; outline-color: transparent; }
 .kb-halo::before, .kb-halo::after {
   content: "";
   position: absolute;
@@ -874,13 +874,13 @@ body.inner .rs26-stats-sec { padding-block: clamp(36px, 4.4vw, 60px); }
 .kb-halo::after { z-index: -1; inset: -13px; padding: 6px; filter: blur(9px); opacity: calc(0.55 * var(--lamp, 0.55)); }
 @media (prefers-reduced-motion: no-preference) {
   .kb-halo.is-turning::before, .kb-halo.is-turning::after { animation: rs26-halo 12s cubic-bezier(0.45, 0, 0.2, 1) 1; }
-  .kb-halo.can-burst > .rs26-lead-photo { cursor: pointer; }
+  .kb-halo.can-burst > .rs26-lead-photo , .kb-halo.can-burst > :where(.kb-pic) > .rs26-lead-photo { cursor: pointer; }
 }
 @keyframes rs26-halo { to { --rs-a: 360deg; } }
 /* the petals of the one celebration fall over the whole card (fame.js) */
 .rs26-lead { position: relative; }
 .rs26-petals { position: absolute; inset: -40px 0 0; pointer-events: none; }
-@media (max-width: 720px) { .kb-halo { width: min(78%, 240px); } .kb-halo > .rs26-lead-photo { width: 100%; } }
+@media (max-width: 720px) { .kb-halo { width: min(78%, 240px); } .kb-halo > .rs26-lead-photo , .kb-halo > :where(.kb-pic) > .rs26-lead-photo { width: 100%; } }
 
 @media print {
   .kb-halo::after, .rank-top10 .rs-portrait::after { display: none !important; }

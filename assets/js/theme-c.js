@@ -359,6 +359,43 @@
     D.head.appendChild(spec);
   }
 
+  /* ---- the 3D tour is made ready when a visitor shows interest in its link ----
+     The page comes first. The scripts it names in its own head follow on a fast line only, so no file name is
+     written here (the tour's names change with every release). A link that is only in view does not spend
+     mobile data on them. Save-Data gets nothing. */
+  var tours = D.querySelectorAll('a[href$="campus-3d"]');
+  if (tours.length && !conn.saveData && W.fetch && W.DOMParser) {
+    var tourPage = null, tourFiles = false;
+    var lineFast = conn.effectiveType === '4g' && conn.downlink >= 5;
+    var lineFair = conn.effectiveType ? conn.effectiveType === '4g' && conn.downlink >= 2.5 : W.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var ahead = function (url) { return W.fetch(url, { priority: 'low', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }); };
+    var tourReady = function (url, files) {
+      if (!tourPage) tourPage = ahead(url).catch(function () { tourPage = null; return ''; });
+      if (!files || tourFiles) return;
+      tourFiles = true;
+      tourPage.then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html'), had = {};
+        [].forEach.call(doc.querySelectorAll('link[rel="preload"], link[rel="modulepreload"], script[src]'), function (el) {
+          var file = new URL(el.getAttribute('href') || el.getAttribute('src') || '', url), media = el.getAttribute('media');
+          if (file.origin !== W.location.origin || had[file.href] || (media && !W.matchMedia(media).matches)) return;
+          had[file.href] = 1;
+          ahead(file.href).catch(function () {});
+        });
+      });
+    };
+    [].forEach.call(tours, function (a) {
+      ['pointerenter', 'touchstart', 'focus'].forEach(function (n) { a.addEventListener(n, function () { tourReady(a.href, lineFair); }, PASSIVE); });
+    });
+    if (lineFair && conn.effectiveType && 'IntersectionObserver' in W) W.addEventListener('load', function () {
+      setTimeout(function () {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); tourReady(e.target.href, lineFast && conn.type !== 'cellular'); } });
+        });
+        [].forEach.call(tours, function (a) { io.observe(a); });
+      }, 2500);
+    });
+  }
+
   /* ---- keep everything in step ---- */
   var settle = function () { for (var i = 0; i < relayout.length; i++) relayout[i](); kick(); };
   W.addEventListener('scroll', kick, PASSIVE);

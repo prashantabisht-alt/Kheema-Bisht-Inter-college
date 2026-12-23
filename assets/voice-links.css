@@ -23,7 +23,7 @@
 .home .hero-actions .btn-primary:hover,.home-letter .btn-primary:hover{background:#ffe4a9}
 .home .hero .hero-actions a:focus-visible,.home-letter a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .home-letter{position:relative;isolation:isolate;background:#121d40;overflow:hidden;color:#fffaf0;border-bottom:1px solid #ffdc9126}
-.home-letter::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121d40 35%,#121d4088 54%,#121d4015 82%),url('/pages/campus-dusk.webp') right 77% / 63% auto no-repeat;z-index:-2}
+.home-letter::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121d40 35%,#121d4088 54%,#121d4015 82%),url('/pages/campus-dusk.webp') right 77% / 63% auto no-repeat;background-image:linear-gradient(90deg,#121d40 35%,#121d4088 54%,#121d4015 82%),image-set(url('/pages/campus-dusk.avif') type('image/avif'), url('/pages/campus-dusk.webp') type('image/webp'));z-index:-2}
 .home-letter>i{position:absolute;inset:0 0 24%;mask-image:linear-gradient(black 55%,transparent);pointer-events:none;z-index:-1}
 .home-letter .container{position:relative;padding-block:clamp(36px,4vw,72px)}
 .letter-text{width:48%;max-width:534px;position:relative;z-index:1}
@@ -62,7 +62,7 @@
  .home .hero .hero-actions{grid-template-columns:1fr 1fr;max-width:580px}
  .home .hero .hero-actions a{font-size:1rem;min-height:48px}
  .home .hero-media::after{content:"";position:absolute;inset:0 0 auto;height:37%;background:linear-gradient(#07173666,#10173350 58%,transparent);pointer-events:none}
- .home-letter::before{background:linear-gradient(90deg,#121d40 23%,#121d40ee 43%,transparent 100%),url('/pages/campus-dusk.webp') right 75% / auto 150% no-repeat}
+ .home-letter::before{background:linear-gradient(90deg,#121d40 23%,#121d40ee 43%,transparent 100%),url('/pages/campus-dusk.webp') right 75% / auto 150% no-repeat;background-image:linear-gradient(90deg,#121d40 23%,#121d40ee 43%,transparent 100%),image-set(url('/pages/campus-dusk.avif') type('image/avif'), url('/pages/campus-dusk.webp') type('image/webp'))}
  .letter-text{width:61%}
  .delivery{right:3%;top:8%}
 }
@@ -105,11 +105,11 @@
  .home .hero .hero-tagline{top:90px}
 }
 @media(min-width:721px) and (max-width:920px){
- .home-letter::before{background:linear-gradient(90deg,#121d40 22%,#121d40f0 49%,transparent 92%),url('/pages/campus-dusk.webp') right 76% / 67% auto no-repeat}
+ .home-letter::before{background:linear-gradient(90deg,#121d40 22%,#121d40f0 49%,transparent 92%),url('/pages/campus-dusk.webp') right 76% / 67% auto no-repeat;background-image:linear-gradient(90deg,#121d40 22%,#121d40f0 49%,transparent 92%),image-set(url('/pages/campus-dusk.avif') type('image/avif'), url('/pages/campus-dusk.webp') type('image/webp'))}
 }
 .home-letter .letter-links{position:relative;z-index:1}
 @media(min-width:960px){
- .home-letter::before{background:linear-gradient(90deg,#121d40 37%,#121d4070 56%,#121d4015 82%),url('/pages/campus-dusk.webp') right 77% / 63% auto no-repeat}
+ .home-letter::before{background:linear-gradient(90deg,#121d40 37%,#121d4070 56%,#121d4015 82%),url('/pages/campus-dusk.webp') right 77% / 63% auto no-repeat;background-image:linear-gradient(90deg,#121d40 37%,#121d4070 56%,#121d4015 82%),image-set(url('/pages/campus-dusk.avif') type('image/avif'), url('/pages/campus-dusk.webp') type('image/webp'))}
 }
 
 /* Keep the glass admission notice and the original gold opening line together. */
@@ -176,7 +176,7 @@
   flex:0 0 auto;
   width:29px;
   aspect-ratio:1;
-  background:url('quick-icons.webp') var(--art) / 200% 200% no-repeat;
+  background:url('quick-icons-256.webp') var(--art) / 200% 200% no-repeat;
   filter:saturate(.76);
 }
 .launch.apply{--art:0% 0%}
@@ -228,7 +228,7 @@
  .site-header .site-nav{background:linear-gradient(158deg,#25335b,#131f42 76%);gap:3px 14px;padding-top:40px}
  .site-header .site-nav a{border-color:#a9c3ef26;min-height:49px;font-size:clamp(16px,3.6vw,19px);padding-inline:6px}
  .site-header .site-nav .voice-menu{gap:7px}
- .site-header .site-nav .voice-menu:before{content:"";flex:none;width:21px;aspect-ratio:1;background:url('quick-icons.webp') 100% 100%/200% 200%}
+ .site-header .site-nav .voice-menu:before{content:"";flex:none;width:21px;aspect-ratio:1;background:url('quick-icons-256.webp') 100% 100%/200% 200%}
  .site-header .site-nav a:focus-visible{outline-offset:-1px}
 }
 .home .dusk-band .dusk-intro{margin:12px auto 32px;max-width:720px;text-align:center;text-wrap:balance}

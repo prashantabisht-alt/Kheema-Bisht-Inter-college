@@ -244,6 +244,8 @@
         clearTimeout(scT); scT = setTimeout(function () { off(500); }, 250);
       }, PASSIVE);
       (function wander() {
+        if (raf === -1) return;
+        if (!seen) { setTimeout(wander, 400); return; } // off screen: rest
         var now = Date.now();
         if (!down && now - lastTouch > 3500 && !d.hidden) {
           var r = el.getBoundingClientRect();

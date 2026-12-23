@@ -105,6 +105,11 @@
     return cv;
   }
 
+  // Skies are painted one after another, so a page with several stays free for the reader in between.
+  var waiting = [];
+  function inTurn(f) { waiting.push(f); if (waiting.length === 1) setTimeout(paintNext, 0); }
+  function paintNext() { try { waiting[0](); } finally { waiting.shift(); if (waiting.length) setTimeout(paintNext, 40); } }
+
   function init(el, o) {
     if (!el) return null;
     if (el.__kbGalaxy) el.__kbGalaxy.destroy();
@@ -116,7 +121,7 @@
       blue = glow[0] || [95, 134, 220], pale = glow[1] || [230, 236, 210], paleSpr = sprite(pale),
       sh = OFF.test(opt.shoot) ? null : (phoneHdr ? '2.5,5.5' : opt.shoot).split(',').map(Number),
       W = 0, H = 0, Wb = 0, Hb = 0, Ht = 0, dpr = 1, mob = 1, back = null, far = null, mid = null, gal = null,
-      stars = [], shots = [], calm = [], mask = null, sig = '', t = 0, last = 0, raf = 0, seen = true, nextShot = 2.5 + rnd() * 2.5, lastShot = -9, look = 0,
+      stars = [], shots = [], calm = [], mask = null, first = null, sig = '', t = 0, last = 0, raf = 0, seen = true, nextShot = 2.5 + rnd() * 2.5, lastShot = -9, look = 0,
       ptr = { cx: 0, cy: 0, on: false, x: 0, y: 0, e: 0 }, touch = null,
       posWas = el.style.position, isoWas = el.style.isolation, cs = getComputedStyle(el), inst;
     if (sh && (sh.length < 2 || !(sh[1] >= sh[0]))) sh = [sh[0] || 6, (sh[0] || 6) * 2];
@@ -282,8 +287,12 @@
         ph: rnd() * TAU, tw: 0.5 + rnd() * 1.6, al: 0.4 + 0.6 * rnd(), sp: (1.6 + rnd() * 3) * z, fl: rnd() < 0.07 };
     }
 
-    function size(w2, h2) {
+    function size(w2, h2, now) {
       if (!w2 || !h2) return;
+      if (!back && !now) { // the first painting is the long one: it waits its turn
+        if (!first) inTurn(function () { if (raf !== -1) size(first[0], first[1], true); });
+        first = [w2, h2]; return;
+      }
       var i, n;
       if (W) for (i = 0; i < stars.length; i++) stars[i].x *= w2 / W;
       W = w2; H = h2; dpr = Math.min(w.devicePixelRatio || 1, 2); mob = W < 600 ? (phoneHdr ? 1.5 : 0.6) : 1; if (phoneHdr) { opt.calmLevel = Math.max(opt.calmLevel, 0.65); opt.quietLevel = Math.max(opt.quietLevel, 0.8); }  /* phones (owner, 3 Dec): a richer header sky */
@@ -427,6 +436,8 @@
 
     var ro = new ResizeObserver(function (es) { var c = es[es.length - 1].contentRect; size(c.width, c.height); }),
       io = new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }),
+      // a sky further down the page is painted when the reader comes near it
+      nearer = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { nearer.disconnect(); ro.observe(cv); } }, { rootMargin: '700px 0px' }),
       evs = still ? [] : [[w, 'pointermove', onMove], [w, 'pointerdown', onDown], [w, 'blur', onOut], [d.documentElement, 'pointerleave', onOut],
         [w, 'touchstart', onTouch], [w, 'touchmove', onTouch], [w, 'touchend', onTouch], [w, 'touchcancel', onTouch], [d, 'visibilitychange', play]];
     evs.forEach(function (v) { v[0].addEventListener(v[1], v[2], PASSIVE); });
@@ -448,6 +459,8 @@
         clearTimeout(scT); scT = setTimeout(function () { off(500); }, 250);
       }, PASSIVE);
       (function wander() {
+        if (raf === -1) return;
+        if (!seen) { setTimeout(wander, 400); return; } // off screen: rest
         var now = Date.now();
         if (!down && now - lastTouch > 3500 && !d.hidden) {
           var r = el.getBoundingClientRect();
@@ -462,7 +475,7 @@
       })();
     })();
     if (mq.addEventListener) mq.addEventListener('change', onMq);
-    ro.observe(cv); io.observe(cv);
+    nearer.observe(cv); io.observe(cv);
     // a still frame is measured once: do it again when the fonts and the page have settled
     function settle() { if (still && W && raf !== -1) { measure(); draw(0); } }
     if (still) { w.addEventListener('load', settle, { once: true }); if (d.fonts && d.fonts.ready) d.fonts.ready.then(settle); }
@@ -470,7 +483,7 @@
     inst = el.__kbGalaxy = { el: el, canvas: cv, shoot: shoot,
       refresh: function () { if (W) { measure(); if (still) draw(0); } },
       destroy: function () {
-        cancelAnimationFrame(raf); raf = -1; ro.disconnect(); io.disconnect();
+        cancelAnimationFrame(raf); raf = -1; nearer.disconnect(); ro.disconnect(); io.disconnect();
         evs.forEach(function (v) { v[0].removeEventListener(v[1], v[2], PASSIVE); });
         if (mq.removeEventListener) mq.removeEventListener('change', onMq);
         if (cv.parentNode) cv.parentNode.removeChild(cv);

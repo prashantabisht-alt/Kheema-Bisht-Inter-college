@@ -2139,7 +2139,7 @@ body:has(.pwa-install-banner.is-visible) .sticky-admission {
   .footer-links a { min-height: 44px; }
 
   /* bottom dock: appears once the hero has scrolled away; WhatsApp sits in its row */
-  body:has(.sticky-admission) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  html:not(.c-js) body:has(.sticky-admission) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .sticky-admission {
     left: 0;
     right: 0;
