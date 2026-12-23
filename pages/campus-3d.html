@@ -472,7 +472,7 @@ try{
   @media (orientation: portrait) { #inSkip { bottom: calc(6vh + 22px + env(safe-area-inset-bottom, 0px)); } }
   #inSkip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   #inSkip:focus-visible { outline: 2px solid #f2c25a; outline-offset: 3px; }
-  #loading:not(.done) ~ #inSkip, body.inOn #inSkip { display: inline-flex; }
+  body.inOn #inSkip { display: inline-flex; }
   body.inOut #inSkip { display: none; }
 
   body.inOn #uiDock, body.inOn #phBtn, body.inOn #mapWrap, body.inOn #card, body.inOn #sndBtn, body.inOn #labels, body.inOn #placeChip, body.inOn #toast, body.inOn #colTalk { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; animation: none !important; }
@@ -2279,20 +2279,11 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
 
     quick.addEventListener('click',e=>{
       const b=e.target.closest('[data-start]');if(!b)return;
-      window.__startTour=b.dataset.start;
+      window.__startTour=b.dataset.start;window.__inSkipEarly=1;   // a choice goes straight there, without the opening flight
       for(const tab of quick.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===b));
     });
   }
-  if(auto&&!direct)showChoices();
-  const skipButton=document.getElementById('inSkip');
-  skipButton.onclick=()=>{
-    window.__inSkipEarly=1;
-    skipButton.hidden=true;
-    document.getElementById('loading').classList.add('skipLoading');
-    document.getElementById('inStat').textContent=document.documentElement.lang==='hi'?'परिसर खुल रहा है…':'Loading campus…';
-    showChoices();
-    window.dispatchEvent(new Event('tour-skip'));
-  };
+  if(!direct&&query.get('intro')!=='0')showChoices();
 }
 </script>
 <script>try { var inP = document.getElementById('inProgI'); if (inP) { inP.getBoundingClientRect(); } } catch (e) {}</script>
