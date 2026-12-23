@@ -50,7 +50,7 @@ try{(()=>{
   window.__firstView=url;document.documentElement.classList.add('firstView');
 })()}catch{}
 </script>
-<link rel="preload" as="script" href="../assets/tour/campus-b0deabb4786e.js">
+<link rel="preload" as="script" href="../assets/tour/campus-ea0d1710a7ab.js">
 <link rel="preload" as="script" href="../assets/tour/three-5d2efeb52bfb.js">
 <title>3D Campus Tour | Kheema Bisht S.M. Inter College</title>
 
@@ -2348,8 +2348,16 @@ requestAnimationFrame(()=>{
   const next=()=>{const [f,s]=looks.shift();g.font='700 30px '+f;g.fillText(s,0,30);if(looks.length)setTimeout(next,0)};
   setTimeout(next,0);
 });
+// A weak connection may lose one of the first two files. Open the page again by itself, twice at most, before saying so.
+function tourAgain(){
+  let n=2;
+  try{n=+sessionStorage.getItem('kbic-again')||0;if(n<2)sessionStorage.setItem('kbic-again',n+1)}catch(e){n=2}
+  if(n>1)return tourFailed();
+  if(!tourAgain.asked){tourAgain.asked=true;setTimeout(()=>location.reload(),500+1200*n)}
+}
 function tourFailed(error){
   if(error)console.error(error.stack||error);
+  if(tourAgain.asked)return;
   const loader=document.getElementById('loading');
   if(!loader || window.__kbic)return;
   loader.classList.remove('orbitReady');
@@ -2365,6 +2373,7 @@ addEventListener('load',()=>{
   if('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))){
     const keep=()=>{
       if(!window.__kbic)return setTimeout(keep,1500);
+      try{sessionStorage.removeItem('kbic-again')}catch(e){}
       navigator.serviceWorker.register('tour-worker.js',{scope:'campus-3d',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(r=>{
         const tell=()=>r.active.postMessage({keep:performance.getEntriesByType('resource').map(e=>e.name).filter(u=>/\/assets\/tour\/|^https:\/\/fonts\./.test(u))});
         tell();setTimeout(tell,9000); // some files arrive after the campus is on screen
@@ -2377,7 +2386,7 @@ addEventListener('load',()=>{
   }
 });
 </script>
-<script defer onerror="tourFailed()" src="../assets/tour/three-5d2efeb52bfb.js"></script>
-<script defer onerror="tourFailed()" src="../assets/tour/campus-b0deabb4786e.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/three-5d2efeb52bfb.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/campus-ea0d1710a7ab.js"></script>
 </body>
 </html>
