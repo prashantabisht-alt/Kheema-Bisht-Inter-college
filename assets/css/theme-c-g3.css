@@ -441,33 +441,31 @@
   background-color: var(--field-bg);
   --kb-tick: none;
 }
-/* sending: a thin ring turns at the left edge of the button; the label stays */
-.form .btn.is-sending { position: relative; }
-.form .btn.is-sending::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  margin-top: -7px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  opacity: 0.7;
-  pointer-events: none;
-}
+/* sending: the button itself is the progress bar; the tick is drawn once the form service has said yes */
+.form .btn:is(.is-sending, .is-sent) { position: relative; isolation: isolate; overflow: hidden; opacity: 1; cursor: default; color: #fff !important; background: #14254a !important; border-color: #14254a !important; transition: none; }
+.form .btn.is-sent { color: #1b1f40 !important; border-color: var(--brass) !important; }
+.kb-send-bar { position: absolute; inset: 0; z-index: -1; background: #2f5da3; transform: scaleX(0); transform-origin: left; }
+.is-sending .kb-send-bar { transform: scaleX(0.9); }
+.is-sent .kb-send-bar { transform: none; background: var(--brass-light); }
+.kb-send-tick { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.is-sent .kb-send-tick { display: block; }
+.kb-send-note { grid-column: 1 / -1; margin: 0; font-weight: 600; line-height: 1.5; color: var(--fg-strong); }
+.kb-send-note:empty { display: none; }
+.kb-send-note.is-bad { color: #9c3420; }
 @media (prefers-reduced-motion: no-preference) {
   .form :is(input:not([type="checkbox"]), textarea):user-valid:not(:placeholder-shown),
   .form select:user-valid {
     --kb-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.6l3.4 3.3L14.5 5.3' fill='none' stroke='%239a7124' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='17' stroke-dashoffset='17'%3E%3Canimate attributeName='stroke-dashoffset' from='17' to='0' dur='0.2s' fill='freeze'/%3E%3C/path%3E%3C/svg%3E");
   }
-  .form .btn.is-sending::after { animation: kb-g3-spin 0.8s linear infinite; }
+  /* quick at first, then slower: it waits near the end until the answer comes */
+  .is-sending .kb-send-bar { transition: transform 9s cubic-bezier(0.08, 0.72, 0.16, 1); }
+  .is-sent .kb-send-bar { transition: transform 0.25s var(--ease), background-color 0.25s; }
+  .is-sent .kb-send-tick path { stroke-dasharray: 1; animation: kb-send-tick 0.35s 0.12s var(--ease) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   .form :is(input, select, textarea) { transition: none; }
 }
-@keyframes kb-g3-spin { to { rotate: 1turn; } }
+@keyframes kb-send-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---------- Admissions: the bus route ---------- */
 .adm-steps .process-step-num { position: relative; isolation: isolate; width: max-content; }

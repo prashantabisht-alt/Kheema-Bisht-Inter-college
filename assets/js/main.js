@@ -1380,6 +1380,13 @@
           if (img.getAttribute("src") === item.grid) img.src = item.thumb;
           else fig.classList.add("missing");
         });
+        // Until the photo is here a soft shape holds its place; a photo already on the phone shows at once.
+        const pic = fig.querySelector("img");
+        if (!pic.complete) {
+          fig.classList.add("is-waiting");
+          pic.addEventListener("load", () => fig.classList.remove("is-waiting"), { once: true });
+          pic.addEventListener("error", () => fig.classList.remove("is-waiting"));
+        }
         grid.appendChild(fig);
       });
       return grid;

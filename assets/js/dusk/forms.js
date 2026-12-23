@@ -6,9 +6,11 @@
  *   - aria-invalid="true" on a field once the visitor has left it invalid
  *     (blur) or the browser has refused the form (invalid). It is removed as
  *     soon as the field is valid again. No message, label or field is added.
- *   - .is-sending on the submit button when a submit really goes ahead (main.js
- *     runs first and may cancel it: the fee form always, the others when no
- *     endpoint is set). Cleared on pageshow (Back) and after 15 s.
+ *   - The submit button becomes the progress bar when a submit really goes ahead
+ *     (family.js and main.js run first and may cancel it). The form is sent in the
+ *     background; the tick appears only after the form service has said yes. If the
+ *     service refuses the background post, the form is sent the ordinary way. If the
+ *     internet fails, nothing is lost: the text stays and the visitor is told.
  *   - Android only, never under reduced motion, never on the fee form: one 8 ms
  *     buzz on the tap that sends the admission or contact form.
  *   - Phone fields (input[type=tel]) have no rule of their own, so the browser
@@ -51,6 +53,65 @@
     if (!f.getAttribute('style')) f.removeAttribute('style');
   }
 
+  /* ---------- the button that shows its progress ---------- */
+  function tr(en, hi) { return d.documentElement.lang === 'hi' ? hi : en; }
+  function say(form, btn, text, bad) {
+    var p = form.querySelector('.kb-send-note');
+    if (!p) {
+      p = d.createElement('p');
+      p.className = 'kb-send-note';
+      p.setAttribute('role', 'status');
+      btn.insertAdjacentElement('afterend', p);
+    }
+    p.classList.toggle('is-bad', !!bad);
+    p.textContent = text;
+  }
+  function face(btn, state, label) {
+    btn.classList.toggle('is-sending', state === 'sending');
+    btn.classList.toggle('is-sent', state === 'sent');
+    btn.querySelector('.kb-send-label').textContent = label;
+  }
+  function rest(form, btn) {
+    if (!btn.kbLabel) return;
+    btn.classList.remove('is-sending', 'is-sent');
+    btn.textContent = btn.kbLabel[d.documentElement.lang] || btn.kbLabel.now;
+    btn.style.minWidth = '';
+    btn.disabled = false;
+    btn.kbLabel = null;
+    form.removeAttribute('aria-busy');
+  }
+  function send(form, btn, e) {
+    var url = form.getAttribute('action') || '';
+    if (!w.fetch || !w.FormData || !/^https?:/.test(url)) return; /* the ordinary way */
+    e.preventDefault();
+    if (btn.kbLabel) return;
+    var fd = new FormData(form), ctl = w.AbortController ? new AbortController() : null,
+      timer = w.setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+    btn.kbLabel = { now: btn.textContent };
+    btn.kbLabel[d.documentElement.lang] = btn.textContent;
+    btn.style.minWidth = btn.offsetWidth + 'px';
+    btn.innerHTML = '<span class="kb-send-bar" aria-hidden="true"></span><svg class="kb-send-tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 12.5l4.6 4.5L19 7.5"/></svg><span class="kb-send-label"></span>';
+    void btn.offsetWidth;
+    face(btn, 'sending', tr('Sending…', 'भेज रहे हैं…'));
+    btn.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    say(form, btn, '');
+    w.fetch(url, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      w.clearTimeout(timer);
+      if (!r.ok) { form.submit(); return; }
+      face(btn, 'sent', tr('Sent', 'भेज दिया'));
+      if (form.id === 'admission-form') { w.setTimeout(function () { w.location.assign('admission-success'); }, motion ? 1000 : 500); return; }
+      form.reset();
+      say(form, btn, tr('Your message has been sent. We will reply within 24 hours on school days.', 'आपका संदेश भेज दिया गया है। हम स्कूल के कार्य दिवसों में 24 घंटे के भीतर जवाब देंगे।'));
+      w.setTimeout(function () { rest(form, btn); }, 4000);
+    }, function () {
+      w.clearTimeout(timer);
+      rest(form, btn);
+      say(form, btn, tr('We could not confirm that this was sent. Your details are still here. Check your internet and try again, or call 97616 21360.', 'भेजने की पुष्टि नहीं हो सकी। आपकी जानकारी यहीं है। इंटरनेट जाँचकर दोबारा भेजें, या 97616 21360 पर फ़ोन करें।'), true);
+      btn.focus();
+    });
+  }
+
   Array.prototype.forEach.call(forms, function (form) {
     Array.prototype.forEach.call(form.querySelectorAll('input[type="tel"]'), tel);
     form.addEventListener('input', function (e) { tel(e.target); });
@@ -79,8 +140,7 @@
     form.addEventListener('submit', function (e) {
       var btn = form.querySelector('button[type="submit"], .btn[type="submit"]');
       if (e.defaultPrevented || !btn) return;
-      btn.classList.add('is-sending');
-      w.setTimeout(function () { btn.classList.remove('is-sending'); }, 15000);
+      send(form, btn, e);
       if (motion && android && form.id !== 'fee-form' && w.navigator.vibrate) {
         try { w.navigator.vibrate(8); } catch (x) {}
       }
@@ -89,6 +149,6 @@
 
   w.addEventListener('pageshow', function () {
     Array.prototype.forEach.call(d.querySelectorAll('form.form input[type="tel"]'), tel);
-    Array.prototype.forEach.call(d.querySelectorAll('form.form .is-sending'), function (b) { b.classList.remove('is-sending'); });
+    Array.prototype.forEach.call(forms, function (form) { var b = form.querySelector('button[type="submit"]'); if (b) rest(form, b); });
   });
 })(window, document);

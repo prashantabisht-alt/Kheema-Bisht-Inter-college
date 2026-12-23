@@ -998,3 +998,15 @@ body.inner main > .gal-photos.section { padding-top: 0; }
   .teach-card > h3::before { clip-path: none !important; translate: none !important; }
   .video-group-title::after { scale: none !important; }
 }
+
+/* ---------- Soft shapes hold the place of photos that are still loading ---------- */
+.gallery-hold > i { display: block; aspect-ratio: 4 / 3; border-radius: 10px; background: #dfe3ec; }
+.gallery-photo.is-waiting .gallery-photo-btn { background: #dfe3ec; }
+.gallery-photo.is-waiting img { opacity: 0; }
+.gallery-photo.is-waiting .gallery-photo-btn::after { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-photo-btn img { transition: opacity 0.35s ease-out, transform 0.9s var(--ease); }
+  /* only the first screen breathes, so a long album stays light on a slow phone */
+  .gallery-hold > i, .gallery-photo.is-waiting:nth-child(-n+8) .gallery-photo-btn { animation: kb-hold 1.3s ease-in-out infinite alternate; }
+}
+@keyframes kb-hold { from { opacity: 1; } to { opacity: 0.55; } }
