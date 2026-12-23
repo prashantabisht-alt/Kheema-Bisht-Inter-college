@@ -50,8 +50,8 @@ try{(()=>{
   window.__firstView=url;document.documentElement.classList.add('firstView');
 })()}catch{}
 </script>
-<link rel="preload" as="script" href="../assets/tour/campus-6a2913452a0b.js">
-<link rel="preload" as="script" href="../assets/tour/three-5d2efeb52bfb.js">
+<link rel="preload" as="script" href="../assets/tour/campus-f12489010453.js">
+<link rel="preload" as="script" href="../assets/tour/three-79368630e168.js">
 <title>3D Campus Tour | Kheema Bisht S.M. Inter College</title>
 
 <!-- tour-perf-1 -->
@@ -370,7 +370,7 @@ try{(()=>{
   @media (min-width: 600px) { #views .uiActs .uiAct:not(#walkBtn) .uiLg { display: none; } #views .uiActs .uiAct:not(#walkBtn) .uiSm { display: inline; } }
   @media (max-height: 500px) and (min-width: 600px) { #uiDock #views .uiActs .uiAct { width: 64px; } #uiDock #views .uiActs #walkBtn { width: 72px; } }
   @media (min-width: 600px) and (max-width: 1023px) and (min-height: 501px) {
-    #views .uiActs { display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(5, minmax(0, 1fr)); gap: 6px; }
+    #views .uiActs { display: grid; grid-template-columns: minmax(max-content, 1fr) repeat(6, minmax(0, 1fr)); gap: 6px; }
     #uiDock #views .uiActs .uiAct:not(#walkBtn) { flex-direction: column; justify-content: center; gap: 4px; height: 54px; padding: 5px 4px; font-size: 12.5px; line-height: 1.05; }
     #uiDock #views .uiActs #walkBtn { height: 54px; }
   }
@@ -1901,6 +1901,17 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
 #walkBar #wJump:active{background:#ffdc8c;color:#16213a}
 
 #roomBar #roomAngles button,#roomBar #roomAngles:has(button:nth-child(6)) button{min-width:44px;min-height:44px}
+#uiDock #views .uiActs #crDock{border-color:#ffdd91;background-color:#ffdb9533;font-weight:700}
+#crDock[aria-busy]{opacity:.65}
+@media(max-width:599px){
+
+ #uiDock #views .uiActs{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #uiDock #views .uiActs .uiAct{grid-column:span 3}
+ #uiDock #views .uiActs #walkBtn,#uiDock #views .uiActs .uiAct#roomsBtn,#uiDock #views .uiActs .uiAct#crDock{grid-column:span 4;height:46px;flex-direction:row;font-size:14px;gap:6px;padding:0 4px}
+ #uiDock #views .uiActs #walkBtn .uiLg{display:none}
+ #uiDock #views .uiActs #walkBtn .uiSm{display:inline}
+ #uiDock #views .uiActs #crDock .uiI{width:20px;height:20px}
+}
 #petBar,#petBar *{box-sizing:border-box}
 #petBar[hidden],#petBar [hidden],body.phOpen #petBar,body.meetDogs :is(#card,#uiDock,#labels,#toast,#mapWrap,#roomNear){display:none!important}
 #petBar{
@@ -2206,6 +2217,7 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
     <div class="uiActs" role="group" aria-label="Things to do">
       <button type="button" id="walkBtn" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-walk"/></svg><span class="uiLg">Walk as a student</span><span class="uiSm" aria-hidden="true">Walk</span></button>
       <button type="button" id="roomsBtn" class="uiAct" aria-haspopup="dialog" aria-label="Explore rooms"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-school"/></svg>Rooms</button>
+      <button type="button" id="crDock" class="uiAct"><svg class="uiI" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 3.5 6 6-9.2 9.2a2 2 0 0 1-2.8 0l-3.2-3.2a2 2 0 0 1 0-2.8Z"/><path d="m5.5 18.5-3 3"/><circle cx="19" cy="18.5" r="2.5"/></svg><span class="uiLg">Play cricket</span><span class="uiSm" aria-hidden="true">Cricket</span></button>
       <button type="button" id="bbDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#bb-i-ball"/></svg><span class="uiLg">Play basketball</span><span class="uiSm" aria-hidden="true">Basketball</span></button>
       <button type="button" id="bgDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-racket"/></svg><span class="uiLg">Play badminton</span><span class="uiSm" aria-hidden="true">Badminton</span></button>
       <button type="button" id="vbDock" class="uiAct"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-ball"/></svg><span class="uiLg">Play volleyball</span><span class="uiSm" aria-hidden="true">Volleyball</span></button>
@@ -2386,7 +2398,7 @@ addEventListener('load',()=>{
   }
 });
 </script>
-<script defer onerror="tourAgain()" src="../assets/tour/three-5d2efeb52bfb.js"></script>
-<script defer onerror="tourAgain()" src="../assets/tour/campus-6a2913452a0b.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/three-79368630e168.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/campus-f12489010453.js"></script>
 </body>
 </html>
