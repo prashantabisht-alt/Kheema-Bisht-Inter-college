@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
   admissionFormEndpoint: "https://formspree.io/f/mbdpbaqo",
   contactFormEndpoint: "https://formspree.io/f/mbdpbaqo",
   announcements: [
-    "Admissions open for 2026–27, Nursery to Class XII",
+    "Admissions open for 2027–28, Nursery to Class XII",
     "Visit us any working day, 9 AM to 3 PM. No appointment needed."
   ],
   counters: {
