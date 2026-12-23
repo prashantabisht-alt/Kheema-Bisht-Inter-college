@@ -4,7 +4,7 @@
 // keeps a page: a new release brings new file names, and those are fetched.
 // To switch it off for everybody, publish this file with only:
 //   self.addEventListener('activate',e=>e.waitUntil(caches.delete('kbic-tour').then(()=>registration.unregister())))
-const KEEP='kbic-tour',FILES=["bodhi-19c1f80bdb.webp","ganesha-3b7e0dda1a.webp","saraswati-280d116202.webp","sky-8fe956e5f3.webp","clouds-45d4767a2b.webp","people-1c1eecc32f.js","principal-21a7757636.js","face-3dbfd243e2.webp","sports-43e80c2181.js","activities-e3728bbab5b2.js","campus-2885bcc7b97a.js","three-5d2efeb52bfb.js"];
+const KEEP='kbic-tour',FILES=["bodhi-19c1f80bdb.webp","ganesha-3b7e0dda1a.webp","saraswati-280d116202.webp","sky-8fe956e5f3.webp","clouds-45d4767a2b.webp","people-1c1eecc32f.js","principal-21a7757636.js","face-3dbfd243e2.webp","sports-43e80c2181.js","activities-e3728bbab5b2.js","campus-2b2a00ae6cb3.js","three-5d2efeb52bfb.js"];
 const folder=new URL('../assets/tour/',self.location).href;
 const fixed=url=>url.startsWith(folder)&&/^[\w-]+-[0-9a-f]{10,12}\.\w+$/.test(url.slice(folder.length));
 const font=url=>/^https:\/\/fonts\.(gstatic|googleapis)\.com\//.test(url);
