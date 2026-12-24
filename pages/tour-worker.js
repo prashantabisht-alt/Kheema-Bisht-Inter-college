@@ -4,7 +4,7 @@
 // keeps a page: a new release brings new file names, and those are fetched.
 // To switch it off for everybody, publish this file with only:
 //   self.addEventListener('activate',e=>e.waitUntil(caches.delete('kbic-tour').then(()=>registration.unregister())))
-const KEEP='kbic-tour',FILES=["bodhi-19c1f80bdb.webp","ganesha-3b7e0dda1a.webp","saraswati-280d116202.webp","sky-8fe956e5f3.webp","clouds-45d4767a2b.webp","people-1c1eecc32f.js","principal-21a7757636.js","face-3dbfd243e2.webp","sports-870b53bb0e.js","activities-670785c009f9.js","first-morning-213488b776.avif","first-day-05b465830a.avif","first-evening-cb76a60529.avif","first-night-b05ec853f5.avif","campus-f12489010453.js","three-79368630e168.js"];
+const KEEP='kbic-tour',FILES=["bodhi-19c1f80bdb.webp","ganesha-3b7e0dda1a.webp","saraswati-280d116202.webp","sky-8fe956e5f3.webp","clouds-45d4767a2b.webp","people-1c1eecc32f.js","principal-21a7757636.js","face-3dbfd243e2.webp","sports-870b53bb0e.js","activities-cacba9c9d633.js","score-break-7b14f0337c.m4a","score-dawn-b7937b5cdd.m4a","score-festival-5bd3297e40.m4a","score-gold-b362a3ae05.m4a","score-match-de40ff555b.m4a","score-mist-00f508d884.m4a","score-overcast-3c5f8594ed.m4a","score-rain-489e91e6e0.m4a","score-rainlight-d1fe06b922.m4a","score-stars-cbf88f3814.m4a","score-sun-1786d0dc05.m4a","score-trail-cefd8365c3.m4a","first-morning-213488b776.avif","first-day-05b465830a.avif","first-evening-cb76a60529.avif","first-night-b05ec853f5.avif","campus-11266feb5ce0.js","three-79368630e168.js"];
 const folder=new URL('../assets/tour/',self.location).href;
 const fixed=url=>url.startsWith(folder)&&/^[\w-]+-[0-9a-f]{10,12}\.\w+$/.test(url.slice(folder.length));
 const font=url=>/^https:\/\/fonts\.(gstatic|googleapis)\.com\//.test(url);
