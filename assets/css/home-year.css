@@ -18,3 +18,6 @@
   .hy-card:first-child img { flex: none; height: auto; aspect-ratio: 3 / 2; }
   .hy-card:first-child strong { font-family: inherit; font-size: 1.06rem; font-weight: 600; }
 }
+
+.hy-card picture { display: contents; }
+.hy-card source { display: none; }

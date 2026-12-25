@@ -19,16 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
-  <link rel="stylesheet" href="../assets/css/theme-c.css?v=0262e8d35d0d" />
-  <link rel="stylesheet" href="../assets/css/theme-c-g2.css?v=56d2032c270c" />
-  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261206a" />
-  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261206a" />
-  <script defer fetchpriority="low" src="../assets/js/fx/transitions.js?v=20261206a"></script>
+  <link rel="stylesheet" href="../assets/min/css/theme-c.css?v=4af47b306973" />
+  <link rel="stylesheet" href="../assets/min/css/theme-c-g2.css?v=71b88e59001c" />
+  <link rel="stylesheet" href="../assets/min/js/fx/transitions.css?v=3ceeecb696a2" />
+  <link rel="stylesheet" href="../assets/min/css/theme-c-fx.css?v=71a921879f4f" />
+  <script defer fetchpriority="low" src="../assets/min/js/fx/transitions.js?v=c30e574de8f3"></script>
   <link rel="preload" as="fetch" crossorigin href="../assets/images/gallery/manifest.json" />
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
+  <script>
+    /* Google Analytics loads after the page itself; nothing that is sent before is lost (dataLayer keeps it). */
+    addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0'; document.head.appendChild(s); }, { timeout: 2500 }); });
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -42,8 +45,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
-<link rel="stylesheet" href="/assets/voice-links.css?v=c699fafddd7d"><link rel="stylesheet" href="/assets/family.css?v=e06e6bedd0b8">
-<link rel="preconnect" href="https://kbic-voice.prashantabisht.workers.dev/">
+<link rel="stylesheet" href="/assets/min/voice-links.css?v=a2f853064690"><link rel="stylesheet" href="/assets/min/family.css?v=04ebb627e703">
+<style>.gallery-photo-btn picture{display:contents}.yt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;margin-bottom:clamp(40px,5vw,64px)}.yt-card{color:var(--on-dark);text-decoration:none;display:block}.yt-pic{position:relative;display:block;margin-bottom:10px;border-radius:10px;overflow:hidden}.yt-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.yt-pic::after{content:"";position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#7e2433 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 4px 16px #0007;transition:transform .2s}.yt-card:hover .yt-pic::after{transform:scale(1.1)}.yt-card strong{display:block;font-size:1.1rem;line-height:1.35}.yt-card em{color:var(--brass-light);font-family:var(--f-display)}.yt-card:focus-visible{outline:3px solid var(--bus);outline-offset:5px;border-radius:10px}@media(max-width:760px){.yt-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}</style>
 </head>
 <body class="dir-c inner pg-gallery">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -77,7 +80,7 @@
     <section id="main" class="page-band has-photo gal-band kb-sky-host" data-reveal>
       <i class="kb-sky-layer kb-deco" aria-hidden="true" data-fx="constellation" data-fx-band="0,1" data-fx-count="2" data-fx-line="1.6" data-fx-size="1.2" data-fx-density="0.7" data-fx-draw="2" data-fx-hold="6" data-fx-gap="0.8" data-fx-seed="77" data-fx-avoid="h1, h2, h3, p, a, .btn, li, strong, img, span, em, figure, dl, [class*=num], [class*=stat], [class*=fig], [class*=lamp]"></i>
       <i class="kb-sky-layer kb-deco" aria-hidden="true" data-fx="galaxy" data-fx-shoot="3,8" data-fx-density="0.8" data-fx-nebula="0.3" data-fx-band="0.4" data-fx-spiral="false" data-fx-calm-level="1" data-fx-quiet-level="1"></i>
-      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-3-480.avif 480w, ../assets/images/gallery/campus/campus-view-3-960.avif 960w, ../assets/images/gallery/campus/campus-view-3-1536.avif 1536w" sizes="(max-width: 420px) 265vw, (max-width: 800px) 245vw, (max-width: 1100px) 125vw, 105vw" /><img src="../assets/images/gallery/campus/campus-view-3.jpg" alt="" width="1536" height="589" fetchpriority="high" decoding="async" /></picture></div>
+      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-3-480.avif 480w, ../assets/images/gallery/campus/campus-view-3-960.avif 960w, ../assets/images/gallery/campus/campus-view-3-1200.avif 1200w, ../assets/images/gallery/campus/campus-view-3-1536.avif 1536w" sizes="(min-resolution: 2.1dppx) and (max-width: 420px) 118vw, (max-width: 420px) 265vw, (max-width: 800px) 245vw, (max-width: 1100px) 125vw, 105vw" /><img src="../assets/images/gallery/campus/campus-view-3.jpg" alt="" width="1536" height="589" fetchpriority="high" decoding="async" /></picture></div>
       <div class="container">
         <h1 data-i18n="galleryPageTitle" data-fx-vt="title">Gallery</h1>
         <p data-i18n="galleryPageSubtitle">A glimpse of campus life — classrooms, events, sports, and cultural programs at Kheema Bisht Inter College.</p>
@@ -94,7 +97,7 @@
           </button>
           <button class="gallery-mode-tab" data-mode="videos" type="button" role="tab" aria-selected="false" aria-controls="panel-videos" id="tab-videos">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span data-i18n="videosTab">Videos</span> <span class="gallery-mode-count">8</span>
+            <span data-i18n="videosTab">Videos</span> <span class="gallery-mode-count">14</span>
           </button>
         </div>
       </div>
@@ -142,6 +145,9 @@
             <h2 data-i18n="videoHighlightsHeading">Watch Campus Life in Motion</h2>
             <p class="lede" data-i18n="gl_videos_lede">A real look inside our classrooms, festivals, and sports days &mdash; shot on campus, not from stock libraries. Tap any video to play.</p>
           </div>
+
+          <h3 class="video-group-title" data-kb-hi="इस साल YouTube पर">This year on YouTube</h3>
+          <div class="yt-row"><a class="yt-card" href="https://www.youtube.com/watch?v=jeGSncztv_A" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/festivals-2026/ramlila-certificates-2026-480.avif" /><img src="../assets/images/gallery/festivals-2026/ramlila-certificates-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="चटिया रामलीला में नृत्य">Dance at the Chatiya Ramlila</strong><em data-kb-hi="नवंबर 2026">November 2026</em></a><a class="yt-card" href="https://www.youtube.com/watch?v=RvFo4S0HwkI" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/navratri-2026/little-durga-2026-480.avif" /><img src="../assets/images/gallery/navratri-2026/little-durga-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="माँ दुर्गा के नौ रूप">The nine forms of Maa Durga</strong><em data-kb-hi="अक्टूबर 2026">October 2026</em></a><a class="yt-card" href="https://www.youtube.com/watch?v=JNlccRR2rIg" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/festivals-2026/satu-aathu-dance-2026-480.avif" /><img src="../assets/images/gallery/festivals-2026/satu-aathu-dance-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="सातू-आठू, कुमाऊँ का लोक पर्व">Satu-Aathu, a festival of Kumaon</strong><em data-kb-hi="अगस्त 2026">August 2026</em></a><a class="yt-card" href="https://www.youtube.com/watch?v=Ua8iWp4fgNQ" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/independence-day-2026/choliya-street-2026-480.avif" /><img src="../assets/images/gallery/independence-day-2026/choliya-street-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="80वाँ स्वतंत्रता दिवस">80th Independence Day</strong><em data-kb-hi="अगस्त 2026">August 2026</em></a><a class="yt-card" href="https://www.youtube.com/watch?v=7t4BXmDqJXo" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/school-events-2026/republic-day-drill-2026-480.avif" /><img src="../assets/images/gallery/school-events-2026/republic-day-drill-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="गणतंत्र दिवस">Republic Day</strong><em data-kb-hi="जनवरी 2026">January 2026</em></a><a class="yt-card" href="https://www.youtube.com/watch?v=GOKViW-p_R0" target="_blank" rel="noopener noreferrer"><span class="yt-pic"><picture><source type="image/avif" srcset="../assets/images/gallery/festivals-2026/basant-panchami-havan-2026-480.avif" /><img src="../assets/images/gallery/festivals-2026/basant-panchami-havan-2026-grid.webp" width="640" height="427" alt="" loading="lazy" decoding="async" /></picture></span><strong data-kb-hi="बसंत पंचमी">Basant Panchami</strong><em data-kb-hi="जनवरी 2026">January 2026</em></a></div>
 
           <h3 class="video-group-title" data-i18n="campusTourGroup">Campus Tour</h3>
           <div class="video-gallery-grid" data-reveal>
@@ -335,6 +341,7 @@
         <p><a href="staff">Staff</a></p>
         <p><a href="results">Results</a></p>
         <p><a href="gallery">Gallery</a></p>
+        <p><a href="year-2026" data-kb-hi="हमारा साल 2026">Our Year 2026</a></p>
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
@@ -365,13 +372,13 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js?v=44425decc7eb" defer></script>
-  <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
-  <script src="../assets/js/i18n/gallery.js?v=20261206a" defer></script>
-  <script src="../assets/js/main.js?v=85e482e0012b" defer></script>
-  <script src="../assets/js/theme-c.js?v=5a64f6b2c576" defer></script>
-  <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
-  <script src="../assets/js/dusk/g2.js?v=20261206a" defer></script>
+  <script src="../assets/min/js/site-config.js?v=799da0e76a06" defer></script>
+  <script src="../assets/min/js/fx/magnetic.js?v=829de0e80c45" defer></script>
+  <script src="../assets/min/js/i18n/gallery.js?v=52cc3b856f12" defer></script>
+  <script src="../assets/min/js/main.js?v=03d487b71b93" defer></script>
+  <script src="../assets/min/js/theme-c.js?v=bfcf5587ba9d" defer></script>
+  <script src="../assets/min/js/dusk/core.js?v=f52d8d46471d" defer></script>
+  <script src="../assets/min/js/dusk/g2.js?v=79b7f7a1bb91" defer></script>
   <script>
     (function(){
       const tab=document.getElementById('tab-videos');
@@ -384,7 +391,7 @@
       tab.addEventListener('click',posters,{once:true});
     })();
   </script>
-  <script src="../assets/js/dusk/viewer.js?v=20261206a" defer></script>
+  <script src="../assets/min/js/dusk/viewer.js?v=56b43f5994dc" defer></script>
   <script>
     /* Gallery Photos / Videos toggle */
     document.addEventListener('DOMContentLoaded', function () {
@@ -447,9 +454,9 @@
 
     });
   </script>
-  <script src="../assets/js/fx/galaxy.js?v=5a68e5a076cb" defer></script>
-<script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
-<script src="/assets/albums.js" defer></script>
-<script defer src="/assets/family.js?v=4aea4dbfa155"></script>
+  <script src="../assets/min/js/fx/galaxy.js?v=6ad298cdeb40" defer></script>
+<script src="../assets/min/js/fx/constellation.js?v=7be3689555a9" defer></script>
+<script src="/assets/min/albums.js?v=e7653081e16c" defer></script>
+<script defer src="/assets/min/family.js?v=f7246d9e6dbf"></script>
 </body>
 </html>

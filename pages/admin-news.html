@@ -8,7 +8,10 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="../assets/css/styles.css" />
   <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
+  <script>
+    /* Google Analytics loads after the page itself; nothing that is sent before is lost (dataLayer keeps it). */
+    addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0'; document.head.appendChild(s); }, { timeout: 2500 }); });
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -66,8 +69,8 @@
     </section>
   </main>
 
-  <script src="../assets/js/site-config.js?v=44425decc7eb" defer></script>
-  <script src="../assets/js/main.js?v=85e482e0012b" defer></script>
+  <script src="../assets/min/js/site-config.js?v=799da0e76a06" defer></script>
+  <script src="../assets/min/js/main.js?v=03d487b71b93" defer></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const area = document.getElementById("news-json");

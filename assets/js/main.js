@@ -1379,14 +1379,17 @@
         fig.className = "gallery-photo";
         fig.innerHTML =
           `<button type="button" class="gallery-photo-btn" aria-label="${isHi() ? "फ़ोटो खोलें" : "Open photo"}: ${cap(item)}">` +
-          `<img src="${item.grid}" alt="${cap(item)}" loading="lazy" decoding="async" />` +
+          `<picture><source type="image/avif" srcset="${item.base}-480.avif 480w, ${item.base}-640.avif 640w" sizes="${idx ? "(max-width: 760px) 46vw, 310px" : "(max-width: 760px) 92vw, 640px"}" />` +
+          `<img src="${item.grid}" alt="${cap(item)}" loading="lazy" decoding="async" /></picture>` +
           "</button>" +
           `<figcaption>${cap(item)}</figcaption>`;
         fig.querySelector("button").addEventListener("click", () => openLightbox(idx));
         // If a thumbnail fails to load, mark the card but keep layout stable.
         fig.querySelector("img").addEventListener("error", () => {
           const img = fig.querySelector("img");
-          if (img.getAttribute("src") === item.grid) img.src = item.thumb;
+          const avif = img.previousElementSibling;
+          if (avif) { avif.remove(); img.src = item.grid; }
+          else if (img.getAttribute("src") === item.grid) img.src = item.thumb;
           else fig.classList.add("missing");
         });
         // Until the photo is here a soft shape holds its place; a photo already on the phone shows at once.
@@ -1422,6 +1425,7 @@
             category: cat,
             slug: entry.slug,
             alt: entry.alt || "",
+            base: `${basePath}/${cat}/${entry.slug}`,
             grid: `${basePath}/${cat}/${entry.slug}-grid.webp`,
             thumb: `${basePath}/${cat}/${entry.slug}-thumb.jpg`,
             full: `${basePath}/${cat}/${entry.slug}.jpg`
@@ -1488,6 +1492,11 @@
         root.innerHTML = `<p class="gallery-error">${document.documentElement.lang === "hi" ? "फ़ोटो लोड नहीं हो सकीं। कृपया पेज रीफ़्रेश करें।" : `Could not load photos (${err.message}). Please try refreshing.`}</p>`;
       });
   })();
+
+  // The second visit is almost free: sw.js keeps versioned files and photos on the phone (pages always come fresh).
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("/sw.js").catch(() => {}), 1500));
+  }
 
   const revealElements = document.querySelectorAll("[data-reveal]");
   if (revealElements.length && "IntersectionObserver" in window) {
@@ -1594,15 +1603,17 @@ if (newsList) {
     const expander=element(row,'details');
     const header=element(expander,'summary');
     const pics=typeof item.album==='string'&&/^[a-z0-9-]+$/.test(item.album)&&Array.isArray(item.photos)?item.photos.filter(x=>/^[a-z0-9-]+$/.test(x)):[];
-    const photo=(parent,slug)=>{
-      const img=document.createElement('img');
+    const photo=(parent,slug,width)=>{
+      const frame=document.createElement('picture'),avif=document.createElement('source'),img=document.createElement('img');
+      avif.type='image/avif';avif.srcset='../assets/images/gallery/'+item.album+'/'+slug+'-'+(width===256&&/^summer-/.test(item.album)?480:width)+'.avif';
+      frame.append(avif,img);
       img.loading='lazy';img.decoding='async';img.width=640;img.height=427;img.alt='';
       img.src='../assets/images/gallery/'+item.album+'/'+slug+'-grid.webp';
-      parent.append(img);
+      parent.append(frame);
       return img;
     };
     element(header,'span',item.title,item.title_hi);
-    if(pics.length)photo(header,pics[0]).className='notice-thumb';
+    if(pics.length)photo(header,pics[0],256).className='notice-thumb';
     const body=element(expander,'div');
     body.className='notice-text';
     item.details.forEach((line,i)=>{
@@ -1613,7 +1624,14 @@ if (newsList) {
       strip.className='notice-photos';
       strip.href='gallery#album-'+item.album;
       strip.setAttribute('aria-label',document.documentElement.lang==='hi'?'फ़ोटो देखें':'See the photos');
-      pics.slice(0,4).forEach(slug=>photo(strip,slug));
+      pics.slice(0,4).forEach(slug=>photo(strip,slug,480));
+    }
+    if(Array.isArray(item.videos))for(const id of item.videos){
+      const yt=/^[\w-]{11}$/.test(id),ig=/^reel\/[\w-]+$/.test(id);
+      if(!yt&&!ig)continue;
+      const play=element(body,'a',yt?'Watch the video on YouTube':'Watch the video on Instagram',yt?'YouTube पर वीडियो देखें':'Instagram पर वीडियो देखें');
+      play.href=yt?'https://www.youtube.com/watch?v='+id:'https://www.instagram.com/'+id+'/';
+      play.target='_blank';play.rel='noopener noreferrer';play.className='notice-video';
     }
     if(item.link==='results-2026.html'||item.link==='results-2026'){
       const a=element(body,'a','See the 2026 board results','2026 के बोर्ड परिणाम देखें');

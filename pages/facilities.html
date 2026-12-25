@@ -19,16 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" />
-  <link rel="stylesheet" href="../assets/css/theme-c.css?v=0262e8d35d0d" />
-  <link rel="stylesheet" href="../assets/css/theme-c-g2.css?v=56d2032c270c" />
-  <link rel="stylesheet" href="../assets/css/theme-c-owner.css?v=20261206a" />
-  <link rel="stylesheet" href="../assets/js/fx/transitions.css?v=20261206a" />
-  <link rel="stylesheet" href="../assets/css/theme-c-fx.css?v=20261206a" />
-  <script defer fetchpriority="low" src="../assets/js/fx/transitions.js?v=20261206a"></script>
+  <link rel="stylesheet" href="../assets/min/css/theme-c.css?v=4af47b306973" />
+  <link rel="stylesheet" href="../assets/min/css/theme-c-g2.css?v=71b88e59001c" />
+  <link rel="stylesheet" href="../assets/min/css/theme-c-owner.css?v=ef64268ff735" />
+  <link rel="stylesheet" href="../assets/min/js/fx/transitions.css?v=3ceeecb696a2" />
+  <link rel="stylesheet" href="../assets/min/css/theme-c-fx.css?v=71a921879f4f" />
+  <script defer fetchpriority="low" src="../assets/min/js/fx/transitions.js?v=c30e574de8f3"></script>
   <link rel="expect" href="#kb-hero" blocking="render" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0"></script>
+  <script>
+    /* Google Analytics loads after the page itself; nothing that is sent before is lost (dataLayer keeps it). */
+    addEventListener('load', function () { (window.requestIdleCallback || setTimeout)(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P15P9298G0'; document.head.appendChild(s); }, { timeout: 2500 }); });
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -42,9 +45,8 @@
   <meta name="application-name" content="Kheema Bisht Inter College" />
   <meta name="theme-color" content="#262B52" />
   <script>document.documentElement.classList.add('c-js');</script>
-<link rel="stylesheet" href="/assets/voice-links.css?v=c699fafddd7d"><link rel="stylesheet" href="/assets/family.css?v=e06e6bedd0b8">
-<link rel="preconnect" href="https://kbic-voice.prashantabisht.workers.dev/">
-<link rel="stylesheet" href="../assets/css/cricket.css?v=cf66e62c4fd2" />
+<link rel="stylesheet" href="/assets/min/voice-links.css?v=a2f853064690"><link rel="stylesheet" href="/assets/min/family.css?v=04ebb627e703">
+<link rel="stylesheet" href="../assets/min/css/cricket.css?v=5a65611a6f50" />
 </head>
 <body class="dir-c inner pg-facilities">
   <header class="site-header" data-fx-vt="header" data-fx="galaxy">
@@ -78,7 +80,7 @@
     <section id="main" class="page-band has-photo fac-band kb-sky-host" data-reveal>
       <i class="kb-sky-layer kb-deco" aria-hidden="true" data-fx="constellation" data-fx-band="0,1" data-fx-count="2" data-fx-line="1.6" data-fx-size="1.2" data-fx-density="0.7" data-fx-draw="2" data-fx-hold="6" data-fx-gap="0.8" data-fx-seed="77" data-fx-avoid="h1, h2, h3, p, a, .btn, li, strong, img, span, em, figure, dl, [class*=num], [class*=stat], [class*=fig], [class*=lamp]"></i>
       <i class="kb-sky-layer kb-deco" aria-hidden="true" data-fx="galaxy" data-fx-shoot="3,8" data-fx-density="0.8" data-fx-nebula="0.3" data-fx-band="0.4" data-fx-spiral="false" data-fx-calm-level="1" data-fx-quiet-level="1"></i>
-      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-5-480.avif 480w, ../assets/images/gallery/campus/campus-view-5-960.avif 960w, ../assets/images/gallery/campus/campus-view-5-1536.avif 1536w" sizes="(min-resolution: 2.1dppx) and (max-width: 420px) 320px, (max-width: 420px) 480px, 100vw" /><img src="../assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" /></picture></div>
+      <div class="page-band-media" id="kb-hero" data-fx-vt="hero"><picture class="kb-pic"><source type="image/avif" srcset="../assets/images/gallery/campus/campus-view-5-480.avif 480w, ../assets/images/gallery/campus/campus-view-5-840.avif 840w, ../assets/images/gallery/campus/campus-view-5-960.avif 960w, ../assets/images/gallery/campus/campus-view-5-1536.avif 1536w" sizes="(min-resolution: 2.1dppx) and (max-width: 420px) 320px, (max-width: 420px) 480px, 100vw" /><img src="../assets/images/gallery/campus/campus-view-5.jpg" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" /></picture></div>
       <div class="container">
         <h1 data-i18n="facilitiesPageTitle" data-fx-vt="title">Facilities</h1>
         <p data-i18n="facilitiesPageSubtitle">Well-equipped classrooms, science and computer labs, library, sports ground, and assembly hall on our Gaujhariya campus.</p>
@@ -104,11 +106,11 @@
     <!-- Cricket Academy -->
     <section class="cricket-band" id="cricket-academy" aria-labelledby="cricket-title">
       <div class="container cricket-in">
-        <a class="cricket-poster" href="gallery#album-cricket-academy"><img src="../assets/images/gallery/cricket-academy/cricket-academy-poster-tall.webp" width="900" height="1350" alt="Cricket Academy, official launch, Kheema Bisht S.M.I.C." loading="lazy" decoding="async" /></a>
+        <a class="cricket-poster" href="gallery#album-cricket-academy"><picture><source type="image/avif" srcset="../assets/images/gallery/cricket-academy/cricket-academy-poster-tall-600.avif 600w, ../assets/images/gallery/cricket-academy/cricket-academy-poster-tall-760.avif 760w, ../assets/images/gallery/cricket-academy/cricket-academy-poster-tall-900.avif 900w" sizes="(min-resolution: 2.1dppx) and (max-width: 820px) 88vw, 430px" /><img src="../assets/images/gallery/cricket-academy/cricket-academy-poster-tall.webp" width="900" height="1350" alt="Cricket Academy, official launch, Kheema Bisht S.M.I.C." loading="lazy" fetchpriority="low" decoding="async" /></picture></a>
         <div class="cricket-text">
           <h2 id="cricket-title" data-kb-hi="हमारी अपनी क्रिकेट एकेडमी">Our own Cricket Academy</h2>
           <p data-kb-hi="हमारे विद्यार्थी अब विद्यालय में ही नेट्स में, पैड, दस्ताने और हेलमेट के साथ अभ्यास करते हैं। दिसंबर 2026 में प्रधानाचार्या ने एकेडमी का शुभारंभ किया।">Our students now practise at school, in the nets, with pads, gloves and helmets. The Principal opened the academy in December 2026.</p>
-          <a class="cricket-photo" href="gallery#album-cricket-academy"><img src="../assets/images/gallery/cricket-academy/cricket-academy-opening-960.webp" srcset="../assets/images/gallery/cricket-academy/cricket-academy-opening-grid.webp 640w, ../assets/images/gallery/cricket-academy/cricket-academy-opening-960.webp 960w, ../assets/images/gallery/cricket-academy/cricket-academy-opening.jpg 1500w" sizes="(max-width: 820px) 92vw, 760px" width="960" height="640" alt="The Principal cuts the ribbon at the Cricket Academy" loading="lazy" decoding="async" /></a>
+          <a class="cricket-photo" href="gallery#album-cricket-academy"><picture><source type="image/avif" srcset="../assets/images/gallery/cricket-academy/cricket-academy-opening-480.avif 480w, ../assets/images/gallery/cricket-academy/cricket-academy-opening-640.avif 640w, ../assets/images/gallery/cricket-academy/cricket-academy-opening-960.avif 960w" sizes="(max-width: 820px) 92vw, 760px" /><img src="../assets/images/gallery/cricket-academy/cricket-academy-opening-grid.webp" width="960" height="640" alt="The Principal cuts the ribbon at the Cricket Academy" loading="lazy" fetchpriority="low" decoding="async" /></picture></a>
           <div class="cricket-go"><a class="btn btn-primary" href="gallery#album-cricket-academy" data-kb-hi="एकेडमी की फ़ोटो देखें">See the photos</a> <a class="btn btn-outline" href="campus-3d?game=cricket" data-kb-hi="3D कैंपस में क्रिकेट खेलें">Play cricket in 3D</a></div>
         </div>
       </div>
@@ -522,6 +524,7 @@
         <p><a href="staff">Staff</a></p>
         <p><a href="results">Results</a></p>
         <p><a href="gallery">Gallery</a></p>
+        <p><a href="year-2026" data-kb-hi="हमारा साल 2026">Our Year 2026</a></p>
         <p><a href="news">News &amp; Notices</a></p>
         <p><a href="contact">Contact</a></p>
         <p><a href="careers" data-kb-hi="करियर">Careers</a></p>
@@ -552,15 +555,15 @@
     </div>
   </footer>
 
-  <script src="../assets/js/site-config.js?v=44425decc7eb" defer></script>
-  <script src="../assets/js/fx/magnetic.js?v=20261206a" defer></script>
-  <script src="../assets/js/i18n/learning.js?v=20261213" defer></script>
-  <script src="../assets/js/main.js?v=85e482e0012b" defer></script>
-  <script src="../assets/js/theme-c.js?v=5a64f6b2c576" defer></script>
-  <script src="../assets/js/dusk/core.js?v=20261206a" defer></script>
-  <script src="../assets/js/dusk/g2.js?v=20261206a" defer></script>
-  <script src="../assets/js/fx/galaxy.js?v=5a68e5a076cb" defer></script>
-<script src="../assets/js/fx/constellation.js?v=20261206a" defer></script>
-<script defer src="/assets/family.js?v=4aea4dbfa155"></script>
+  <script src="../assets/min/js/site-config.js?v=799da0e76a06" defer></script>
+  <script src="../assets/min/js/fx/magnetic.js?v=829de0e80c45" defer></script>
+  <script src="../assets/min/js/i18n/learning.js?v=d8594b198456" defer></script>
+  <script src="../assets/min/js/main.js?v=03d487b71b93" defer></script>
+  <script src="../assets/min/js/theme-c.js?v=bfcf5587ba9d" defer></script>
+  <script src="../assets/min/js/dusk/core.js?v=f52d8d46471d" defer></script>
+  <script src="../assets/min/js/dusk/g2.js?v=79b7f7a1bb91" defer></script>
+  <script src="../assets/min/js/fx/galaxy.js?v=6ad298cdeb40" defer></script>
+<script src="../assets/min/js/fx/constellation.js?v=7be3689555a9" defer></script>
+<script defer src="/assets/min/family.js?v=f7246d9e6dbf"></script>
 </body>
 </html>

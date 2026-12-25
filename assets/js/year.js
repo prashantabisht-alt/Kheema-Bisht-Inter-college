@@ -2,7 +2,7 @@
 (() => {
   const all = [...document.querySelectorAll('.yr-photo')], view = document.getElementById('yr-view');
   const hi = () => document.documentElement.lang === 'hi';
-  const names = () => all.forEach((b) => { b.firstElementChild.alt = hi() ? b.dataset.capHi : b.dataset.capEn; });
+  const names = () => all.forEach((b) => { b.querySelector('img').alt = hi() ? b.dataset.capHi : b.dataset.capEn; });
   names(); new MutationObserver(names).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   if (!view || !view.showModal) return;
   const img = view.querySelector('img'), cap = view.querySelector('p'); let at = 0, x0 = null;

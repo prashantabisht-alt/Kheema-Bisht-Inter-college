@@ -56,3 +56,7 @@ Open `index.html` directly in your browser.
 ## 8) Final SEO checklist
 - Make sure domain in `robots.txt`, `sitemap.xml`, and `siteUrl` in `assets/js/site-config.js` all match
 - Submit sitemap URL in Google Search Console
+
+## Fast files
+
+Visitors load the small versions in `assets/min`. Edit only the readable files in `assets/css`, `assets/js` and `assets/`, then run `python3 tools/build_min.py` (needs esbuild) and commit both. `sw.js` keeps versioned files and photos on the visitor's phone; pages and news always come fresh.
