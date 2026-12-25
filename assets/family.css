@@ -126,7 +126,7 @@ body:has(.family-field :focus):not(:has(.whatsapp-popup.is-open)) .whatsapp-floa
 
 .page-results .rs-glance{scroll-margin-top:42px}
 .merit-tools,.question-search{
-  display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(2,minmax(0,280px));
   gap:8px 16px;margin:0 0 20px;align-items:end;color:#162647
 }
 .merit-tools label,.question-search label{font:600 1.02rem/1.4 var(--f-body);display:grid;gap:6px;min-width:0}
@@ -149,7 +149,6 @@ body:has(.family-field :focus):not(:has(.whatsapp-popup.is-open)) .whatsapp-floa
 .result-actions .family-link{font-size:1rem}
 @media(max-width:960px){
  .merit-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .merit-tools label:first-child{grid-column:1/-1}
  .page-results .rs-glance{scroll-margin-top:68px}
  .page-results .rs-table-wrap{border:0;overflow:visible;box-shadow:none}
  .rs-table-wrap .rs-table,.rs-table-wrap .rs-table tbody{display:block;min-width:0;width:100%;background:transparent}

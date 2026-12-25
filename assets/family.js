@@ -144,11 +144,11 @@
   }
   // Keep all search text and every result in this tab. No URL parameters.
   function normal(text){
-    return text.normalize('NFC').toLocaleLowerCase('en-IN').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+    return text.normalize('NFD').replace(/\u093c/g,'').normalize('NFC').toLocaleLowerCase('en-IN').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
   }
   const merit=qs('.rs-table'),tools=qs('#merit-tools');
   if(merit&&tools){
-    const rows=all('tbody tr',merit),search=qs('#merit-search'),exam=qs('#merit-class'),year=qs('#merit-year'),summary=qs('#match-count'),clear=qs('#clear-merit');
+    const rows=all('tbody tr',merit),exam=qs('#merit-class'),year=qs('#merit-year'),summary=qs('#match-count'),clear=qs('#clear-merit');
     const headings=all('thead th',merit);
     const sessions=[...new Set(rows.map(row=>row.cells[2].textContent.trim()))].sort().reverse();
     sessions.forEach(y=>year.add(new Option(y,y)));
@@ -161,41 +161,41 @@
        cell.setAttribute('role',i?'cell':'rowheader');
     }));
     const match=()=>{
-      const words=normal(search.value).split(' ');
       let n=0;
       rows.forEach(row=>{
-        const name=normal(row.cells[0].textContent);
-        const ok=words.every(word=>name.includes(word))&&
-          (!exam.value||exam.value===row.cells[1].dataset.i18n)&&
+        const ok=(!exam.value||exam.value===row.cells[1].dataset.i18n)&&
           (!year.value||year.value===row.cells[2].textContent.trim());
         row.hidden=!ok;if(ok)n++;
       });
-      clear.disabled=!(search.value||exam.value||year.value);
+      clear.disabled=!(exam.value||year.value);
       summary.textContent=n?tr('Showing '+n+' of '+rows.length+' entries',rows.length+' में से '+n+' प्रविष्टियां'):
-        tr('No matching entries. Try a different name or class.','कोई परिणाम नहीं मिला। दूसरा नाम या कक्षा चुनें।');
+        tr('No matching entries. Try another class or session.','कोई परिणाम नहीं मिला। दूसरी कक्षा या सत्र चुनें।');
       qs('.rs-ledger').hidden=!n;
     };
     function relabel(){
       rows.forEach(row=>Array.from(row.cells).forEach((cell,i)=>{
         cell.dataset.column=headings[i].textContent.trim();
       }));
-      search.placeholder=tr('Type a name','नाम लिखें');
       match();
     }
-    [search,exam,year].forEach(input=>input.addEventListener('input',match));
-    clear.onclick=()=>{search.value='';exam.value='';year.value='';match();search.focus({preventScroll:true})};
+    [exam,year].forEach(input=>input.addEventListener('input',match));
+    clear.onclick=()=>{exam.value='';year.value='';match();exam.focus({preventScroll:true})};
     languageUpdates.push(relabel);
     tools.hidden=false;
   }
   const question=qs('#question');
   if(question){
     const list=all('.faq-item'),status=qs('#faq-count'),clear=qs('#clear-search');
+    // Words parents type, next to the words the answers use.
+    const alike=[['फीस','शुल्क'],['बस','वैन','गाड़ी','परिवहन'],['एडमिशन','दाखिला','प्रवेश'],['ड्रेस','वर्दी','यूनिफॉर्म'],['टाइम','टाइमिंग','समय'],['फोन','नंबर','संपर्क'],
+      ['fee','fees'],['bus','van','transport'],['dress','uniform'],['time','timing','timings'],['admission','admissions'],['phone','number','contact']].map(set=>set.map(normal));
+    const found=(allText,word)=>allText.includes(word)||alike.some(set=>set.includes(word)&&set.some(other=>allText.includes(other)));
     const update=()=>{
       const text=normal(question.value), words=text.split(' ');
       let matches=0;
       for(const item of list){
         const allText=normal(item.textContent);
-        item.hidden=!!text&&!words.every(q=>allText.includes(q));
+        item.hidden=!!text&&!words.every(q=>found(allText,q));
         if(!item.hidden)matches++;
       }
       status.textContent=!text?'':matches?tr('Showing '+matches+' of '+list.length+' questions',list.length+' में से '+matches+' प्रश्न'):
