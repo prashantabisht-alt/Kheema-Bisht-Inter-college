@@ -1039,6 +1039,7 @@
       fees: "Fees",
       faq: "FAQ",
       "results-2026": "Results 2026",
+      "year-2026": "Our Year 2026",
       "admission-success": "Submitted",
       "admin-news": "Admin",
       404: "Not Found"
@@ -1046,7 +1047,7 @@
     const label = labels[fileName] || fileName.charAt(0).toUpperCase() + fileName.slice(1);
     const labelsHi = { about: "हमारे बारे में", academics: "शैक्षणिक", admissions: "प्रवेश", facilities: "सुविधाएं", staff: "शिक्षकगण",
       gallery: "गैलरी", news: "समाचार", contact: "संपर्क", fees: "शुल्क", faq: "सामान्य प्रश्न", results: "परिणाम",
-      "results-2026": "परिणाम 2026", careers: "करियर", "campus-3d": "3D कैंपस", "admission-success": "भेज दी गई", 404: "पेज नहीं मिला" };
+      "results-2026": "परिणाम 2026", "year-2026": "हमारा साल 2026", careers: "करियर", "campus-3d": "3D कैंपस", "admission-success": "भेज दी गई", 404: "पेज नहीं मिला" };
     t.en["bc_" + fileName] = label;
     if (labelsHi[fileName]) t.hi["bc_" + fileName] = labelsHi[fileName];
 
@@ -1285,6 +1286,14 @@
 
     const CATEGORY_LABELS = {
       all: "All",
+      "cricket-academy": "Cricket Academy",
+      "navratri-2026": "Navratri 2026",
+      "festivals-2026": "Festivals 2026",
+      "sports-day-2026": "Sports Day 2026",
+      "achievements-2026": "Achievements 2026",
+      "independence-day-2026": "Independence Day 2026",
+      "childrens-fair-2026": "Children's Fair 2026",
+      "school-events-2026": "School Events 2026",
       campus: "Campus",
       sports: "Sports",
       cultural: "Cultural",
@@ -1584,15 +1593,34 @@ if (newsList) {
     }
     const expander=element(row,'details');
     const header=element(expander,'summary');
+    const pics=typeof item.album==='string'&&/^[a-z0-9-]+$/.test(item.album)&&Array.isArray(item.photos)?item.photos.filter(x=>/^[a-z0-9-]+$/.test(x)):[];
+    const photo=(parent,slug)=>{
+      const img=document.createElement('img');
+      img.loading='lazy';img.decoding='async';img.width=640;img.height=427;img.alt='';
+      img.src='../assets/images/gallery/'+item.album+'/'+slug+'-grid.webp';
+      parent.append(img);
+      return img;
+    };
     element(header,'span',item.title,item.title_hi);
+    if(pics.length)photo(header,pics[0]).className='notice-thumb';
     const body=element(expander,'div');
     body.className='notice-text';
     item.details.forEach((line,i)=>{
       if(typeof line==='string')element(body,'p',item.details_en?.[i]||line,item.details_hi?.[i]||line);
     });
+    if(pics.length){
+      const strip=element(body,'a');
+      strip.className='notice-photos';
+      strip.href='gallery#album-'+item.album;
+      strip.setAttribute('aria-label',document.documentElement.lang==='hi'?'फ़ोटो देखें':'See the photos');
+      pics.slice(0,4).forEach(slug=>photo(strip,slug));
+    }
     if(item.link==='results-2026.html'||item.link==='results-2026'){
       const a=element(body,'a','See the 2026 board results','2026 के बोर्ड परिणाम देखें');
       a.href='results-2026';
+    } else if(typeof item.album==='string'&&/^[a-z0-9-]+$/.test(item.album)){
+      const a=element(body,'a','See the photos','फ़ोटो देखें');
+      a.href='gallery#album-'+item.album;
     }
   }
   fetch('../assets/data/news.json').then(response=>{
@@ -1604,7 +1632,17 @@ if (newsList) {
                     .sort((a,b)=>timestamp(b.date)-timestamp(a.date));
     const fragment=document.createDocumentFragment();
     for (const item of items)render(item,fragment);
+    // Fourteen notices first; older ones open with one tap.
+    const older=Array.from(fragment.children).slice(14);
+    older.forEach(row=>{row.hidden=true;});
     newsList.replaceChildren(fragment);
+    if(older.length){
+      const more=document.createElement('button');
+      more.type='button';more.className='btn btn-outline news-older';
+      kbPair(more,'Show older notices','पुरानी सूचनाएं देखें');
+      more.onclick=()=>{older.forEach(row=>{row.hidden=false;});more.remove();older[0].querySelector('summary')?.focus({preventScroll:true});};
+      newsList.after(more);
+    }
     if(status){
       status.textContent='';
       if(!items.length)kbPair(status,'There are no notices yet.','अभी कोई सूचना नहीं है।');

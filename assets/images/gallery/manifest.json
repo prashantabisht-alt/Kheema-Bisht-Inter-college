@@ -1,4 +1,524 @@
 {
+  "cricket-academy": [
+    {
+      "slug": "cricket-academy-opening",
+      "alt": "The Principal opens the Cricket Academy"
+    },
+    {
+      "slug": "cricket-academy-poster",
+      "alt": "Cricket Academy, official launch"
+    },
+    {
+      "slug": "cricket-academy-team",
+      "alt": "The first players in the new nets"
+    },
+    {
+      "slug": "cricket-academy-nets",
+      "alt": "Ready for the first ball"
+    },
+    {
+      "slug": "cricket-academy-pitch",
+      "alt": "At the wicket on the new pitch"
+    }
+  ],
+  "navratri-2026": [
+    {
+      "slug": "little-durga-2026",
+      "alt": "A little Maa Durga with her lion"
+    },
+    {
+      "slug": "little-devi-lotus-2026",
+      "alt": "A young student with trident and lotus"
+    },
+    {
+      "slug": "nine-durga-forms-2026",
+      "alt": "Students present the nine forms of Maa Durga"
+    },
+    {
+      "slug": "little-devi-red-2026",
+      "alt": "Walking in as one of the nine forms"
+    },
+    {
+      "slug": "little-ones-bless-2026",
+      "alt": "The little ones give their blessing"
+    },
+    {
+      "slug": "little-devi-white-2026",
+      "alt": "All in white, with trident and lotus"
+    },
+    {
+      "slug": "little-devi-green-2026",
+      "alt": "One of the nine forms, in green"
+    },
+    {
+      "slug": "little-devi-sword-2026",
+      "alt": "One of the nine forms, with sword and trident"
+    },
+    {
+      "slug": "little-devi-orange-2026",
+      "alt": "A smile in orange"
+    },
+    {
+      "slug": "little-devi-bow-2026",
+      "alt": "One of the nine forms, with bow and arrow"
+    },
+    {
+      "slug": "little-devi-child-2026",
+      "alt": "Mother and child, one of the nine forms"
+    },
+    {
+      "slug": "little-kali-2026",
+      "alt": "A brave little Maa Kali"
+    },
+    {
+      "slug": "dandiya-2026",
+      "alt": "Dandiya in the courtyard during Navratri"
+    },
+    {
+      "slug": "kanya-pujan-2026",
+      "alt": "Kanya Pujan on the school stage during Navratri"
+    },
+    {
+      "slug": "durga-tableau-2026",
+      "alt": "A Navratri tableau by the dance group"
+    }
+  ],
+  "festivals-2026": [
+    {
+      "slug": "choliya-tower-2026",
+      "alt": "Chholiya dancers build a human tower on Uttarakhand Folk Culture Day"
+    },
+    {
+      "slug": "choliya-team-2026",
+      "alt": "The school's Chholiya dance team in traditional dress"
+    },
+    {
+      "slug": "folk-culture-day-2026",
+      "alt": "Young students in Kumaoni dress on Folk Culture Day, 24 December"
+    },
+    {
+      "slug": "folk-dress-pair-2026",
+      "alt": "Two young students in the traditional dress of the hills"
+    },
+    {
+      "slug": "folk-dress-pair-2-2026",
+      "alt": "Ready for the stage on Folk Culture Day"
+    },
+    {
+      "slug": "choliya-spin-2026",
+      "alt": "The Chholiya dance in full swing"
+    },
+    {
+      "slug": "diwali-rangoli-round-2026",
+      "alt": "A large Diwali rangoli and the students who made it"
+    },
+    {
+      "slug": "diwali-rangoli-peacock-2026",
+      "alt": "Peacock rangoli made by students before Diwali"
+    },
+    {
+      "slug": "diwali-rangoli-courtyard-2026",
+      "alt": "Rangoli in the school courtyard on 6 November"
+    },
+    {
+      "slug": "diwali-rangoli-sun-2026",
+      "alt": "A rangoli as wide as the courtyard"
+    },
+    {
+      "slug": "diwali-rangoli-team-2026",
+      "alt": "Six pairs of hands on one rangoli"
+    },
+    {
+      "slug": "diwali-rangoli-making-2026",
+      "alt": "A student finishes her rangoli, dot by dot"
+    },
+    {
+      "slug": "diwali-rangoli-flower-2026",
+      "alt": "A Happy Diwali rangoli from above"
+    },
+    {
+      "slug": "aipan-art-2026",
+      "alt": "Students show the Aipan patterns they painted"
+    },
+    {
+      "slug": "aipan-painting-2026",
+      "alt": "Painting Aipan, the folk art of Kumaon"
+    },
+    {
+      "slug": "little-ramayan-2026",
+      "alt": "Young students as characters of the Ramayan"
+    },
+    {
+      "slug": "ram-sita-2026",
+      "alt": "Little Ram and Sita"
+    },
+    {
+      "slug": "ramlila-dance-2026",
+      "alt": "Our dancers perform on a Ramlila stage"
+    },
+    {
+      "slug": "dahi-handi-2026",
+      "alt": "Dahi Handi in the courtyard on Janmashtami"
+    },
+    {
+      "slug": "radha-krishna-2026",
+      "alt": "Young students as Radha and Krishna"
+    },
+    {
+      "slug": "little-radha-krishna-2026",
+      "alt": "A tired little Radha leans on Krishna"
+    },
+    {
+      "slug": "krishna-basket-2026",
+      "alt": "A scene from the childhood of Krishna"
+    },
+    {
+      "slug": "janmashtami-children-2026",
+      "alt": "The junior classes celebrate Janmashtami"
+    },
+    {
+      "slug": "mehndi-2026",
+      "alt": "Designs from the Mehndi competition before Raksha Bandhan"
+    },
+    {
+      "slug": "raksha-bandhan-little-2026",
+      "alt": "Raksha Bandhan in the junior wing"
+    },
+    {
+      "slug": "satu-aathu-dance-2026",
+      "alt": "Jhora dance in the courtyard for Satu-Aathu"
+    },
+    {
+      "slug": "satu-aathu-2026",
+      "alt": "Teachers in Kumaoni pichhora at the Satu-Aathu festival"
+    },
+    {
+      "slug": "harela-2026",
+      "alt": "Students dressed for Harela, the festival of greenery"
+    },
+    {
+      "slug": "phool-dei-2026",
+      "alt": "Little girls with flower baskets on Phool Dei"
+    },
+    {
+      "slug": "phool-dei-steps-2026",
+      "alt": "Baskets full of flowers on Phool Dei"
+    },
+    {
+      "slug": "phool-dei-threshold-2026",
+      "alt": "Flowers at the doorstep, the custom of Phool Dei"
+    },
+    {
+      "slug": "basant-panchami-havan-2026",
+      "alt": "Havan on Basant Panchami, 23 January"
+    }
+  ],
+  "sports-day-2026": [
+    {
+      "slug": "high-jump-2026",
+      "alt": "High jump over the rope, with the school buses behind"
+    },
+    {
+      "slug": "opening-little-ones-2026",
+      "alt": "The youngest classes open the Annual Sports Meet on 7 December"
+    },
+    {
+      "slug": "house-flags-2026",
+      "alt": "The four house flags on the first day"
+    },
+    {
+      "slug": "little-spectators-2026",
+      "alt": "The happiest spectators"
+    },
+    {
+      "slug": "torch-run-2026",
+      "alt": "The first torch run of the sports meet"
+    },
+    {
+      "slug": "sarojini-champions-2026",
+      "alt": "Sarojini House, champions of the Annual Sports Meet"
+    },
+    {
+      "slug": "house-march-red-2026",
+      "alt": "Sarojini House in the march past"
+    },
+    {
+      "slug": "house-march-green-2026",
+      "alt": "Gandhi House in the march past"
+    },
+    {
+      "slug": "house-drill-2026",
+      "alt": "The mass drill, Einstein House in front"
+    },
+    {
+      "slug": "long-jump-2026",
+      "alt": "Long jump, with the school buses behind"
+    },
+    {
+      "slug": "kabaddi-raid-2026",
+      "alt": "A raid in the senior Kabaddi match"
+    },
+    {
+      "slug": "kabaddi-2026",
+      "alt": "A tackle in the senior Kabaddi match"
+    },
+    {
+      "slug": "junior-kabaddi-2026",
+      "alt": "The juniors play Kabaddi"
+    },
+    {
+      "slug": "basketball-hoop-2026",
+      "alt": "Basketball in front of the Sports Day stage"
+    },
+    {
+      "slug": "badminton-2026",
+      "alt": "Badminton in front of the stage"
+    },
+    {
+      "slug": "throw-2026",
+      "alt": "A throw beside the school buses"
+    },
+    {
+      "slug": "volleyball-smash-2026",
+      "alt": "A jump at the net in volleyball"
+    },
+    {
+      "slug": "kho-kho-2026",
+      "alt": "Kho-Kho on the school ground"
+    },
+    {
+      "slug": "push-ups-2026",
+      "alt": "Push-ups in a line"
+    },
+    {
+      "slug": "triple-jump-2026",
+      "alt": "Up in the air"
+    },
+    {
+      "slug": "tug-of-war-2026",
+      "alt": "Tug of war between the houses"
+    },
+    {
+      "slug": "chess-girls-2026",
+      "alt": "Deep in thought at the chess table"
+    },
+    {
+      "slug": "chess-handshake-2026",
+      "alt": "A handshake before the chess match"
+    },
+    {
+      "slug": "cycle-race-2026",
+      "alt": "On the way in the cycle race"
+    },
+    {
+      "slug": "junior-race-2026",
+      "alt": "A junior race off the start line"
+    },
+    {
+      "slug": "cricket-bowling-2026",
+      "alt": "A ball in the sports day cricket"
+    },
+    {
+      "slug": "bunny-race-2026",
+      "alt": "The bunny race of the little ones"
+    },
+    {
+      "slug": "parents-podium-2026",
+      "alt": "Children and parents share the podium"
+    },
+    {
+      "slug": "cheering-girls-2026",
+      "alt": "Smiles between two races"
+    },
+    {
+      "slug": "principal-batting-2026",
+      "alt": "The Principal takes the bat on 18 December"
+    },
+    {
+      "slug": "gymnastics-pyramid-2026",
+      "alt": "A gymnastics pyramid at the closing ceremony"
+    },
+    {
+      "slug": "closing-balloons-2026",
+      "alt": "Balloons rise at the closing ceremony"
+    },
+    {
+      "slug": "closing-dance-2026",
+      "alt": "Folk dance at the closing ceremony on 20 December"
+    }
+  ],
+  "achievements-2026": [
+    {
+      "slug": "boxing-silver-2026",
+      "alt": "The state silver medallist in boxing is welcomed at school"
+    },
+    {
+      "slug": "raksha-mantri-medal-2026",
+      "alt": "Defence Minister Rajnath Singh honours our student"
+    },
+    {
+      "slug": "state-kabaddi-volleyball-2026",
+      "alt": "Selected for state level Kabaddi and volleyball"
+    },
+    {
+      "slug": "district-second-2026",
+      "alt": "Honoured in the Devvani Paropkar competition"
+    },
+    {
+      "slug": "board-toppers-welcome-2026",
+      "alt": "Board exam toppers welcomed by the teachers"
+    },
+    {
+      "slug": "science-drama-team-2026",
+      "alt": "Our science drama team at the event in Khatima, October"
+    },
+    {
+      "slug": "boxing-bronze-2026",
+      "alt": "State level boxing bronze medallists with their coaches"
+    },
+    {
+      "slug": "kho-kho-state-2026",
+      "alt": "Players selected for state level Kho-Kho"
+    },
+    {
+      "slug": "block-painting-first-2026",
+      "alt": "First place in the block level painting competition"
+    },
+    {
+      "slug": "youth-dialogue-2026",
+      "alt": "Our students at the youth dialogue in Khatima"
+    },
+    {
+      "slug": "youth-dialogue-team-2026",
+      "alt": "The youth dialogue team with their artwork"
+    },
+    {
+      "slug": "debate-winners-2026",
+      "alt": "Prize winners of the Hindi Diwas debate"
+    },
+    {
+      "slug": "earth-day-winners-2026",
+      "alt": "Earth Day competition winners with their certificates"
+    }
+  ],
+  "independence-day-2026": [
+    {
+      "slug": "choliya-street-2026",
+      "alt": "Chholiya dancers on the road during the Independence Day procession"
+    },
+    {
+      "slug": "freedom-fighters-2026",
+      "alt": "Students as Bharat Mata and the freedom fighters"
+    },
+    {
+      "slug": "long-tricolour-2026",
+      "alt": "A long tricolour carried through the village"
+    },
+    {
+      "slug": "tricolour-boys-2026",
+      "alt": "Boys of Sarojini House with their tricolours"
+    },
+    {
+      "slug": "little-gandhi-2026",
+      "alt": "A little Gandhi leads the way"
+    },
+    {
+      "slug": "gandhi-house-flag-2026",
+      "alt": "Gandhi House follows the flag"
+    },
+    {
+      "slug": "tamil-dress-2026",
+      "alt": "Students in Tamil dress in the march of the states"
+    },
+    {
+      "slug": "kerala-dress-2026",
+      "alt": "Students in the dress of Kerala"
+    },
+    {
+      "slug": "drill-in-the-market-2026",
+      "alt": "The drill team performs in the market"
+    }
+  ],
+  "childrens-fair-2026": [
+    {
+      "slug": "fair-ribbon-2026",
+      "alt": "The youngest children open the fair on 14 November"
+    },
+    {
+      "slug": "fair-courtyard-2026",
+      "alt": "The courtyard on the day of the fair"
+    },
+    {
+      "slug": "fair-slide-2026",
+      "alt": "The big slide in front of the school"
+    },
+    {
+      "slug": "fair-boat-ride-2026",
+      "alt": "The dragon boat ride"
+    },
+    {
+      "slug": "fair-food-stall-2026",
+      "alt": "A food stall run by the students"
+    }
+  ],
+  "school-events-2026": [
+    {
+      "slug": "hindi-debate-girl-2026",
+      "alt": "Speaking at the Hindi Diwas debate in September"
+    },
+    {
+      "slug": "hindi-debate-speaker-2026",
+      "alt": "Calm and clear at the microphone"
+    },
+    {
+      "slug": "hindi-debate-stage-2026",
+      "alt": "The whole school listens to the debate"
+    },
+    {
+      "slug": "student-council-2026",
+      "alt": "The Student Council for 2026-27 with the house flags"
+    },
+    {
+      "slug": "teachers-day-2026",
+      "alt": "Teachers' Day on the school stage"
+    },
+    {
+      "slug": "teachers-day-school-2026",
+      "alt": "The whole school together on Teachers' Day"
+    },
+    {
+      "slug": "gandhi-jayanti-song-2026",
+      "alt": "A song for Gandhi and Shastri Jayanti, 2 October"
+    },
+    {
+      "slug": "award-day-dance-2026",
+      "alt": "A dance at the award ceremony on 30 March"
+    },
+    {
+      "slug": "award-day-winners-2026",
+      "alt": "Award winners on stage, 30 March"
+    },
+    {
+      "slug": "farewell-girls-2026",
+      "alt": "Class XII farewell, girls of the 2025-26 batch"
+    },
+    {
+      "slug": "farewell-boys-2026",
+      "alt": "Class XII farewell, boys of the 2025-26 batch"
+    },
+    {
+      "slug": "republic-day-dance-2026",
+      "alt": "Classical dance on Republic Day"
+    },
+    {
+      "slug": "republic-day-drill-2026",
+      "alt": "A tribute to the army on Republic Day"
+    },
+    {
+      "slug": "mothers-honoured-2026",
+      "alt": "Mothers of outstanding students honoured on Republic Day"
+    }
+  ],
   "campus": [
     {
       "slug": "school-buses-aerial",

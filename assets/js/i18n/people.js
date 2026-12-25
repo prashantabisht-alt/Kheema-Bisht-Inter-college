@@ -45,13 +45,11 @@
     pb_contact_reply: "We'll respond within 24 hours",
     pb_fees_helpdesk: "Helpdesk:",
     pb_fees_email: "Email:",
-    pb_news_kicker: "Featured Event",
-    pb_news_feature_h: "Republic Day 2026 at KBIC",
-    pb_news_lede: "A glimpse of how 26<sup>th</sup> January was celebrated on campus this year — students, staff and community coming together for the flag hoisting and cultural programme.",
-    pb_news_meta: "<strong>Event date:</strong> 26 January 2026<br><strong>Duration:</strong> 4 minutes 28 seconds",
-    pb_news_gallery_btn: "See More Events in Gallery →",
-    pb_news_novideo: "Your browser does not support video. <a href=\"../assets/videos/26-jan-celebration-2026.mp4\">Download the video</a> instead.",
-    pb_news_caption: "Republic Day flag hoisting & cultural programme, 26 January 2026"
+    pb_news_kicker: "This year at school",
+    pb_news_feature_h: "Our Year 2026, in photos",
+    pb_news_lede: "Two weeks of sport, rangoli, Dandiya, a fair in the courtyard, medals at state level. See what our students did this year, month by month.",
+    pb_news_gallery_btn: "See our year →",
+    pb_news_caption: "Sarojini House, champions of the Annual Sports Meet, December 2026"
   });
   Object.assign(X.hi, {
     pb_about_h1: "<span class=\"js-school-name\">खीमा बिष्ट इंटर कॉलेज</span> के बारे में",
@@ -97,12 +95,10 @@
     pb_contact_reply: "हम 24 घंटे के भीतर जवाब देंगे",
     pb_fees_helpdesk: "सहायता डेस्क:",
     pb_fees_email: "ईमेल:",
-    pb_news_kicker: "विशेष कार्यक्रम",
-    pb_news_feature_h: "KBIC में गणतंत्र दिवस 2026",
-    pb_news_lede: "इस साल कैंपस में 26 जनवरी कैसे मनाई गई, इसकी एक झलक — ध्वजारोहण और सांस्कृतिक कार्यक्रम के लिए छात्र, स्टाफ और समुदाय एक साथ आए।",
-    pb_news_meta: "<strong>कार्यक्रम की तिथि:</strong> 26 जनवरी 2026<br><strong>अवधि:</strong> 4 मिनट 28 सेकंड",
-    pb_news_gallery_btn: "गैलरी में और कार्यक्रम देखें →",
-    pb_news_novideo: "आपका ब्राउज़र यह वीडियो नहीं चला सकता। इसकी जगह <a href=\"../assets/videos/26-jan-celebration-2026.mp4\">वीडियो डाउनलोड करें</a>।",
-    pb_news_caption: "गणतंत्र दिवस पर ध्वजारोहण और सांस्कृतिक कार्यक्रम, 26 जनवरी 2026"
+    pb_news_kicker: "इस साल विद्यालय में",
+    pb_news_feature_h: "हमारा साल 2026, तस्वीरों में",
+    pb_news_lede: "दो हफ़्ते का खेलकूद, रंगोली, डांडिया, आंगन में बाल मेला और राज्य स्तर पर पदक। देखिए हमारे विद्यार्थियों ने इस साल क्या किया, महीने दर महीने।",
+    pb_news_gallery_btn: "हमारा साल देखें →",
+    pb_news_caption: "सरोजिनी हाउस, वार्षिक खेलकूद का विजेता, दिसंबर 2026"
   });
 })(window.KB_I18N_EXTRA = window.KB_I18N_EXTRA || { en: {}, hi: {} });

@@ -1,0 +1,18 @@
+/* The Cricket Academy: navy like the poster, which stands whole beside the opening photo */
+.cricket-band { background: #071534; color: var(--on-dark); padding-block: clamp(48px, 6vw, 92px); }
+.cricket-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+.cricket-poster { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 206, 80, .45), 0 34px 70px -34px #000; }
+.cricket-poster img { display: block; width: 100%; height: auto; }
+.cricket-band h2 { margin: 0 0 12px; color: #fff; }
+.cricket-band p { margin: 0 0 20px; max-width: 34em; font-size: 1.12rem; line-height: 1.6; color: var(--on-dark-2); }
+.cricket-photo { display: block; margin: 0 0 24px; border-radius: 10px; overflow: hidden; }
+.cricket-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 28%; }
+.cricket-go { display: flex; flex-wrap: wrap; gap: 12px; }
+.cricket-band a:focus-visible { outline: 3px solid #ffce50; outline-offset: 4px; }
+.cricket-band .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .5); }
+@media (max-width: 820px) {
+  .cricket-in { grid-template-columns: 1fr; }
+  .cricket-poster { max-width: 420px; margin-inline: auto; }
+  .cricket-text { order: -1; }
+  .cricket-go .btn { flex: 1 1 100%; text-align: center; justify-content: center; }
+}

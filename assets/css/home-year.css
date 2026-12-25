@@ -1,0 +1,20 @@
+/* Homepage: this year at school */
+.home-year .hy-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(22px, 3vw, 36px); }
+.home-year h2 { margin: 0; }
+.hy-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2vw, 28px) 14px; }
+.hy-card { display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none; }
+.hy-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.hy-card:first-child { grid-column: span 2; grid-row: span 2; }
+.hy-card:first-child img { flex: 1 1 auto; min-height: 0; height: 100%; aspect-ratio: auto; object-position: 50% 45%; }
+.hy-cap { display: block; }
+.hy-cap em { display: block; color: var(--brass-deep); font-family: var(--f-display); font-size: 1rem; }
+.hy-cap strong { display: block; font-size: 1.06rem; line-height: 1.35; font-weight: 600; }
+.hy-card:first-child strong { font-family: var(--f-display); font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 500; }
+.hy-card:hover strong { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.hy-card:focus-visible { outline: 3px solid var(--brass); outline-offset: 6px; border-radius: 10px; }
+@media (max-width: 700px) {
+  .hy-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .hy-card, .hy-card:first-child { flex: 0 0 72%; scroll-snap-align: start; }
+  .hy-card:first-child img { flex: none; height: auto; aspect-ratio: 3 / 2; }
+  .hy-card:first-child strong { font-family: inherit; font-size: 1.06rem; font-weight: 600; }
+}
