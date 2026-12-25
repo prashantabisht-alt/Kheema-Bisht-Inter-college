@@ -39,7 +39,7 @@
  *   data-kb-tabs      one brass bar glides under the active tab of a tab row
  *   data-kb-odo       number rolls (KBFX.odometer), then gets .is-rolled
  *   data-kb-hi="..."  Hindi text for an element main.js does not translate
- *                     (also data-kb-hi-placeholder, -label, -alt)
+ *                     (also data-kb-hi-placeholder, data-kb-hi-label)
  *   data-kb-static    on an h2: no heading rise
  *
  * SCRIPT API (window.KB, ready as soon as this file has run)
@@ -444,7 +444,7 @@
       var t = el.getAttribute(hi ? 'data-kb-hi' : 'data-kb-en');
       if (el.textContent !== t) el.textContent = t;
     });
-    each([['placeholder', 'placeholder'], ['label', 'aria-label'], ['alt', 'alt']], function (p) {
+    each([['placeholder', 'placeholder'], ['label', 'aria-label']], function (p) {
       each($('[data-kb-hi-' + p[0] + ']', scope || d), function (el) {
         var keep = 'data-kb-en-' + p[0];
         if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(p[1]) || '');
