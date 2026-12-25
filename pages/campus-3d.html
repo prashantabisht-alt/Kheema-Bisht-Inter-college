@@ -54,7 +54,7 @@ try{(()=>{
   window.__firstView=url;document.documentElement.classList.add('firstView');
 })()}catch{}
 </script>
-<link rel="preload" as="script" href="../assets/tour/campus-039b3350244d.js">
+<link rel="preload" as="script" href="../assets/tour/campus-ac7d315eea7e.js">
 <link rel="preload" as="script" href="../assets/tour/three-a348a76402b2.js">
 <title>3D Campus Tour | Kheema Bisht S.M. Inter College</title>
 
@@ -2601,6 +2601,10 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
     quick.addEventListener('click',e=>{
       const b=e.target.closest('[data-start]');if(!b)return;
       window.__startTour=b.dataset.start;window.__inSkipEarly=1;   // a choice goes straight there, without the opening flight
+      const hiNow=document.documentElement.lang==='hi';
+      const label=hiNow?{campus:'परिसर खुल रहा है…',walk:'चलने की तैयारी हो रही है…',rooms:'कमरे खुल रहे हैं…'}:{campus:'Opening campus…',walk:'Getting ready to walk…',rooms:'Opening rooms…'};
+      document.getElementById('inStat').textContent=label[window.__startTour];
+      window.dispatchEvent(new Event('tour-skip'));
       for(const tab of quick.querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===b));
     });
   }
@@ -2609,7 +2613,7 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
   window.__setLang=next=>{try{localStorage.setItem('site-lang',next);if(window.__startTour)sessionStorage.setItem('kbic-start',window.__startTour)}catch{}
     const url=new URL(location.href);url.searchParams.set('lang',next);location.replace(url)};
   for(const b of document.querySelectorAll('#inLang [data-lang]')){const on=b.dataset.lang===document.documentElement.lang;b.setAttribute('aria-pressed',String(on));if(!on)b.addEventListener('click',()=>window.__setLang(b.dataset.lang))}
-  try{const s=sessionStorage.getItem('kbic-start');sessionStorage.removeItem('kbic-start');if(s&&!quick.hidden)quick.querySelector('[data-start='+s+']')?.click()}catch{}
+  try{const s=sessionStorage.getItem('kbic-start');sessionStorage.removeItem('kbic-start');if(s&&!quick.hidden)quick.querySelector('[data-start='+s+']')?.click();else if(!direct&&s==='walk')window.__startTour=s}catch{}
 }
 </script>
 <script>try { var inP = document.getElementById('inProgI'); if (inP) { inP.getBoundingClientRect(); } } catch (e) {}</script>
@@ -2628,6 +2632,20 @@ requestAnimationFrame(()=>{
   const next=()=>{const [f,s]=looks.shift();g.font='700 30px '+f;g.fillText(s,0,30);if(looks.length)setTimeout(next,0)};
   setTimeout(next,0);
 });
+// Says what is happening when the opening takes long, and offers a way out when it takes far too long (Astra, 25 Dec).
+// The link comes late: on a Windows laptop the very first opening may take half a minute, and a new start would only begin again.
+const bootSay=(link)=>{
+  if(window.__kbic||tourAgain.asked)return;
+  const dest=document.getElementById('inStat');
+  if(!dest)return;
+  const hi=document.documentElement.lang==='hi',marked=n=>performance.getEntriesByName(n).length>0;
+  const step=!marked('tour-script')?0:!window.kbicInstall?1:!marked('tour-merged')?2:3;
+  const stages=hi?['टूर खुल रहा है…','कंट्रोल आ रहे हैं…','परिसर बन रहा है…','ग्राफ़िक्स बन रहे हैं, पहली बार थोड़ा समय लगता है…']
+    :['Loading tour files…','Loading controls…','Building campus…','Preparing graphics, the first time takes a little longer…'];
+  dest.replaceChildren(stages[step]);
+  if(link){const again=document.createElement('a');again.href=location.href;again.style.cssText='color:inherit;text-decoration:underline;padding:8px;pointer-events:auto';again.textContent=hi?'फिर कोशिश करें':'Retry';dest.append(' ',again)}
+};
+const bootWatch=[setTimeout(bootSay,12000),setTimeout(bootSay,60000,true)];
 // A weak connection may lose one of the first two files. Open the page again by itself, twice at most, before saying so.
 function tourAgain(){
   let n=2;
@@ -2636,11 +2654,12 @@ function tourAgain(){
   if(!tourAgain.asked){tourAgain.asked=true;setTimeout(()=>location.reload(),500+1200*n)}
 }
 function tourFailed(error){
+  bootWatch.forEach(clearTimeout);
   if(error)console.error(error.stack||error);
   if(tourAgain.asked)return;
   const loader=document.getElementById('loading');
   if(!loader || window.__kbic)return;
-  loader.classList.remove('orbitReady');
+  loader.classList.remove('orbitReady','done');
   loader.style.cssText="display:grid;place-items:center;opacity:1;pointer-events:auto;color:white";
   const hi=document.documentElement.lang==='hi',chip=/webgl/i.test(error?.message||'');
   const say=hi?['3D टूर अभी नहीं खुल पाया',chip?'इस ब्राउज़र में 3D चित्र नहीं बन पा रहे। फ़ोन या कंप्यूटर को एक बार बंद करके खोलें, या Chrome या Safari का नया संस्करण आज़माएँ।':'इंटरनेट देखकर दोबारा कोशिश करें।','फिर कोशिश करें','स्कूल की वेबसाइट पर जाएँ']
@@ -2670,7 +2689,7 @@ addEventListener('load',()=>{
   }
 });
 </script>
-<script defer onerror="tourAgain()" onload="if(!navigator.connection?.saveData || matchMedia('(pointer: coarse)').matches){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='../assets/tour/activities-ea44f8bce398.js';document.head.append(l)}" src="../assets/tour/three-a348a76402b2.js"></script>
-<script defer onerror="tourAgain()" src="../assets/tour/campus-039b3350244d.js"></script>
+<script defer onerror="tourAgain()" onload="if(!navigator.connection?.saveData || matchMedia('(pointer: coarse)').matches){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='../assets/tour/activities-b047e490759f.js';document.head.append(l)}" src="../assets/tour/three-a348a76402b2.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/campus-ac7d315eea7e.js"></script>
 </body>
 </html>
