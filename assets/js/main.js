@@ -1288,6 +1288,8 @@
       all: "All",
       "cricket-academy": "Cricket Academy",
       "navratri-2026": "Navratri 2026",
+      "best-of-2025": "Best of 2025",
+      "book-fair-2023": "Book Fair 2023",
       "festivals-2026": "Festivals 2026",
       "sports-day-2026": "Sports Day 2026",
       "achievements-2026": "Achievements 2026",
