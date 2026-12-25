@@ -24,10 +24,12 @@
   if (/(^|\.)kheemabishtintercollege\.in$/.test(location.hostname)) gtag('config', 'G-P15P9298G0');
 </script>
 <script>
-try{
- const urlLang=new URLSearchParams(location.search).get('lang');
- if((urlLang||localStorage.getItem('site-lang'))==='hi')document.documentElement.lang='hi';
-}catch{}
+{ // the language: what the address says, else what was chosen before, else the first language of the phone itself
+ let l='';
+ try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('site-lang')||''}catch{}
+ if(l!=='hi'&&l!=='en')l=/^hi\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'hi':'en';
+ document.documentElement.lang=l;
+}
 </script>
 <script>
 try{(()=>{
@@ -45,13 +47,13 @@ try{(()=>{
   }
 
   let sun;try{sun=JSON.parse(localStorage.getItem('kbic-khatima-v1'))?.daily}catch{}
-  const url={"morning": "../assets/tour/first-morning-213488b776.avif", "day": "../assets/tour/first-day-05b465830a.avif", "evening": "../assets/tour/first-evening-cb76a60529.avif", "night": "../assets/tour/first-night-b05ec853f5.avif"}[schoolPhase(Date.now()/1000,sun)];
+  const url={"morning": "../assets/tour/first-morning-d9ac50ad76.avif", "day": "../assets/tour/first-day-eb34779669.avif", "evening": "../assets/tour/first-evening-ccc79b07a7.avif", "night": "../assets/tour/first-night-ea67ad8a80.avif"}[schoolPhase(Date.now()/1000,sun)];
   const l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.fetchPriority='high';l.href=url;document.head.append(l);
   window.__firstView=url;document.documentElement.classList.add('firstView');
 })()}catch{}
 </script>
-<link rel="preload" as="script" href="../assets/tour/campus-11266feb5ce0.js">
-<link rel="preload" as="script" href="../assets/tour/three-79368630e168.js">
+<link rel="preload" as="script" href="../assets/tour/campus-60283d254afc.js">
+<link rel="preload" as="script" href="../assets/tour/three-a348a76402b2.js">
 <title>3D Campus Tour | Kheema Bisht S.M. Inter College</title>
 
 <!-- tour-perf-1 -->
@@ -225,7 +227,7 @@ try{(()=>{
     background: #1f2d3a; color: #fff; border-top: 3px solid #f2c200; box-shadow: 0 14px 40px rgba(0,0,0,0.45); }
   #phTitle { font: 700 15px/1.3 var(--font); margin: 0; }
   #phImg { display: block; min-height: 0; max-width: 100%; max-height: calc(100vh - 296px); object-fit: contain; border-radius: 8px; background: #0f1720; -webkit-touch-callout: default; }
-  @supports (height: 100dvh) { #phImg { max-height: calc(100dvh - 296px); } }
+  @supports (height: 100dvh) { #phImg { max-height: calc(100vh - 296px);max-height: calc(100dvh - 296px); } }
   #phRow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   #phRow button { font: 700 14px/1 var(--font); min-height: 44px; padding: 12px 20px; border-radius: 999px; cursor: pointer; border: 2px solid transparent; touch-action: manipulation; }
   #phShare { background: #f2c200; color: #1f2d3a; }
@@ -501,6 +503,12 @@ try{(()=>{
   @keyframes inFade { from { opacity: 0; } to { opacity: 1; } }
   #card .inReplay { appearance: none; display: inline-flex; align-items: center; gap: 6px; margin: 2px 8px 0 0; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(232, 168, 0, 0.55); background: transparent; color: inherit; font: 600 12.5px/1 Inter, var(--font, system-ui), sans-serif; cursor: pointer; }
   #card:not(.open) .inReplay { display: none; }
+  @media (pointer: coarse) { #card .inReplay { min-height: 44px; } }
+  #inLang { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(8, 24, 44, 0.73); border: 1px solid rgba(255, 255, 255, 0.22); }
+  #inLang button { appearance: none; min-width: 62px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: #fff7e3; font: 600 14px/1 Inter, "Noto Sans Devanagari", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+  #inLang [aria-pressed=true] { background: #ffdc94; color: #122646; }
+  #inLang button:focus-visible { outline: 2px solid #f2c25a; outline-offset: 2px; }
+  @media (pointer: coarse) and (orientation: portrait) { #inLang { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(118px + env(safe-area-inset-bottom, 0px)); } }
   @media (prefers-reduced-motion: reduce) {
     #loading .inDraw, #loading .inDrawIn, #loading .inDev, #loading .inEnL, #loading .inLoc, #loading .inRuleL { animation: none !important; transform: none !important; opacity: 1 !important; }
     #loading .inLd { transform: translate(-50%, -50%) !important; } #loading .inGlow { animation: none; transform: none; } #loading .inDawn { animation: none; opacity: 0.7; }
@@ -654,7 +662,7 @@ try{(()=>{
   #uiOptBtn:hover { background: var(--u-hov); border-color: var(--u-line2); }
   .uiOpt[open] #uiOptBtn { background: var(--u-ink); color: var(--u-solid); border-color: var(--u-ink); }
   .uiOpt[open] #uiOptBtn .uiI { color: var(--u-solid); }
-  #uiOpts { position: absolute; z-index: 3; right: 0; bottom: calc(100% + 10px); box-sizing: border-box; width: min(380px, calc(100vw - 24px - var(--u-sl) - var(--u-sr))); max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); overflow-y: auto; overscroll-behavior: contain;
+  #uiOpts { position: absolute; z-index: 3; right: 0; bottom: calc(100% + 10px); box-sizing: border-box; width: min(380px, calc(100vw - 24px - var(--u-sl) - var(--u-sr))); max-height: calc(100vh - 230px); max-height: calc(100vh - 230px);max-height: calc(100dvh - 230px); overflow-y: auto; overscroll-behavior: contain;
     display: grid; gap: 14px; padding: 16px; border-radius: var(--u-rl); background: rgba(19, 29, 40, 0.95); border: 1px solid var(--u-line); box-shadow: 0 22px 48px -14px rgba(4, 9, 16, 0.75); color: var(--u-ink);
     transform-origin: 85% 100%; animation: uiIn 0.22s var(--u-ease); }
   .uiGl { font: 600 12px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--u-mute); margin: 0 0 8px 2px; }
@@ -808,7 +816,7 @@ try{(()=>{
   }
   @media (max-width: 339px) { #card.card, #card.card.open { max-width: calc(100vw - 136px); padding-left: 12px; } #card.card { gap: 4px 6px; } }
   @media (max-width: 599px) {
-    #card.card.open { max-height: calc(100vh - 175px); max-height: calc(100dvh - 175px); overflow-y: auto; overscroll-behavior: contain; }
+    #card.card.open { max-height: calc(100vh - 175px); max-height: calc(100vh - 175px);max-height: calc(100dvh - 175px); overflow-y: auto; overscroll-behavior: contain; }
   }
   @media (max-width: 599px) and (max-height: 780px) {
     #uiOpts { padding: 12px; gap: 10px; grid-template-columns: 1fr 1fr; }
@@ -1112,8 +1120,8 @@ try{(()=>{
 
 
   @media (max-width: 599px) {
-    #uiOpts { max-height: calc(100vh - 96px - var(--ugDockH, 200px)); max-height: calc(100dvh - 96px - var(--ugDockH, 200px)); }
-    #card.card.open { max-height: calc(100vh - 40px - var(--ugDockH, 200px)); max-height: calc(100dvh - 40px - var(--ugDockH, 200px)); }
+    #uiOpts { max-height: calc(100vh - 96px - var(--ugDockH, 200px)); max-height: calc(100vh - 96px - var(--ugDockH, 200px));max-height: calc(100dvh - 96px - var(--ugDockH, 200px)); }
+    #card.card.open { max-height: calc(100vh - 40px - var(--ugDockH, 200px)); max-height: calc(100vh - 40px - var(--ugDockH, 200px));max-height: calc(100dvh - 40px - var(--ugDockH, 200px)); }
   }
   @media (max-width: 599px) and (max-height: 700px) {
     #uiDock #views { gap: 6px; } #uiDock #views .uiActs { gap: 5px; }
@@ -1215,7 +1223,7 @@ body[data-sport] #siteBack,body[data-sport] #sndBtn{top:calc(12px + var(--u-st))
 body[data-sport] #sndBtn{right:calc(184px + var(--u-sr));width:44px}
 body[data-sport] #siteBack{right:calc(12px + var(--u-sr));max-width:166px}
 #timeOut{
-  width:min(386px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:23px;
+  width:min(386px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:23px;
   border:1px solid #ffffff40;border-radius:24px;background:linear-gradient(145deg,#1d3757,#0a1b36);
   box-shadow:0 24px 75px #030c2361;color:#fff;font:500 15px/1.53 var(--font);
   overscroll-behavior:contain;touch-action:pan-y;
@@ -1365,7 +1373,7 @@ body[data-sport=vb].court-ready #shotChoice button.isGap{background:#75f0bb;colo
 #shortRound[hidden],#shortRound [hidden],body[data-quick] :is(#toast,#placeChip,#funAct,#funChip,#mapWrap,#walkBar,#joy,#card,#dcBtn,#colTalk,#roomNear,#phBtn,#bbBtn,#bgBtn,#vbBtn){display:none!important}
 #breakGames,#roundResult{
  margin:auto;width:min(430px,calc(100vw - 28px - var(--u-sl) - var(--u-sr)));
- max-height:calc(100dvh - var(--u-st) - var(--u-sb) - 26px);
+ max-height:calc(100vh - var(--u-st) - var(--u-sb) - 26px);max-height:calc(100dvh - var(--u-st) - var(--u-sb) - 26px);
  padding:16px 20px 14px;border:1px solid #dcf0ff47;border-radius:24px;
  color:#f7f9ff;background:linear-gradient(139deg,#1c385a,#102643 60%,#0e1f39);
  box-shadow:0 16px 48px #08132055;font:500 15px/1.3 var(--font);
@@ -1508,7 +1516,8 @@ body[data-sport=vb].court-ready #shotChoice button.isGap{background:#75f0bb;colo
  #breakGames #breakList small{font-size:12px;line-height:1.25}
 }
 #views .wholeShort{display:none}
-#bbPad[hidden],#vbHit[hidden],#vbBar:has(#vbAgain:not([hidden])) #vbHit{display:none!important}
+#bbPad[hidden],#vbHit[hidden]{display:none!important}
+#vbBar:has(#vbAgain:not([hidden])) #vbHit{display:none!important}
 #vbBar #vbHit{color:#102342;background:#ffdc87;font-size:16px;min-width:78px;min-height:46px;border:1px solid #ffe9b5;border-radius:15px}
 .court-ready #vbBar #vbHit{background:#71e2ac}
 #vbSteps{border:0;box-shadow:none;border-radius:13px;gap:0;padding-inline:3px}
@@ -1568,11 +1577,13 @@ html:lang(hi) #atlas .roomTiles b{white-space:normal}
 #uiDock #uiOpts #tourLanguage,#uiDock #uiOpts #schoolClock{min-height:44px;min-width:44px}
 #uiDock #uiOpts #tourLanguage{position:static;grid-area:auto;justify-self:end;grid-column:1/-1}
 #uiDock #uiOpts #uiTl{min-height:44px}
+#uiDock #uiOpts #uiOpH{grid-area:auto;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+#uiDock #uiOpts #uiOpH b{font:700 17px/1.3 var(--font);color:var(--g-ink)}
 #uiDock #uiOpts #tourDetail .uiGl{min-height:0}
 #uiDock #uiOpts #tourDetail[hidden]~.uiGt .uiGl{padding-right:0}
 #uiDock #uiOpts .uiSeg button,#uiDock #uiOpts .uiHideB[data-ui-min]{min-height:44px}
 @media(orientation:landscape) and (max-height:600px){
- #uiDock #uiOpts{grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;grid-auto-rows:max-content;max-height:calc(100dvh - 155px);overflow-y:auto;gap:10px}
+ #uiDock #uiOpts{grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;grid-auto-rows:max-content;max-height:calc(100vh - 155px);max-height:calc(100dvh - 155px);overflow-y:auto;gap:10px}
  #uiDock #uiOpts > :is(.uiGt,.uiGw,.uiGf,.uiSw,.uiHideB,#tourDetail){grid-area:auto;grid-column:auto;min-width:0}
  #uiDock #uiOpts #tourLanguage{grid-column:auto;grid-row:auto;justify-self:stretch;align-self:end}
  #uiDock #uiOpts #tourDetail{grid-column:auto!important}
@@ -1585,8 +1596,11 @@ html:lang(hi) #atlas .roomTiles b{white-space:normal}
 #admBtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #admBtn:hover { background: #ffe19a; } #admBtn:active { transform: scale(.96); }
 #admBtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 1099px) { #admBtn { top: calc(128px + env(safe-area-inset-top, 0px)); } }
 @media (max-width: 759px) { #admBtn { top: calc(140px + env(safe-area-inset-top, 0px)); } }
-@media (max-height: 500px) and (min-width: 600px) { #admBtn { top: calc(112px + env(safe-area-inset-top, 0px)); } }
+@media (max-height: 500px) and (min-width: 600px) { #admBtn { top: calc(124px + env(safe-area-inset-top, 0px)); } }
+
+@media (pointer:coarse) and (orientation:portrait){body #funChip{bottom:calc(206px + var(--u-sb))}}
 #barGame[hidden],#swingGrab[hidden],
 body.onBar :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funAct,#funChip,#bgBtn,#bbBtn,#vbBtn,#dcBtn,#colTalk,#labels,#phBtn){display:none!important}
 #swingGrab,#barGame button{
@@ -1655,7 +1669,7 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
 #meTurn:active{cursor:grabbing}
 #meTurn span{position:absolute;left:calc(14px + var(--u-sl));top:calc(14px + var(--u-st));font:600 13px/1 var(--font);color:#f3f7ff;background:#0b203ecc;border-radius:12px;padding:10px 13px;transition:opacity .3s}
 #meTurn.used span{opacity:0}
-#mePick{position:fixed;z-index:21;right:calc(18px + var(--u-sr));top:50%;transform:translateY(-50%);width:372px;max-height:calc(100dvh - 32px);box-sizing:border-box;
+#mePick{position:fixed;z-index:21;right:calc(18px + var(--u-sr));top:50%;transform:translateY(-50%);width:372px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);box-sizing:border-box;
  display:flex;flex-direction:column;gap:11px;padding:16px 18px;border:1px solid #dcf0ff47;border-radius:24px;color:#f7f9ff;
  background:linear-gradient(139deg,#1c385af5,#102643f5 60%,#0e1f39f5);box-shadow:0 16px 48px #08132055;font:500 14px/1.3 var(--font)}
 #mePick header{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1688,8 +1702,10 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
  #mePick{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;border-radius:24px 24px 0 0;border-width:1px 0 0;gap:9px;padding:14px 16px calc(14px + var(--u-sb))}
  #mePick h2{font-size:19px}
 }
-@media(min-width:761px) and (max-height:520px){#mePick{gap:7px;padding:10px 16px;top:8px;transform:none;max-height:calc(100dvh - 16px)}}
+@media(min-width:761px) and (max-height:520px){#mePick{gap:7px;padding:10px 16px;top:8px;transform:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
 @media(max-height:560px){#meBtn{right:calc(76px + var(--u-sr));top:calc(76px + var(--u-st))}}
+
+@media(pointer:coarse){#meRows .meDot>span{width:44px;height:44px}#mePick #meTabs button{min-width:44px}}
 #cycleHUD[hidden],#cycleNear[hidden],body.cycling :is(#joy,#walkBar,#mapWrap,#placeChip,#roomNear,#funAct,#funChip,#colTalk,#bbBtn,#bgBtn,#vbBtn,#dcBtn,#toast,#card,#phBtn,#swingGrab){display:none!important}
 #breakList #game-cycle .roundIcon{color:#9af1de;background:#144d50}
 #cycleHUD,#cycleNear{position:fixed;z-index:16;font:600 14px/1.25 var(--font);color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -1734,7 +1750,7 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
 
 #atlas,#atlas *,#roomBar,#roomBar *,#roomNear{box-sizing:border-box}
 #atlas{
- width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 30px - var(--u-st) - var(--u-sb));padding:23px 24px;
+ width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 30px - var(--u-st) - var(--u-sb));max-height:calc(100dvh - 30px - var(--u-st) - var(--u-sb));padding:23px 24px;
  color:#f5f8ff;background:linear-gradient(152deg,#1e365a,#102642 46%,#0e1d33);
  border:1px solid #d2e6ff52;border-radius:24px;box-shadow:0 24px 70px #030c236b;
  touch-action:pan-y;overscroll-behavior:contain;overflow:auto;font-family:var(--font);scrollbar-width:thin
@@ -1900,7 +1916,8 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
 #walkBar :is(#wJump,#wRun)>*{pointer-events:none}
 #walkBar #wJump:active{background:#ffdc8c;color:#16213a}
 
-#roomBar #roomAngles button,#roomBar #roomAngles:has(button:nth-child(6)) button{min-width:44px;min-height:44px}
+#roomBar #roomAngles button{min-width:44px;min-height:44px}
+#roomBar #roomAngles:has(button:nth-child(6)) button{min-width:44px;min-height:44px}
 #uiDock #views .uiActs #crDock{border-color:#ffdd91;background-color:#ffdb9533;font-weight:700}
 #crDock[aria-busy]{opacity:.65}
 @media(max-width:599px){
@@ -1912,6 +1929,20 @@ body.choosing :is(#walkBar,#joy,#mapWrap,#card,#toast,#placeChip,#roomNear,#funA
  #uiDock #views .uiActs #walkBtn .uiSm{display:inline}
  #uiDock #views .uiActs #crDock .uiI{width:20px;height:20px}
 }
+
+#roomBar #roomShow{border:1px solid #f2cf86;color:#ffe2a1;background:#ffffff10}
+#roomBar #roomShow[hidden]{display:none}
+@media(max-width:780px){#roomBar .roomControls:has(#roomShow:not([hidden])) #roomAction:not([hidden]){grid-column:1/3}#roomBar .roomControls:has(#roomAction[hidden]) #roomShow{grid-column:1/-1}}
+
+.roomCard{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 45%,rgba(9,24,46,.55),rgba(5,14,30,.86));opacity:0;transition:opacity .25s;outline:none;cursor:pointer}
+.roomCard figure{margin:0;display:grid;justify-items:center;gap:14px;max-width:min(92vw,560px)}
+.roomCard canvas{width:min(78vw,62vh,470px);height:min(78vw,62vh,470px);border-radius:50%;box-shadow:0 0 0 10px #10151d,0 0 0 12px #3b4654,0 22px 60px #000a}
+.roomCard figcaption{color:#fff6de;font:600 16px/1.5 Georgia,"Noto Sans Devanagari",serif;text-align:center}
+.roomCard small{display:block;margin-top:4px;color:#f2cf86;font:500 13px/1.4 system-ui,"Noto Sans Devanagari",sans-serif}
+.roomCard .leaf{background:linear-gradient(90deg,#efe4cb 0,#fbf4e3 6%,#fdf8ea 49%,#e6d9bd 50%,#fbf4e3 52%,#fdf8ea 100%);color:#3a2a1c;border-radius:6px;box-shadow:0 26px 70px #0009;padding:clamp(20px,5vw,40px) clamp(22px,6vw,48px);font:500 clamp(16px,2.5vw,20px)/1.75 Georgia,"Noto Sans Devanagari",serif}
+.roomCard .leaf b{display:block;font-size:1.25em;margin-bottom:.5em;color:#17324f}
+@media (prefers-reduced-motion:reduce){.roomCard{transition:none}}
+@media (pointer:coarse){#roomBar .roomControls button:not([hidden]){min-width:44px}#musicVolume#musicVolume#musicVolume{height:44px;min-height:44px;box-sizing:border-box}}
 #petBar,#petBar *{box-sizing:border-box}
 #petBar[hidden],#petBar [hidden],body.phOpen #petBar,body.meetDogs :is(#card,#uiDock,#labels,#toast,#mapWrap,#roomNear){display:none!important}
 #petBar{
@@ -2000,59 +2031,277 @@ body.useBoard #view canvas{cursor:crosshair;touch-action:none}
  #roomBar:has(#roomAngles:not([hidden])) .roomControls #roomAction{grid-column:auto}
  #roomBar:has(#roomAngles:not([hidden])) .roomControls:has(#roomAction:not([hidden])) .uiI{display:none}
 }
-#atlas[open] [data-room="clerk"] .roomPic{background-image:url(../assets/tour/clerk.webp)}
-#atlas[open] [data-room="computers"] .roomPic{background-image:url(../assets/tour/computers.webp)}
-#atlas[open] [data-room="east"] .roomPic{background-image:url(../assets/tour/east.webp)}
-#atlas[open] [data-room="library"] .roomPic{background-image:url(../assets/tour/library.webp)}
-#atlas[open] [data-room="moon"] .roomPic{background-image:url(../assets/tour/moon.webp)}
-#atlas[open] [data-room="newElements"] .roomPic{background-image:url(../assets/tour/newElements.webp)}
-#atlas[open] [data-room="newGeometry"] .roomPic{background-image:url(../assets/tour/newGeometry.webp)}
-#atlas[open] [data-room="newGrammar"] .roomPic{background-image:url(../assets/tour/newGrammar.webp)}
-#atlas[open] [data-room="newHistory"] .roomPic{background-image:url(../assets/tour/newHistory.webp)}
-#atlas[open] [data-room="nurseryIn"] .roomPic{background-image:url(../assets/tour/nurseryIn.webp)}
-#atlas[open] [data-room="office"] .roomPic{background-image:url(../assets/tour/office.webp)}
-#atlas[open] [data-room="oldHindi"] .roomPic{background-image:url(../assets/tour/oldHindi.webp)}
-#atlas[open] [data-room="smartChem"] .roomPic{background-image:url(../assets/tour/smartChem.webp)}
-#atlas[open] [data-room="smartMath"] .roomPic{background-image:url(../assets/tour/smartMath.webp)}
-#atlas[open] [data-room="oldMaps"] .roomPic{background-image:url(../assets/tour/oldMaps.webp)}
-#atlas[open] [data-room="oldMath"] .roomPic{background-image:url(../assets/tour/oldMath.webp)}
-#atlas[open] [data-room="oldNature"] .roomPic{background-image:url(../assets/tour/oldNature.webp)}
-#atlas[open] [data-room="passage"] .roomPic{background-image:url(../assets/tour/passage.webp)}
-#atlas[open] [data-room="physics"] .roomPic{background-image:url(../assets/tour/physics.webp)}
-#atlas[open] [data-room="principal"] .roomPic{background-image:url(../assets/tour/principal.webp)}
-#atlas[open] [data-room="relief"] .roomPic{background-image:url(../assets/tour/relief.webp)}
-#atlas[open] [data-room="senior"] .roomPic{background-image:url(../assets/tour/senior.webp)}
-#atlas[open] [data-room="smart"] .roomPic{background-image:url(../assets/tour/smart.webp)}
-#atlas[open] [data-room="sports"] .roomPic{background-image:url(../assets/tour/sports.webp)}
-#atlas[open] [data-room="staff"] .roomPic{background-image:url(../assets/tour/staff.webp)}
-#atlas[open] [data-room="teachers"] .roomPic{background-image:url(../assets/tour/teachers.webp)}
-#atlas[open] [data-room="gateClass"] .roomPic{background-image:url(../assets/tour/gateClass.webp)}
-#atlas[open] [data-room="newFractions"] .roomPic{background-image:url(../assets/tour/newFractions.webp)}
-#atlas[open] [data-room="newPlants"] .roomPic{background-image:url(../assets/tour/newPlants.webp)}
-#atlas[open] [data-room="newRivers"] .roomPic{background-image:url(../assets/tour/newRivers.webp)}
-#atlas[open] [data-room="newMotion"] .roomPic{background-image:url(../assets/tour/newMotion.webp)}
-#atlas[open] [data-room="newBiology"] .roomPic{background-image:url(../assets/tour/newBiology.webp)}
-#atlas[open] [data-room="newEconomics"] .roomPic{background-image:url(../assets/tour/newEconomics.webp)}
-#atlas[open] [data-room="newOptics"] .roomPic{background-image:url(../assets/tour/newOptics.webp)}
-#atlas[open] [data-room="newCalculus"] .roomPic{background-image:url(../assets/tour/newCalculus.webp)}
-#atlas[open] [data-room="oldWater"] .roomPic{background-image:url(../assets/tour/oldWater.webp)}
-#atlas[open] [data-room="oldTime"] .roomPic{background-image:url(../assets/tour/oldTime.webp)}
-#atlas[open] [data-room="littleWords"] .roomPic{background-image:url(../assets/tour/littleWords.webp)}
-#atlas[open] [data-room="oldShapes"] .roomPic{background-image:url(../assets/tour/oldShapes.webp)}
-#atlas[open] [data-room="oldNumbers"] .roomPic{background-image:url(../assets/tour/oldNumbers.webp)}
-#atlas[open] [data-room="oldReading"] .roomPic{background-image:url(../assets/tour/oldReading.webp)}
-#atlas[open] [data-room="oldMeasure"] .roomPic{background-image:url(../assets/tour/oldMeasure.webp)}
-#atlas[open] [data-room="playClass"] .roomPic{background-image:url(../assets/tour/playClass.webp)}
-#atlas[open] [data-room="upperPoetry"] .roomPic{background-image:url(../assets/tour/upperPoetry.webp)}
-#atlas[open] [data-room="upperIntegers"] .roomPic{background-image:url(../assets/tour/upperIntegers.webp)}
-#atlas[open] [data-room="upperCells"] .roomPic{background-image:url(../assets/tour/upperCells.webp)}
-#atlas[open] [data-room="upperHindi"] .roomPic{background-image:url(../assets/tour/upperHindi.webp)}
-#atlas[open] [data-room="upperAlgebra"] .roomPic{background-image:url(../assets/tour/upperAlgebra.webp)}
-#atlas[open] [data-room="upperClimate"] .roomPic{background-image:url(../assets/tour/upperClimate.webp)}
-#atlas[open] [data-room="upperCircuits"] .roomPic{background-image:url(../assets/tour/upperCircuits.webp)}
-#atlas[open] [data-room="upperCivics"] .roomPic{background-image:url(../assets/tour/upperCivics.webp)}
-#atlas[open] [data-room="upperAngles"] .roomPic{background-image:url(../assets/tour/upperAngles.webp)}
-#atlas[open] [data-room="upperData"] .roomPic{background-image:url(../assets/tour/upperData.webp)}
+#atlas[open] [data-room="clerk"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/clerk.webp)}
+#atlas[open] [data-room="computers"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/computers.webp)}
+#atlas[open] [data-room="east"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/east.webp)}
+#atlas[open] [data-room="library"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/library.webp)}
+#atlas[open] [data-room="moon"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/moon.webp)}
+#atlas[open] [data-room="newElements"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newElements.webp)}
+#atlas[open] [data-room="newGeometry"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newGeometry.webp)}
+#atlas[open] [data-room="newGrammar"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newGrammar.webp)}
+#atlas[open] [data-room="newHistory"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newHistory.webp)}
+#atlas[open] [data-room="nurseryIn"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/nurseryIn.webp)}
+#atlas[open] [data-room="office"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/office.webp)}
+#atlas[open] [data-room="oldHindi"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldHindi.webp)}
+#atlas[open] [data-room="smartChem"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/smartChem.webp)}
+#atlas[open] [data-room="smartMath"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/smartMath.webp)}
+#atlas[open] [data-room="oldMaps"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldMaps.webp)}
+#atlas[open] [data-room="oldMath"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldMath.webp)}
+#atlas[open] [data-room="oldNature"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldNature.webp)}
+#atlas[open] [data-room="passage"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/passage.webp)}
+#atlas[open] [data-room="physics"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/physics.webp)}
+#atlas[open] [data-room="principal"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/principal.webp)}
+#atlas[open] [data-room="relief"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/relief.webp)}
+#atlas[open] [data-room="senior"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/senior.webp)}
+#atlas[open] [data-room="smart"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/smart.webp)}
+#atlas[open] [data-room="sports"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/sports.webp)}
+#atlas[open] [data-room="staff"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/staff.webp)}
+#atlas[open] [data-room="teachers"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/teachers.webp)}
+#atlas[open] [data-room="gateClass"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/gateClass.webp)}
+#atlas[open] [data-room="newFractions"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newFractions.webp)}
+#atlas[open] [data-room="newPlants"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newPlants.webp)}
+#atlas[open] [data-room="newRivers"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newRivers.webp)}
+#atlas[open] [data-room="newMotion"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newMotion.webp)}
+#atlas[open] [data-room="newBiology"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newBiology.webp)}
+#atlas[open] [data-room="newEconomics"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newEconomics.webp)}
+#atlas[open] [data-room="newOptics"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newOptics.webp)}
+#atlas[open] [data-room="newCalculus"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/newCalculus.webp)}
+#atlas[open] [data-room="oldWater"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldWater.webp)}
+#atlas[open] [data-room="oldTime"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldTime.webp)}
+#atlas[open] [data-room="littleWords"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/littleWords.webp)}
+#atlas[open] [data-room="oldShapes"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldShapes.webp)}
+#atlas[open] [data-room="oldNumbers"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldNumbers.webp)}
+#atlas[open] [data-room="oldReading"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldReading.webp)}
+#atlas[open] [data-room="oldMeasure"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/oldMeasure.webp)}
+#atlas[open] [data-room="playClass"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/playClass.webp)}
+#atlas[open] [data-room="upperPoetry"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperPoetry.webp)}
+#atlas[open] [data-room="upperIntegers"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperIntegers.webp)}
+#atlas[open] [data-room="upperCells"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperCells.webp)}
+#atlas[open] [data-room="upperHindi"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperHindi.webp)}
+#atlas[open] [data-room="upperAlgebra"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperAlgebra.webp)}
+#atlas[open] [data-room="upperClimate"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperClimate.webp)}
+#atlas[open] [data-room="upperCircuits"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperCircuits.webp)}
+#atlas[open] [data-room="upperCivics"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperCivics.webp)}
+#atlas[open] [data-room="upperAngles"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperAngles.webp)}
+#atlas[open] [data-room="upperData"] .roomPic{background-image:url(../assets/tour/v-e78fa0f575/upperData.webp)}
+
+#tkTray[hidden],#tkN[hidden],#tkBook [hidden],#tkMark[hidden],#tkTask[hidden],#tkTask [hidden],#tkBtn[hidden],#tkDot[hidden],#tk[hidden],#tkHeart[hidden]{display:none!important}
+#tkBtn{position:fixed;z-index:9;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 28px);bottom:calc(172px + var(--u-sb));display:flex;align-items:center;gap:8px;min-height:46px;box-sizing:border-box;padding:8px 18px 8px 13px;
+ border:1px solid #fff;border-radius:999px;background:#fff8e8;color:#1b2c42;font:700 15px/1.25 var(--font);cursor:pointer;box-shadow:0 6px 20px #0a16284d;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:tkIn .22s ease-out}
+#tkBtn svg{width:22px;height:22px;color:#c07a00;flex:none}
+#tkBtn kbd,#tk kbd{font:700 11px/1 var(--font);min-width:18px;padding:4px 5px;box-sizing:border-box;text-align:center;border-radius:6px;background:#1b2c4214;color:#5a6b7e}
+#tkBtn:active,#tkAns button:active{transform:scale(.97)}
+#tkBtn:focus-visible,#tk button:focus-visible,#tkMe button:focus-visible,#tkTask button:focus-visible{outline:3px solid #ffda86;outline-offset:2px}
+@keyframes tkIn{from{opacity:0;transform:translateY(6px)}}
+#tkDot{position:fixed;left:0;top:0;z-index:6;pointer-events:none;display:flex;gap:3px;align-items:center;justify-content:center;width:34px;height:23px;margin:-23px 0 0 -17px;border-radius:12px;background:#fff8e8;box-shadow:0 2px 8px #0a162838}
+#tkDot::after{content:'';position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:#fff8e8;transform:rotate(45deg)}
+#tkDot b{width:5px;height:5px;border-radius:50%;background:#c07a00;animation:tkDots 1.5s infinite}
+#tkDot b:nth-child(2){animation-delay:.18s}#tkDot b:nth-child(3){animation-delay:.36s}
+@keyframes tkDots{0%,60%,100%{opacity:.35}25%{opacity:1}}
+#tk{position:fixed;z-index:20;left:0;right:0;margin:0 auto;width:min(620px,calc(100vw - 20px));bottom:calc(16px + var(--u-sb));display:flex;flex-direction:column;gap:9px;box-sizing:border-box;font-family:var(--font);animation:tkUp .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes tkUp{from{opacity:0;transform:translateY(16px)}}
+#tkCard{position:relative;background:#fff8e8;color:#1b2c42;border-radius:20px;padding:11px 16px 14px 18px;box-shadow:0 10px 34px #06122447;border:1px solid #fff}
+#tkCard::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--house,#31516f)}
+#tkCard header{display:flex;align-items:center;gap:8px;min-height:30px;margin-right:34px}
+#tkName{font:700 16px/1.3 var(--font);letter-spacing:-.01em}
+#tkClass{font:600 13px/1.3 var(--font);color:#5d6d80}
+#tkHeart svg{width:15px;height:15px;color:#e0503f;display:block}
+#tkX{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#6a798a;cursor:pointer;border-radius:14px;touch-action:manipulation}
+#tkX svg{width:19px;height:19px}
+#tkSay{margin:3px 0 0;font:500 17px/1.45 var(--font);max-height:min(9.2em,27vh);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;text-wrap:pretty}
+#tkSay span{animation:tkWord .28s both}
+@keyframes tkWord{from{opacity:0}}
+#tkAns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#tkAns button{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-height:46px;box-sizing:border-box;padding:9px 16px 9px 12px;text-align:left;border-radius:15px;border:1px solid #dcf0ff47;background:linear-gradient(139deg,#1c385af2,#102643f2);color:#f7f9ff;font:600 15px/1.3 var(--font);cursor:pointer;box-shadow:0 5px 16px #06122438;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tkAns button:hover{background:linear-gradient(139deg,#26476f,#16335a)}
+#tkAns button.soft{flex:0 1 auto;color:#cfdcec;background:#0f2038e0}
+#tkAns kbd{background:#ffffff1f;color:#dfe9f6;flex:none}
+#tkLive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#tkPop{position:fixed;left:0;top:0;z-index:7;pointer-events:none;max-width:min(250px,calc(100vw - 24px));width:max-content;box-sizing:border-box;padding:8px 13px 9px;border-radius:15px;background:#fff8e8;color:#1b2c42;font:600 14px/1.38 var(--font);box-shadow:0 5px 18px #0a162840;opacity:0;transition:opacity .2s;overflow-wrap:anywhere;text-wrap:balance;text-align:center}
+#tkPop.on{opacity:1}
+body.tkOn :is(#walkBar,#joy,#placeChip,#roomNear,#funAct,#funChip,#bgBtn,#bbBtn,#vbBtn,#dcBtn,#acBtn,#cycleOn,#cycleNear,#swingGrab,#colTalk,#meBtn,#mapWrap,#card,#toast,#tkMe,#tkTray,#tkTask,#tkMark){display:none!important}
+body:is(.phOpen,.choosing,.sporting,.cycling,.bb,.bg,.vb,.inOn,.inRoom,[data-sport],[data-quick]) :is(#tkBtn,#tkDot,#tkPop,#tkMe,#tkTray,#tkTask,#tkMark){display:none!important}
+html:lang(hi) #tkSay{line-height:1.6;font-size:17px}
+html:lang(hi) :is(#tkAns button,#tkBtn){line-height:1.45}
+@media(pointer:coarse){#tkBtn kbd,#tk kbd{display:none}#tkBtn{padding-left:15px}#tkAns button{padding-left:16px}}
+@media(min-width:701px) and (min-height:521px){ body:has(:is(#funAct,#bgBtn,#vbBtn,#bbBtn,#dcBtn,#acBtn,#cycleNear,#roomNear):not([hidden])) #tkBtn{bottom:calc(202px + var(--u-sb))}}
+@media(max-width:700px){
+ #tkBtn{left:auto;right:calc(12px + var(--u-sr));margin:0;bottom:calc(134px + var(--u-sb))}
+ body:has(:is(#funAct,#bgBtn,#vbBtn,#bbBtn,#dcBtn,#acBtn,#cycleNear,#roomNear):not([hidden])) #tkBtn{bottom:calc(196px + var(--u-sb))}
+ #tk{bottom:calc(10px + var(--u-sb));gap:7px}
+ #tkAns{flex-direction:column;align-items:stretch;gap:7px;flex-wrap:nowrap}
+ #tkAns button{justify-content:flex-start;min-height:46px;flex:none}
+ #tkAns button.soft{align-self:center;background:#0f2038d6;border-color:#dcf0ff2e;box-shadow:none;min-height:44px;padding:6px 20px;color:#fff}
+}
+@media(max-height:680px) and (max-width:700px){#tkCard{padding:8px 14px 11px 16px}#tkSay{font-size:16px;max-height:24vh}html:lang(hi) #tkSay{font-size:16px;line-height:1.55}#tkAns button{min-height:44px;font-size:14.500px;padding-block:7px}}
+@media(max-height:520px) and (min-width:560px){
+ #tk{left:auto;right:calc(10px + var(--u-sr));margin:0;width:min(46vw,400px);bottom:calc(8px + var(--u-sb))}
+ #tkAns{flex-direction:column;align-items:stretch;gap:6px;flex-wrap:nowrap}#tkAns button{min-height:44px;padding-block:6px;flex:none}#tkSay{max-height:32vh;font-size:15.500px}
+ #tkBtn{bottom:calc(84px + var(--u-sb))}
+}
+@media(prefers-reduced-motion:reduce){#tk,#tkBtn,#tkSay span,#tkDot b{animation:none}}
+
+#tkFade{position:fixed;inset:0;z-index:19;background:#fff8e8;opacity:0;pointer-events:none;transition:opacity .22s}
+#tkFade.on{opacity:1}
+#tkTask{position:fixed;z-index:9;left:calc(12px + var(--u-sl));top:calc(74px + var(--u-st));display:flex;align-items:center;gap:4px;max-width:min(400px,calc(100vw - 98px - var(--u-sr)));box-sizing:border-box;min-height:46px;padding:2px 3px 2px 12px;border-radius:16px;background:#fff8e8;color:#1b2c42;box-shadow:0 6px 20px #0a16283d;border:1px solid #fff;font:600 14px/1.35 var(--font);animation:tkIn .22s ease-out}
+#tkTask p{margin:0 6px 0 4px;padding:5px 0;overflow-wrap:anywhere}
+#tkTaskI{color:#c07a00;display:grid;flex:none}
+#tkTaskI svg{width:21px;height:21px}
+#tkTask button{flex:none;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;color:#40536a;border-radius:13px;cursor:pointer;touch-action:manipulation}
+#tkTask button svg{width:19px;height:19px}
+@media(prefers-reduced-motion:reduce){#tkFade{transition:none}#tkTask{animation:none}}
+
+#tkTask.tk-cold{background:#e5f1fc}#tkTask.tk-warm{background:#ffe3b0}#tkTask.tk-hot{background:#ffc49b}
+#tkMark{position:fixed;left:0;top:0;z-index:6;pointer-events:none}
+#tkMark b{position:absolute;left:-13px;top:-34px;width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#ffc84a;border:2px solid #fff;box-sizing:border-box;box-shadow:0 3px 9px #0a162855;animation:tkBob 1.5s ease-in-out infinite}
+#tkMark b::after{content:'';position:absolute;inset:6px;border-radius:50%;background:#fff}
+#tkMark span{position:absolute;left:0;top:-2px;transform:translateX(-50%);font:700 12px/1.3 var(--font);color:#fff;text-shadow:0 1px 3px #0a1628,0 0 6px #0a1628;white-space:nowrap}
+#tkMark.edge b{opacity:.92;transform:rotate(-45deg) scale(.86)}
+@keyframes tkBob{50%{margin-top:-6px}}
+@media(prefers-reduced-motion:reduce){#tkMark b{animation:none}}
+
+#tkMe{display:none;position:fixed;z-index:9;left:calc(16px + var(--u-sl));bottom:calc(16px + var(--u-sb));width:50px;height:50px;padding:0;place-items:center;border-radius:17px;border:1px solid var(--u-line);background:var(--u-glass);color:var(--u-ink);box-shadow:0 4px 14px #08153430;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.walking #tkMe{display:grid}
+#tkMe svg{width:25px;height:25px}
+#tkMe b{position:absolute;right:-6px;top:-7px;min-width:21px;height:21px;box-sizing:border-box;padding:0 5px;border-radius:11px;background:#e0503f;color:#fff;font:700 12px/19px var(--font);text-align:center;border:1px solid #fff}
+#tkMe.pop b{animation:tkPopN .6s}
+@keyframes tkPopN{40%{transform:scale(1.7)}}
+#tkTray{position:fixed;z-index:11;left:calc(16px + var(--u-sl));bottom:calc(76px + var(--u-sb));display:grid;grid-template-columns:repeat(3,minmax(74px,auto));gap:4px;padding:8px;border-radius:20px;background:linear-gradient(139deg,#1c385af7,#0e1f39f7);border:1px solid #dcf0ff47;box-shadow:0 14px 40px #06122466;animation:tkIn .2s ease-out;box-sizing:border-box;max-width:calc(100vw - 24px)}
+#tkTray button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:7px 5px;border:0;border-radius:14px;background:none;color:#f7f9ff;font:600 12.500px/1.2 var(--font);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tkTray button:hover{background:#ffffff14}#tkTray button:active{background:#ffdc98;color:#112742}
+#tkTray button:disabled{opacity:.42;cursor:default}
+#tkTray svg{width:26px;height:26px;color:#ffdc98}#tkTray button:active svg{color:inherit}
+#tkTray button:focus-visible,#tkMe:focus-visible,#tkBook button:focus-visible{outline:3px solid #ffda86;outline-offset:2px}
+html:lang(hi) #tkTray button{line-height:1.35}
+#tkBook{width:min(440px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 32px));max-height:min(720px,calc(100dvh - 32px));padding:0;border:1px solid #dcf0ff47;border-radius:24px;color:#f7f9ff;background:linear-gradient(139deg,#1c385a,#102643 60%,#0e1f39);box-shadow:0 20px 60px #04102777;font:500 14px/1.4 var(--font);overflow:hidden}
+#tkBook[open]{display:flex;flex-direction:column}
+#tkBook::backdrop{background:#04102788;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#tkBook header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 8px 4px 20px}
+#tkBook h2{margin:0;font:700 21px/1.3 var(--font);letter-spacing:-.02em;color:#fffbf4;outline:0}
+#tkBookX{width:46px;height:46px;display:grid;place-items:center;border:0;background:none;color:#cfdcec;border-radius:14px;cursor:pointer}
+#tkBookX svg{width:20px;height:20px}
+#tkBookP{margin:0 20px 8px;color:#cfdcec}#tkBookP:empty{display:none}
+#tkList{list-style:none;margin:0;padding:2px 14px 8px;overflow:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0;display:grid;gap:2px;align-content:start}
+#tkList li{display:flex;align-items:center;gap:13px;padding:8px 6px;border-top:1px solid #c8d9fa1f}
+#tkList li:first-child{border-top:0}
+#tkList img,#tkList i{width:54px;height:54px;border-radius:50%;flex:none;border:2px solid #fff8e8;box-sizing:border-box;object-fit:cover;background:#31516f}
+#tkList i{display:grid;place-items:center;font:700 21px/1 var(--font);color:#ffdc98}
+#tkList b{font:700 16px/1.35 var(--font);margin-right:8px}#tkList span{font:600 13px/1.35 var(--font);color:#c3d3e8}
+#tkList small{display:block;font:500 13.500px/1.4 var(--font);color:#dfe9f6}
+#tkList svg{width:20px;height:20px;color:#ffcf57;margin-left:auto;flex:none}
+#tkBook footer{display:flex;gap:9px;padding:10px 16px calc(14px + var(--u-sb));border-top:1px solid #c8d9fa29}
+#tkBook footer button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 10px;border-radius:15px;border:1px solid #daeaff48;background:#ffffff10;color:#f7f9ff;font:650 15px/1.25 var(--font);cursor:pointer;touch-action:manipulation}
+#tkBook footer #tkAll{background:#ffdc98;color:#112742;border-color:#fff4bc}
+#tkBook footer svg{width:21px;height:21px;flex:none}
+#tkBook [aria-busy=true]{opacity:.6}
+body.tkSnap :is(#phBtn,#sndBtn,#siteBack){visibility:hidden}
+@media(pointer:coarse){#tkMe{bottom:calc(152px + var(--u-sb))}#tkTray{bottom:calc(208px + var(--u-sb));left:calc(12px + var(--u-sl))}}
+@media(max-width:700px){#tkTray{grid-template-columns:repeat(3,1fr);width:min(270px,calc(100vw - 24px))}}
+@media(max-height:520px){#tkMe{bottom:calc(16px + var(--u-sb));left:calc(150px + var(--u-sl))}#tkTray{bottom:calc(72px + var(--u-sb));left:calc(150px + var(--u-sl))}}
+@media(prefers-reduced-motion:reduce){#tkTray,#tkMe.pop b{animation:none}}
+
+
+#tk.me #tkCard{background:linear-gradient(139deg,#1c385af5,#102643f5);color:#f7f9ff;border-color:#dcf0ff47;cursor:pointer}
+#tk.me #tkCard header{display:none}#tk.me #tkSay{margin:3px 0}
+#tkAns button{animation:tkIn .28s ease-out both}
+#tkAns button:nth-child(1){animation-delay:.35s}#tkAns button:nth-child(2){animation-delay:.45s}#tkAns button:nth-child(3){animation-delay:.55s}#tkAns button:nth-child(4){animation-delay:.65s}
+body.tkOn::after{content:'';position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 95% at 50% 42%,transparent 58%,#0a162833 100%);animation:tkVig .8s both}
+@keyframes tkVig{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#tkAns button,body.tkOn::after{animation:none}}
+#tkSay.wait span{animation-play-state:paused}
+#tkMade{margin:10px 0 0;font:500 12px/1.45 var(--font);opacity:.72}
+
+
+@media(pointer:coarse) and (max-height:520px){body.tkOn #sndBtn#sndBtn{right:auto;left:calc(12px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px))}}
+
+
+@media(min-width:960px) and (min-height:560px){
+  body.walking #tkBtn{left:auto;right:calc(24px + var(--u-sr,0px));margin:0}
+}
+
+
+body.walking #tkDot{
+  width:max-content;height:auto;min-height:20px;max-width:126px;margin:0;
+  padding:3px 10px;box-sizing:border-box;border-radius:8px;
+  background:#172638ed;color:#fff7dc;border:1px solid #f3cb7bba;
+  font:650 12px/1.35 var(--font);letter-spacing:.01em;
+  text-shadow:0 1px 2px #0003;pointer-events:none;
+}
+body.walking #tkDot::after{background:#f8ce78;width:7px;height:7px;bottom:-4px}
+body.walking #tkBtn{min-height:44px;max-width:min(255px,calc(100vw - 40px));border:1px solid #fff2cb;background:#ffe1a2;color:#17263c;box-shadow:0 4px 16px #101e3438,inset 0 1px #fff5da}
+body.walking #tkBtn svg{color:#784912}
+body.walking #tkBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.walking #tkBtn:focus-visible{outline:3px solid white;outline-offset:4px}
+body.walking.inStride #walkBar #walkHelp{display:none}
+body.walking #walkBar #wStop:not(:hover):not(:focus-visible){background:#852f35e0;border-color:#ffbbb052}
+@media(pointer:fine) and (min-width:1000px) and (min-height:580px){
+  body.walking.inStride #placeChip#placeChip{
+    left:calc(78px + var(--u-sl,0px));right:auto;bottom:calc(24px + var(--u-sb,0px));
+    max-width:calc(50vw - 310px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    animation:none;transform:none;justify-content:flex-start
+  }
+  body.walking #tkBtn{bottom:calc(94px + var(--u-sb,0px))}
+  body.walking.inStride #tkBtn{bottom:calc(19px + var(--u-sb,0px))}
+}
+@media(max-width:560px){
+  body.walking #tkBtn{max-width:min(205px,55vw);padding-inline:12px}
+  body.walking #tkDot{font-size:11px;max-width:108px}
+}
+
+#listenSheet,#listenAgain{color:#fbf8eb;background:#13253c;border:1px solid #ffdf954d;border-radius:20px;box-shadow:0 10px 38px #07122163;font-family:var(--font,system-ui)}
+#listenSheet{width:min(420px,89vw);box-sizing:border-box;padding:clamp(16px,4vw,26px);max-height:88vh;max-height:88dvh;overflow:auto;text-align:left}
+#listenSheet::backdrop{background:#08152687;backdrop-filter:blur(4px)}
+#listenTitle{font-size:24px;line-height:1.4;margin:0;color:#ffdd90}
+#listenSheet p{font-size:15px;line-height:1.5;margin:8px 0 16px;color:#e2eaf4}
+#listenSheet div{display:grid;gap:8px}
+#listenSheet button,#listenAgain{cursor:pointer;font-size:16px;font-weight:600;font-family:inherit;min-height:44px}
+#listenSheet button{display:flex;align-items:center;justify-content:space-between;background:#ffffff0d;border:1px solid #ffffff30;color:white;padding:10px 15px;border-radius:12px}
+#listenSheet button span{font-size:14px;font-weight:500;color:#ffdd90}
+#listenSheet button:hover,#listenSheet button:focus-visible{background:#31475c;outline:2px solid #ffdf95}
+#listenSheet #listenClose{background:none;border:none;justify-content:center;color:#cbd8e5;margin:10px auto -7px}
+#listenAgain{position:fixed;top:max(66px,env(safe-area-inset-top));left:16px;padding:8px 16px;z-index:30}
+#listenAgain[hidden],body:not(.walking) #listenAgain{display:none}
+
+#tkReplay{border:none;display:inline-flex;align-items:center;justify-content:center;color:#254470;background:#e7edf5;border-radius:50%;width:36px;height:36px;flex:0 0 36px;margin-left:auto;cursor:pointer;touch-action:manipulation}
+#tkReplay svg{width:20px;height:20px}
+#tkReplay[hidden],#tkSource[hidden]{display:none}
+#tkReplay:focus-visible{outline:3px solid #996115}
+#tkSource{font:600 13px/1.4 var(--font);color:#526078}
+#tkCard header{flex-wrap:wrap}
+#listenSheet button[data-meet="tour"]{background:#ffdf8e;color:#172845}
+#listenSheet button[data-meet="tour"] span{color:#604210}
+
+body.dfOn :is(#uiDock,#uiShow,#phBtn,#mapWrap,#card,#sndBtn,#labels,#placeChip,#toast,#colTalk,#siteBack,#meBtn,#tkBtn,#tkDot,#tkPop,#tkMe,#tkTray,#tkTask,#tkMark,#stfGo,#roomNear,#funAct,#funChip,#bgBtn,#bbBtn,#vbBtn,#dcBtn,#swingGrab,#cycleOn,#walkBar,#joy,#walkHelp,header,#admitChip,.admit,a[href*=admission],.lfSay,.bubble){opacity:0!important;visibility:hidden!important;pointer-events:none!important;animation:none!important}
+#dayFilm{position:fixed;inset:0;z-index:60;display:none;color:#fff;cursor:default;-webkit-tap-highlight-color:transparent;touch-action:none}
+body.dfOn #dayFilm{display:block}
+#dayFilm .dfBar{position:absolute;left:0;right:0;height:8.5vh;background:#0b1520;transform:scaleY(0);transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#dayFilm .dfBar.t{top:0;transform-origin:50% 0}#dayFilm .dfBar.b{bottom:0;transform-origin:50% 100%}
+#dayFilm.in .dfBar{transform:none}
+#dayFilm .dfShade{position:absolute;left:0;right:0;bottom:0;height:44vh;background:linear-gradient(0deg,rgba(8,14,22,.6),rgba(8,14,22,.24) 45%,rgba(8,14,22,0));opacity:0;transition:opacity .9s}
+#dayFilm.in .dfShade{opacity:1}
+#dayFilm .dfDark{position:absolute;inset:0;background:#070d16;opacity:0;pointer-events:none}
+#dayFilm .dfT{position:absolute;left:calc(24px + env(safe-area-inset-left,0px));right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(8.5vh + 74px + env(safe-area-inset-bottom,0px));text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#dayFilm .dfT.on{opacity:1;transform:none}
+#dayFilm .dfT i{display:block;width:54px;height:2px;border-radius:2px;background:#f2c25a;margin-bottom:12px}
+#dayFilm .dfT b{display:block;font:600 clamp(26px,7vw,46px)/1.16 Inter,"Noto Sans Devanagari",var(--font,system-ui),sans-serif}
+#dayFilm .dfT span{display:block;font:500 clamp(13.5px,3.7vw,18px)/1.45 Inter,"Noto Sans Devanagari",var(--font,system-ui),sans-serif;color:#ffe1a0;margin-top:5px}
+#dayFilm .dfWay{position:absolute;left:calc(24px + env(safe-area-inset-left,0px));right:calc(104px + env(safe-area-inset-right,0px));bottom:calc(8.5vh + 18px + env(safe-area-inset-bottom,0px));height:44px;opacity:0;transition:opacity .9s .5s}
+#dayFilm.in .dfWay{opacity:1}
+#dayFilm .dfWay svg{width:100%;height:100%;overflow:visible;display:block}
+#dayFilm .dfX{position:absolute;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(8.5vh + 18px + env(safe-area-inset-bottom,0px));min-width:64px;height:44px;padding:0 18px;border-radius:999px;font:600 14px/1 Inter,"Noto Sans Devanagari",var(--font,system-ui),sans-serif;color:#fff;background:rgba(20,30,42,.42);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);cursor:pointer}
+#dayFilm .dfX:focus-visible{outline:2px solid #f2c25a;outline-offset:3px}
+@media (orientation:portrait){#dayFilm .dfBar{height:6vh}#dayFilm .dfT{bottom:calc(6vh + 82px + env(safe-area-inset-bottom,0px))}#dayFilm .dfWay,#dayFilm .dfX{bottom:calc(6vh + 20px + env(safe-area-inset-bottom,0px))}}
+:is(#dayBtn,#staffBtn,#lunchBtn,#asmBtn){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:9px;border-radius:14px;border:1px solid #ffda9166;background:linear-gradient(100deg,#ffb35a33,#ffe1a033 38%,#6fa8ff33 72%,#2c3f7a55);color:inherit;font:600 14px/1.2 var(--font);cursor:pointer}
+:is(#dayBtn,#staffBtn,#lunchBtn,#asmBtn) svg{width:20px;height:20px;flex:none}
+:is(#dayBtn,#staffBtn,#lunchBtn,#asmBtn):focus-visible{outline:2px solid #ffda91;outline-offset:2px}
+
+:is(#lunchBtn,#asmBtn)[aria-pressed=true]{background:#ffda91;color:#132747;border-color:#ffda91}
+
+@media (pointer: coarse) {
+  #toast button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  #weatherInfo a { display: inline-block; padding: 14px 10px; margin: -14px -10px; }
+  body:has(#uiOpt[open]) #admBtn { display: none; }
+}
 
 </style>
 <style>html body #loading.orbitReady{background:none;pointer-events:none}
@@ -2068,6 +2317,11 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
 @media(max-height:570px){#loading:has(#quickRoom:not([hidden])) .inLd>:not(#inStat,#quickStart,.inProg){display:none}}
 
 #loading.skipLoading .inLd>:not(#inStat,#quickStart,.inProg){display:none}
+
+
+.firstView #loading:not(.orbitReady):has(#quickRoom:not([hidden])) .inLd::after{height:160px}
+.firstView #loading:not(.orbitReady):has(#quickRoom:not([hidden])) .inProg{bottom:calc(163px + env(safe-area-inset-bottom))}
+.firstView #loading:not(.orbitReady):has(#quickRoom:not([hidden])) #inStat{bottom:calc(138px + env(safe-area-inset-bottom))}
 
 
 .inPic{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);opacity:0;transition:opacity .35s ease-out;pointer-events:none}
@@ -2089,7 +2343,7 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
 <a id="admBtn" href="admissions?from=tour" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Zm4 2.2V16c2.8 2.2 7.2 2.2 10 0v-4.3M21 9.5V15"/></svg><span>Admissions 2027-28</span></a>
 <a id="siteBack" href="../"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-back"/></svg><span class="uiBk">Back to website</span><span class="uiBs" aria-hidden="true">Website</span></a>
 
-<div id="loading" role="status"><div class="inSky" aria-hidden="true"></div><script>if(window.__firstView){const i=new Image();i.className='inPic';i.alt='';i.onload=()=>i.classList.add('on');i.src=__firstView;document.currentScript.replaceWith(i)}</script><div class="inDawn" aria-hidden="true"></div><div class="inGlow" aria-hidden="true"></div><div class="inLd"><div class="inDraw" aria-hidden="true"><div class="inDrawIn"><svg viewBox="0 0 360 112" fill="none" stroke="#f2c25a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 58 C40 40 62 46 92 34 S150 22 186 30 S252 18 292 32 S338 40 358 30" stroke="rgba(246,239,226,0.28)"/><path d="M4 104 H356" stroke="rgba(246,239,226,0.55)"/><path d="M14 104 V56 H24 V104 M50 104 V56 H60 V104 M24 62 Q37 46 50 62 M12 56 H26 M48 56 H62"/><path d="M78 104 V50 H330 V104 M78 77 H330 M78 50 V46 H330 V50"/><path d="M92 58 h10 v12 h-10z M112 58 h10 v12 h-10z M132 58 h10 v12 h-10z M152 58 h10 v12 h-10z M248 58 h10 v12 h-10z M268 58 h10 v12 h-10z M288 58 h10 v12 h-10z M308 58 h10 v12 h-10z" stroke-width="0.9"/><path d="M92 84 h10 v12 h-10z M112 84 h10 v12 h-10z M132 84 h10 v12 h-10z M152 84 h10 v12 h-10z M248 84 h10 v12 h-10z M268 84 h10 v12 h-10z M288 84 h10 v12 h-10z M308 84 h10 v12 h-10z" stroke-width="0.9"/><path d="M172 50 V40 Q205 14 238 40 V50"/><circle cx="205" cy="35" r="7.5"/><path d="M205 35 V30.5 M205 35 L208.2 36.8" stroke-width="1"/><path d="M190 104 V84 Q205 72 220 84 V104 M196 77 H214"/><path d="M250 104 V22 M250 23 q7 -3 14 0 t14 0 v10 q-7 3 -14 0 t-14 0" stroke-width="1"/><circle cx="36" cy="40" r="0.01"/><path d="M342 104 V86 M342 88 c-10 -2 -12 -14 -2 -18 c2 -8 12 -6 12 2 c8 4 4 16 -10 16" stroke-width="1"/></svg></div></div><div class="inDev" lang="hi"><span>खीमा बिष्ट सरस्वती मंदिर</span><span>इण्टर कॉलेज</span></div><div class="inRuleL" aria-hidden="true"></div><div class="inEnL"><span>Kheema Bisht Saraswati Mandir</span> <span>Inter College</span></div><div class="inLoc">Gaujhariya, Khatima</div><div class="inProg" aria-hidden="true"><i id="inProgI"></i></div><div class="inStat" id="inStat">Loading the campus…</div>
+<div id="loading" role="status"><div id="inLang" role="group" aria-label="भाषा / Language"><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="en" lang="en">English</button></div><div class="inSky" aria-hidden="true"></div><script>if(window.__firstView){const i=new Image();i.className='inPic';i.alt='';i.onload=()=>i.classList.add('on');i.src=__firstView;document.currentScript.replaceWith(i)}</script><div class="inDawn" aria-hidden="true"></div><div class="inGlow" aria-hidden="true"></div><div class="inLd"><div class="inDraw" aria-hidden="true"><div class="inDrawIn"><svg viewBox="0 0 360 112" fill="none" stroke="#f2c25a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 58 C40 40 62 46 92 34 S150 22 186 30 S252 18 292 32 S338 40 358 30" stroke="rgba(246,239,226,0.28)"/><path d="M4 104 H356" stroke="rgba(246,239,226,0.55)"/><path d="M14 104 V56 H24 V104 M50 104 V56 H60 V104 M24 62 Q37 46 50 62 M12 56 H26 M48 56 H62"/><path d="M78 104 V50 H330 V104 M78 77 H330 M78 50 V46 H330 V50"/><path d="M92 58 h10 v12 h-10z M112 58 h10 v12 h-10z M132 58 h10 v12 h-10z M152 58 h10 v12 h-10z M248 58 h10 v12 h-10z M268 58 h10 v12 h-10z M288 58 h10 v12 h-10z M308 58 h10 v12 h-10z" stroke-width="0.9"/><path d="M92 84 h10 v12 h-10z M112 84 h10 v12 h-10z M132 84 h10 v12 h-10z M152 84 h10 v12 h-10z M248 84 h10 v12 h-10z M268 84 h10 v12 h-10z M288 84 h10 v12 h-10z M308 84 h10 v12 h-10z" stroke-width="0.9"/><path d="M172 50 V40 Q205 14 238 40 V50"/><circle cx="205" cy="35" r="7.5"/><path d="M205 35 V30.5 M205 35 L208.2 36.8" stroke-width="1"/><path d="M190 104 V84 Q205 72 220 84 V104 M196 77 H214"/><path d="M250 104 V22 M250 23 q7 -3 14 0 t14 0 v10 q-7 3 -14 0 t-14 0" stroke-width="1"/><circle cx="36" cy="40" r="0.01"/><path d="M342 104 V86 M342 88 c-10 -2 -12 -14 -2 -18 c2 -8 12 -6 12 2 c8 4 4 16 -10 16" stroke-width="1"/></svg></div></div><div class="inDev" lang="hi"><span>खीमा बिष्ट सरस्वती मंदिर</span><span>इण्टर कॉलेज</span></div><div class="inRuleL" aria-hidden="true"></div><div class="inEnL"><span>Kheema Bisht Saraswati Mandir</span> <span>Inter College</span></div><div class="inLoc">Gaujhariya, Khatima</div><div class="inProg" aria-hidden="true"><i id="inProgI"></i></div><div class="inStat" id="inStat">Loading the campus…</div>
 <div id="quickStart" hidden>
   <div>Start with</div>
   <div id="startTabs" role="group" aria-label="Choose where to start">
@@ -2126,6 +2380,7 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
   <div id="roomAngles" role="group" aria-label="Room views" hidden></div>
   <div class="roomControls">
     <button type="button" id="roomAction" hidden></button>
+    <button type="button" id="roomShow" hidden></button>
     <button type="button" id="walkRoom"><svg class="uiI" aria-hidden="true"><use href="#ui-i-walk"/></svg><span>Walk here</span></button>
     <button type="button" id="showAtlas"><svg class="uiI" aria-hidden="true"><use href="#ui-i-school"/></svg>Rooms</button>
     <button type="button" id="backOutside"><svg class="uiI" aria-hidden="true"><use href="#ui-i-map"/></svg>Campus</button>
@@ -2230,7 +2485,7 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
     <details class="uiOpt" id="uiOpt">
       <summary id="uiOptBtn" aria-label="Tour options"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sliders"/></svg><span class="uiOl" aria-hidden="true">Options</span></summary>
       <div id="uiOpts" role="group" aria-label="Options">
-        <button id="tourLanguage" type="button" class="uiHideB" aria-label="Switch language / भाषा बदलें">हिंदी</button>
+        <div id="uiOpH"><b>Options</b><button id="tourLanguage" type="button" class="uiHideB" aria-label="Switch language / भाषा बदलें">हिंदी</button></div>
         <div id="tourDetail" hidden style="grid-column:1/-1">
           <div class="uiGl" id="detailTitle">Graphics</div>
           <div class="uiSeg" role="group" aria-labelledby="detailTitle">
@@ -2242,6 +2497,8 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
           <div class="uiSeg" role="group" aria-labelledby="uiTl"><button type="button" data-time="morning"><svg class="uiI" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M2 9l2 2m18-2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Morning</span></button><button type="button" data-time="day" class="on"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sun"/></svg><span>Day</span></button><button type="button" data-time="evening"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sunset"/></svg><span>Evening</span></button><button type="button" data-time="night"><svg class="uiI" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Night</span></button><button type="button" data-time="diwali"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-diya"/></svg><span>Diwali</span></button></div></div>
         <div class="uiGw" id="uiWeather"><div class="uiGl" id="uiWl">Weather</div>
           <div class="uiSeg" role="group" aria-labelledby="uiWl"><button type="button" data-weather="clear" class="on" aria-pressed="true"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-sun"/></svg><span>Clear</span></button><button type="button" data-weather="cloudy" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-cloud"/></svg><span>Cloudy</span></button><button type="button" data-weather="rain" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-rain"/></svg><span>Rain</span></button><button type="button" data-weather="fog" aria-pressed="false"><svg class="uiI" aria-hidden="true" focusable="false"><use href="#ui-i-fog"/></svg><span>Fog</span></button></div></div>
+        <div class="uiGf uiGs"><div class="uiGl" id="uiSl">School dress</div>
+          <div class="uiSeg" role="group" aria-labelledby="uiSl"><button type="button" data-season="all"><span>All</span></button><button type="button" data-season="summer"><span>Summer</span></button><button type="button" data-season="winter"><span>Winter</span></button></div></div>
         <div class="uiGf"><div class="uiGl" id="uiFl">Old building</div>
           <div class="uiSeg" role="group" aria-labelledby="uiFl"><button type="button" data-floor="before"><span>Today</span></button><button type="button" data-floor="after" class="on"><span>New 3rd floor</span><small>coming soon</small></button></div>
           <p class="uiNote">Today shows the school as it is now. The new floor is being built.</p></div>
@@ -2299,21 +2556,25 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
 {
   const query=new URLSearchParams(location.search), quick=document.getElementById('quickStart');
   if(document.documentElement.lang==='hi'){
+    document.title='3D परिसर भ्रमण | खीमा बिष्ट इंटर कॉलेज';
     document.getElementById('inStat').textContent='परिसर खुल रहा है…';
+    document.querySelector('#loading .inLoc').textContent='गौझरिया, खटीमा';
     document.getElementById('inSkip').firstChild.nodeValue='परिचय छोड़ें';
     quick.firstElementChild.textContent='शुरुआत चुनें';
     document.querySelector('#siteBack .uiBk').textContent='वेबसाइट पर लौटें';document.querySelector('#siteBack .uiBs').textContent='वेबसाइट';
     quick.querySelectorAll('[data-start]').forEach(b=>b.textContent=({campus:'परिसर',walk:'चलें',rooms:'कमरे'})[b.dataset.start]);
   }
   const direct=['walk','room','dog','game'].some(k=>query.has(k));
+  // The language was changed inside the tour: the same place, hour, weather and choices come back (src/language.js keeps them, src/frame.js puts them back). Read once.
+  try{const k=JSON.parse(sessionStorage.getItem('kbic-view'));sessionStorage.removeItem('kbic-view');if(k&&Math.abs(Date.now()-k.at)<120000)window.__kept=k}catch{}
   const auto=matchMedia('(pointer:coarse)').matches&&!query.has('intro');
   if(direct||auto||query.get('intro')==='0')document.getElementById('inSkip').hidden=true;
   function showChoices(){
     if(!quick.hidden)return;
     quick.hidden=false;
     const hi=document.documentElement.lang==='hi';
-    const names=hi?['पुराना भवन','नया भवन','प्रस्तावित मंज़िल']:['Old building','New building','Proposed floor'];
-    const choices=[[["nurseryIn","Nursery","नर्सरी"],["sports","Sports room","खेल कक्ष"],["computers","Computer room","कंप्यूटर कक्ष"],["littleWords","Picture words","चित्र और शब्द"],["playClass","Word families","शब्द परिवार"],["gateClass","Classroom above sports room","खेल कक्ष के ऊपर की कक्षा"],["oldHindi","Hindi","हिंदी"],["oldMath","Arithmetic","अंकगणित"],["oldWater","Water cycle","जल चक्र"],["oldTime","Telling time","घड़ी पढ़ना"],["oldNature","Nature study","प्रकृति अध्ययन"],["oldMaps","Map reading","मानचित्र अध्ययन"],["oldShapes","Shapes","आकृतियाँ"],["oldNumbers","Number patterns","संख्या क्रम"],["oldReading","Story time","कहानी"],["oldMeasure","Measuring length","लंबाई मापना"],["east","Classroom by the tank","टंकी के पास की कक्षा"],["upperPoetry","Poetry","कविता"],["upperIntegers","Integers","पूर्णांक"],["upperCells","Cell biology","कोशिका विज्ञान"],["upperHindi","Hindi grammar","हिन्दी व्याकरण"],["upperAlgebra","Algebra","बीजगणित"],["upperClimate","Climate","जलवायु"],["upperCircuits","Electric circuits","विद्युत परिपथ"],["upperCivics","Civics","नागरिक शास्त्र"],["upperAngles","Geometry practice","ज्यामिति अभ्यास"],["upperData","Statistics","सांख्यिकी"],["smartChem","Chemistry","रसायन विज्ञान"],["smartMath","Maths","गणित"]],[["clerk","Clerk’s office","कार्यालय"],["principal","Principal’s office","प्रधानाचार्य कक्ष"],["teachers","Staff room","शिक्षक कक्ष"],["newGrammar","English grammar","अंग्रेज़ी व्याकरण"],["newFractions","Smart classroom · Lower","स्मार्ट कक्षा · निचली मंज़िल"],["newGeometry","Geometry","ज्यामिति"],["newPlants","Plant science","पादप विज्ञान"],["newRivers","Indian rivers","भारत की नदियाँ"],["newMotion","Motion and time","गति और समय"],["newBiology","Genetics","आनुवंशिकी"],["senior","Maths class","गणित कक्षा"],["physics","Physics class","भौतिकी कक्षा"],["smart","Smart classroom","स्मार्ट कक्षा"],["newElements","Chemical equilibrium","रासायनिक साम्य"],["newEconomics","Economics","अर्थशास्त्र"],["newHistory","Indian history","भारतीय इतिहास"],["newOptics","Ray optics","किरण प्रकाशिकी"],["newCalculus","Calculus","कलन"]],[["library","Library","पुस्तकालय"],["moon","Classroom 1","कक्षा १"],["relief","Classroom 2","कक्षा २"],["staff","Upper staff room","ऊपरी शिक्षक कक्ष"],["office","Office","कार्यालय"],["passage","Verandah","बरामदा"]]];
+    const names=hi?['पुराना भवन','नया भवन','आने वाली मंज़िल']:['Old building','New building','Proposed floor'];
+    const choices=[[["nurseryIn","Nursery","नर्सरी"],["sports","Sports room","खेल कक्ष"],["computers","Computer room","कंप्यूटर कक्ष"],["littleWords","Picture words","चित्र और शब्द"],["playClass","Word families","शब्द परिवार"],["gateClass","Classroom above sports room","खेल कक्ष के ऊपर की कक्षा"],["oldHindi","Hindi","हिंदी"],["oldMath","Arithmetic","अंकगणित"],["oldWater","Water cycle","जल चक्र"],["oldTime","Telling time","घड़ी पढ़ना"],["oldNature","Nature study","प्रकृति अध्ययन"],["oldMaps","Map reading","मानचित्र अध्ययन"],["oldShapes","Shapes","आकृतियाँ"],["oldNumbers","Number patterns","संख्या क्रम"],["oldReading","Story time","कहानी"],["oldMeasure","Measuring length","लंबाई मापना"],["east","Classroom by the tank","टंकी के पास की कक्षा"],["upperPoetry","Poetry","कविता"],["upperIntegers","Integers","पूर्णांक"],["upperCells","Cell biology","कोशिका विज्ञान"],["upperHindi","Hindi grammar","हिन्दी व्याकरण"],["upperAlgebra","Algebra","बीजगणित"],["upperClimate","Climate","जलवायु"],["upperCircuits","Electric circuits","विद्युत परिपथ"],["upperCivics","Civics","नागरिक शास्त्र"],["upperAngles","Sanskrit","संस्कृत"],["upperData","Statistics","सांख्यिकी"],["smartChem","Chemistry","रसायन विज्ञान"],["smartMath","Maths","गणित"]],[["clerk","Clerk’s office","कार्यालय"],["principal","Principal’s office","प्रधानाचार्य कक्ष"],["teachers","Staff room","शिक्षक कक्ष"],["newGrammar","English grammar","अंग्रेज़ी व्याकरण"],["newFractions","Smart classroom · Lower","स्मार्ट कक्षा · निचली मंज़िल"],["newGeometry","Geometry","ज्यामिति"],["newPlants","Plant science","पादप विज्ञान"],["newRivers","Indian rivers","भारत की नदियाँ"],["newMotion","Motion and time","गति और समय"],["newBiology","Genetics","आनुवंशिकी"],["senior","Maths class","गणित कक्षा"],["physics","Physics class","भौतिकी कक्षा"],["smart","Smart classroom","स्मार्ट कक्षा"],["newElements","Chemical equilibrium","रासायनिक साम्य"],["newEconomics","Economics","अर्थशास्त्र"],["newHistory","Indian history","भारतीय इतिहास"],["newOptics","Ray optics","किरण प्रकाशिकी"],["newCalculus","Calculus","कलन"]],[["library","Library","पुस्तकालय"],["moon","Classroom 1","कक्षा 1"],["relief","Classroom 2","कक्षा 2"],["staff","Upper staff room","ऊपरी शिक्षक कक्ष"],["office","Office","कार्यालय"],["passage","Verandah","बरामदा"]]];
     const picker=document.createElement('select');
     picker.id='quickRoom';picker.hidden=true;
     picker.setAttribute('aria-label',hi?'कमरा चुनें':'Choose a room');
@@ -2342,6 +2603,11 @@ body:has(#loading.orbitReady:not(.done))>:not(#view,#loading,#siteBack,#restoreT
     });
   }
   if(!direct&&query.get('intro')!=='0')showChoices();
+  // हिंदी / English on the loading screen: remembered, and what was chosen to start with stays chosen
+  window.__setLang=next=>{try{localStorage.setItem('site-lang',next);if(window.__startTour)sessionStorage.setItem('kbic-start',window.__startTour)}catch{}
+    const url=new URL(location.href);url.searchParams.set('lang',next);location.replace(url)};
+  for(const b of document.querySelectorAll('#inLang [data-lang]')){const on=b.dataset.lang===document.documentElement.lang;b.setAttribute('aria-pressed',String(on));if(!on)b.addEventListener('click',()=>window.__setLang(b.dataset.lang))}
+  try{const s=sessionStorage.getItem('kbic-start');sessionStorage.removeItem('kbic-start');if(s&&!quick.hidden)quick.querySelector('[data-start='+s+']')?.click()}catch{}
 }
 </script>
 <script>try { var inP = document.getElementById('inProgI'); if (inP) { inP.getBoundingClientRect(); } } catch (e) {}</script>
@@ -2374,7 +2640,11 @@ function tourFailed(error){
   if(!loader || window.__kbic)return;
   loader.classList.remove('orbitReady');
   loader.style.cssText="display:grid;place-items:center;opacity:1;pointer-events:auto;color:white";
-  loader.innerHTML='<div style="text-align:center;padding:20px"><h2>3D tour unavailable</h2><p>Check your connection or try a browser with WebGL.</p><a href="" style="color:#ffdf99">Try again</a> &nbsp; <a href="../" style="color:white">Back to school website</a></div>';
+  const hi=document.documentElement.lang==='hi',chip=/webgl/i.test(error?.message||'');
+  const say=hi?['3D टूर अभी नहीं खुल पाया',chip?'इस ब्राउज़र में 3D चित्र नहीं बन पा रहे। फ़ोन या कंप्यूटर को एक बार बंद करके खोलें, या Chrome या Safari का नया संस्करण आज़माएँ।':'इंटरनेट देखकर दोबारा कोशिश करें।','फिर कोशिश करें','स्कूल की वेबसाइट पर जाएँ']
+    :['The 3D tour could not open',chip?'This browser cannot draw 3D pictures at the moment. Restart the phone or computer, or try a new version of Chrome or Safari.':'Please check your connection and try again.','Try again','Back to the school website'];
+  const button='display:block;margin:12px auto 0;padding:14px 20px;max-width:260px;border-radius:13px;text-decoration:none;font-weight:650;';
+  loader.innerHTML='<div role="alert" style="text-align:center;padding:24px;max-width:420px"><h2 style="margin:0 0 8px">'+say[0]+'</h2><p style="line-height:1.5">'+say[1]+'</p><a href="" style="'+button+'background:#ffdb8b;color:#122842">'+say[2]+'</a><a href="../" style="'+button+'background:#31516f;color:white">'+say[3]+'</a></div>';
 }
 addEventListener('load',()=>{
   const c=navigator.connection;
@@ -2398,7 +2668,7 @@ addEventListener('load',()=>{
   }
 });
 </script>
-<script defer onerror="tourAgain()" src="../assets/tour/three-79368630e168.js"></script>
-<script defer onerror="tourAgain()" src="../assets/tour/campus-11266feb5ce0.js"></script>
+<script defer onerror="tourAgain()" onload="if(!navigator.connection?.saveData || matchMedia('(pointer: coarse)').matches){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='../assets/tour/activities-185875657832.js';document.head.append(l)}" src="../assets/tour/three-a348a76402b2.js"></script>
+<script defer onerror="tourAgain()" src="../assets/tour/campus-60283d254afc.js"></script>
 </body>
 </html>
