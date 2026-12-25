@@ -308,7 +308,7 @@
 .fac-stats .stat-label { font-size: 1.02rem; color: var(--fg); }
 :lang(hi) .fac-stats .stat-label { line-height: 1.5; }
 
-/* ---------- Inside the campus: a bento of eight cards ---------- */
+/* ---------- Inside the campus: a bento of seven cards ---------- */
 .fac-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -327,8 +327,8 @@
   color: var(--fg-soft);
 }
 .fac-card--wide { grid-column: span 7; }
-.fac-card--solar, .fac-card--sports, .fac-card--dance, .fac-card--court { grid-column: span 5; }
-.fac-card--care { grid-column: span 7; }
+.fac-card--solar, .fac-card--narrow, .fac-card--dance { grid-column: span 5; }
+.fac-card--care { grid-column: 1 / -1; }
 .fac-card-media, .fac-card-plate {
   position: relative;
   margin: 0;
@@ -338,10 +338,14 @@
 }
 .fac-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .fac-card:hover .fac-card-media img { transform: scale(1.03); }
-.fac-card--wide:first-child .fac-card-media img { object-position: 50% 38%; }
-.fac-card--care .fac-card-media, .fac-card--court .fac-card-media { height: clamp(230px, 26.5vw, 350px); }
-.fac-card--solar .fac-card-media img { object-position: 50% 30%; }
-.fac-card--court .fac-card-media img { object-position: 40% 30%; }
+.fac-card--wide:first-child .fac-card-media img { object-position: 38% 40%; }
+/* the whole team, nobody cut off: the photo over the full width, the text in two columns below */
+@media (min-width: 1100px) {
+  .fac-card--care .fac-card-media { height: auto; aspect-ratio: 821 / 404; }
+  .fac-card--care .fac-card-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(28px, 4vw, 56px); }
+  .fac-card--care .fac-card-list { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; border-top: 0; }
+}
+.fac-card--solar .fac-card-media img { object-position: 60% 50%; }
 .fac-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(9, 18, 44, 0.78); color: #fff; font-size: 0.86rem; line-height: 1.5; }
 /* three real rooms, as they look in the 3D campus */
 .fac-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); margin-top: clamp(28px, 4vw, 48px); }
@@ -409,7 +413,6 @@
   .fac-card, .fac-card--wide, .fac-card--solar, .fac-card--care { grid-column: span 6; }
   .fac-card--care { grid-column: 1 / -1; }
   .fac-bento { grid-auto-flow: dense; }
-  .fac-card--court { grid-column: 1 / -1; }
   .fac-card--care .fac-card-media { height: auto; aspect-ratio: 821 / 404; }
 }
 @media (max-width: 720px) {
