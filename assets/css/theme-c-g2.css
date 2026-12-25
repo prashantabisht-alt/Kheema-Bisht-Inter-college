@@ -308,7 +308,7 @@
 .fac-stats .stat-label { font-size: 1.02rem; color: var(--fg); }
 :lang(hi) .fac-stats .stat-label { line-height: 1.5; }
 
-/* ---------- Inside the campus: a bento of seven rooms ---------- */
+/* ---------- Inside the campus: a bento of ten rooms ---------- */
 .fac-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -338,6 +338,23 @@
 .fac-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .fac-card:hover .fac-card-media img { transform: scale(1.03); }
 .fac-card--wide:first-child .fac-card-media img { object-position: 50% 38%; }
+.fac-card--care .fac-card-media img { object-position: 50% 22%; }
+.fac-card--solar .fac-card-media img { object-position: 30% 20%; }
+.fac-card--court .fac-card-media img { object-position: 50% 40%; }
+.fac-cap { position: absolute; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(9, 18, 44, 0.78); color: #fff; font-size: 0.86rem; line-height: 1.5; }
+/* three real rooms, as they look in the 3D campus */
+.fac-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); margin-top: clamp(28px, 4vw, 48px); }
+.fac-room { display: block; overflow: hidden; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--paper); color: var(--fg-strong); text-decoration: none; }
+.fac-room img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.9s var(--ease); }
+.fac-room picture { display: block; overflow: hidden; }
+.fac-room:hover img { transform: scale(1.03); }
+.fac-room:focus-visible { outline: 3px solid var(--brass-deep); outline-offset: 3px; }
+.fac-room-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 12px 16px 14px; font-weight: 600; }
+.fac-room-3d { color: var(--brass-deep); font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .fac-rooms { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 4px 16px 12px; scroll-padding-inline: 16px; }
+  .fac-room { flex: 0 0 74vw; scroll-snap-align: start; }
+}
 /* plates for the rooms without a photograph: the line icon over the ridge */
 .fac-card-plate { display: grid; place-items: center; background: linear-gradient(180deg, var(--mist) 0%, color-mix(in srgb, var(--slate-soft) 26%, var(--paper)) 100%); }
 .fac-card-plate::after {
@@ -389,14 +406,15 @@
 :lang(hi) .fac-card-head h3:not(.is-latin) { line-height: 1.4; }
 @media (max-width: 1099px) {
   .fac-card, .fac-card--wide, .fac-card--solar, .fac-card--care { grid-column: span 6; }
-  .fac-card--care { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .fac-card--care .fac-card-plate { height: auto; min-height: 100%; }
+  .fac-card--care { grid-column: 1 / -1; }
+  .fac-card--care .fac-card-media { height: 380px; }
+  .fac-card--court { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
   .fac-bento { grid-template-columns: minmax(0, 1fr); }
   .fac-card, .fac-card:nth-child(n) { grid-column: 1 / -1; }
   .fac-card--care { display: flex; }
-  .fac-card--care .fac-card-plate { height: 190px; min-height: 0; }
+  .fac-card--care .fac-card-media { height: 260px; min-height: 0; }
   .fac-card-media, .fac-card-plate { height: 220px; }
 }
 
