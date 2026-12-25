@@ -400,6 +400,13 @@ body.inner .rs-award-sec { padding-block: clamp(48px, 6vw, 84px); }
 .rs-clip-mat { padding: 12px; border-bottom: 1px solid var(--hair); background: #fff; }
 .rs-clip-mat img { width: 100%; height: auto; outline: 1px solid rgba(30, 35, 70, 0.08); }
 .rs-clip-body { padding: 20px 22px 24px; }
+/* two older clippings: the state award 2022, the toppers 2024 */
+.rs-press-older { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 2.4vw, 32px); align-items: start; margin-top: clamp(20px, 2.4vw, 32px); }
+.rs-press-older .rs-clip-mat img { display: block; }
+.rs-press-older .rs-clip { scroll-margin-top: 110px; }
+.rs-award-proof { margin-top: 12px; }
+.rs-award-proof a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .rs-press-older { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Results 2026: title band with the giant "4" ---------- */
 .rs26-hero { padding-top: clamp(28px, 4vw, 60px); }
