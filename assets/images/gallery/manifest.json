@@ -1,6 +1,18 @@
 {
   "cricket-academy": [
     {
+      "slug": "cricket-academy-girls",
+      "alt": "The girls of the Cricket Academy, 26 December"
+    },
+    {
+      "slug": "cricket-academy-boys",
+      "alt": "Bats, pads and a high ball in the nets"
+    },
+    {
+      "slug": "cricket-academy-bowling",
+      "alt": "A ball on its way to the batter"
+    },
+    {
       "slug": "cricket-academy-opening",
       "alt": "The Principal opens the Cricket Academy"
     },
@@ -197,6 +209,18 @@
       "alt": "Teachers in Kumaoni pichhora at the Satu-Aathu festival"
     },
     {
+      "slug": "gaura-maheshwar-2026",
+      "alt": "Gaura and Maheshwar at the Satu-Aathu festival"
+    },
+    {
+      "slug": "satu-aathu-folk-play-2026",
+      "alt": "A folk play in the courtyard at Satu-Aathu"
+    },
+    {
+      "slug": "folk-play-bullocks-2026",
+      "alt": "The bullocks of the folk play"
+    },
+    {
       "slug": "harela-2026",
       "alt": "Students dressed for Harela, the festival of greenery"
     },
@@ -373,6 +397,10 @@
       "alt": "Board exam toppers welcomed by the teachers"
     },
     {
+      "slug": "toppers-bouquets-2026",
+      "alt": "Our board exam toppers with their bouquets"
+    },
+    {
       "slug": "science-drama-team-2026",
       "alt": "Our science drama team at the event in Khatima, October"
     },
@@ -391,6 +419,10 @@
     {
       "slug": "youth-dialogue-2026",
       "alt": "Our students at the youth dialogue in Khatima"
+    },
+    {
+      "slug": "youth-dialogue-question-2026",
+      "alt": "A student asks the Chief Minister a question at the youth dialogue"
     },
     {
       "slug": "youth-dialogue-team-2026",
@@ -466,6 +498,26 @@
     }
   ],
   "school-events-2026": [
+    {
+      "slug": "morning-assembly-2026",
+      "alt": "The whole school at morning assembly, 28 December"
+    },
+    {
+      "slug": "morning-assembly-sky-2026",
+      "alt": "Morning assembly under a winter sky"
+    },
+    {
+      "slug": "morning-assembly-rows-2026",
+      "alt": "Line by line, every class in its place"
+    },
+    {
+      "slug": "morning-assembly-courtyard-2026",
+      "alt": "The courtyard from above during assembly"
+    },
+    {
+      "slug": "transport-team-2026",
+      "alt": "Our drivers and conductors with the school buses, 26 December"
+    },
     {
       "slug": "hindi-debate-girl-2026",
       "alt": "Speaking at the Hindi Diwas debate in September"
