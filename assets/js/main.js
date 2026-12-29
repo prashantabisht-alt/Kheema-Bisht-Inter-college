@@ -1618,6 +1618,14 @@ if (newsList) {
     if(pics.length)photo(header,pics[0],256).className='notice-thumb';
     const body=element(expander,'div');
     body.className='notice-text';
+    // A poster of an event: the notice stands open, the poster opens in full size.
+    if(typeof item.poster==='string'&&/^[a-z0-9-]+$/.test(item.poster)){
+      const base='../assets/images/posters/'+item.poster,link=document.createElement('a'),frame=document.createElement('picture'),img=document.createElement('img');
+      const source=document.createElement('source');source.type='image/webp';source.srcset=base+'-480.webp 480w, '+base+'-800.webp 800w';source.sizes='(max-width: 700px) 86vw, 340px';frame.append(source);
+      img.decoding='async';img.width=480;img.height=720;img.alt=document.documentElement.lang==='hi'?'पोस्टर: '+(item.title_hi||item.title):'Poster: '+item.title;img.src=base+'.jpg';
+      frame.append(img);link.append(frame);link.className='notice-poster';link.href=base+'.jpg';link.target='_blank';link.rel='noopener';
+      body.append(link);body.classList.add('with-poster');expander.open=true;
+    }
     item.details.forEach((line,i)=>{
       if(typeof line==='string')element(body,'p',item.details_en?.[i]||line,item.details_hi?.[i]||line);
     });
